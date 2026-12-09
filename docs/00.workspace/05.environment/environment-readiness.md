@@ -1,10 +1,10 @@
 ---
 title: "Environment Readiness"
-version: "4.3.0"
+version: "4.3.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-24"
+updated: "2026-12-10"
 scope: {"subject": "Project-Template", "layer": "workspace"}
 ---
 # Environment Readiness
@@ -71,7 +71,7 @@ applies.
 | R14 | Environment availability needs inspection, or a prerequisite or workflow contract changes | Use `bash scripts/ws.sh setup` and retain its report without installing or reconfiguring tools; exercise the affected prerequisite or workflow checks; preserve local commit and server candidate checks at their required stages; missing required tools or versions remain failures or incomplete evidence (Verification) | `bash scripts/ws.sh setup`; the affected checks | The retained report and check results |
 | R16 | Installing, updating or removing the workspace validation toolset | `bash scripts/ws.sh env install\|update\|remove --apply` writes only `.workspace-env/venv` of the main worktree, which Git ignores, from the committed hash lock `scripts/setup/validation-env.lock` with no dependency resolution, user pip configuration or cache; it never changes global, user-site, PATH or shell configuration, refuses a venv this workspace does not own, keeps the previous venv until the new one works, and agents run it with `--apply` only under the user's instruction; the lock's pins match the repository's tool pins (Workspace Validation Environment) | `scripts/setup/validation-env.py`; validation environment tests | The command result |
 | R17 | Validating a commit in isolation | `bash scripts/ws.sh env run` clones the commit's tracked files into an owner-marked run directory and runs the selected profile inside bubblewrap with a read-only `/usr` and `/etc`, empty `/home` and `/tmp`, no `/run`, new network, process and user namespaces, a cleared environment and only the workspace toolset, under mandatory user systemd resource limits; a finished, failed or stopped run removes its own directory, and `cleanup --apply` removes only this workspace's orphaned runs; no container runtime is used (Workspace Validation Environment) | `scripts/setup/validation-env.py`; validation environment tests | The run result |
-| R18 | Claiming the isolated run's boundary | `bash scripts/ws.sh env selftest` must show its positive controls working and every denial holding; a host that cannot start the sandbox leaves isolated-run acceptance blocked, not passed; a sandboxed local run is neither a hosted check nor evidence of the self-hosted PR runner's isolation (Workspace Validation Environment) | `bash scripts/ws.sh env selftest` | The selftest result |
+| R18 | Claiming the isolated run's boundary | `bash scripts/ws.sh env selftest` must show its positive controls working and every denial holding; a host that cannot start the sandbox leaves isolated-run acceptance blocked, not passed; a sandboxed local run is neither a hosted check nor evidence that the exact candidate ran on GitHub (Workspace Validation Environment) | `bash scripts/ws.sh env selftest` | The selftest result |
 | R15 | An optional tool is unavailable | It may be classified unavailable when the task records the affected checks and a safe fallback; missing required tools, credentials, or runtime evidence must remain blockers rather than simulated readiness (Exceptions) | manual review | The task's record of affected checks and fallback |
 
 The rule text below is canonical; this table is its index.
@@ -441,7 +441,7 @@ declarations supply no substitute execution result, and a skipped or
 non-applicable check is not a pass (Verification; Procedure). The isolated run
 depends on bubblewrap and on the host allowing it to create user namespaces;
 its boundary is the one `selftest` observes on that host, it shares the host
-kernel, and it is not the self-hosted PR runner's isolation (Workspace
+kernel, and it does not establish that the candidate ran on GitHub (Workspace
 Validation Environment).
 
 #### Ownership

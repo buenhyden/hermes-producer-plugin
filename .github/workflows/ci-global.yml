@@ -12,7 +12,7 @@ concurrency:
 jobs:
   pre-commit:
     name: Pre-commit Checks / 정적 분석 및 포맷팅
-    runs-on: [self-hosted, Linux, X64, project-template-pr-ephemeral]
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
       contents: read
@@ -93,7 +93,7 @@ jobs:
 
   test-coverage:
     name: Test Coverage / project threshold
-    runs-on: [self-hosted, Linux, X64, project-template-pr-ephemeral]
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     needs: pre-commit
     if: ${{ needs.pre-commit.result == 'success' && needs.pre-commit.outputs.application_required == 'true' }}
@@ -171,7 +171,7 @@ jobs:
 
   ci-result:
     name: CI Result / selected checks
-    runs-on: [self-hosted, Linux, X64, project-template-pr-ephemeral]
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
     needs: [pre-commit, test-coverage]

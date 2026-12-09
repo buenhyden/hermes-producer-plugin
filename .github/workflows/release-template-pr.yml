@@ -26,7 +26,7 @@ concurrency:
 jobs:
   prepare-release-pr:
     name: Prepare release-template PR
-    runs-on: [self-hosted, Linux, X64, project-template-trusted]
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: write

@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   on-failure:
-    runs-on: [self-hosted, Linux, X64, project-template-pr-ephemeral]
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions: {}
     if: ${{ github.event.workflow_run.conclusion == 'failure' }}
