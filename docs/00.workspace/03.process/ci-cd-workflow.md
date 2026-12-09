@@ -1,10 +1,10 @@
 ---
 title: "CI/CD Workflow Governance"
-version: "5.0.0"
+version: "5.0.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-10"
 scope: {"subject": "Project-Template", "layer": "workspace"}
 ---
 # CI/CD Workflow Governance
@@ -61,7 +61,7 @@ applies.
 | R3 | PR titles and commit messages | The PR-title producer reads the trusted base `.cz.toml` and applies its authored Unicode grammar without commit-only generated exceptions; local Commitizen and its separate exact exception guard inspect the actual commit message file; these inputs are not interchangeable proof; no historical-range rewrite or extra commit-range grammar producer is introduced (section 2). | PR-title producer; Commitizen; exception guard | none |
 | R4 | Document-link validation | Applies to local and isolated Actions candidates; source and target paths are checked before reads; network destinations are not fetched; Actions presence alone supplies no N/A (section 2). | repository-confined document-link validation | none |
 | R5 | PR verification | Selects changed-impact checks from a validated comparison between the PR base and candidate, including applicable read-only formatting and linting; changed-impact readiness applies per-package Spec rules only to Spec packages the change touches, including on a global-impact fallback; the integrator's final full run and the release profile still check every package (section 2). | PR verification; final full run; `release` profile | none |
-| R6 | The repository's self-hosted execution boundary | Must use an isolated ephemeral worker with no persistent credentials, trusted workspace, host sockets or production connectivity exposed to untrusted PR code; if isolation is unavailable, report the hosted check unavailable and retain the blocker; PR code jobs target a dedicated self-hosted ephemeral worker label; runner-group restrictions, actual ephemeral teardown, host/network/credential separation and event trust require operator readback before activation (section 2). | operator readback | Operator readback (section 2) |
+| R6 | GitHub-hosted CI and PR isolation | Use `ubuntu-24.04` jobs without persistent credentials, trusted workspaces, operator host sockets, or production connectivity exposed to PR code. Keep event, ref and permission gates and verify Actions on the exact candidate (section 2). | GitHub Actions and operator readback | Candidate check results and operator readback (section 2) |
 | R7 | Ordinary PR jobs | Have read-only repository permissions and prepare the pinned validation runtime within the isolated job; the CI installer consumes the validated selected-tool plan; unrelated application tools are not a prerequisite for ordinary documents; selected checks fail when their required tool is unavailable or its required version is wrong; PR jobs do not publish releases, mutate branches or acquire deployment secrets (section 2). | CI installer; selected checks | none |
 | R8 | Stage ownership of QA | Implementation regression acceptance belongs to the authoring stage; PR verification checks its declared changed contracts; integrated `dev` and `main` push jobs perform operational metadata or authorized release work and do not repeat PR or application QA (section 2). | none | none |
 | R9 | The canonical PR plan | One canonical PR plan owns base/candidate, changed paths, selected leaves, prerequisite tools and active affected application scope; workflows bind and consume that plan rather than reclassifying Markdown paths; actual producer failures/unavailable states reach stable outcome summaries (section 2). | canonical PR plan | Stable outcome summaries (section 2) |
@@ -134,16 +134,12 @@ rewrite or extra commit-range grammar producer is introduced.
   Spec packages the change touches, including when a global-impact change falls
   back to the full check set; the integrator's final full run and the release
   profile still check every package, so a finding in an untouched package stays
-  visible there. The repository's self-hosted execution boundary must use an
-  isolated ephemeral
-  worker with no persistent credentials, trusted workspace, host sockets or
-  production connectivity exposed to untrusted PR code. Read-only token
-  permissions alone do not isolate a persistent runner. If isolation is
-  unavailable, report the hosted check unavailable and retain the blocker.
-  PR code jobs target a dedicated self-hosted ephemeral worker label. The label
-  proves no isolation: runner-group restrictions, actual ephemeral teardown,
-  host/network/credential separation and event trust require operator readback
-  before activation. Configuration edits do not activate a worker.
+  visible there. Workflow jobs use GitHub-hosted `ubuntu-24.04`. A PR job must
+  not receive persistent credentials, a trusted workspace, an operator host
+  socket, or production connectivity. Trusted jobs retain their existing event,
+  ref and permission gates even when they use the same runner image. Confirm
+  the hosted checks on the exact candidate; a local result cannot substitute
+  for them.
 - Ordinary PR jobs have read-only repository permissions and prepare the
   pinned validation runtime within that isolated job. Local changed-impact
   selection reports only its selected prerequisites. The CI installer consumes the validated selected-tool plan; unrelated

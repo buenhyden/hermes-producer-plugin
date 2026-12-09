@@ -28,7 +28,7 @@ concurrency:
 jobs:
   version-release:
     name: Prepare or publish versioned release
-    runs-on: [self-hosted, Linux, X64, project-template-trusted]
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write

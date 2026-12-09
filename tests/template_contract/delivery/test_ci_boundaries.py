@@ -5,7 +5,6 @@ from __future__ import annotations
 import copy
 import json
 import os
-import re
 import shlex
 from pathlib import Path
 import subprocess
@@ -40,17 +39,6 @@ def step_by_name(name: str, step_name: str) -> dict:
         for step in job["steps"]
         if step.get("name") == step_name
     )
-
-
-TRUSTED_EVENT = re.compile(r"github\.event_name == '(schedule|workflow_dispatch)'")
-
-
-def trusted_event_only(condition: object) -> bool:
-    """True only when every `||` term limits the job to a trusted event."""
-    if not isinstance(condition, str) or not condition.strip():
-        return False
-    body = condition.strip().removeprefix("${{").removesuffix("}}")
-    return all(TRUSTED_EVENT.fullmatch(term.strip()) for term in body.split("||"))
 
 
 def run_git(root: Path, *arguments: str) -> subprocess.CompletedProcess[str]:
@@ -180,47 +168,20 @@ class CiBoundaryTests(unittest.TestCase):
                 )
                 self.assertEqual(expected, result.returncode, result.stderr)
 
-    def test_every_job_targets_exactly_one_runner_pool(self) -> None:
-        """PR-reachable jobs use the ephemeral pool and every other job the trusted one."""
-        pools = {"project-template-pr-ephemeral", "project-template-trusted"}
-        checked = []
-        for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
-            events = data.get("on", data.get(True, {}))
-            pr_events = isinstance(events, dict) and bool(
-                {"pull_request", "workflow_run"} & set(events)
-            )
-            for name, job in data["jobs"].items():
-                trusted_only = trusted_event_only(job.get("if", ""))
-                expected = (
-                    "project-template-pr-ephemeral"
-                    if pr_events and not trusted_only
-                    else "project-template-trusted"
-                )
-                checked.append((path.name, name))
+    def test_workflows_target_the_standard_hosted_image(self) -> None:
+        workflow_dir = ROOT / ".github/workflows"
+        files = sorted((*workflow_dir.glob("*.yml"), *workflow_dir.glob("*.yaml")))
+        self.assertTrue(files)
+        for path in files:
+            job_map = yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"]
+            self.assertTrue(job_map, path.name)
+            for job_id, config in job_map.items():
                 self.assertEqual(
-                    {expected},
-                    pools & set(job.get("runs-on", [])),
-                    f"{path.name}/{name}",
+                    config.get("runs-on"), "ubuntu-24.04", f"{path.name}:{job_id}"
                 )
-        self.assertTrue(checked)
-        for condition, trusted in (
-            (
-                "${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}",
-                True,
-            ),
-            (
-                "github.event_name == 'schedule' || github.event_name == 'pull_request'",
-                False,
-            ),
-            ("!(github.event_name == 'schedule')", False),
-            (True, False),
-            ("", False),
-        ):
-            with self.subTest(condition=condition):
-                self.assertEqual(trusted, trusted_event_only(condition))
-        linter = yaml.safe_load((ROOT / ".github/actionlint.yaml").read_text())
-        self.assertLessEqual(pools, set(linter["self-hosted-runner"]["labels"]))
+        config_path = ROOT / ".github/actionlint.yaml"
+        config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+        self.assertNotIn("self-hosted-runner", config)
 
     def test_metadata_jobs_reject_elevated_pr_target_event(self) -> None:
         """PR metadata workflows cannot elevate into a write-token event."""

@@ -1,6 +1,2 @@
-# Declares the PR and trusted job runner labels to the local YAML linter.
-# Actual runner registration and isolation require separate hosted evidence.
-self-hosted-runner:
-  labels:
-    - project-template-pr-ephemeral
-    - project-template-trusted
+# Standard GitHub-hosted runners need no custom Actionlint labels.
+{}
