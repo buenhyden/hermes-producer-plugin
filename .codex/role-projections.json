@@ -1,0 +1,20 @@
+{
+  "$schema": "../docs/99.templates/01.contracts/codex-role-projections.schema.json",
+  "schema_version": "2.0.0",
+  "provider": "codex",
+  "model_selection": "intake",
+  "templates": {
+    "role": "docs/99.templates/02.templates/92.runtime/codex-agent.template.toml",
+    "skill": "docs/99.templates/02.templates/92.runtime/codex-skill.template.yaml"
+  },
+  "classes": {
+    "reasoning": {},
+    "operations": {},
+    "implementation": {},
+    "bounded": {}
+  },
+  "skill_policy": {
+    "allow_implicit_invocation": false
+  },
+  "model_policy": {}
+}

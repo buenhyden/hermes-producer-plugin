@@ -1,0 +1,730 @@
+{
+  "contract_id": "WORKSPACE-DOCUMENT-CORE",
+  "version": "1.1.0",
+  "profiles": {
+    "common:changelog": {
+      "kind": "native-asset",
+      "native_payload": true,
+      "scope_layer": "product",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "common:readme-root": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "common:readme-service": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "common:readme-docs-hub": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "common:readme-template-stage": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "template",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "common:readme-template-package": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "template",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "governance:readme-docs-stage": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "agent",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "governance:readme-runtime-governance": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {
+        ".agents/governance/README.md": {
+          "scope_layer": "agent"
+        },
+        ".agents/knowledge/README.md": {
+          "kind": "knowledge-index",
+          "scope_layer": "agent"
+        },
+        ".agents/prompts/README.md": {
+          "kind": "prompt-index",
+          "scope_layer": "agent"
+        },
+        ".agents/roles/README.md": {
+          "scope_layer": "agent"
+        },
+        ".agents/skills/README.md": {
+          "scope_layer": "agent"
+        }
+      }
+    },
+    "governance:readme-repository-surface": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {
+        ".claude/README.md": {
+          "kind": "provider-index",
+          "scope_layer": "provider"
+        },
+        ".codex/README.md": {
+          "kind": "provider-index",
+          "scope_layer": "provider"
+        },
+        ".agents/evaluations/README.md": {
+          "scope_layer": "agent"
+        }
+      }
+    },
+    "governance:readme-scripts-surface": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "governance:readme-github-surface": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "governance:rule": {
+      "kind": "policy",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {
+        ".agents/governance/bootstrap.md": {
+          "scope_layer": "agent"
+        },
+        ".agents/governance/budget-and-context.md": {
+          "scope_layer": "agent"
+        },
+        ".agents/governance/formatting-and-linting.md": {
+          "scope_layer": "agent"
+        },
+        ".agents/governance/harness-library.md": {
+          "scope_layer": "agent"
+        },
+        ".agents/governance/memory-and-context.md": {
+          "scope_layer": "agent"
+        },
+        ".agents/governance/model-policy.md": {
+          "scope_layer": "agent"
+        },
+        ".agents/governance/role-activation.md": {
+          "scope_layer": "agent"
+        }
+      }
+    },
+    "governance:contract": {
+      "kind": "contract",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:provider": {
+      "kind": "provider",
+      "native_payload": false,
+      "scope_layer": "provider",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:role": {
+      "kind": "role",
+      "native_payload": false,
+      "scope_layer": "agent",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:control": {
+      "kind": "control",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {
+        ".agents/governance/preflight.md": {
+          "scope_layer": "agent"
+        },
+        ".agents/governance/role-routing.md": {
+          "scope_layer": "agent"
+        }
+      }
+    },
+    "governance:skill": {
+      "kind": "skill",
+      "native_payload": true,
+      "scope_layer": "agent",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "governance:skill-reference": {
+      "kind": "knowledge",
+      "native_payload": false,
+      "scope_layer": "agent",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:claude-agent": {
+      "kind": "native-asset",
+      "native_payload": true,
+      "scope_layer": "provider",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "governance:codex-agent": {
+      "kind": "native-asset",
+      "native_payload": true,
+      "scope_layer": "provider",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "governance:agents-root": {
+      "kind": "agent-guide",
+      "native_payload": true,
+      "scope_layer": "agent",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "governance:agents-folder": {
+      "kind": "agent-guide",
+      "native_payload": true,
+      "scope_layer": "agent",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "governance:claude-folder": {
+      "kind": "native-asset",
+      "native_payload": true,
+      "scope_layer": "provider",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "sdlc:requirement": {
+      "kind": "requirement",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "approved": "active",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "sdlc:readme-docs-stage": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "sdlc:architecture-description": {
+      "kind": "architecture-description",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "sdlc:architecture-decision": {
+      "kind": "architecture-decision",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "proposed": "draft",
+        "accepted": "active",
+        "rejected": "deprecated",
+        "deprecated": "deprecated",
+        "superseded": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "sdlc:spec": {
+      "kind": "spec",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "approved": "active",
+        "cancelled": "deprecated",
+        "superseded": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "sdlc:plan": {
+      "kind": "plan",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "approved": "active",
+        "cancelled": "deprecated",
+        "superseded": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "sdlc:task": {
+      "kind": "task",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "sdlc:openapi": {
+      "kind": "native-asset",
+      "native_payload": true,
+      "scope_layer": "product",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "sdlc:graphql-schema": {
+      "kind": "native-asset",
+      "native_payload": true,
+      "scope_layer": "product",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "sdlc:proto-service": {
+      "kind": "native-asset",
+      "native_payload": true,
+      "scope_layer": "product",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "operation:readme-docs-stage": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "operation:readme-package": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "operation:guide": {
+      "kind": "guide",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "operation:policy": {
+      "kind": "policy",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "operation:runbook": {
+      "kind": "runbook",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "operation:incident": {
+      "kind": "incident",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "operation:postmortem": {
+      "kind": "postmortem",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "published": "active",
+        "superseded": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "reference:readme-docs-stage": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "reference",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "reference:audit-pack": {
+      "kind": "reference-pack",
+      "native_payload": false,
+      "scope_layer": "reference",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "published": "active",
+        "superseded": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "reference:research-pack": {
+      "kind": "reference-pack",
+      "native_payload": false,
+      "scope_layer": "reference",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "published": "active",
+        "superseded": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "reference:data-pack": {
+      "kind": "reference-pack",
+      "native_payload": false,
+      "scope_layer": "reference",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "published": "active",
+        "superseded": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "reference:audit": {
+      "kind": "audit",
+      "native_payload": false,
+      "scope_layer": "reference",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "published": "active",
+        "superseded": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "reference:research": {
+      "kind": "research",
+      "native_payload": false,
+      "scope_layer": "reference",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "published": "active",
+        "superseded": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "reference:data": {
+      "kind": "data-reference",
+      "native_payload": false,
+      "scope_layer": "reference",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "published": "active",
+        "superseded": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "reference:readme-package": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "reference",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "archive:readme-catalog": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "reference",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "archive:tombstone": {
+      "kind": "data-reference",
+      "native_payload": false,
+      "scope_layer": "reference",
+      "status_mapping": {
+        "sealed": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "sdlc:data-model": {
+      "kind": "data-model",
+      "native_payload": false,
+      "scope_layer": "product",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "governance:claude-skill": {
+      "kind": "native-asset",
+      "native_payload": true,
+      "scope_layer": "provider",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "governance:codex-skill": {
+      "kind": "native-asset",
+      "native_payload": true,
+      "scope_layer": "provider",
+      "status_mapping": {},
+      "target_overrides": {}
+    },
+    "governance:knowledge": {
+      "kind": "glossary",
+      "native_payload": false,
+      "scope_layer": "agent",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:workspace-glossary": {
+      "kind": "glossary",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:workspace-architecture": {
+      "kind": "architecture-description",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:workspace-maintenance": {
+      "kind": "runbook",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:project-map": {
+      "kind": "knowledge",
+      "native_payload": false,
+      "scope_layer": "agent",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:prompt": {
+      "kind": "prompt",
+      "native_payload": false,
+      "scope_layer": "agent",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:readme-workspace": {
+      "kind": "readme",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "active": "active"
+      },
+      "target_overrides": {}
+    },
+    "governance:evaluation-record": {
+      "kind": "evaluation",
+      "native_payload": true,
+      "scope_layer": "agent",
+      "status_mapping": {},
+      "target_overrides": {}
+    }
+  },
+  "legacy_policy": {
+    "spec_through": 125,
+    "frozen_documents": {
+      "docs/90.references/02.audits/0001-cr-judgment/README.md": {
+        "profile_id": "reference:audit-pack",
+        "status": "published",
+        "content_digest": "sha256:70a7cd5996a0e1f394d4895e97222b061769ac3062e06e977238258063562636"
+      },
+      "docs/90.references/02.audits/0001-cr-judgment/m0001-cr-judgment.md": {
+        "profile_id": "reference:audit",
+        "status": "published",
+        "content_digest": "sha256:c47f549593531052fe120b83cbda41f479f4ff21598aee8783f55fb63a449dbb"
+      },
+      "docs/98.archive/01.superseded/02.architecture/02.decisions/0007-bounded-profile-migration.md": {
+        "profile_id": "sdlc:architecture-decision",
+        "status": "superseded",
+        "content_digest": "sha256:7b6a98ce3898f0bc9a16c7722933c8a52b83ebb27b7d8964dcf96b61b1c5c3d4"
+      },
+      "docs/98.archive/01.superseded/02.architecture/02.decisions/0008-retire-one-time-profile-admission.md": {
+        "profile_id": "sdlc:architecture-decision",
+        "status": "superseded",
+        "content_digest": "sha256:7dc9e9d786a33bfcd10b846e910e65fb67c20863daf21f21683759194bb57f57"
+      },
+      "docs/98.archive/01.superseded/02.architecture/02.decisions/0016-single-contract-generation.md": {
+        "profile_id": "sdlc:architecture-decision",
+        "status": "superseded",
+        "content_digest": "sha256:0fc0daf17506a173cf59edf11f1fc610b6a7e44dfcb18d67f86a014bcf389e7b"
+      }
+    },
+    "retire": "P17"
+  }
+}

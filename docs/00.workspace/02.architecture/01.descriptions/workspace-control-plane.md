@@ -1,0 +1,190 @@
+---
+title: "Workspace Control Plane"
+version: "1.0.0"
+type: "governance/workspace-architecture"
+status: "active"
+owner: "System Architect"
+updated: "2026-11-20"
+scope: {"subject": "Project-Template", "layer": "workspace"}
+---
+# Workspace Control Plane
+
+## 문서 개요
+
+### 목적과 독자
+
+Document: Workspace Control Plane. Content: [본문과 규칙](#본문과-규칙).
+
+### 책임과 적용 범위
+
+Owner: System Architect. Subject: Project-Template. Responsibility layer: `workspace`.
+
+## 내용 계약
+
+### 입력과 전제
+
+Inputs and assumptions: [Context](#context).
+
+### 본문과 규칙
+
+#### Context
+
+##### Subject
+
+This view models the source and owner relationships of the current governance
+workspace: where policy, validation, provider bindings and private working state
+meet. In Template maintenance mode, those relationships include the maintained
+dev toolchain and its main projection flow. A derived workspace establishes its
+own branch, installed environment and runtime evidence; this source model does
+not assert their current values.
+
+The harness is also a distributed product. Its reusable behavior, public
+interfaces and product decisions are reached through the retained
+[product architecture hub](../../../02.architecture/README.md). Their original
+descriptions remain product-owned rather than becoming runtime policy here.
+
+##### Audience and Boundary
+
+Maintainers, architects, QA and agents use this model to find the owner of a
+development or operating concern. [Common vocabulary](../../../../.agents/knowledge/glossary.md)
+defines reusable terms; the [workspace glossary](../../01.project/glossary.md)
+owns local dev/main/derived meanings. This document adds neither policy authority nor
+a second Requirement Disposition table. It contains no private state values,
+machine-specific paths, live-host measurements or Task progress.
+
+#### Structure
+
+##### Ownership and State
+
+| Binding | Actual source or location | Owning concern |
+| --- | --- | --- |
+| Human and agent workspace policy | Project, process, quality and environment owners under Stage 00 | Governance Architect for its named policies; Security Engineer owns Data Handling; the SDLC map names each owner and layer |
+| Current workspace architecture | This binding model under workspace architecture | System Architect; product contracts stay in Stage 02 |
+| Current workspace maintenance | Workspace maintenance guidance and operating bindings | Ops Manager; the linked policy owner retains each rule |
+| Common agent execution and enforcement policies | `.agents/governance/`, roles, Skills and reusable prompt contracts | Canonical A/I owners; providers route here rather than copying meaning |
+| Native provider metadata | Independent Claude and Codex source manifests, settings and generated adapters | Provider Support and native source owners; configured output is not runtime observation |
+| Current product and execution records | Requirement, product architecture, Spec Tasks and operations documents | Their assigned stage roles; the owning Task alone records execution evidence |
+| Validation toolset | Hash lock in `scripts/setup/validation-env.lock`; workspace-owned `.workspace-env/venv` | Environment Readiness and the existing explicit environment manager |
+| Shared memory bodies and backup | Main-worktree `.workspace-memory/memory.sqlite3` and the memory CLI's owned files | Memory and Context; state remains outside product distribution |
+| Session archive and analysis | Main-worktree `.workspace-capture/` spool, capture database and `analysis.sqlite3` | Capture/analyzer consumers and the maintenance owner; no raw content is reproduced here |
+| Temporary candidate and diagnostic state | Invocation-owned temporary directories and ignored `_workspace/**` support | The creating operation; these paths are not durable authority |
+
+##### Components and Flows
+
+The root router leads to Stage 00 policy and one canonical role. The selected
+procedure resolves a Registry profile and the current owning document before
+calling the shared tool. Common role/class intent and independent native
+metadata feed the projection renderer in Template maintenance mode; generated
+adapters lead back to common owners and never become another policy source.
+
+For the adopted cooperative tools, the main worktree is the state anchor reached
+through the Git common directory.
+Linked worktrees therefore share the cooperative memory/capture services while
+retaining their own source/index inputs. An independent clone has a different
+binding to establish. The presence or activation of state in a particular
+workspace requires its own observation. A shared path or lease is not an OS sandbox, authentication
+boundary or proof of native provider access.
+
+#### Runtime
+
+##### Development and Validation
+
+The following routes describe the maintained Template toolchain. In Template
+maintenance mode the PR and publication rows apply to its dev/main flow; a
+derived workspace binds equivalent routes through its own policy and source.
+
+| Event | Current input and consumer | Meaning boundary |
+| --- | --- | --- |
+| Authoring | Worktree changes enter the changed selector and affected regression route | Author feedback does not certify staged or hosted bytes |
+| Commit | Native hook index and staged settings enter an isolated candidate shared by selected validators | Mixed edits stay distinct; candidate drift rejects the observation |
+| Push | The installed chain replays all ref updates to native protection and framework consumers | Ref protection and its existing security checks are separate from PR corpus checks |
+| Pull request in Template maintenance mode | `ci-global.yml` supplies the event base and actual merge candidate to one PR plan | The always-run aggregate accounts for selected outcomes; valid application N/A is distinct from failed or missing execution |
+| Publication in Template maintenance mode | The trusted release workflow consumes the prepared main projection | Local dev evidence neither proves main publication nor grants its authority |
+
+Ordinary document input shares one invocation index across five content leaves.
+Global identity and relationship context remains available while expensive body
+checks use changed/inbound dependencies. Global contract changes broaden their
+actual consumer corpus. A missing base or unmapped new surface remains an error;
+it is not an empty successful plan. The product description owns these public
+validation contracts, while [Git Workflow](../../03.process/git-workflow.md)
+and [CI/CD Workflow](../../03.process/ci-cd-workflow.md) own their operating rules.
+
+##### Memory and Session Binding
+
+The memory CLI reaches shared state through the Git common directory and checks
+source eligibility on retrieval. Capture hooks append selected visible input
+to the local spool; a separate collector publishes archive events idempotently.
+The analyzer reads the archive and maintains its own cursors, lease and candidate
+state. A proposal reaches memory or Task scope only through its existing review
+path. None of those stores owns approval or acceptance.
+
+[Workspace Maintenance](../../06.maintenance/workspace-maintenance.md) owns the
+current schedule, bounded provider-call binding and cleanup procedure. The
+policy owner retains the operating semantics. Status or inspection commands
+can initialize metadata; their names alone do not establish a non-mutating
+observation. P03 changes ownership and description, not the implemented capture
+scope, retention behavior, account or model path.
+
+##### Provider and CI Binding
+
+Claude's native settings and Codex's native hooks carry their own event routes.
+Both resolve common owners, but they have independent trust, discovery and
+permission behavior. [Provider Support](../../../../.agents/governance/provider-support.md)
+distinguishes configured adoption from actual observation; this view claims no
+new native round trip or permission enforcement.
+
+In Template maintenance mode, the maintained dev PR workflow targets the
+disposable PR runner class, and its metadata consumers have their own trusted
+event boundaries. Release publication uses the separate trusted producer.
+[Runner operations](../../../05.operations/README.md) owns provisioning and actual
+host/network/credential isolation evidence. A derived workspace must observe its
+own installed runner and workflow bindings. A label,
+workflow file or successful local check does not prove that live boundary.
+
+#### Verification
+
+##### Evidence and Limits
+
+Architecture checks establish owner/link/profile consistency. Actual hook
+delivery, scheduled analysis, isolation, CI execution and user acceptance remain
+separate observations in the owning Tasks. Missing evidence is not supplied by
+this diagram or by a configured source file. Environment Readiness owns the
+capability and prerequisite checks; the selected validation route is chosen
+for the changed input rather than by replaying completed work.
+
+New retention, capture and native-observation goals have their assigned later
+implementation owners. This view does not turn those goals into current runtime
+facts. It also supplies no authorization for deleting active state, copying
+private archives or changing a provider's credentials.
+
+#### References
+
+##### Canonical Owners
+
+- [SDLC responsibility map](../../03.process/sdlc.md)
+- [Environment Readiness](../../05.environment/environment-readiness.md)
+- [Memory and Context](../../../../.agents/governance/memory-and-context.md)
+- [Provider Support](../../../../.agents/governance/provider-support.md)
+- [Workspace Maintenance](../../06.maintenance/workspace-maintenance.md)
+- [Product architecture and decision navigation](../../../02.architecture/README.md)
+- [Document forms navigation](../../../99.templates/README.md)
+
+## 적용과 확인
+
+### 적용 방법
+
+Content: [본문과 규칙](#본문과-규칙).
+
+### 확인 기준
+
+Content: [본문과 규칙](#본문과-규칙).
+
+## 관계와 출처
+
+### 관련 문서
+
+Related documents: [References](#references).
+
+### 외부 근거
+
+Content: [본문과 규칙](#본문과-규칙).

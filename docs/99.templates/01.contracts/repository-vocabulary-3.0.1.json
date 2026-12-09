@@ -1,0 +1,350 @@
+{
+  "contract_id": "repository-vocabulary",
+  "version": "3.0.1",
+  "terms": [
+    {
+      "term_id": "TERM-AUTHORITY",
+      "term": "Authority",
+      "korean": "권한 근거",
+      "definition": "The decision owner and basis that are valid for a given scope, action and revision. A file's existence or a tool run creates no authority.",
+      "not_to_confuse": "Execution result; product support",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-GOVERNANCE",
+      "term": "Governance",
+      "korean": "거버넌스",
+      "definition": "The system that assigns who proposes, owns, approves, applies, excepts and changes a rule.",
+      "not_to_confuse": "An index that copies every policy body",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-POLICY",
+      "term": "Policy",
+      "korean": "정책",
+      "definition": "A current norm stating the permissions, duties, prohibitions and exceptions for a goal and scope.",
+      "not_to_confuse": "A single Task record",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-RULE",
+      "term": "Rule",
+      "korean": "규칙",
+      "definition": "A unit under a policy that makes a condition, the expected behavior and the violation judgment concrete.",
+      "not_to_confuse": "A changed check expectation",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-CONTRACT",
+      "term": "Contract",
+      "korean": "계약",
+      "definition": "A versioned agreement between producer and consumer on meaning, inputs and outputs, invariants and verification rules.",
+      "not_to_confuse": "A specific implementation language",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-CANONICAL",
+      "term": "Canonical Source",
+      "korean": "단일 정본",
+      "definition": "The single source with independent authoring authority for one meaning; derived copies track its version.",
+      "not_to_confuse": "Having only one copy",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-APPROVAL",
+      "term": "Approval",
+      "korean": "승인",
+      "definition": "A decision granting authority to perform a named change or execution within a named scope; distinct from accepting a result.",
+      "not_to_confuse": "Acceptance; a passing check; a merge",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-ADOPTION",
+      "term": "Adoption",
+      "korean": "채택",
+      "definition": "The state in which a version of a common contract is applied to, and verified against, this workspace's producers and consumers.",
+      "not_to_confuse": "Approval of the common target",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-EXECUTION",
+      "term": "Execution",
+      "korean": "실행",
+      "definition": "An action performed on an actual target, environment and revision. It is distinct from a command proposal or a configuration declaration.",
+      "not_to_confuse": "A plan; a command proposal; a configuration declaration",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-VERIFICATION",
+      "term": "Verification",
+      "korean": "검증",
+      "definition": "Confirming by observation, test or review that an output meets its stated requirement or contract.",
+      "not_to_confuse": "Validation; user acceptance",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-VALIDATION",
+      "term": "Validation",
+      "korean": "목적 적합성 확인",
+      "definition": "Confirming under the actual conditions that an output meets its intended use and real need.",
+      "not_to_confuse": "A tool merely named validate",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-ACCEPTANCE",
+      "term": "Acceptance",
+      "korean": "인수",
+      "definition": "An authorized owner's decision to accept a named criterion and its evidence, keeping how required failures and exceptions were handled.",
+      "not_to_confuse": "Approval; a merged PR",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-COMPLETION",
+      "term": "Completion",
+      "korean": "완료",
+      "definition": "The scoped end of a work unit whose required execution, checks and acceptance are met. It does not automatically close integration, release or another Task.",
+      "not_to_confuse": "Marking every state completed",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-PROMOTION",
+      "term": "Promotion",
+      "korean": "지속 의미 승격",
+      "definition": "Handing an open change's durable meaning to its current requirement, design, operations or governance owner as the Plan maps it.",
+      "not_to_confuse": "Moving a file; copying Task state",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-RETIREMENT",
+      "term": "Retirement",
+      "korean": "문서 종료",
+      "definition": "The decision that ends a document's current effect and fixes its successor, lineage and any needed historical basis.",
+      "not_to_confuse": "Unconditional deletion",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-ARCHIVE",
+      "term": "Archive",
+      "korean": "역사 보관",
+      "definition": "The retained state of information whose preservation is actually approved. Development trial and error from before the final cutover is not kept by archiving it instead; an operating retention duty follows its own target and decision.",
+      "not_to_confuse": "Treating vault storage as the end of development",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-REMOVAL",
+      "term": "Removal",
+      "korean": "사본 제거",
+      "definition": "Removing an actual copy, or a reachable reference, of an approved target. It keeps the removal scope, what remains and the authority apart; the Q01 and Q10 final cutover does not require keeping a recovery copy of the past.",
+      "not_to_confuse": "Rewriting Git history; destroying a source without basis",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-SUPERSESSION",
+      "term": "Supersession",
+      "korean": "대체",
+      "definition": "A relation in which a new meaning owner takes over the valid scope of an earlier document or decision and links its lineage.",
+      "not_to_confuse": "A title change",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-HOLD",
+      "term": "Preservation Hold",
+      "korean": "보존 보류",
+      "definition": "A condition that blocks disposal of a named source or evidence until a resolving basis exists.",
+      "not_to_confuse": "A general ban on all execution",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-REGISTRY",
+      "term": "Registry",
+      "korean": "등록 계약",
+      "definition": "The machine-readable contract declaring document profiles, forms, states, relations and generator bindings. An approved Registry is still subject to reform.",
+      "not_to_confuse": "A frozen baseline",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-TEMPLATE",
+      "term": "Template",
+      "korean": "템플릿",
+      "definition": "The authoring form implementing one role's common rules, policies, fields, headings, tables, relations and lifecycle.",
+      "not_to_confuse": "A copied example; a heading list alone",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-PROFILE",
+      "term": "Document Profile",
+      "korean": "문서 프로필",
+      "definition": "The application conditions for a document role's fields, sections, relations, lifecycle and template. It is distinct from a validation profile that selects checks.",
+      "not_to_confuse": "Validation profile",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-TASK",
+      "term": "Task",
+      "korean": "실행 업무 기록",
+      "definition": "The single source for a scope's execution, blockers, observations, evidence and acceptance; other documents reference or derive from it.",
+      "not_to_confuse": "A duplicate progress table in a Plan",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-EVIDENCE",
+      "term": "Evidence",
+      "korean": "증거",
+      "definition": "The actual source, target revision, conditions and result supporting a claim, scoped as static, local, remote, native or operational.",
+      "not_to_confuse": "A memory summary; a planned command",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-RESOLVES",
+      "term": "Resolves",
+      "korean": "증거 해소 관계",
+      "definition": "A link stating that later evidence meets the same obligation, input conditions and assurance, and so resolves an earlier failure or non-run.",
+      "not_to_confuse": "A newest pass erasing every failure",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-HARNESS",
+      "term": "Harness",
+      "korean": "에이전트 실행 체계",
+      "definition": "The execution setup connecting instructions, routing, permissions, state, tools, observation, termination and recovery.",
+      "not_to_confuse": "The mere presence of instruction files",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-NATIVE-EVIDENCE",
+      "term": "Native Runtime Evidence",
+      "korean": "네이티브 실행 증거",
+      "definition": "A result observed in an installed provider, at a named version, through its actual tool path.",
+      "not_to_confuse": "A direct function test; an official description",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-PROJECTION",
+      "term": "Projection",
+      "korean": "통제된 파생본",
+      "definition": "A consuming body generated or synchronized from a canonical source and an explicit local binding. It has no separate authority to author policy.",
+      "not_to_confuse": "An independent hand-made copy",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-EXCEPTION",
+      "term": "Exception",
+      "korean": "명시적 예외",
+      "definition": "A limited exception to a standard with an approved condition, scope, reason, period or end condition, and verification.",
+      "not_to_confuse": "Keeping an existing difference forever",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-UNVERIFIED",
+      "term": "Unverified",
+      "korean": "미검증",
+      "definition": "The state in which the evidence a claim needs was not obtained. It asserts neither a gap, nor non-applicability, nor completion.",
+      "not_to_confuse": "A confirmed missing implementation",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-KEEP",
+      "term": "Keep",
+      "korean": "구현 유지",
+      "definition": "The action taken when fitness to the current target and actual consumers is confirmed, so no implementation change is needed; outstanding acceptance stays separate.",
+      "not_to_confuse": "Exempting a reform because of an earlier approval",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-RELEASE-OPERATION",
+      "term": "Release Operation",
+      "korean": "배포 버전 발행",
+      "definition": "Operational work managing tags, artifacts, GitHub Releases and public delivery. It is distinct from a separate Release document role.",
+      "not_to_confuse": "Reintroducing a Release document role",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-PUBLIC-CONTRACT",
+      "term": "Public Contract",
+      "korean": "공개 계약",
+      "definition": "The observable promise that consumers of an object depend on: for a development document, the keys, types, requiredness, H2 and H3, table columns, link direction, statuses, diagnostics and generated output its readers use.",
+      "not_to_confuse": "The implementation behind it; every incidental detail",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-COMPATIBILITY",
+      "term": "Compatibility",
+      "korean": "호환성",
+      "definition": "Whether earlier valid producers and consumers still work with an object without breaking its Public Contract (TERM-PUBLIC-CONTRACT).",
+      "not_to_confuse": "Fixing every consumer in the same change, which does not make a breaking change compatible",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-CONTRACT-VERSION",
+      "term": "Contract Version",
+      "korean": "계약 판본",
+      "definition": "The three-number X.Y.Z edition of the meaning and form under one contract ID, kept in its own field apart from the contract ID; the same contract ID at the same version has the same common meaning wherever it is adopted.",
+      "not_to_confuse": "An external package label such as v14.7; a Registry Schema Version (TERM-REGISTRY-SCHEMA-VERSION); a document's status",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-REGISTRY-SCHEMA-VERSION",
+      "term": "Registry Schema Version",
+      "korean": "레지스트리 스키마 판본",
+      "definition": "The version of the Registry's data structure that its readers parse, kept apart from the editions of the contracts it binds.",
+      "not_to_confuse": "An internal database migration integer",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-DOCUMENT-REVISION",
+      "term": "Document Revision",
+      "korean": "문서 개정 판본",
+      "definition": "The three-number version that records a revision of one document's content, in its own `version` and `updated` keys.",
+      "not_to_confuse": "A product version; a document's issued number",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-PRERELEASE",
+      "term": "Prerelease",
+      "korean": "사전 배포판",
+      "definition": "The hyphen extension of general SemVer, such as `-rc.1`; not used in the numeric document and contract profile.",
+      "not_to_confuse": "A draft status (TERM-DRAFT)",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-BUILD-METADATA",
+      "term": "Build Metadata",
+      "korean": "빌드 메타데이터",
+      "definition": "The plus-sign extension of general SemVer, such as `+build.7`; not used in the numeric document and contract profile.",
+      "not_to_confuse": "A document content revision (TERM-DOCUMENT-REVISION)",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-BASELINE-NAMESPACE",
+      "term": "Baseline Namespace",
+      "korean": "기준선 번호 공간",
+      "definition": "The current scope in which document identifiers are issued and must not collide; a numbering cutover starts a new one without resetting any version.",
+      "not_to_confuse": "A version reset",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-DRAFT",
+      "term": "Draft",
+      "korean": "초안",
+      "definition": "A document that may be written, completed and reviewed. On its own it gives no authority or evidence for implementation, operational application or a completion decision; document status, a separate execution approval and actual completion or acceptance are distinct facts.",
+      "not_to_confuse": "Implementation authority; operational application; completion",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-READINESS",
+      "term": "Readiness",
+      "korean": "착수 준비",
+      "definition": "The state in which the current inputs, environment, authority and scope meet the conditions to start a piece of work.",
+      "not_to_confuse": "Approval; acceptance",
+      "contract_version": "3.0.1"
+    },
+    {
+      "term_id": "TERM-DESIGN-FIT",
+      "term": "Design Fitness",
+      "korean": "설계 적합성",
+      "definition": "The result of comparing the target design derived from current requirements with an existing implementation's meaning, interfaces and guarantees.",
+      "not_to_confuse": "An earlier completion; structural sameness",
+      "contract_version": "3.0.1"
+    }
+  ]
+}

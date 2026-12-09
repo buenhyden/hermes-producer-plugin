@@ -1,0 +1,3 @@
+# Reviewed non-secret historical policy text: password storage algorithm names.
+# Exact commit, path, rule and line only; no path-wide or rule-wide exclusion.
+53b81fb266378a5244e0b5db79673a75073af80b:.agent/workflows/Security/workflow-security-audit.md:generic-api-key:136

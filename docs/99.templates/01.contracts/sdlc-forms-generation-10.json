@@ -1,0 +1,2499 @@
+{
+  "contract_id": "sdlc-forms-generation-10",
+  "schema_version": "10.0.0",
+  "source": "docs/99.templates/registry.json at SPEC-0109 WU8 cutover",
+  "profiles": [
+    {
+      "id": "sdlc:spec",
+      "type": "sdlc",
+      "profile": "spec",
+      "layer": "specs",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "package",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {
+          "artifact_id": "SPEC"
+        }
+      },
+      "targets": [
+        "docs/03.specs/[0-9][0-9][0-9][0-9]-*/spec.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "initial_authorization",
+        "supersedes",
+        "superseded_by"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "initial_authorization": "stable-task-id",
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "approved",
+        "cancelled",
+        "superseded"
+      ],
+      "authorized_initial_statuses": [
+        "approved"
+      ],
+      "current_allowed_statuses": [
+        "approved"
+      ],
+      "transitions": {
+        "draft": [
+          "in-review",
+          "approved",
+          "cancelled"
+        ],
+        "in-review": [
+          "draft",
+          "approved",
+          "cancelled",
+          "superseded"
+        ],
+        "approved": [
+          "in-review",
+          "cancelled",
+          "superseded"
+        ],
+        "cancelled": [],
+        "superseded": []
+      },
+      "required_sections": [
+        "Overview",
+        "Scope",
+        "Behavior Contract",
+        "Acceptance Criteria",
+        "References"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/specs/spec.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ACCEPTANCE_ID}}",
+          "{{ARCHITECTURE_ID}}",
+          "{{ARTIFACT_ID}}",
+          "{{NAMED_COMMAND_OR_REVIEW}}",
+          "{{OBSERVABLE_RESULT}}",
+          "{{OWNER}}",
+          "{{REQUIREMENT_ID}}",
+          "{{TEST_LOCATION_OR_EVIDENCE_PATH}}",
+          "{{TITLE}}",
+          "{{UPDATED}}",
+          "{{VERIFICATION_ID}}",
+          "{{VERIFICATION_METHOD}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "git-history-only",
+      "supersession": {
+        "identity_key": "artifact_id",
+        "superseded_status": "superseded",
+        "superseded_by_key": "superseded_by",
+        "supersedes_key": "supersedes",
+        "target_profile": "sdlc:spec",
+        "bidirectional": true
+      },
+      "prose_language": "en-first",
+      "section_rules": {
+        "ordered": true,
+        "substantive": true
+      },
+      "initial_status": "draft",
+      "form_contract": {
+        "contract_id": "COMMON-DOC-FORM-1",
+        "h1": "{{document_title}}",
+        "contract_version": "1.0.0",
+        "role_id": "spec",
+        "extension_policy": "미등록 H2/H3를 임의 생성하지 않는다. 실제 고유 의미는 조건·위치·이름·소유자·시험을 공통 확장 정의에 등록하며 다른 역할의 양식을 강제하지 않는다.",
+        "sections": [
+          {
+            "section_id": "spec-overview",
+            "level": 2,
+            "parent_id": null,
+            "title": "Overview",
+            "order": 1,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "하나의 변경에 대한 기능 계약",
+            "required_content": [
+              "하나의 변경에 대한 기능 계약에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "spec-overview-intent",
+                "level": 3,
+                "parent_id": "spec-overview",
+                "title": "Intent",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "변경 목적과 사용자 가치",
+                "required_content": [
+                  "변경 목적과 사용자 가치을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "spec-overview-owning-requirements",
+                "level": 3,
+                "parent_id": "spec-overview",
+                "title": "Owning Requirements",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "구체화할 요구·아키텍처 제약",
+                "required_content": [
+                  "구체화할 요구·아키텍처 제약을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "spec-scope",
+            "level": 2,
+            "parent_id": null,
+            "title": "Scope",
+            "order": 2,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "변경 범위",
+            "required_content": [
+              "변경 범위에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "spec-scope-in-scope",
+                "level": 3,
+                "parent_id": "spec-scope",
+                "title": "In Scope",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "변경할 기능·입출력·경계",
+                "required_content": [
+                  "변경할 기능·입출력·경계을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "spec-scope-non-goals",
+                "level": 3,
+                "parent_id": "spec-scope",
+                "title": "Non-goals",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "변경하지 않을 기능·운영 권한",
+                "required_content": [
+                  "변경하지 않을 기능·운영 권한을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "spec-behavior-contract",
+            "level": 2,
+            "parent_id": null,
+            "title": "Behavior Contract",
+            "order": 3,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "실행 구현이 만족할 행위",
+            "required_content": [
+              "실행 구현이 만족할 행위에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "spec-behavior-contract-normal-behavior",
+                "level": 3,
+                "parent_id": "spec-behavior-contract",
+                "title": "Normal Behavior",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "전제·입력·출력·불변식",
+                "required_content": [
+                  "전제·입력·출력·불변식을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "spec-behavior-contract-failure-and-edge-cases",
+                "level": 3,
+                "parent_id": "spec-behavior-contract",
+                "title": "Failure and Edge Cases",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "위반·경계·취소·실패·복구·사람 인계",
+                "required_content": [
+                  "위반·경계·취소·실패·복구·사람 인계을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "spec-acceptance-criteria",
+            "level": 2,
+            "parent_id": null,
+            "title": "Acceptance Criteria",
+            "order": 4,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "Spec의 단일 수용 계약",
+            "required_content": [
+              "Spec의 단일 수용 계약에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "spec-acceptance-criteria-criteria",
+                "level": 3,
+                "parent_id": "spec-acceptance-criteria",
+                "title": "Criteria",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "기준 ID별 관측 가능한 결과·실패 조건",
+                "required_content": [
+                  "기준 ID별 관측 가능한 결과·실패 조건을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "spec-acceptance-criteria-evidence-requirements",
+                "level": 3,
+                "parent_id": "spec-acceptance-criteria",
+                "title": "Evidence Requirements",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "필수 관측·검증 방법·판정 주체",
+                "required_content": [
+                  "필수 관측·검증 방법·판정 주체을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "spec-references",
+            "level": 2,
+            "parent_id": null,
+            "title": "References",
+            "order": 5,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "설계 제약과 근거",
+            "required_content": [
+              "설계 제약과 근거에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "spec-references-normative-and-evidence",
+                "level": 3,
+                "parent_id": "spec-references",
+                "title": "Normative and Evidence",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "현행 요구·설계·규범과 근거",
+                "required_content": [
+                  "현행 요구·설계·규범과 근거을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "spec-references-historical-and-navigation",
+                "level": 3,
+                "parent_id": "spec-references",
+                "title": "Historical and Navigation",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "과거 원문·탐색 링크의 비권위 구분",
+                "required_content": [
+                  "과거 원문·탐색 링크의 비권위 구분을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "Plan의 실행 순서·Task 진행 상태를 중복 저술하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "template_definition": {
+        "template_id": "TPL-SDLC-SPEC",
+        "role": "Spec",
+        "contract_version": "1.0.0",
+        "purpose": "State one change's scope, contracts, acceptance criteria and failure conditions.",
+        "responsibility": "Owns what the change must do and how it is accepted; the Plan owns how it is done.",
+        "non_goals": [
+          "Work breakdown",
+          "Execution evidence"
+        ],
+        "policy_refs": [
+          ".agents/governance/sdlc.md",
+          ".agents/governance/approval-boundaries.md",
+          ".agents/governance/documentation-protocol.md"
+        ],
+        "vocabulary_refs": [
+          ".agents/knowledge/glossary.md"
+        ],
+        "applicability": "spec.md in every Spec Package under docs/03.specs.",
+        "headings": [],
+        "extensions": [
+          {
+            "extension_id": "spec-interfaces",
+            "location": [
+              "Behavior Contract",
+              "Normal Behavior",
+              "Interfaces"
+            ],
+            "condition": "the change exposes an interface",
+            "owner": "Docs Governance",
+            "delta": "An H4 naming the functions, commands or records the change exposes.",
+            "validation": "Reviewed with the Spec.",
+            "expiry_or_review": "Reviewed when COMMON-DOC-FORM-1 gains its own position for this record."
+          }
+        ],
+        "conditions": [],
+        "tables": [
+          {
+            "section_id": "spec-acceptance-criteria-criteria",
+            "columns": [
+              "ID",
+              "Observable result",
+              "Requirement ID"
+            ],
+            "name": "Acceptance criteria",
+            "column_definitions": [
+              {
+                "key": "ID",
+                "meaning": "Stable acceptance criterion ID",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Observable result",
+                "meaning": "The observable pass condition",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Requirement ID",
+                "meaning": "The owning requirement ID",
+                "data_type": "identifier",
+                "required": true
+              }
+            ],
+            "minimum_rows": 1,
+            "row_identity": "ID"
+          },
+          {
+            "section_id": "spec-acceptance-criteria-evidence-requirements",
+            "columns": [
+              "Verification ID",
+              "Acceptance ID",
+              "Observable evidence",
+              "Method",
+              "Test or evidence location"
+            ],
+            "name": "Planned evidence",
+            "column_definitions": [
+              {
+                "key": "Verification ID",
+                "meaning": "Stable verification ID",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Acceptance ID",
+                "meaning": "The criterion it verifies",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Observable evidence",
+                "meaning": "What the evidence shows",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Method",
+                "meaning": "How it is produced",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Test or evidence location",
+                "meaning": "Where the evidence lives",
+                "data_type": "link-or-text",
+                "required": true
+              }
+            ],
+            "minimum_rows": 1,
+            "row_identity": "Verification ID"
+          },
+          {
+            "section_id": "spec-references-normative-and-evidence",
+            "columns": [
+              "Requirement ID",
+              "Architecture ID",
+              "Acceptance ID",
+              "Verification ID"
+            ],
+            "name": "Traceability",
+            "column_definitions": [
+              {
+                "key": "Requirement ID",
+                "meaning": "Requirement",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Architecture ID",
+                "meaning": "Constraining architecture or ADR",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Acceptance ID",
+                "meaning": "Criterion",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Verification ID",
+                "meaning": "Verification",
+                "data_type": "identifier",
+                "required": true
+              }
+            ],
+            "minimum_rows": 1,
+            "row_identity": "Acceptance ID"
+          }
+        ],
+        "relationships": [
+          "authority",
+          "structural_ownership",
+          "constraint",
+          "traceability",
+          "supersession",
+          "change_impact"
+        ],
+        "consumer_paths": [
+          "docs/99.templates/templates/specs/spec.template.md",
+          "scripts/lib/document_validation.py",
+          "scripts/lib/lifecycle_transitions.py",
+          "tests/template_contract/documents/test_spec_package_contracts.py",
+          "scripts/validation/spec_evidence.py",
+          "scripts/lib/spec_plan_authority.py",
+          "scripts/lib/lifecycle_snapshot.py",
+          "scripts/lib/document_path_binding.py",
+          "scripts/lib/form_generations.py"
+        ],
+        "validation": {
+          "positive": [
+            "A current document resolves this profile and passes its keys, required H2 sections and lifecycle."
+          ],
+          "negative": [
+            "A missing required key or section, a forbidden key or an unregistered status is rejected."
+          ],
+          "regression": [
+            "`tests/template_contract/documents/test_spec_package_contracts.py` passes after any Registry, form or template change"
+          ]
+        },
+        "migration": {
+          "meaning_map": "SPEC-0092 maps each generation-7 H2 and H3 into the COMMON-DOC-FORM-1 tree through identity_controls.form_generations; other H3s become H4s under a registered H3, Related Documents links move into a navigation H4 or H3, and no text is dropped.",
+          "retained_history": "Earlier revisions and former bodies stay in Git history; generation-7 revisions stay readable through scripts/lib/form_generations.py.",
+          "rollback": "Revert the adopting change."
+        }
+      },
+      "transition_events": {
+        "draft>in-review": {
+          "actor": "governance-architect",
+          "precondition": "Review: Every required section authored, or a change that needs re-review",
+          "changed_fields": [],
+          "evidence": [
+            "Acceptance Criteria"
+          ]
+        },
+        "draft>approved": {
+          "actor": "governance-architect",
+          "precondition": "Approve: Review done and scope bounded, applying the authenticated user instruction",
+          "changed_fields": [],
+          "evidence": [
+            "Acceptance Criteria",
+            "Task approval receipt"
+          ]
+        },
+        "draft>cancelled": {
+          "actor": "governance-architect",
+          "precondition": "Cancel: Every remaining mandatory criterion reassigned, or removed by the user",
+          "changed_fields": [],
+          "evidence": [
+            "Acceptance Criteria"
+          ]
+        },
+        "in-review>draft": {
+          "actor": "governance-architect",
+          "precondition": "Return: A review finding that needs rework",
+          "changed_fields": [],
+          "evidence": [
+            "Acceptance Criteria"
+          ]
+        },
+        "in-review>approved": {
+          "actor": "governance-architect",
+          "precondition": "Approve: Review done and scope bounded, applying the authenticated user instruction",
+          "changed_fields": [],
+          "evidence": [
+            "Acceptance Criteria",
+            "Task approval receipt"
+          ]
+        },
+        "in-review>cancelled": {
+          "actor": "governance-architect",
+          "precondition": "Cancel: Every remaining mandatory criterion reassigned, or removed by the user",
+          "changed_fields": [],
+          "evidence": [
+            "Acceptance Criteria"
+          ]
+        },
+        "in-review>superseded": {
+          "actor": "governance-architect",
+          "precondition": "Supersede: An approved successor naming the scope it takes over",
+          "changed_fields": [
+            "superseded_by"
+          ],
+          "evidence": [
+            "Acceptance Criteria"
+          ]
+        },
+        "approved>in-review": {
+          "actor": "governance-architect",
+          "precondition": "Review: Every required section authored, or a change that needs re-review",
+          "changed_fields": [],
+          "evidence": [
+            "Acceptance Criteria"
+          ]
+        },
+        "approved>cancelled": {
+          "actor": "governance-architect",
+          "precondition": "Cancel: Every remaining mandatory criterion reassigned, or removed by the user",
+          "changed_fields": [],
+          "evidence": [
+            "Acceptance Criteria"
+          ]
+        },
+        "approved>superseded": {
+          "actor": "governance-architect",
+          "precondition": "Supersede: An approved successor naming the scope it takes over",
+          "changed_fields": [
+            "superseded_by"
+          ],
+          "evidence": [
+            "Acceptance Criteria"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sdlc:plan",
+      "type": "sdlc",
+      "profile": "plan",
+      "layer": "specs",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "component",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "SPEC-{directory_number}-PLAN-0001"
+        }
+      },
+      "targets": [
+        "docs/03.specs/[0-9][0-9][0-9][0-9]-*/plan.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id",
+        "parent_ids"
+      ],
+      "optional_keys": [
+        "initial_authorization"
+      ],
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "initial_authorization": "stable-task-id",
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "approved",
+        "cancelled",
+        "superseded"
+      ],
+      "authorized_initial_statuses": [
+        "approved"
+      ],
+      "transitions": {
+        "draft": [
+          "in-review",
+          "approved",
+          "cancelled"
+        ],
+        "in-review": [
+          "draft",
+          "approved",
+          "cancelled",
+          "superseded"
+        ],
+        "approved": [
+          "in-review",
+          "cancelled",
+          "superseded"
+        ],
+        "cancelled": [],
+        "superseded": []
+      },
+      "required_sections": [
+        "Overview",
+        "Dependencies",
+        "Implementation Strategy",
+        "Verification Plan",
+        "Risks",
+        "Promotion Map"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/specs/plan.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ACCEPTANCE_ID}}",
+          "{{ARTIFACT_ID}}",
+          "{{CONSUMER_UPDATE}}",
+          "{{OWNER}}",
+          "{{PARENT_ID}}",
+          "{{PROMOTION_ID}}",
+          "{{TARGET_DOCUMENT}}",
+          "{{TARGET_OWNER}}",
+          "{{TASK_ID}}",
+          "{{TITLE}}",
+          "{{UPDATED}}",
+          "{{VERIFICATION}}",
+          "{{WORK_UNIT}}",
+          "{{WORK}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "git-history-only",
+      "prose_language": "en-first",
+      "section_rules": {
+        "ordered": true,
+        "substantive": true
+      },
+      "initial_status": "draft",
+      "form_contract": {
+        "contract_id": "COMMON-DOC-FORM-1",
+        "h1": "{{document_title}}",
+        "contract_version": "1.0.0",
+        "role_id": "plan",
+        "extension_policy": "미등록 H2/H3를 임의 생성하지 않는다. 실제 고유 의미는 조건·위치·이름·소유자·시험을 공통 확장 정의에 등록하며 다른 역할의 양식을 강제하지 않는다.",
+        "sections": [
+          {
+            "section_id": "plan-overview",
+            "level": 2,
+            "parent_id": null,
+            "title": "Overview",
+            "order": 1,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "Spec 구현 전략의 책임",
+            "required_content": [
+              "Spec 구현 전략의 책임에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "plan-overview-goal-and-boundary",
+                "level": 3,
+                "parent_id": "plan-overview",
+                "title": "Goal and Boundary",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "Spec 참조와 계획 범위",
+                "required_content": [
+                  "Spec 참조와 계획 범위을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "plan-overview-assumptions",
+                "level": 3,
+                "parent_id": "plan-overview",
+                "title": "Assumptions",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "현재 가정·제약·허용 권한",
+                "required_content": [
+                  "현재 가정·제약·허용 권한을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "plan-dependencies",
+            "level": 2,
+            "parent_id": null,
+            "title": "Dependencies",
+            "order": 2,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "순서와 의존 조건",
+            "required_content": [
+              "순서와 의존 조건에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "plan-dependencies-prerequisites",
+                "level": 3,
+                "parent_id": "plan-dependencies",
+                "title": "Prerequisites",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "기존 계약·소비자·권한·환경",
+                "required_content": [
+                  "기존 계약·소비자·권한·환경을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "plan-dependencies-dependency-order",
+                "level": 3,
+                "parent_id": "plan-dependencies",
+                "title": "Dependency Order",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "작업 간 입력·출력·선행 조건",
+                "required_content": [
+                  "작업 간 입력·출력·선행 조건을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "plan-implementation-strategy",
+            "level": 2,
+            "parent_id": null,
+            "title": "Implementation Strategy",
+            "order": 3,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "구현 방법과 작업 분해",
+            "required_content": [
+              "구현 방법과 작업 분해에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "plan-implementation-strategy-work-breakdown",
+                "level": 3,
+                "parent_id": "plan-implementation-strategy",
+                "title": "Work Breakdown",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "작업 단위·담당·파일 경계·수용 기준 연결",
+                "required_content": [
+                  "작업 단위·담당·파일 경계·수용 기준 연결을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "plan-implementation-strategy-change-and-rollback",
+                "level": 3,
+                "parent_id": "plan-implementation-strategy",
+                "title": "Change and Rollback",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "무엇을 어떻게 바꿀지·복구 순서",
+                "required_content": [
+                  "무엇을 어떻게 바꿀지·복구 순서을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "plan-verification-plan",
+            "level": 2,
+            "parent_id": null,
+            "title": "Verification Plan",
+            "order": 4,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "검증 생산 계획",
+            "required_content": [
+              "검증 생산 계획에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "plan-verification-plan-verification-matrix",
+                "level": 3,
+                "parent_id": "plan-verification-plan",
+                "title": "Verification Matrix",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "기준별 정상·위반·회귀·입력·생산자",
+                "required_content": [
+                  "기준별 정상·위반·회귀·입력·생산자을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "plan-verification-plan-stage-placement",
+                "level": 3,
+                "parent_id": "plan-verification-plan",
+                "title": "Stage Placement",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "commit/push/pr/merge 시점과 중복 방지",
+                "required_content": [
+                  "commit/push/pr/merge 시점과 중복 방지을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "plan-risks",
+            "level": 2,
+            "parent_id": null,
+            "title": "Risks",
+            "order": 5,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "실행 위험과 대응",
+            "required_content": [
+              "실행 위험과 대응에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "plan-risks-risks-and-mitigations",
+                "level": 3,
+                "parent_id": "plan-risks",
+                "title": "Risks and Mitigations",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "위험·탐지·완화·담당",
+                "required_content": [
+                  "위험·탐지·완화·담당을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "plan-risks-escalation",
+                "level": 3,
+                "parent_id": "plan-risks",
+                "title": "Escalation",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "차단 조건·사용자 질문·재개 조건",
+                "required_content": [
+                  "차단 조건·사용자 질문·재개 조건을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "plan-promotion-map",
+            "level": 2,
+            "parent_id": null,
+            "title": "Promotion Map",
+            "order": 6,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "지속 의미의 승격 계획",
+            "required_content": [
+              "지속 의미의 승격 계획에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "plan-promotion-map-durable-meaning",
+                "level": 3,
+                "parent_id": "plan-promotion-map",
+                "title": "Durable Meaning",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "완료 후 남을 계약·운영 의미",
+                "required_content": [
+                  "완료 후 남을 계약·운영 의미을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "plan-promotion-map-owner-and-receipt",
+                "level": 3,
+                "parent_id": "plan-promotion-map",
+                "title": "Owner and Receipt",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "현행 인계 위치·담당·검증 조건·Task 영수증 참조",
+                "required_content": [
+                  "현행 인계 위치·담당·검증 조건·Task 영수증 참조을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "실제 작업 상태·검사 결과는 Task를 참조하고 수동 복제하지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "template_definition": {
+        "template_id": "TPL-SDLC-PLAN",
+        "role": "Plan",
+        "contract_version": "1.0.0",
+        "purpose": "Break one Spec into work units with dependencies, tasks, verification and risks.",
+        "responsibility": "Owns how the Spec is delivered; acceptance stays in the Spec and evidence in Tasks.",
+        "non_goals": [
+          "Acceptance criteria",
+          "Execution evidence"
+        ],
+        "policy_refs": [
+          ".agents/governance/sdlc.md",
+          ".agents/governance/approval-boundaries.md",
+          ".agents/governance/documentation-protocol.md"
+        ],
+        "vocabulary_refs": [
+          ".agents/knowledge/glossary.md"
+        ],
+        "applicability": "plan.md in every Spec Package under docs/03.specs.",
+        "headings": [],
+        "extensions": [
+          {
+            "extension_id": "plan-scope",
+            "location": [
+              "Overview",
+              "Goal and Boundary",
+              "Scope"
+            ],
+            "condition": "always",
+            "owner": "Docs Governance",
+            "delta": "An H4 write boundary listing the files the Plan may change.",
+            "validation": "Reviewed with the Plan; the Task records the actual write boundary.",
+            "expiry_or_review": "Reviewed when COMMON-DOC-FORM-1 gains its own position for this record."
+          },
+          {
+            "extension_id": "plan-related-documents",
+            "location": [
+              "Overview",
+              "Goal and Boundary",
+              "Related Documents"
+            ],
+            "condition": "always",
+            "owner": "Docs Governance",
+            "delta": "An H4 list of navigation links.",
+            "validation": "scripts/validation/docs_links.py rejects code-span pseudo-links there.",
+            "expiry_or_review": "Reviewed when COMMON-DOC-FORM-1 gains its own position for this record."
+          }
+        ],
+        "conditions": [],
+        "tables": [
+          {
+            "section_id": "plan-implementation-strategy-work-breakdown",
+            "columns": [
+              "Work Unit",
+              "Criteria",
+              "Work",
+              "Dependencies",
+              "Task",
+              "Verification"
+            ],
+            "name": "Work units",
+            "column_definitions": [
+              {
+                "key": "Work Unit",
+                "meaning": "Stable work unit ID",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Criteria",
+                "meaning": "Criteria it serves",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Work",
+                "meaning": "The work",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Dependencies",
+                "meaning": "Prerequisite work or package",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Task",
+                "meaning": "The owning Task",
+                "data_type": "link-or-text",
+                "required": true
+              },
+              {
+                "key": "Verification",
+                "meaning": "Planned checks",
+                "data_type": "text",
+                "required": true
+              }
+            ],
+            "minimum_rows": 1,
+            "row_identity": "Work Unit"
+          },
+          {
+            "section_id": "plan-promotion-map-owner-and-receipt",
+            "columns": [
+              "Promotion ID",
+              "Origin",
+              "Target Owner",
+              "Target Document",
+              "Consumer Update",
+              "Verification",
+              "Receipt Task"
+            ],
+            "name": "Promotion map",
+            "column_definitions": [
+              {
+                "key": "Promotion ID",
+                "meaning": "Stable planned promotion ID",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Origin",
+                "meaning": "The Spec, Plan or acceptance criterion the meaning comes from",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Target Owner",
+                "meaning": "The current document and owner that will state the meaning",
+                "data_type": "link-or-text",
+                "required": true
+              },
+              {
+                "key": "Target Document",
+                "meaning": "The current authority path that will state the meaning",
+                "data_type": "link-or-text",
+                "required": true
+              },
+              {
+                "key": "Consumer Update",
+                "meaning": "Consumers to update with the promotion, or none",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Verification",
+                "meaning": "How the promotion is verified",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Receipt Task",
+                "meaning": "The Task whose Promotion Receipt records it",
+                "data_type": "identifier",
+                "required": true
+              }
+            ],
+            "minimum_rows": 0,
+            "row_identity": "Promotion ID"
+          }
+        ],
+        "relationships": [
+          "authority",
+          "structural_ownership",
+          "traceability",
+          "change_impact"
+        ],
+        "consumer_paths": [
+          "docs/99.templates/templates/specs/plan.template.md",
+          "scripts/lib/document_validation.py",
+          "scripts/lib/lifecycle_transitions.py",
+          "tests/template_contract/documents/test_spec_package_contracts.py",
+          "scripts/validation/spec_evidence.py",
+          "scripts/lib/spec_plan_authority.py",
+          "scripts/lib/lifecycle_snapshot.py",
+          "scripts/lib/document_path_binding.py",
+          "scripts/lib/form_generations.py"
+        ],
+        "validation": {
+          "positive": [
+            "A current document resolves this profile and passes its keys, required H2 sections and lifecycle."
+          ],
+          "negative": [
+            "A missing required key or section, a forbidden key or an unregistered status is rejected."
+          ],
+          "regression": [
+            "`tests/template_contract/documents/test_spec_package_contracts.py` passes after any Registry, form or template change"
+          ]
+        },
+        "migration": {
+          "meaning_map": "SPEC-0092 maps each generation-7 H2 and H3 into the COMMON-DOC-FORM-1 tree through identity_controls.form_generations; other H3s become H4s under a registered H3, Related Documents links move into a navigation H4 or H3, and no text is dropped. Generation 9 (Registry 9.0.0, SPEC-0097) keeps every heading and changes only the Results, Criterion Decisions, Promotion Receipt and Plan Owner and Receipt tables, as identity_controls.form_generations entry 3 records; completed generation-8 packages listed there stay frozen in their generation-8 tables.",
+          "retained_history": "Earlier revisions and former bodies stay in Git history; generation-7 revisions stay readable through scripts/lib/form_generations.py.",
+          "rollback": "Revert the adopting change."
+        }
+      },
+      "transition_events": {
+        "draft>in-review": {
+          "actor": "governance-architect",
+          "precondition": "Review: Every required section authored, or a change that needs re-review",
+          "changed_fields": [],
+          "evidence": [
+            "Verification Plan"
+          ]
+        },
+        "draft>approved": {
+          "actor": "governance-architect",
+          "precondition": "Approve: Review done and scope bounded, applying the authenticated user instruction",
+          "changed_fields": [],
+          "evidence": [
+            "Verification Plan",
+            "Task approval receipt"
+          ]
+        },
+        "draft>cancelled": {
+          "actor": "governance-architect",
+          "precondition": "Cancel: Every remaining mandatory criterion reassigned, or removed by the user",
+          "changed_fields": [],
+          "evidence": [
+            "Verification Plan"
+          ]
+        },
+        "in-review>draft": {
+          "actor": "governance-architect",
+          "precondition": "Return: A review finding that needs rework",
+          "changed_fields": [],
+          "evidence": [
+            "Verification Plan"
+          ]
+        },
+        "in-review>approved": {
+          "actor": "governance-architect",
+          "precondition": "Approve: Review done and scope bounded, applying the authenticated user instruction",
+          "changed_fields": [],
+          "evidence": [
+            "Verification Plan",
+            "Task approval receipt"
+          ]
+        },
+        "in-review>cancelled": {
+          "actor": "governance-architect",
+          "precondition": "Cancel: Every remaining mandatory criterion reassigned, or removed by the user",
+          "changed_fields": [],
+          "evidence": [
+            "Verification Plan"
+          ]
+        },
+        "in-review>superseded": {
+          "actor": "governance-architect",
+          "precondition": "Supersede: An approved successor naming the scope it takes over",
+          "changed_fields": [
+            "superseded_by"
+          ],
+          "evidence": [
+            "Verification Plan"
+          ]
+        },
+        "approved>in-review": {
+          "actor": "governance-architect",
+          "precondition": "Review: Every required section authored, or a change that needs re-review",
+          "changed_fields": [],
+          "evidence": [
+            "Verification Plan"
+          ]
+        },
+        "approved>cancelled": {
+          "actor": "governance-architect",
+          "precondition": "Cancel: Every remaining mandatory criterion reassigned, or removed by the user",
+          "changed_fields": [],
+          "evidence": [
+            "Verification Plan"
+          ]
+        },
+        "approved>superseded": {
+          "actor": "governance-architect",
+          "precondition": "Supersede: An approved successor naming the scope it takes over",
+          "changed_fields": [
+            "superseded_by"
+          ],
+          "evidence": [
+            "Verification Plan"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sdlc:task",
+      "type": "sdlc",
+      "profile": "task",
+      "layer": "specs",
+      "lifecycle_class": "execution",
+      "stable_identity": {
+        "kind": "component",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "directory",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "SPEC-{directory_number}-TSK-{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/03.specs/[0-9][0-9][0-9][0-9]-*/tasks/tsk-[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "owner",
+        "updated",
+        "layer",
+        "artifact_id",
+        "parent_ids"
+      ],
+      "optional_keys": [
+        "status",
+        "initial_authorization",
+        "cancellation"
+      ],
+      "key_conditions": {
+        "status": "Required on a single-item Task, whose front matter carries its one execution state; absent on a multi-item Task, whose Execution Items table carries each item's state.",
+        "initial_authorization": "Required when the Task authorizes an initial status of its own package, naming the Task whose Lifecycle Authorizations row grants it; absent otherwise."
+      },
+      "required_keys_by_status": {
+        "cancelled": [
+          "cancellation"
+        ]
+      },
+      "forbidden_keys": [],
+      "scalar_formats": {
+        "owner": "non-empty",
+        "initial_authorization": "stable-task-id",
+        "updated": "quoted-date",
+        "version": "semver"
+      },
+      "allowed_statuses": [
+        "draft",
+        "ready",
+        "in-progress",
+        "blocked",
+        "completed",
+        "cancelled"
+      ],
+      "authorized_initial_statuses": [
+        "ready",
+        "in-progress",
+        "blocked",
+        "completed"
+      ],
+      "transitions": {
+        "draft": [
+          "ready",
+          "cancelled"
+        ],
+        "ready": [
+          "in-progress",
+          "blocked",
+          "cancelled"
+        ],
+        "in-progress": [
+          "blocked",
+          "completed",
+          "cancelled"
+        ],
+        "blocked": [
+          "ready",
+          "in-progress",
+          "cancelled"
+        ],
+        "completed": [],
+        "cancelled": []
+      },
+      "required_sections": [
+        "Scope",
+        "Execution Log",
+        "Verification Evidence",
+        "Acceptance Decision",
+        "Handoff"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/templates/specs/task.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Related Documents"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ACCEPTANCE_ID}}",
+          "{{ARTIFACT_ID}}",
+          "{{CANDIDATE}}",
+          "{{CHANGE_KIND}}",
+          "{{COMMAND}}",
+          "{{EVIDENCE_ID}}",
+          "{{EXIT}}",
+          "{{LOCATION}}",
+          "{{OWNER}}",
+          "{{PARENT_ID}}",
+          "{{TITLE}}",
+          "{{TOOL}}",
+          "{{UPDATED}}",
+          "{{WORK_UNIT}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "git-history-only",
+      "prose_language": "en-first",
+      "section_rules": {
+        "ordered": true,
+        "substantive": true
+      },
+      "initial_status": "draft",
+      "form_contract": {
+        "contract_id": "COMMON-DOC-FORM-1",
+        "h1": "{{document_title}}",
+        "contract_version": "1.0.0",
+        "role_id": "task",
+        "extension_policy": "미등록 H2/H3를 임의 생성하지 않는다. 실제 고유 의미는 조건·위치·이름·소유자·시험을 공통 확장 정의에 등록하며 다른 역할의 양식을 강제하지 않는다.",
+        "sections": [
+          {
+            "section_id": "task-scope",
+            "level": 2,
+            "parent_id": null,
+            "title": "Scope",
+            "order": 1,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "실제 실행 단위와 권한",
+            "required_content": [
+              "실제 실행 단위와 권한에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "task-scope-objective-and-parent",
+                "level": 3,
+                "parent_id": "task-scope",
+                "title": "Objective and Parent",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "직접 Plan·작업 단위·수용 기준",
+                "required_content": [
+                  "직접 Plan·작업 단위·수용 기준을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "task-scope-inputs-and-authority",
+                "level": 3,
+                "parent_id": "task-scope",
+                "title": "Inputs and Authority",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "실제 입력 판본·허용 파일·결정·권한",
+                "required_content": [
+                  "실제 입력 판본·허용 파일·결정·권한을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "task-execution-log",
+            "level": 2,
+            "parent_id": null,
+            "title": "Execution Log",
+            "order": 2,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "진행과 차단의 단일 작성 원본",
+            "required_content": [
+              "진행과 차단의 단일 작성 원본에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "task-execution-log-work-performed",
+                "level": 3,
+                "parent_id": "task-execution-log",
+                "title": "Work Performed",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "실제 변경·명령·시점·담당",
+                "required_content": [
+                  "실제 변경·명령·시점·담당을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "task-execution-log-blockers-and-decisions",
+                "level": 3,
+                "parent_id": "task-execution-log",
+                "title": "Blockers and Decisions",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "실패·질문·답변·재개 조건",
+                "required_content": [
+                  "실패·질문·답변·재개 조건을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "task-verification-evidence",
+            "level": 2,
+            "parent_id": null,
+            "title": "Verification Evidence",
+            "order": 3,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "관측 결과와 해소 연결",
+            "required_content": [
+              "관측 결과와 해소 연결에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "task-verification-evidence-results",
+                "level": 3,
+                "parent_id": "task-verification-evidence",
+                "title": "Results",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "입력·도구·설정·명령·exit·증거 위치",
+                "required_content": [
+                  "입력·도구·설정·명령·exit·증거 위치을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "task-verification-evidence-resolution-links",
+                "level": 3,
+                "parent_id": "task-verification-evidence",
+                "title": "Resolution Links",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "이전 실패와 후속 증거의 같은 보장·입력·Resolves",
+                "required_content": [
+                  "이전 실패와 후속 증거의 같은 보장·입력·Resolves을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "task-acceptance-decision",
+            "level": 2,
+            "parent_id": null,
+            "title": "Acceptance Decision",
+            "order": 4,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "관측과 구별된 인수",
+            "required_content": [
+              "관측과 구별된 인수에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "task-acceptance-decision-criterion-decisions",
+                "level": 3,
+                "parent_id": "task-acceptance-decision",
+                "title": "Criterion Decisions",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "기준별 수용·미수용·판정자·근거",
+                "required_content": [
+                  "기준별 수용·미수용·판정자·근거을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "task-acceptance-decision-remaining-conditions",
+                "level": 3,
+                "parent_id": "task-acceptance-decision",
+                "title": "Remaining Conditions",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "미실행·미수용·운영 잔여·담당",
+                "required_content": [
+                  "미실행·미수용·운영 잔여·담당을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          },
+          {
+            "section_id": "task-handoff",
+            "level": 2,
+            "parent_id": null,
+            "title": "Handoff",
+            "order": 5,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "승격과 후속 전달",
+            "required_content": [
+              "승격과 후속 전달에 필요한 사실·근거·판정 조건을 해당 절에 적는다."
+            ],
+            "prohibited_content": [
+              "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+              "제목만 두거나 설명 없는 TODO·TBD·N/A·양식 안내 주석만으로 충족 처리하지 않는다."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": [
+              {
+                "section_id": "task-handoff-promotion-receipt",
+                "level": 3,
+                "parent_id": "task-handoff",
+                "title": "Promotion Receipt",
+                "order": 1,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "Plan 승격 매핑의 실제 반영·검증 영수증",
+                "required_content": [
+                  "Plan 승격 매핑의 실제 반영·검증 영수증을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              },
+              {
+                "section_id": "task-handoff-next-owner",
+                "level": 3,
+                "parent_id": "task-handoff",
+                "title": "Next Owner",
+                "order": 2,
+                "requiredness": "required",
+                "condition": "always",
+                "content": "다음 작업·현재 소유자·재개·종료 조건",
+                "required_content": [
+                  "다음 작업·현재 소유자·재개·종료 조건을 사실/가정과 구분해 명시하고 실제 참조로 연결한다."
+                ],
+                "prohibited_content": [
+                  "새 수용 기준·정책을 임의 생성하거나 실패 원문을 덮어쓰지 않는다.",
+                  "코드 펜스·인용·주석의 동명 제목으로 실제 섹션을 대체하지 않는다."
+                ],
+                "empty_policy": "explain_none_or_not_applicable",
+                "validation_ids": [
+                  "FORM-STRUCTURE",
+                  "FORM-CONTENT-REVIEW"
+                ],
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "template_definition": {
+        "template_id": "TPL-SDLC-TASK",
+        "role": "Task",
+        "contract_version": "1.0.0",
+        "purpose": "Record one unit of work: authorization, work log, evidence, criterion acceptance and delivery.",
+        "responsibility": "Owns the work's status, approvals and evidence; scope stays with its Plan and Spec.",
+        "non_goals": [
+          "Scope changes",
+          "Policy text"
+        ],
+        "policy_refs": [
+          ".agents/governance/sdlc.md",
+          ".agents/governance/approval-boundaries.md",
+          ".agents/governance/postflight.md"
+        ],
+        "vocabulary_refs": [
+          ".agents/knowledge/glossary.md"
+        ],
+        "applicability": "Every Task under a Spec Package's tasks/ folder.",
+        "headings": [],
+        "extensions": [
+          {
+            "extension_id": "task-ownership",
+            "location": [
+              "Scope",
+              "Inputs and Authority",
+              "Ownership"
+            ],
+            "condition": "always",
+            "owner": "Docs Governance",
+            "delta": "An H4 Ownership table of inputs, required states and sources.",
+            "validation": "The document check reads its declared columns; scripts/validation/spec_evidence.py reads the Change kind row.",
+            "expiry_or_review": "Reviewed when COMMON-DOC-FORM-1 gains its own position for this record."
+          },
+          {
+            "extension_id": "task-lifecycle-authorizations",
+            "location": [
+              "Scope",
+              "Inputs and Authority",
+              "Lifecycle Authorizations"
+            ],
+            "condition": "an initial non-default status was authorized",
+            "owner": "Docs Governance",
+            "delta": "An H4 table of authorized lifecycle paths, bound by lifecycle_controls.authorization.",
+            "validation": "scripts/lib/lifecycle_transitions.py refuses a missing, ambiguous or non-consent row.",
+            "expiry_or_review": "Reviewed when COMMON-DOC-FORM-1 gains its own position for this record."
+          },
+          {
+            "extension_id": "task-execution-items",
+            "location": [
+              "Execution Log",
+              "Work Performed",
+              "Execution Items"
+            ],
+            "condition": "a multi-item Task",
+            "owner": "Docs Governance",
+            "delta": "An H4 table of execution items with their status.",
+            "validation": "scripts/lib/task_generation7.py reads the items and their states.",
+            "expiry_or_review": "Reviewed when COMMON-DOC-FORM-1 gains its own position for this record."
+          },
+          {
+            "extension_id": "task-authority-rebase",
+            "location": [
+              "Execution Log",
+              "Work Performed",
+              "Authority Rebase"
+            ],
+            "condition": "a completed sibling Task proof moves after an owner-reviewed correction",
+            "owner": "Docs Governance",
+            "delta": "An H4 record of the rebased proof.",
+            "validation": "scripts/lib/task_rebase_v7.py checks the rebase.",
+            "expiry_or_review": "Reviewed when COMMON-DOC-FORM-1 gains its own position for this record."
+          },
+          {
+            "extension_id": "task-related-documents",
+            "location": [
+              "Scope",
+              "Objective and Parent",
+              "Related Documents"
+            ],
+            "condition": "always",
+            "owner": "Docs Governance",
+            "delta": "An H4 list of navigation links to the Spec, Plan and related documents.",
+            "validation": "scripts/validation/docs_links.py rejects code-span pseudo-links there.",
+            "expiry_or_review": "Reviewed when COMMON-DOC-FORM-1 gains its own position for this record."
+          }
+        ],
+        "conditions": [],
+        "tables": [
+          {
+            "section_id": "task-scope-inputs-and-authority",
+            "columns": [
+              "Input",
+              "Required state",
+              "Source"
+            ],
+            "name": "Ownership",
+            "column_definitions": [
+              {
+                "key": "Input",
+                "meaning": "The input or authority",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Required state",
+                "meaning": "Its required state",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Source",
+                "meaning": "Where it is recorded",
+                "data_type": "link-or-text",
+                "required": true
+              }
+            ],
+            "minimum_rows": 1,
+            "row_identity": "Input"
+          },
+          {
+            "section_id": "task-verification-evidence-results",
+            "columns": [
+              "Evidence",
+              "Criteria",
+              "Work Unit",
+              "Method",
+              "Candidate",
+              "Tool and Config",
+              "Command",
+              "Exit",
+              "Result",
+              "Location",
+              "Required",
+              "Resolves"
+            ],
+            "name": "Evidence observations",
+            "column_definitions": [
+              {
+                "key": "Evidence",
+                "meaning": "Stable evidence ID",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Criteria",
+                "meaning": "Criteria observed",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Work Unit",
+                "meaning": "Work unit",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Method",
+                "meaning": "How the row was observed: automated or review",
+                "data_type": "enum",
+                "required": true
+              },
+              {
+                "key": "Candidate",
+                "meaning": "Full commit SHA the check ran on, or tree:<sha> for a review of a tree",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Tool and Config",
+                "meaning": "Tool, version and configuration used",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Command",
+                "meaning": "The exact command, or review",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Exit",
+                "meaning": "Process exit code, or n/a for a review",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Result",
+                "meaning": "PASS, FAIL, ERROR, NOT_RUN, CANCELLED or NOT_APPLICABLE",
+                "data_type": "enum",
+                "required": true
+              },
+              {
+                "key": "Location",
+                "meaning": "Where the result is",
+                "data_type": "link-or-text",
+                "required": true
+              },
+              {
+                "key": "Required",
+                "meaning": "Whether completion needs it",
+                "data_type": "boolean",
+                "required": true
+              },
+              {
+                "key": "Resolves",
+                "meaning": "Earlier failures it resolves",
+                "data_type": "identifier",
+                "required": true
+              }
+            ],
+            "minimum_rows": 1,
+            "row_identity": "Evidence"
+          },
+          {
+            "section_id": "task-acceptance-decision-criterion-decisions",
+            "columns": [
+              "Criterion",
+              "Intent",
+              "Acceptance",
+              "Evidence",
+              "Decision",
+              "Accepted By",
+              "Current Owner",
+              "Reassigned To"
+            ],
+            "name": "Criterion decisions",
+            "column_definitions": [
+              {
+                "key": "Criterion",
+                "meaning": "Criterion ID",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Intent",
+                "meaning": "accept, reject, not-required or undecided",
+                "data_type": "enum",
+                "required": true
+              },
+              {
+                "key": "Acceptance",
+                "meaning": "accepted, pending, not-required or rejected",
+                "data_type": "enum",
+                "required": true
+              },
+              {
+                "key": "Evidence",
+                "meaning": "Evidence IDs",
+                "data_type": "identifier",
+                "required": true
+              },
+              {
+                "key": "Decision",
+                "meaning": "The decision and its basis",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Accepted By",
+                "meaning": "The role that decided, or none while undecided",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Current Owner",
+                "meaning": "Current owner role",
+                "data_type": "text",
+                "required": true
+              },
+              {
+                "key": "Reassigned To",
+                "meaning": "The Task that now owns the criterion, or none",
+                "data_type": "identifier",
+                "required": true
+              }
+            ],
+            "minimum_rows": 1,
+            "row_identity": "Criterion"
+          }
+        ],
+        "relationships": [
+          "authority",
+          "structural_ownership",
+          "traceability",
+          "promotion",
+          "change_impact"
+        ],
+        "consumer_paths": [
+          "docs/99.templates/templates/specs/task.template.md",
+          "scripts/lib/document_validation.py",
+          "scripts/lib/lifecycle_transitions.py",
+          "tests/template_contract/documents/test_spec_package_contracts.py",
+          "scripts/validation/spec_evidence.py",
+          "scripts/lib/spec_plan_authority.py",
+          "scripts/lib/lifecycle_snapshot.py",
+          "scripts/lib/document_path_binding.py",
+          "scripts/lib/template_assets.py",
+          "scripts/lib/document_projection.py",
+          "scripts/validation/documents.py",
+          "scripts/lib/form_generations.py"
+        ],
+        "validation": {
+          "positive": [
+            "A current document resolves this profile and passes its keys, required H2 sections and lifecycle."
+          ],
+          "negative": [
+            "A missing required key or section, a forbidden key or an unregistered status is rejected."
+          ],
+          "regression": [
+            "`tests/template_contract/documents/test_spec_package_contracts.py` passes after any Registry, form or template change"
+          ]
+        },
+        "migration": {
+          "meaning_map": "SPEC-0092 maps each generation-7 H2 and H3 into the COMMON-DOC-FORM-1 tree through identity_controls.form_generations; other H3s become H4s under a registered H3, Related Documents links move into a navigation H4 or H3, and no text is dropped. Generation 9 (Registry 9.0.0, SPEC-0097) keeps every heading and changes only the Results, Criterion Decisions, Promotion Receipt and Plan Owner and Receipt tables, as identity_controls.form_generations entry 3 records; completed generation-8 packages listed there stay frozen in their generation-8 tables.",
+          "retained_history": "Earlier revisions and former bodies stay in Git history; generation-7 revisions stay readable through scripts/lib/form_generations.py.",
+          "rollback": "Revert the adopting change."
+        }
+      },
+      "transition_events": {
+        "draft>ready": {
+          "actor": "governance-architect",
+          "precondition": "Ready: Approved Spec and Plan and a Work Breakdown row naming the Task",
+          "changed_fields": [],
+          "evidence": [
+            "Inputs and Authority"
+          ]
+        },
+        "draft>cancelled": {
+          "actor": "governance-architect",
+          "precondition": "Cancel: Every remaining mandatory criterion reassigned, or removed by the user",
+          "changed_fields": [
+            "cancellation"
+          ],
+          "evidence": [
+            "cancellation"
+          ]
+        },
+        "ready>in-progress": {
+          "actor": "governance-architect",
+          "precondition": "Execute: Both parents approved",
+          "changed_fields": [],
+          "evidence": [
+            "Work Performed"
+          ]
+        },
+        "ready>blocked": {
+          "actor": "governance-architect",
+          "precondition": "Block: A blocker with a cause",
+          "changed_fields": [],
+          "evidence": [
+            "Blockers and Decisions"
+          ]
+        },
+        "ready>cancelled": {
+          "actor": "governance-architect",
+          "precondition": "Cancel: Every remaining mandatory criterion reassigned, or removed by the user",
+          "changed_fields": [
+            "cancellation"
+          ],
+          "evidence": [
+            "cancellation"
+          ]
+        },
+        "in-progress>blocked": {
+          "actor": "governance-architect",
+          "precondition": "Block: A blocker with a cause",
+          "changed_fields": [],
+          "evidence": [
+            "Blockers and Decisions"
+          ]
+        },
+        "in-progress>completed": {
+          "actor": "governance-architect",
+          "precondition": "Complete: Every required criterion accepted or validly cancelled, final-input evidence and the review its Review risk requires",
+          "changed_fields": [],
+          "evidence": [
+            "Criterion Decisions",
+            "Promotion Receipt"
+          ]
+        },
+        "in-progress>cancelled": {
+          "actor": "governance-architect",
+          "precondition": "Cancel: Every remaining mandatory criterion reassigned, or removed by the user",
+          "changed_fields": [
+            "cancellation"
+          ],
+          "evidence": [
+            "cancellation"
+          ]
+        },
+        "blocked>ready": {
+          "actor": "governance-architect",
+          "precondition": "Resume: The resume condition met and both parents approved",
+          "changed_fields": [],
+          "evidence": [
+            "Blockers and Decisions"
+          ]
+        },
+        "blocked>in-progress": {
+          "actor": "governance-architect",
+          "precondition": "Resume: The resume condition met and both parents approved",
+          "changed_fields": [],
+          "evidence": [
+            "Blockers and Decisions"
+          ]
+        },
+        "blocked>cancelled": {
+          "actor": "governance-architect",
+          "precondition": "Cancel: Every remaining mandatory criterion reassigned, or removed by the user",
+          "changed_fields": [
+            "cancellation"
+          ],
+          "evidence": [
+            "cancellation"
+          ]
+        }
+      }
+    }
+  ]
+}

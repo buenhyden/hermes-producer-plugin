@@ -1,0 +1,293 @@
+{
+  "contract_id": "repository-vocabulary",
+  "version": "v14.7",
+  "terms": [
+    {
+      "term_id": "TERM-AUTHORITY",
+      "term": "Authority",
+      "definition": "The decision owner and basis that are valid for a given scope, action and revision. A file's existence or a tool run creates no authority.",
+      "not_to_confuse": "Execution result; product support",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-GOVERNANCE",
+      "term": "Governance",
+      "definition": "The system that assigns who proposes, owns, approves, applies, excepts and changes a rule.",
+      "not_to_confuse": "An index that copies every policy body",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-POLICY",
+      "term": "Policy",
+      "definition": "A current norm stating the permissions, duties, prohibitions and exceptions for a goal and scope.",
+      "not_to_confuse": "A single Task record",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-RULE",
+      "term": "Rule",
+      "definition": "A unit under a policy that makes a condition, the expected behavior and the violation judgment concrete.",
+      "not_to_confuse": "A changed check expectation",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-CONTRACT",
+      "term": "Contract",
+      "definition": "A versioned agreement between producer and consumer on meaning, inputs and outputs, invariants and verification rules.",
+      "not_to_confuse": "A specific implementation language",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-CANONICAL",
+      "term": "Canonical Source",
+      "definition": "The single source with independent authoring authority for one meaning; derived copies track its version.",
+      "not_to_confuse": "Having only one copy",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-APPROVAL",
+      "term": "Approval",
+      "definition": "A decision granting authority to perform a named change or execution within a named scope; distinct from accepting a result.",
+      "not_to_confuse": "Acceptance; a passing check; a merge",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-ADOPTION",
+      "term": "Adoption",
+      "definition": "The state in which a version of a common contract is applied to, and verified against, this workspace's producers and consumers.",
+      "not_to_confuse": "Approval of the common target",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-EXECUTION",
+      "term": "Execution",
+      "definition": "An action performed on an actual target, environment and revision. It is distinct from a command proposal or a configuration declaration.",
+      "not_to_confuse": "A plan; a command proposal; a configuration declaration",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-VERIFICATION",
+      "term": "Verification",
+      "definition": "Confirming by observation, test or review that an output meets its stated requirement or contract.",
+      "not_to_confuse": "Validation; user acceptance",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-VALIDATION",
+      "term": "Validation",
+      "definition": "Confirming under the actual conditions that an output meets its intended use and real need.",
+      "not_to_confuse": "A tool merely named validate",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-ACCEPTANCE",
+      "term": "Acceptance",
+      "definition": "An authorized owner's decision to accept a named criterion and its evidence, keeping how required failures and exceptions were handled.",
+      "not_to_confuse": "Approval; a merged PR",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-COMPLETION",
+      "term": "Completion",
+      "definition": "The scoped end of a work unit whose required execution, checks and acceptance are met. It does not automatically close integration, release or another Task.",
+      "not_to_confuse": "Marking every state completed",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-PROMOTION",
+      "term": "Promotion",
+      "definition": "Handing an open change's durable meaning to its current requirement, design, operations or governance owner as the Plan maps it.",
+      "not_to_confuse": "Moving a file; copying Task state",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-RETIREMENT",
+      "term": "Retirement",
+      "definition": "The decision that ends a document's current effect and fixes its successor, lineage and any needed historical basis.",
+      "not_to_confuse": "Unconditional deletion",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-ARCHIVE",
+      "term": "Archive",
+      "definition": "Preservation of, and access to, past evidence that is no longer a current norm. The common goal is that completed development bodies meeting their conditions do not accumulate in the tree.",
+      "not_to_confuse": "Treating vault storage as the end of development",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-REMOVAL",
+      "term": "Removal",
+      "definition": "Removing a document from the current tree, or removing an approved separate copy, after authority, holds, consumer handoff and recovery are confirmed.",
+      "not_to_confuse": "Rewriting Git history; destroying a source without basis",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-SUPERSESSION",
+      "term": "Supersession",
+      "definition": "A relation in which a new meaning owner takes over the valid scope of an earlier document or decision and links its lineage.",
+      "not_to_confuse": "A title change",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-HOLD",
+      "term": "Preservation Hold",
+      "definition": "A condition that blocks disposal of a named source or evidence until a resolving basis exists.",
+      "not_to_confuse": "A general ban on all execution",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-REGISTRY",
+      "term": "Registry",
+      "definition": "The machine-readable contract declaring document profiles, forms, states, relations and generator bindings. An approved Registry is still subject to reform.",
+      "not_to_confuse": "A frozen baseline",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-TEMPLATE",
+      "term": "Template",
+      "definition": "The authoring form implementing one role's common rules, policies, fields, headings, tables, relations and lifecycle.",
+      "not_to_confuse": "A copied example; a heading list alone",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-PROFILE",
+      "term": "Document Profile",
+      "definition": "The application conditions for a document role's fields, sections, relations, lifecycle and template. It is distinct from a validation profile that selects checks.",
+      "not_to_confuse": "Validation profile",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-TASK",
+      "term": "Task",
+      "definition": "The single source for a scope's execution, blockers, observations, evidence and acceptance; other documents reference or derive from it.",
+      "not_to_confuse": "A duplicate progress table in a Plan",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-EVIDENCE",
+      "term": "Evidence",
+      "definition": "The actual source, target revision, conditions and result supporting a claim, scoped as static, local, remote, native or operational.",
+      "not_to_confuse": "A memory summary; a planned command",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-RESOLVES",
+      "term": "Resolves",
+      "definition": "A link stating that later evidence meets the same obligation, input conditions and assurance, and so resolves an earlier failure or non-run.",
+      "not_to_confuse": "A newest pass erasing every failure",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-HISTORICAL-AUDIT",
+      "term": "Historical Audit ID",
+      "definition": "A key identifying an item of an earlier audit, such as OPEN-01 to OPEN-14. It is not a current state, file name or GitHub issue number.",
+      "not_to_confuse": "Current open work",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-HARNESS",
+      "term": "Harness",
+      "definition": "The execution setup connecting instructions, routing, permissions, state, tools, observation, termination and recovery.",
+      "not_to_confuse": "The mere presence of instruction files",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-NATIVE-EVIDENCE",
+      "term": "Native Runtime Evidence",
+      "definition": "A result observed in an installed provider, at a named version, through its actual tool path.",
+      "not_to_confuse": "A direct function test; an official description",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-PROJECTION",
+      "term": "Projection",
+      "definition": "A consuming body generated or synchronized from a canonical source and an explicit local binding. It has no separate authority to author policy.",
+      "not_to_confuse": "An independent hand-made copy",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-EXCEPTION",
+      "term": "Exception",
+      "definition": "A limited exception to a standard with an approved condition, scope, reason, period or end condition, and verification.",
+      "not_to_confuse": "Keeping an existing difference forever",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-UNVERIFIED",
+      "term": "Unverified",
+      "definition": "The state in which the evidence a claim needs was not obtained. It asserts neither a gap, nor non-applicability, nor completion.",
+      "not_to_confuse": "A confirmed missing implementation",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-KEEP",
+      "term": "Keep",
+      "definition": "The action taken when fitness to the current target and actual consumers is confirmed, so no implementation change is needed; outstanding acceptance stays separate.",
+      "not_to_confuse": "Exempting a reform because of an earlier approval",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-RELEASE-OPERATION",
+      "term": "Release Operation",
+      "definition": "Operational work managing tags, artifacts, GitHub Releases and public delivery. It is distinct from a separate Release document role.",
+      "not_to_confuse": "Reintroducing a Release document role",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-PUBLIC-CONTRACT",
+      "term": "Public Contract",
+      "definition": "The observable promise that consumers of an object depend on: for a development document, the keys, types, requiredness, H2 and H3, table columns, link direction, statuses, diagnostics and generated output its readers use.",
+      "not_to_confuse": "The implementation behind it; every incidental detail",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-COMPATIBILITY",
+      "term": "Compatibility",
+      "definition": "Whether earlier valid producers and consumers still work with an object without breaking its Public Contract (TERM-PUBLIC-CONTRACT).",
+      "not_to_confuse": "Fixing every consumer in the same change, which does not make a breaking change compatible",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-CONTRACT-VERSION",
+      "term": "Contract Version",
+      "definition": "The edition identifier of a common contract: a SemVer MAJOR.MINOR.PATCH for a new contract, or the issued package edition name such as v14.7 kept as issued; the same contract ID at the same version has the same common meaning everywhere it is adopted.",
+      "not_to_confuse": "A Registry Schema Version (TERM-REGISTRY-SCHEMA-VERSION); a document's status",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-REGISTRY-SCHEMA-VERSION",
+      "term": "Registry Schema Version",
+      "definition": "The version of the Registry's data structure that its readers parse, kept apart from the editions of the contracts it binds.",
+      "not_to_confuse": "A Contract Version (TERM-CONTRACT-VERSION)",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-DOCUMENT-REVISION",
+      "term": "Document Revision",
+      "definition": "A change to the normative content of one document instance, recorded by its own `version` and `updated` keys.",
+      "not_to_confuse": "A status transition; a product release",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-PRERELEASE",
+      "term": "Prerelease",
+      "definition": "A SemVer identifier after a hyphen, such as `-rc.1`, that orders before its release; numeric identifiers take no leading zero.",
+      "not_to_confuse": "Build Metadata (TERM-BUILD-METADATA)",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-BUILD-METADATA",
+      "term": "Build Metadata",
+      "definition": "A SemVer identifier after a plus sign, such as `+build.7`, that does not change precedence.",
+      "not_to_confuse": "A Prerelease (TERM-PRERELEASE)",
+      "contract_version": "repository-vocabulary v14.7"
+    },
+    {
+      "term_id": "TERM-BASELINE-NAMESPACE",
+      "term": "Baseline Namespace",
+      "definition": "The current scope in which document identifiers are issued and must not collide; a numbering cutover starts a new one without resetting any version.",
+      "not_to_confuse": "A Contract Version (TERM-CONTRACT-VERSION)",
+      "contract_version": "repository-vocabulary v14.7"
+    }
+  ]
+}

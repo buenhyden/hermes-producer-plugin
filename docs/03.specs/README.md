@@ -1,0 +1,119 @@
+---
+title: "Spec Packages"
+version: "8.0.6"
+type: "common/readme"
+status: "active"
+owner: "Governance Architect"
+updated: "2026-11-20"
+scope: {"subject": "Project-Template", "layer": "workspace"}
+---
+# Spec Packages
+
+## 문서 개요
+
+### 목적과 독자
+
+문서: Spec Packages. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
+
+### 책임과 적용 범위
+
+소유자: Governance Architect. 대상: Project-Template. 책임 계층: `workspace`.
+
+## 내용 계약
+
+### 입력과 전제
+
+입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
+
+### 본문과 규칙
+
+#### Responsibility
+
+##### Purpose
+
+Stage 03은 현재 governed된 구현 단위인 Spec Package를 담습니다. 각 package는
+관찰 가능한 contract, 구현 계획, 실행 가능한 Task, 집중된 검증 증거, 그리고
+선택적인 native interface contract를 함께 유지합니다.
+
+###### Audience
+소유자, 아키텍트, 구현자, 리뷰어, 운영자가 이 stage를 사용해 하나의 경계가 정해진
+변경을 승인하고 검증합니다.
+
+###### Inputs and Outputs
+
+Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan.md`, `tasks/`와 선택적 native contract를 포함합니다. Plan은 직접 Spec을, Task는 직접 Plan을 `parent_ids`로 명명합니다. 현재 상태와 완료 증거는 [SDLC](../00.workspace/03.process/sdlc.md)가 정의합니다.
+
+##### Excluded Responsibilities
+
+현재 상태와 완료 증거의 정의는 이 README가 아니라 [SDLC](../00.workspace/03.process/sdlc.md)가 소유합니다.
+
+#### Current Contents
+
+##### Paths
+
+이 단계는 아래 Documents에 나열된 직접 하위 경로로 구성됩니다.
+
+###### Documents
+
+| Path | Purpose |
+| --- | --- |
+| [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
+| [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
+
+###### Classification
+
+각 package는 Spec, Plan, Task로 구성되며 실행과 완료는 Task의 증거로 판단합니다.
+
+##### Owners
+
+이 색인의 소유자는 front matter `owner`에 기록된 Governance Architect입니다.
+
+#### Usage
+
+##### Entry Points
+
+###### Upstream and Downstream
+
+- [Requirements](../01.requirements/README.md)
+- [Architecture](../02.architecture/README.md)
+- [Operations](../05.operations/README.md)
+
+###### Policy and Templates
+
+- [SDLC](../00.workspace/03.process/sdlc.md)
+- [Documentation Protocol](../00.workspace/03.process/documentation-protocol.md)
+- [Stage 99 Registry](../99.templates/registry.json)
+
+##### Checks
+
+###### Create and Review
+
+AI 에이전트의 작성 절차는 [AGENTS.md](./AGENTS.md)가, 규칙은 [Documentation Protocol](../00.workspace/03.process/documentation-protocol.md)이 안내합니다.
+
+###### Transition and Exit
+
+승인된 Requirements와 적용 가능한 Architecture에서 시작합니다. 하나의 Spec Package를
+`sdlc:spec` profile이 선언한 lifecycle을 따라 이동시킵니다. Completion에는 승인된
+Task, 지속 문서로의 promotion, current-link 복구, 검증 통과가 필요합니다.
+
+완료된 package는 promotion 뒤에도 Task가 기록한 유지 사유(현행 소비자, 보존 보류, 제거 승인 대기)가 있는 동안만 트리에 둡니다. 별도 제거 승인을 받고 처분 시점 검증을 마친 경우에만 제거하며, Git 이력이 복구를 맡습니다(`git-history-only`).
+
+## 적용과 확인
+
+### 적용 방법
+
+적용 방법: [Usage](#usage).
+
+### 확인 기준
+
+확인 기준: [Checks](#checks).
+
+## 관계와 출처
+
+### 관련 문서
+
+내용: [본문과 규칙](#본문과-규칙).
+
+### 외부 근거
+
+내용: [본문과 규칙](#본문과-규칙).

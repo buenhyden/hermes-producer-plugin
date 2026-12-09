@@ -1,0 +1,119 @@
+---
+title: "Application Test Surface"
+version: "1.0.0"
+type: "common/readme"
+status: "active"
+owner: "QA Inspector"
+updated: "2026-11-20"
+scope: {"subject": "Project-Template", "layer": "workspace"}
+---
+# Application Test Surface
+
+## 문서 개요
+
+### 목적과 독자
+
+문서: Application Test Surface. 목적과 독자: [Audience](#audience).
+
+### 책임과 적용 범위
+
+소유자: QA Inspector. 대상: Project-Template. 책임 계층: `workspace`.
+
+## 내용 계약
+
+### 입력과 전제
+
+입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
+
+### 본문과 규칙
+
+#### Surface Responsibility
+
+##### Purpose and Readers
+
+이 디렉터리는 파생 프로젝트가 선언한 애플리케이션 스택이 소유하는 테스트를 위해
+예약되어 있습니다. 베이스 템플릿은 스택과 그 테스트 프레임워크가 존재하기 전부터
+애플리케이션 경계를 명시하기 위해 이 색인을 갖추고 있습니다.
+
+###### Audience
+애플리케이션 동작을 추가하는 파생 프로젝트 관리자, 그리고 어떤 테스트가 재사용 가능한
+템플릿을 검증하는지 파생 애플리케이션을 검증하는지 판단하는 에이전트.
+
+##### Inputs and Outputs
+
+단위(unit), 통합(integration), 컴포넌트(component), 엔드투엔드(end-to-end) 등 스택별
+테스트는 프로젝트 인테이크(intake)가 런타임과 테스트 프레임워크를 선택한 뒤 여기에
+속합니다.
+
+저장소가 소유하는 템플릿 계약 테스트는 형제 트리인 `tests/template_contract/`에
+속합니다. 프로덕션 코드는 두 테스트 트리 중 어느 쪽도 임포트해서는 안 되며, 템플릿 계약
+테스트는 애플리케이션 테스트를 임포트해서는 안 됩니다.
+
+#### Contents
+
+##### Current Items
+
+이 디렉터리는 아래 Documents에 나열된 직접 하위 경로로 구성됩니다.
+
+###### Documents
+
+| Path | Purpose |
+| --- | --- |
+| — | 베이스 템플릿에 추적된 애플리케이션 시험이 없습니다 |
+
+##### Classification
+
+이 트리는 파생 애플리케이션 스택의 테스트만 소유하며, 저장소 계약 테스트는 `tests/template_contract/`가 정본입니다.
+
+#### Workflow
+
+##### Create and Review
+
+이 테스트들을 실행 가능하게 만드는 스택 매니페스트와 프로젝트 인테이크가 갖추어진
+뒤에만 여기에 테스트를 추가합니다. 저장소 계약 테스트는 `tests/template_contract/`
+아래에 유지하고, 인계(handoff) 전에 `bash scripts/ws.sh validate`를 실행합니다.
+
+###### Authority Boundary
+
+[Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md)가
+필요한 테스트 유형, 커버리지 기대치, 통과 의미론을 소유합니다.
+[Project Initialization Intake](../../docs/00.workspace/03.process/project-initialization-intake.md)가
+파생 스택이 언제 이 요건들을 활성화하는지를 소유합니다. 이 색인은 프레임워크를
+선택하지도, 애플리케이션 동작을 선언하지도 않습니다.
+
+##### Change and Retirement
+
+프로젝트 인테이크가 런타임과 테스트 프레임워크를 선택하고 스택 매니페스트가 갖추어지면, 이 예약 디렉터리에 첫 테스트가 추가됩니다. 그 전까지는 전이할 항목이 없습니다.
+
+#### Related Documents
+
+##### Upstream and Downstream
+
+상위 색인은 [Project Test Surface](../README.md)이며, 이 디렉터리에는 아직 하위 문서가 없습니다.
+
+##### Policy and Templates
+
+- [Project Test Surface](../README.md)
+- [Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md)
+- [Project Initialization Intake](../../docs/00.workspace/03.process/project-initialization-intake.md)
+- [Scripts and Utilities](../../scripts/README.md)
+
+## 적용과 확인
+
+### 적용 방법
+
+적용 방법: [Workflow](#workflow).
+
+### 확인 기준
+
+내용: [본문과 규칙](#본문과-규칙).
+
+## 관계와 출처
+
+### 관련 문서
+
+관련 문서: [Related Documents](#related-documents).
+
+### 외부 근거
+
+내용: [본문과 규칙](#본문과-규칙).

@@ -1,0 +1,8 @@
+# Pinned validation tools for scripts/setup/validation-env.py.
+# Regenerate the lock with: uv pip compile scripts/setup/validation-env.in --generate-hashes --python-version 3.12 --universal -o scripts/setup/validation-env.lock
+pre-commit==4.6.2
+detect-secrets==1.5.0
+jsonschema==4.10.3
+PyYAML==6.0.1
+ruff==0.16.6
+yamllint==1.38.0

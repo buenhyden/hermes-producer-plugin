@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# SOURCE_TREES:
+# Native pre-push guard: sees every pushed ref (pre-commit forwards only the first).
+# Installed as hooks/pre-push.legacy by install-push-guard.sh; pre-commit runs it
+# with the pre-push stdin and aborts the push on a non-zero exit.
+here="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+exec python3 "$here/../protected-branch-push.py"
