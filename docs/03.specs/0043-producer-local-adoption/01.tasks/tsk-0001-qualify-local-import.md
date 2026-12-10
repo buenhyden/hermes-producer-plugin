@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.20"
+version: "0.1.21"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -291,6 +291,20 @@ Windows Sandbox, and the Windows Job Object alone does not isolate network or
 the user's files. Windows `env run` and `selftest` remain unsupported. A later
 fix changed Bash summary sinks from the Windows `nul` name to `/dev/null`; the
 two affected aggregate and coverage tests passed again on Windows and Linux.
+The user subsequently requested simplification and confirmed removing isolated
+`env run` and `env selftest` on both platforms. Their implementation and
+dedicated sandbox tests were retired; normal `ws validate`, managed toolset
+operations and Linux cleanup of previously owned runs remain. Local validation
+now runs in the workspace and does not claim filesystem or network isolation.
+The shared resource and ownership helpers remain in use by the dispatcher and
+legacy cleanup. The retired-command CLI contract failed before the change and
+passed after it on both platforms. Native Windows toolset and process tests
+passed 36 tests; Linux toolset and shared-resource tests passed 66 tests with
+ten Windows-specific skips. Review of this new change remains pending.
+Two staged validations failed script inventory because the helper description
+first omitted the required direct-helper label and then joined it to Korean
+text, which did not satisfy the word-boundary check. The corrected description
+passed the focused script inventory check.
 The solo-review checker regression failed before its correction and passed on
 Windows and Linux after it; the owner review passed and final hosted CI remains open.
 An isolated native Windows NTFS environment completed actual installation,

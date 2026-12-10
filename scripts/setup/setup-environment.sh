@@ -368,8 +368,7 @@ if [[ -d "$REPO_ROOT/docs/90.references/03.data/0001-workspace-facts" ]]; then
 fi
 
 echo "[ Workspace validation environment ]"
-# Report-only: the toolset and isolated runs are managed by `ws env`.
-check_tool "bwrap" "optional" "isolated validation runs (ws env run, ws env selftest)"
+# Report-only: the workspace toolset is managed by `ws env`.
 # The common Git directory is absolute here; its parent is the main worktree.
 # Parameter expansion keeps this section free of external commands.
 main_root="${git_common_dir%/*}"

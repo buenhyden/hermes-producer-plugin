@@ -1,4 +1,4 @@
-"""Native Windows reports unavailable isolation without POSIX import failures."""
+"""Validation environment CLI and native Windows toolset contracts."""
 
 import importlib.util
 import io
@@ -15,6 +15,31 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = ROOT / "scripts/setup/validation-env.py"
 sys.path[:0] = [str(ROOT / "scripts/lib"), str(SCRIPT.parent)]
+
+
+class ValidationEnvCliTests(unittest.TestCase):
+    def test_retired_isolation_commands_are_not_offered(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--help"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("selftest", result.stdout)
+        self.assertNotIn(",run,", result.stdout)
+        for command in ("run", "selftest"):
+            with self.subTest(command=command):
+                retired = subprocess.run(
+                    [sys.executable, str(SCRIPT), command],
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    check=False,
+                )
+                self.assertEqual(retired.returncode, 2)
+                self.assertIn("invalid choice", retired.stderr)
 
 
 @unittest.skipUnless(os.name == "nt", "requires native Windows")
@@ -186,7 +211,7 @@ if ($env:WS_TEST_BROAD -eq '1') {
                 ):
                     self.assertEqual(module.inspect_acl(path)["status"], expected)
 
-    def test_doctor_reports_unsupported_isolation(self):
+    def test_doctor_reports_toolset_status(self):
         result = subprocess.run(
             [sys.executable, str(SCRIPT), "doctor"],
             cwd=ROOT,
@@ -197,23 +222,10 @@ if ($env:WS_TEST_BROAD -eq '1') {
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
-        self.assertFalse(report["isolation"]["supported"])
         self.assertIn(
             report["toolset"]["parent_acl"]["status"],
             {"absent", "unsafe", "unknown", "broad_write", "unverified"},
         )
-
-    def test_isolated_run_fails_closed(self):
-        result = subprocess.run(
-            [sys.executable, str(SCRIPT), "run"],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            check=False,
-        )
-        self.assertEqual(result.returncode, 2)
-        self.assertEqual(json.loads(result.stderr)["error"], "ENV_UNSUPPORTED")
 
     def test_install_does_not_touch_existing_environment(self):
         with tempfile.TemporaryDirectory() as directory:

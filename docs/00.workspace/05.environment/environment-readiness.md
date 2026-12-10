@@ -1,6 +1,6 @@
 ---
 title: "Environment Readiness"
-version: "4.3.4"
+version: "4.3.5"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -69,9 +69,8 @@ applies.
 | R12 | A task touches setup, validation, local tooling, runtime readiness, bootstrap, CI portability, or agent-environment consistency | Load this rule; run `bash scripts/ws.sh setup` when tool availability is unknown or relevant; classify missing tools by the Local Prerequisite Classes table before deciding whether the task is blocked; inspect prerequisites directly with `python3 scripts/validation/profiles.py check-prerequisites <profile>` only when needed, not solely for handoff; select affected checks under Git Workflow and Quality Standards; missing required tools or versions leave the selected validation failed or incomplete; check `pre-commit` separately before an explicit pre-commit workflow; in final handoff record final-input evidence and the review its Review risk requires, and label skipped or non-applicable checks `skipped` or `N/A`, neither being a pass (Procedure) | `bash scripts/ws.sh setup`; `python3 scripts/validation/profiles.py check-prerequisites <profile>`; `bash scripts/ws.sh validate` | Final-input evidence in handoff |
 | R13 | Maintaining setup and reusable files | Keep setup commands report-only and non-mutating, with `ws env` as the only install path; do not add default application stack requirements to the base template; do not encode personal paths, local usernames, host-specific paths, secrets, or private endpoints in reusable files; keep each common policy in its one owner, workspace (W) policies under `docs/00.workspace/**` and agent-execution (A) and enforcement (I) policies, roles and Skills under `.agents/**`, with each provider's native runtime folder routing to them without copying them; update this rule, `scripts/setup/setup-environment.sh`, and `scripts/README.md` together when the prerequisite classes change (Constraints) | manual review | none |
 | R14 | Environment availability needs inspection, or a prerequisite or workflow contract changes | Use `bash scripts/ws.sh setup` and retain its report without installing or reconfiguring tools; exercise the affected prerequisite or workflow checks; preserve local commit and server candidate checks at their required stages; missing required tools or versions remain failures or incomplete evidence (Verification) | `bash scripts/ws.sh setup`; the affected checks | The retained report and check results |
-| R16 | Installing, updating or removing the workspace validation toolset | Linux `env install\|update\|remove --apply` manages only `.workspace-env/venv`; native Windows `env install --apply` supports first installation only under `.workspace-env/windows-managed/venv`. Both use the committed hash lock without dependency resolution, user pip configuration or cache, refuse foreign toolsets, and require the user's instruction for `--apply`; Windows update and removal remain unsupported (Workspace Validation Environment) | `scripts/setup/validation-env.py`; validation environment tests | The command result |
-| R17 | Validating a commit in isolation | `bash scripts/ws.sh env run` clones the commit's tracked files into an owner-marked run directory and runs the selected profile inside bubblewrap with a read-only `/usr` and `/etc`, empty `/home` and `/tmp`, no `/run`, new network, process and user namespaces, a cleared environment and only the workspace toolset, under mandatory user systemd resource limits; a finished, failed or stopped run removes its own directory, and `cleanup --apply` removes only this workspace's orphaned runs; no container runtime is used (Workspace Validation Environment) | `scripts/setup/validation-env.py`; validation environment tests | The run result |
-| R18 | Claiming the isolated run's boundary | `bash scripts/ws.sh env selftest` must show its positive controls working and every denial holding; a host that cannot start the sandbox leaves isolated-run acceptance blocked, not passed; a sandboxed local run is not GitHub-hosted PR check evidence (Workspace Validation Environment) | `bash scripts/ws.sh env selftest` | The selftest result |
+| R16 | Installing, updating or removing the workspace validation toolset | Linux and Windows `env install\|update\|remove --apply` manage only their owned workspace toolsets using the committed hash lock, without dependency resolution, user pip configuration or cache; they refuse foreign toolsets and require user instruction for `--apply` (Workspace Validation Environment) | `scripts/setup/validation-env.py`; validation environment tests | The command result |
+| R17 | Cleaning up legacy Linux validation runs | `env cleanup --apply` removes only verified owned orphaned runs and preserves uncertain resources (Workspace Validation Environment) | `scripts/setup/validation-env.py`; validation environment tests | The cleanup result |
 | R15 | An optional tool is unavailable | It may be classified unavailable when the task records the affected checks and a safe fallback; missing required tools, credentials, or runtime evidence must remain blockers rather than simulated readiness (Exceptions) | manual review | The task's record of affected checks and fallback |
 
 The rule text below is canonical; this table is its index.
@@ -104,7 +103,7 @@ The base template provides these reusable assets:
 | Selected-profile validation runtime | `detect-secrets-hook` 1.5.0 | `task`, `full`, and `release` validation profiles, which include the governed secret scan | A missing command blocks only a profile whose registered leaves require it. `ws validate` diagnoses selected-profile prerequisites before starting validators. |
 | Template maintenance contract-test runtime | Python `jsonschema` module 4.10.3 | Template-mode `regression` validation, whose `contract-tests` leaf checks JSON Schema semantics, and the direct command `python3 scripts/docs/project-template-definitions.py` | A missing or mismatched module blocks that selected leaf. `full`, `release`, and derived-mode `regression` do not inherit this maintenance-only prerequisite. |
 | Explicit pre-commit workflow | `pre-commit` 4.6.2 | `pre-commit run --all-files` or another command that invokes pre-commit directly | A missing command blocks that explicit workflow; reading `.pre-commit-config.yaml` in a contract test does not make `pre-commit` a validation-profile prerequisite. |
-| Workspace validation toolset | The tools and Python modules pinned in `scripts/setup/validation-env.lock`, at the repository's own pins | `bash scripts/ws.sh env run` and `selftest`, which see no host tool outside `/usr` | A missing or stale toolset blocks only `ws env run`; `ws env install --apply` provides it under R16. |
+| Workspace validation toolset | The tools and Python modules pinned in `scripts/setup/validation-env.lock`, at the repository's own pins | `bash scripts/ws.sh validate` on native Windows | A missing or stale Windows toolset blocks validation; `ws env install --apply` provides it under R16. |
 | Review and publishing | `gh` | Local PR creation, PR inspection, and CI status review | Missing `gh` blocks local GitHub workflow actions only; it does not make the template invalid. |
 | Documentation and lint | `markdownlint-cli2`, `yamllint`, `shellcheck`, `mkdocs` with the theme `mkdocs.yml` declares | Optional local linting or docs-site build/serve | Missing tools downgrade to skip/warn unless the task explicitly requires that check. The site build needs both the command and the configured theme, so `ws setup` reports them separately; the command alone is not the prerequisite. |
 | Security and dependency audit | `bandit`, `pip-audit`, `gitleaks`, `trivy` | Explicit local security validation or active stack manifests | Missing tools may warn locally, but CI must fail closed when an active declared stack requires the scanner. |
@@ -228,9 +227,8 @@ Agents may mention these paths as local-only examples, but must not read credent
 ###### Workspace Validation Environment
 
 On Linux, `scripts/setup/validation-env.py`, reached through
-`bash scripts/ws.sh env`, gives this workspace an installable toolset and an
-isolated validation run. The user approved it on 2026-11-18 with a hash-locked
-toolset in the Git-ignored `.workspace-env/` of the main worktree.
+`bash scripts/ws.sh env`, gives this workspace a hash-locked toolset in the
+Git-ignored `.workspace-env/` of the main worktree.
 
 On native Windows, `env install --apply` creates a first Python 3.12 toolset in
 the main worktree at `.workspace-env/windows-managed/venv`. It pins existing
@@ -244,7 +242,7 @@ previous environment until the new locked toolset is verified; an interrupted
 update rolls back or finishes cleanup according to its recorded state. Removal
 rejects linked entries and resumes owned cleanup after interruption. The
 private directory and ownership lock remain as a tombstone for safe reinstall.
-`env cleanup`, `env run` and `env selftest` remain unsupported on Windows.
+`env cleanup` remains unsupported on Windows; it only recovers legacy Linux runs.
 
 On Windows, `ws validate` requires an installed managed Python toolset and keeps
 its directory and executable pinned and its lock held while checks run. An absent,
@@ -270,46 +268,20 @@ After explicit authorization to install it, create a repository-local Python
 These separate environments are not covered by the managed toolset's ACL or
 lock; secure their location independently. Bandit is not installed by `ws setup`.
 
-- `doctor` reports the host, whether bubblewrap can start an isolated child,
-  the toolset and the owned runs. It changes nothing.
+- `doctor` reports the toolset and, on Linux, the host and legacy owned runs.
+  It changes nothing.
 - `install`, `update` and `remove` act only with `--apply` and only on the venv
-  this workspace owns, under an exclusive lock that a running validation also
-  respects. Install requires the system interpreter under `/usr`, builds the
+  this workspace owns, under an exclusive lock. Linux install requires the
+  system interpreter under `/usr`, builds the
   venv in place from the hash lock with wheels only and user pip
   configuration and caches ignored, and restores the previous venv when it
   fails or is stopped; a later install recovers one that was killed.
-- `run` resolves one commit where the caller stands, fetches that commit and
-  its history into a run directory under a private, user-owned
-  `<temp>/project-template-env-<uid>/`, holds the run's lock and marks it
-  with this workspace, and runs `ws validate --profile <p>` inside bubblewrap.
-  The clone holds no other branch, stash, remote, memory, capture, environment
-  file or toolset. The sandbox root is read-only, with `/usr` and only the
-  loader, user, time zone and Python entries of `/etc`; it sees no host home,
-  no `/run` and therefore no container socket, no network, no inherited
-  environment variable and no caller input. Bubblewrap older than 0.7 runs the
-  same sandbox without the tmpfs size limits. The repository sits at
-  `/work/repo`, below the writable bind, with the published `origin/main` ref
-  and a synthetic Git identity in the sandbox home. `run` offers the `fast`
-  and `task` profiles. `full`, `release` and `regression` need Node
-  (prettier and Node-based contract tests), which the Python toolset does not
-  hold, and `lint-format` needs a pinned base commit, so they are not
-  offered. Admission and startup follow the shared resource rules below. The
-  run removes its owned resources when it ends, fails, times out or is stopped;
-  uncertain cleanup retains its reservation for recovery.
-- `selftest` runs a probe in the same sandbox. Writing in the clone and `/tmp`
-  and loopback networking must work, and with the toolset installed every tool
-  must run inside; writing `/usr`, `/etc` or the toolset, reaching an external
-  address or resolving a name must fail; the host home, credential
-  directories, the original repository beyond the bound toolset, host-wide
-  `/etc` configuration, runtime sockets, runtime archives, refs other than the
-  published `origin/main`, remotes, secret-named variables and the caller's
-  input must be absent, and the repository root must not be a mount point.
 - `cleanup --apply` recovers this workspace's verified runs after checking
   process identity and the owned systemd scope. A free lock or expired lease
   alone proves no resource has stopped. It removes contents first and marker
   last, preserving unmarked, foreign or uncertain resources.
 
-Both this command and `scripts/harness/parallel-dispatch.py` use the same
+Legacy run cleanup and `scripts/harness/parallel-dispatch.py` use the same
 private host-user admission pool through `scripts/lib/execution_resources.py`.
 Changing a run directory, dispatcher state directory or temporary-directory
 environment variable does not create another resource allowance. Linked Git
@@ -384,7 +356,7 @@ Use the smallest applicable check:
 | Scoped security evidence | `bash scripts/qa/validate-security.sh` | Runs separately when security-sensitive scope requires it; it is not silently inserted into `ws validate`. |
 | Derived project after bootstrap | `bash scripts/ws.sh validate-derived` | Adds strict derived-project placeholder and metadata validation. |
 | Release-template skeleton | `bash scripts/ws.sh validate-distribution` | Must pass on prepared `main` release skeleton; branch-aware raw `dev` may report maintenance history as dev-only exclusions; the empty catalog router remains required. |
-| Workspace validation environment | `bash scripts/ws.sh env doctor`, then `env selftest` and `env run --profile <p>` | `doctor` only reports. `selftest` must pass before a sandboxed run is trusted. `run` validates a clean clone of one commit and its history in isolation; tools outside `/usr` and the toolset, such as Node-based linters, are reported as not run. |
+| Workspace validation environment | `bash scripts/ws.sh env doctor`, then `bash scripts/ws.sh validate` | `doctor` only reports. Validation runs in the current workspace and is not isolated. |
 | Release-template reusable checks | `bash scripts/ws.sh validate --profile release` | Runs existing document, runtime, delivery, lint, and security leaves against the skeleton without maintenance contract tests. Requires complete Git history for issued-identity checks. |
 
 ###### Enforcement Coverage of Provider-Native Paths
@@ -476,11 +448,7 @@ the command is available to repository automation (Local Tool Location
 Evidence). Stack discovery may detect manifests, but detection does not replace
 the intake record (Conditional Technology Stack Profiles). Installation
 declarations supply no substitute execution result, and a skipped or
-non-applicable check is not a pass (Verification; Procedure). The isolated run
-depends on bubblewrap and on the host allowing it to create user namespaces;
-its boundary is the one `selftest` observes on that host, it shares the host
-kernel, and it does not establish that a GitHub-hosted PR job ran (Workspace
-Validation Environment).
+non-applicable check is not a pass (Verification; Procedure). Local validation does not establish that a GitHub-hosted PR job ran.
 
 #### Ownership
 

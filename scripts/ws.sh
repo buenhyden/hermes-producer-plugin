@@ -30,7 +30,7 @@ show_help() {
   echo ""
   echo "Commands:"
   echo "  setup      - Report local prerequisite status without installing tools"
-  echo "  env        - Workspace validation environment (ws env <doctor|install|update|remove|run|selftest|cleanup>)"
+  echo "  env        - Workspace validation environment (ws env <doctor|install|update|remove|cleanup>)"
   echo "  validate   - Run --profile fast|task|full (default)|release|regression|lint-format|changed"
   echo "               changed: --profile changed --base <commit> [--plan] [--format text|json]"
   echo "  format     - Run mutating repository format/fix hooks when available"

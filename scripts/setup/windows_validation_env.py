@@ -648,10 +648,6 @@ def dispatch(args, lockfile: Path) -> int:
         print(
             json.dumps(
                 {
-                    "isolation": {
-                        "supported": False,
-                        "reason": "Windows isolation is not implemented",
-                    },
                     "toolset": {
                         "supported": True,
                         "operations": ["install", "update", "remove"],

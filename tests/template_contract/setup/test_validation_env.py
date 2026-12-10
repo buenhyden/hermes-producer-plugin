@@ -1,24 +1,19 @@
 """Contracts for the workspace validation environment.
 
-The hash lock agrees with the repository's tool pins; install, update and
-remove act only with `--apply`, only on the venv this workspace owns, and roll
-back a failed install; the sandbox shows no host home, runtime socket,
-network or secret variable while its positive controls work; a stopped run
-removes its own directory; and cleanup removes only this workspace's orphans.
+The hash lock agrees with repository tool pins; install, update and remove
+act only on the owned venv and roll back failures. Cleanup removes only this
+workspace's orphaned runs from earlier versions.
 """
 
 from __future__ import annotations
 
 import importlib.util
-import itertools
-import json
 import os
 import re
 import signal
 import subprocess
 import sys
 import tempfile
-import time
 import unittest
 import unittest.mock
 from pathlib import Path
@@ -50,19 +45,6 @@ def git(cwd: Path, *args: str) -> None:
         capture_output=True,
         env={**ENV, "HOME": str(cwd)},
     )
-
-
-def _sandbox_works() -> bool:
-    from execution_resources import require_limits
-
-    try:
-        require_limits()
-        return ve.isolation_probe()["probe"] == "ok"
-    except Exception:  # noqa: BLE001 - any failure means the host cannot sandbox
-        return False
-
-
-SANDBOX = _sandbox_works()
 
 
 class LockTests(unittest.TestCase):
@@ -300,12 +282,6 @@ class ToolsetTests(Fixture):
         self.assertEqual(env["PIP_CONFIG_FILE"], os.devnull)
         self.assertEqual(env["PIP_NO_CACHE_DIR"], "1")
 
-    def test_a_run_needs_the_installed_toolset(self) -> None:
-        with self.assertRaises(ve.EnvError) as raised:
-            ve.run(self.root, "fast", "HEAD", False, 60)
-        self.assertEqual(raised.exception.code, "ENV_TOOLSET")
-        self.assertFalse(self.runs.exists())
-
     def test_an_ambient_git_dir_cannot_redirect_the_workspace(self) -> None:
         other = self.base / "other"
         other.mkdir()
@@ -313,78 +289,8 @@ class ToolsetTests(Fixture):
         with unittest.mock.patch.dict(os.environ, {"GIT_DIR": str(other / ".git")}):
             self.assertEqual(ve.main_root(self.root), self.root)
 
-    def test_a_shared_run_base_must_be_private(self) -> None:
-        base = ve.runs_base()
-        base.mkdir(parents=True)
-        base.chmod(0o777)
-        with self.assertRaises(ve.EnvError) as raised:
-            ve._new_run(self.root, "0" * 40)
-        self.assertEqual(raised.exception.code, "ENV_UNSAFE")
-
-
-class SandboxShapeTests(unittest.TestCase):
-    def command(self, venv: Path | None) -> list[str]:
-        with unittest.mock.patch.object(
-            ve.shutil, "which", return_value="/usr/bin/bwrap"
-        ):
-            return ve.sandbox_command(Path("/tmp/clone"), venv, ["true"])
-
-    def test_the_sandbox_binds_no_host_home_socket_or_network(self) -> None:
-        command = self.command(None)
-        for flag in ("--unshare-all", "--clearenv", "--die-with-parent"):
-            self.assertIn(flag, command)
-        self.assertEqual(command[command.index("--remount-ro") + 1], "/")
-        binds = {
-            command[i + 1]
-            for i, a in enumerate(command)
-            if a in ("--bind", "--ro-bind")
-        }
-        allowed = {"/usr", "/tmp/clone", "/bin", "/sbin", "/lib", "/lib32", "/lib64"}
-        self.assertTrue(binds <= allowed, binds)
-        etc = {command[i + 1] for i, a in enumerate(command) if a == "--ro-bind-try"}
-        self.assertNotIn("/etc", etc)
-        self.assertFalse({"/etc/environment", "/etc/profile.d", "/etc/pip.conf"} & etc)
-        tmpfs = {command[i + 1] for i, a in enumerate(command) if a == "--tmpfs"}
-        self.assertEqual(tmpfs, {"/tmp", "/home"})
-
-    def test_the_toolset_is_the_only_extra_bind_and_is_read_only(self) -> None:
-        venv = Path("/srv/ws/.workspace-env/venv")
-        command = self.command(venv)
-        bound = [
-            (a, b)
-            for a, b in itertools.pairwise(command)
-            if b == str(venv) and a.startswith("--")
-        ]
-        self.assertEqual(bound, [("--ro-bind", str(venv))])
-        rw = [command[i + 1] for i, a in enumerate(command) if a == "--bind"]
-        self.assertEqual(rw, ["/tmp/clone"])
-
 
 class CleanupTests(Fixture):
-    def test_kept_output_holds_disk_reservation_until_explicit_cleanup(self) -> None:
-        pool = self.base / "admission"
-
-        def completed(_command, log, _lease):
-            log.write_text("completed\n", encoding="utf-8")
-            return 0
-
-        with (
-            unittest.mock.patch.object(ve, "pool_path", return_value=pool),
-            unittest.mock.patch.object(ve, "_execute", side_effect=completed),
-        ):
-            result = ve._sandboxed(self.root, "HEAD", True, 30, ["true"], False)
-            kept = Path(result["kept"])
-            self.assertTrue(kept.is_dir())
-            token = ve.read_marker(kept)["resource_token"]
-            self.assertIn(
-                token, json.loads((pool / "state.json").read_text())["leases"]
-            )
-            self.assertFalse(result["reservation_released"])
-            cleanup = ve.cleanup(self.root, True)
-        self.assertIn(kept.name, cleanup["removed"])
-        self.assertFalse(kept.exists())
-        self.assertNotIn(token, json.loads((pool / "state.json").read_text())["leases"])
-
     def test_interrupted_marker_write_preserves_the_previous_complete_owner(
         self,
     ) -> None:
@@ -406,20 +312,6 @@ class CleanupTests(Fixture):
         ):
             ve.write_marker(run, {**previous, "token": "replacement"})
         self.assertEqual(ve.read_marker(run), previous)
-
-    def test_invalid_timeout_is_refused_before_creating_a_run(self) -> None:
-        for timeout in (float("nan"), float("inf"), 0, -1, 3601):
-            with (
-                self.subTest(timeout=timeout),
-                unittest.mock.patch.object(
-                    ve,
-                    "_new_run",
-                    side_effect=ve.EnvError("TEST_STARTUP", "startup reached"),
-                ) as create,
-            ):
-                with self.assertRaises(ve.EnvError):
-                    ve._sandboxed(self.root, "HEAD", False, timeout, ["true"], False)
-                create.assert_not_called()
 
     def test_cleanup_removes_only_this_workspaces_orphans(self) -> None:
         base = ve.private_dir(ve.runs_base())
@@ -509,112 +401,6 @@ class CleanupTests(Fixture):
         finally:
             os.close(held)
         self.assertEqual(seen, [True])
-
-
-@unittest.skipUnless(SANDBOX, "bubblewrap or mandatory user-systemd limits unavailable")
-class SandboxTests(Fixture):
-    def test_selftest_holds_every_boundary_with_working_controls(self) -> None:
-        result = ve.selftest(self.root, "HEAD")
-        self.assertTrue(result["passed"], result["failures"])
-        self.assertEqual(result["probe"]["work_write"], "allowed")
-        self.assertTrue(result["probe"]["stdin_is_null"])
-        self.assertTrue(result["removed"])
-        self.assertEqual(list(ve.runs_base().iterdir()), [])
-
-    def test_the_clone_holds_only_the_commit_and_its_history(self) -> None:
-        (self.root / ".workspace-memory").mkdir()
-        (self.root / ".workspace-capture").mkdir()
-        (self.root / ".env").write_text("SYNTHETIC=1\n", encoding="utf-8")
-        git(self.root, "checkout", "-q", "-b", "other")
-        (self.root / "other.md").write_text("o\n", encoding="utf-8")
-        git(self.root, "add", "other.md")
-        git(self.root, "commit", "-q", "-m", "other")
-        git(self.root, "checkout", "-q", "main")
-        argv = [
-            "sh",
-            "-c",
-            "ls -A /work/repo; git -C /work/repo rev-list --all | wc -l",
-        ]
-        result = ve._sandboxed(self.root, "main", False, 60, argv, False)
-        self.assertEqual(result["log_tail"].split(), [".git", "a.md", "1"])
-
-    def test_the_clone_carries_only_the_published_main_ref(self) -> None:
-        head = subprocess.run(
-            ["git", "-C", str(self.root), "rev-parse", "HEAD"],
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
-        git(self.root, "update-ref", "refs/remotes/origin/main", head)
-        git(self.root, "update-ref", "refs/remotes/origin/feature", head)
-        argv = ["git", "for-each-ref", "--format=%(refname)"]
-        result = ve._sandboxed(self.root, "HEAD", False, 60, argv, False)
-        self.assertEqual(result["log_tail"].split(), ["refs/remotes/origin/main"])
-
-    def test_a_commit_that_is_not_a_ref_tip_can_be_validated(self) -> None:
-        first = subprocess.run(
-            ["git", "-C", str(self.root), "rev-parse", "HEAD"],
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
-        (self.root / "b.md").write_text("b\n", encoding="utf-8")
-        git(self.root, "add", "b.md")
-        git(self.root, "commit", "-q", "-m", "second")
-        result = ve._sandboxed(
-            self.root, "HEAD~1", False, 60, ["ls", "/work/repo"], False
-        )
-        self.assertEqual((result["ref"], result["log_tail"].split()), (first, ["a.md"]))
-
-    def test_a_linked_worktree_validates_its_own_head(self) -> None:
-        linked = self.base / "linked"
-        git(self.root, "worktree", "add", "-q", "-b", "side", str(linked))
-        (linked / "b.md").write_text("b\n", encoding="utf-8")
-        git(linked, "add", "b.md")
-        git(linked, "commit", "-q", "-m", "side")
-        head = subprocess.run(
-            ["git", "-C", str(linked), "rev-parse", "HEAD"],
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
-        result = ve._sandboxed(linked, "HEAD", False, 60, ["true"], False)
-        self.assertEqual(result["ref"], head)
-
-    def test_a_timed_out_run_removes_its_directory(self) -> None:
-        with self.assertRaises(ve.EnvError) as raised:
-            ve._sandboxed(self.root, "HEAD", False, 1, ["sleep", "30"], False)
-        self.assertEqual(raised.exception.code, "ENV_TIMEOUT")
-        self.assertEqual(list(ve.runs_base().iterdir()), [])
-
-    def terminate(self, sig: int) -> dict:
-        code = (
-            "import importlib.util as u, json, pathlib;"
-            f"spec = u.spec_from_file_location('v', {str(SCRIPT)!r});"
-            "v = u.module_from_spec(spec); spec.loader.exec_module(v);"
-            f"print(json.dumps(v._sandboxed(pathlib.Path({str(self.root)!r}), 'HEAD',"
-            " False, 60, ['sleep', '30'], False)))"
-        )
-        proc = subprocess.Popen(
-            [sys.executable, "-c", code], stdout=subprocess.PIPE, text=True
-        )
-        deadline = time.monotonic() + 20
-        while not (ve.runs_base().exists() and any(ve.runs_base().iterdir())):
-            self.assertLess(time.monotonic(), deadline)
-            time.sleep(0.05)
-        time.sleep(1)
-        proc.send_signal(sig)
-        out, _ = proc.communicate(timeout=30)
-        return json.loads(out)
-
-    def test_a_terminated_or_interrupted_run_removes_its_directory(self) -> None:
-        for sig in (signal.SIGTERM, signal.SIGINT):
-            result = self.terminate(sig)
-            self.assertEqual(
-                (result["exit"], result["stopped"], result["removed"]),
-                (130, True, True),
-            )
-            self.assertEqual(list(ve.runs_base().iterdir()), [])
 
 
 if __name__ == "__main__":
