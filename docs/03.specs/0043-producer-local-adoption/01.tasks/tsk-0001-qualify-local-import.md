@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.16"
+version: "0.1.17"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -234,6 +234,16 @@ the production caller. The corrected hosted result is still required.
 Hosted head `236a424` passed Linux PR and security checks but its Windows job
 was cancelled at the 15-minute limit during the portability tests. The
 following shared-input and Producer regression steps did not run.
+The Windows job limit was raised to 30 minutes so those required steps can
+finish on the observed slow runner; no test or security check was removed.
+The change needs its own review and an actual hosted result on the new head.
+The workflow and focused Windows timeout contract passed locally; the CI
+boundary suite passed 51 tests on Linux. A native Windows run of that broader
+suite without UTF-8 mode failed with 27 failures and 31 errors, including
+console decoding and shell invocation errors; it is not a Windows pass.
+With UTF-8 mode and Git Bash, the broader Windows suite still failed 15 tests
+and produced 20 errors, including Windows-to-shell path handling; it remains
+an open portability defect and is not evidence of a Windows suite pass.
 The solo-review checker regression failed before its correction and passed on
 Windows and Linux after it; the owner review passed and final hosted CI remains open.
 An isolated native Windows NTFS environment completed actual installation,

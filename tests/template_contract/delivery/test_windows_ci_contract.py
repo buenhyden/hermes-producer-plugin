@@ -15,6 +15,7 @@ class WindowsCiContractTests(unittest.TestCase):
         )
         job = workflow["jobs"]["windows-validation"]
         self.assertEqual(job["runs-on"], "windows-2022")
+        self.assertEqual(job["timeout-minutes"], 30)
         self.assertEqual(job["permissions"], {"contents": "read"})
         command = "\n".join(step.get("run", "") for step in job["steps"])
         self.assertIn("scripts/setup/validation-env.py install --apply", command)
