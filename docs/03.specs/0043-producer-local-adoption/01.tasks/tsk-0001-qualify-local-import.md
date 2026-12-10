@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.1"
+version: "0.1.2"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -115,6 +115,13 @@ The first hosted Windows Producer run on Python 3.12 failed with 39 errors and
 passed. A focused private-directory ACL diagnostic was added; the expanded
 110-test suite passed locally on Windows Python 3.12. The hosted ACL cause and
 the corrected PR-head result remain open.
+The second hosted PR run exposed a detached-HEAD identity-history defect and
+an intermittent Windows toolset ACL verification failure. The history query now
+includes HEAD and has a detached-HEAD regression; Windows ACL failure output
+retains its boolean inspection result for diagnosis without relaxing policy.
+The local Windows identity-history suite ran 27 tests with two test-environment
+errors: deleting a read-only Git object and creating a merge without a configured
+Git identity. The focused detached-HEAD and gap-reuse tests both passed.
 
 #### Handoff
 

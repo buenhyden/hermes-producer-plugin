@@ -318,7 +318,7 @@ def _verified(root: Path, lockfile: Path, inspect_acl):
             and acl.get("inheritance_protected") is True
         ):
             raise WindowsEnvError(
-                "ENV_UNSAFE", "The Windows toolset ACL is not private"
+                "ENV_UNSAFE", f"The Windows toolset ACL is not private: {acl}"
             )
         descriptor = _lock(directory, create=False)
         try:
@@ -418,7 +418,7 @@ def install(apply: bool, lockfile: Path, inspect_acl) -> dict:
             and acl.get("inheritance_protected") is True
         ):
             raise WindowsEnvError(
-                "ENV_UNSAFE", "The Windows toolset ACL is not private"
+                "ENV_UNSAFE", f"The Windows toolset ACL is not private: {acl}"
             )
         descriptor = _lock(directory)
         try:

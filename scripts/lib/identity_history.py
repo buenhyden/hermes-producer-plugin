@@ -229,6 +229,7 @@ def _issued_identity_history(
         history_root,
         "log",
         "--all",
+        "HEAD",
         "-m",
         "--format=",
         "--no-ext-diff",
@@ -309,6 +310,7 @@ def _generation_adjusted(
     previous = dict(previous)
     for generation in active:
         prefixes = set(generation.prefixes)
+        earlier_history = set(historical)
         historical = {item for item in historical if item[0] not in prefixes}
         if generation.generation not in committed:
             for prefix in prefixes:
@@ -318,6 +320,7 @@ def _generation_adjusted(
             root,
             "log",
             "--all",
+            "HEAD",
             "-m",
             "--format=",
             "--no-ext-diff",
@@ -331,6 +334,11 @@ def _generation_adjusted(
             "--",
             "docs",
         )
+        if added is None:
+            # A derived checkout may not contain the template generation's
+            # base commit. Keep all reachable issuance conservatively instead
+            # of silently treating the failed ancestry query as empty history.
+            historical.update(item for item in earlier_history if item[0] in prefixes)
         # The migration table itself issues each migrated owner's current ID,
         # including one whose number the generation kept.
         for item in generation.migrations:

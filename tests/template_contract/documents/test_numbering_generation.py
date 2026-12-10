@@ -13,6 +13,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from scripts.lib import git_lineage, identity_history
 
@@ -95,6 +97,24 @@ class NumberingGenerationTests(unittest.TestCase):
     def test_without_a_generation_history_reads_are_unchanged(self) -> None:
         self.assertEqual(TASK_TEXT, self.show(f"HEAD:{OLD}/{TASK}"))
         self.assertEqual("", self.show(f"HEAD:{NEW}/{TASK}"))
+
+    def test_missing_generation_base_retains_reachable_issuance(self) -> None:
+        generation = SimpleNamespace(
+            generation=2, prefixes=("SPEC",), base_revision="a" * 40, migrations=()
+        )
+        head = SimpleNamespace(
+            stdout=json.dumps(
+                {"identity_controls": {"numbering_generations": [{"generation": 2}]}}
+            )
+        )
+        with (
+            patch.object(git_lineage, "generations", return_value=(generation,)),
+            patch.object(identity_history, "_git_read", side_effect=(head, None)),
+        ):
+            history, _ = identity_history._generation_adjusted(
+                self.root, {("SPEC", 6)}, {"SPEC": 6}
+            )
+        self.assertIn(("SPEC", 6), history)
 
     def test_a_current_path_reads_its_former_text_as_converted(self) -> None:
         self.convert()

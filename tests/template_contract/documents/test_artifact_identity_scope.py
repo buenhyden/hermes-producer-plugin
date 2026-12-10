@@ -370,6 +370,35 @@ class IssuedIdentityHistoryTests(unittest.TestCase):
             )
         self.assertEqual((), diagnostics)
 
+    def test_detached_head_issuance_is_not_mistaken_for_an_unissued_gap(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._history_root(root)
+            self._git(root, "checkout", "-q", "--detach")
+            owner = root / "docs/03.specs/0006-new/spec.md"
+            owner.parent.mkdir(parents=True)
+            owner.write_text('---\nartifact_id: "SPEC-0006"\n---\n', encoding="utf-8")
+            registry = root / "docs/99.templates/registry.json"
+            registry.write_text(
+                json.dumps({"identity_controls": {"issued_high_water": {"SPEC": 6}}}),
+                encoding="utf-8",
+            )
+            self._git(root, "add", ".")
+            self._git(
+                root,
+                "-c",
+                "user.name=Test",
+                "-c",
+                "user.email=test@example.invalid",
+                "commit",
+                "-qm",
+                "detached issuance",
+            )
+            diagnostics = document_contracts.validate_issued_identity_history(
+                self._registry_at(6), (self._candidate(6),), root=root
+            )
+        self.assertEqual((), diagnostics)
+
     def test_reachable_issuance_above_head_sets_next_sequential_owner(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
