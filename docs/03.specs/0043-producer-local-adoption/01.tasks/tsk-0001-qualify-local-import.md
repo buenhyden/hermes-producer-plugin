@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.11"
+version: "0.1.12"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -70,6 +70,13 @@ documented owner-review alternative. The revised route accepts an explicit
 owner-review record for medium and high risk without claiming a second person;
 the owner still performs the review and owns acceptance. Revert the policy and
 checker together if the route is withdrawn. No owner review is asserted here.
+The follow-up governance audit found two conflicting descriptions: generated
+release proof named a separate reviewer despite the solo-owner review route,
+and environment readiness required GitHub environment reviewers despite the
+CI/CD rule allowing equivalent explicit human approval. Git Workflow and
+Environment Readiness now refer to their owning review and deployment rules;
+the provenance check and deployment authorization remain required. Roll back
+these document amendments together if the one-person route is withdrawn.
 
 #### Verification Evidence
 

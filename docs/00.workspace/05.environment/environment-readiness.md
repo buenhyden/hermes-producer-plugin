@@ -1,6 +1,6 @@
 ---
 title: "Environment Readiness"
-version: "4.3.3"
+version: "4.3.4"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -191,7 +191,7 @@ derived repository.
 | Mobile - React Native / Flutter | Runtime (`react-native` or Flutter), target platforms, native build requirements, signing/secret strategy | React Native uses Node package manager plus native project files; Flutter uses `pubspec.yaml`; platform folders are created only in derived projects | Framework lint/format, unit/widget tests, emulator or device tests when required | GitHub Actions may run JS/Flutter checks; platform build/signing jobs require protected environments and secrets |
 | Data Analysis - Python | Python version, package manager, notebook/script policy, data source classification, privacy constraints | `pyproject.toml`, `requirements.txt`, or notebook environment manifest; data folders and notebooks must follow the [Data Handling control](../04.quality/data-handling.md) | Ruff/format policy, pytest for reusable logic, notebook validation when notebooks are committed, data quality checks when pipelines exist | GitHub Actions with setup-python, dependency install, lint/test, data-quality jobs only with non-sensitive test fixtures |
 | Testing / QA | Test frameworks, coverage targets, lint/format tools, fixture strategy, acceptance criteria | Tests live beside the adopted stack's structure; no template test tree is generated before stack intake | Project-declared coverage scope, risk, baseline, measurement environment and explicit threshold apply after active implementation stack manifests exist; RED-GREEN-REFACTOR evidence is required for `impl` tasks | CI must run stack-appropriate lint, format/check, tests, coverage, and artifact upload only when relevant |
-| GitHub Actions CI/CD | CI target, deployment target, environments, approval requirements, secret storage | Base workflows remain governance-focused; derived workflows add stack jobs only after manifests and intake justify them | Workflow validation must pass; deployment jobs need rollback and operations docs | Protected environments and required reviewers are mandatory before real deployment pipelines promote to staging or production |
+| GitHub Actions CI/CD | CI target, deployment target, environments, approval requirements, secret storage | Base workflows remain governance-focused; derived workflows add stack jobs only after manifests and intake justify them | Workflow validation must pass; deployment jobs need rollback and operations docs | Real deployment requires a protected environment or equivalent explicit human approval, as specified by CI/CD Workflow |
 
 Profile activation rules:
 
