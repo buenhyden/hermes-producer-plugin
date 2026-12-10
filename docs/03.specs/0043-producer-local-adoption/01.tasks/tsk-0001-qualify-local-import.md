@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.24"
+version: "0.1.25"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -120,6 +120,7 @@ does not classify authority changes as ordinary or alter hosted PR selection.
 | EVD-0009 | AC-0001 | WU1 | automated | Same local fix and verified shared files as EVD-0008 | Native Windows Python 3.13.12, isolated temporary directory | `python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py --shared-dir "$shared" --scratch "$scratch" --git-usr-bin "$git_usr_bin"` | 0 | PASS | Current validation session: 109 tests, no failures, errors or skips | true | none |
 | EVD-0010 | AC-0002 | WU1 | review | PR head `236a424` | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
 | EVD-0011 | AC-0002 | WU1 | review | PR head `afeba9d`, including subsequent changes since `236a424` and retirement of isolated validation commands | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
+| EVD-0012 | AC-0003 | WU1 | review | PR head `819c202`, MIT and operational handover documentation | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
 
 ##### Resolution Links
 
@@ -137,7 +138,7 @@ the separate hash and size for the local compatibility change.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | undecided | pending | EVD-0002; EVD-0003; EVD-0005 | Native product regression passed; final disposition pending | none | Developer | none |
 | AC-0002 | undecided | pending | EVD-0001; EVD-0010; EVD-0011 | Owner review and hosted checks passed for `afeba9d`; this evidence-record update still requires its own checks | none | Developer | none |
-| AC-0003 | undecided | pending | EVD-0004 | Owner confirmed MIT and modification/redistribution permission for eight shared inputs and reported operational handover complete; deployment evidence and final disposition remain pending | none | Delivery Lead | none |
+| AC-0003 | undecided | pending | EVD-0004; EVD-0012 | Owner confirmed MIT and modification/redistribution permission for eight shared inputs, reported handover complete and reviewed the record; deployment evidence and final disposition remain pending | none | Delivery Lead | none |
 
 ##### Remaining Conditions
 
