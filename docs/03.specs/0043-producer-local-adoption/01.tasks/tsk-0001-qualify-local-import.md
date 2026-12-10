@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.18"
+version: "0.1.19"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -248,6 +248,9 @@ Hosted head `93b5f84` passed with the 30-minute job limit: its 73 portability
 tests took 742.936 seconds, the eight shared inputs verified, and the Producer
 regressions passed 111 tests each on Python 3.12 and 3.13. This observation
 predates the synthetic-fixture optimization; its hosted timing is still pending.
+Hosted head `3d02d96` subsequently passed the Windows portability, shared
+input and both Producer regression steps, as well as the selected aggregate
+and Security CI. This does not establish the result for later changes.
 The workflow and focused Windows timeout contract passed locally; the CI
 boundary suite passed 51 tests on Linux. A native Windows run of that broader
 suite without UTF-8 mode failed with 27 failures and 31 errors, including
@@ -255,6 +258,20 @@ console decoding and shell invocation errors; it is not a Windows pass.
 With UTF-8 mode and Git Bash, the broader Windows suite still failed 15 tests
 and produced 20 errors, including Windows-to-shell path handling; it remains
 an open portability defect and is not evidence of a Windows suite pass.
+The next governance audit found that the PR template and its metadata checker
+required a human approving review, while Git Workflow permits the owner's
+per-PR instruction or standing delegation as integration authorization. The
+template also omitted the one-person semantic review route. The template,
+checker and CI/CD wording now follow those owning policies without bypassing
+branch protection; revert them together if that policy changes. A focused
+template regression failed before the correction and passed on native Windows
+and Linux. Its adjacent coverage metadata test also passed on both after its
+expected path was made platform-aware. These two tests do not resolve the
+remaining broader Windows suite failures. The PR body generator and the two
+focused tests passed together on Linux and native Windows (nine tests each).
+The first Windows generator invocation failed to import `windows_regular_file`;
+the successful rerun supplied `scripts/lib` on `PYTHONPATH`. The new changes
+require their own semantic review and hosted result.
 The solo-review checker regression failed before its correction and passed on
 Windows and Linux after it; the owner review passed and final hosted CI remains open.
 An isolated native Windows NTFS environment completed actual installation,

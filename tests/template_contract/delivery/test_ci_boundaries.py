@@ -480,6 +480,32 @@ class CiBoundaryTests(unittest.TestCase):
                         result.stderr,
                     )
 
+    def test_pr_template_accepts_solo_owner_and_human_authorization(self) -> None:
+        template = (ROOT / ".github/PULL_REQUEST_TEMPLATE.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("one-person owner review", template)
+        self.assertIn("per-PR instruction or standing delegation", template)
+        self.assertNotIn("human approving review is required", template)
+        self.assertEqual([], repo_metadata.validate_pr_template())
+        with tempfile.TemporaryDirectory() as directory:
+            github = Path(directory) / ".github"
+            github.mkdir()
+            (github / "PULL_REQUEST_TEMPLATE.md").write_text(
+                template.replace(repo_metadata.HUMAN_APPROVAL_PR_MARKER, ""),
+                encoding="utf-8",
+            )
+            with (
+                mock.patch.object(repo_metadata, "ROOT", Path(directory)),
+                mock.patch.object(repo_metadata, "GITHUB_DIR", github),
+            ):
+                self.assertTrue(
+                    any(
+                        "missing human approval" in error
+                        for error in repo_metadata.validate_pr_template()
+                    )
+                )
+
     def test_coverage_metadata_rejects_implicit_or_missing_threshold(self) -> None:
         current = (ROOT / ".github/checks/check-coverage.sh").read_text(
             encoding="utf-8"
@@ -520,7 +546,7 @@ class CiBoundaryTests(unittest.TestCase):
                     template.replace(checklist, ""), encoding="utf-8"
                 )
                 self.assertIn(
-                    ".github/PULL_REQUEST_TEMPLATE.md: missing project coverage threshold checklist wording",
+                    f"{Path('.github/PULL_REQUEST_TEMPLATE.md')}: missing project coverage threshold checklist wording",
                     repo_metadata.validate_pr_template(),
                 )
 

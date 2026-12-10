@@ -1,6 +1,6 @@
 ---
 title: "CI/CD Workflow Governance"
-version: "5.0.2"
+version: "5.0.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -85,7 +85,7 @@ applies.
 | R27 | Workflow-created PRs | Workflows may create or update a PR but may not approve or merge their own PR (section 4). | none | none |
 | R28 | Tags, GitHub Releases and release assets | A `v<SemVer>` tag or GitHub Release is created only by `scripts/setup/versioned-release.py`; a hand-made tag or release stays prohibited; every hosted gate still applies; a release never deletes or moves a tag or a GitHub Release, and never deletes or overwrites a release asset (section 4). | none (conduct rules, not enforced by the guard) | none |
 | R29 | Release steps | No release step pushes to `main` or `dev`; it publishes a work branch and opens a PR (section 4). | none | none |
-| R30 | Generated changes and generated branches | Staged before index-aware validation and validated before publishing their branch; an existing generated branch advances only by normal fast-forward, an identical candidate tree is a no-op and divergence stops for manual reconciliation; generated commits must not include CI-skipping markers; a maintainer's approval to run workflows is separate from the human approving review required before integration (section 4). | index-aware validation | none |
+| R30 | Generated changes and generated branches | Staged before index-aware validation and validated before publishing their branch; an existing generated branch advances only by normal fast-forward, an identical candidate tree is a no-op and divergence stops for manual reconciliation; generated commits must not include CI-skipping markers; a maintainer's approval to run workflows is separate from the human integration authorization required by Git Workflow (section 4). | index-aware validation | none |
 | R31 | Applicable server build, deployment and publication consumers | Run read-only format/lint checks on the candidate they consume; publication uses the canonical `lint-format` profile on its exact candidate; reuse the consuming validation job when purpose, inputs and trust boundary are identical; do not add a second full QA run to integrated pushes; a violation stops that consumer without rewriting candidate bytes (section 4). | `lint-format` profile | none |
 | R32 | A real deployment | Uses a protected environment or equivalent explicit human approval and has current release, rollback, and incident procedures (section 4). | protected environment or human approval | none |
 | R33 | Stack-specific jobs | Remain conditional until derived-project intake declares the stack and its toolchain (section 4). | none | none |
@@ -267,7 +267,7 @@ rewrite or extra commit-range grammar producer is introduced.
   stops for manual reconciliation. Generated commits must not include CI-skipping
   markers. GITHUB_TOKEN-created PRs may await a
   maintainer's approval to run workflows; that approval starts checks and is
-  separate from the human approving review required before integration.
+  separate from the human integration authorization required by Git Workflow.
 - Applicable server build and deployment consumers run read-only format/lint
   checks on the candidate they consume, following Git Workflow phase ownership.
   Publication uses the canonical `lint-format` profile on its exact candidate.
