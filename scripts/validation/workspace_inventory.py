@@ -34,6 +34,10 @@ SCRIPT_SIZE_EXCEPTIONS: dict[str, str] = {
         "separating them would put a leaf's declaration and its adapter under "
         "two owners"
     ),
+    "scripts/validation/validation_impact.py": (
+        "the canonical impact plan shares candidate identity, Git inventory "
+        "and fail-closed selection across its stages"
+    ),
 }
 FORBIDDEN_ACTIVE_COMMANDS = {
     "architect",

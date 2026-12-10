@@ -51,6 +51,14 @@ DOCUMENT_MEMBERS = (
     "lifecycle-corpus",
     "lifecycle-transitions",
 )
+# These two policy documents have a known commit-time document and router
+# impact. Other authority, executable, registry and unknown changes stay broad.
+MAPPED_POLICY_DOCUMENTS = frozenset(
+    {
+        "docs/00.workspace/03.process/git-workflow.md",
+        "docs/00.workspace/05.environment/environment-readiness.md",
+    }
+)
 # Commit and PR validation answer corpus and static-contract questions. The
 # implementation regression suite belongs to authoring acceptance.
 # Keep the set derived from the canonical full profile, so a new static leaf
@@ -389,12 +397,19 @@ def _fallback_members(profile: str, stage: str) -> tuple[str, ...]:
 
 
 def _ordinary_document(
-    path: str, registry: object, *, root: Path, allow_missing: bool
+    path: str,
+    registry: object,
+    *,
+    root: Path,
+    allow_missing: bool,
+    allow_mapped_policy: bool = False,
 ) -> bool:
     if not path.endswith((".md", ".mdx")):
         return False
     # Workspace policies are validator input like `.agents/` (ADR-0028).
-    if path.startswith(
+    if not (
+        allow_mapped_policy and path in MAPPED_POLICY_DOCUMENTS
+    ) and path.startswith(
         (".agents/", "docs/00.workspace/", "docs/99.templates/", "docs/98.archive/")
     ):
         return False
@@ -643,6 +658,49 @@ def _select_impact(
                 stage,
                 ordinary_document_only=True,
                 candidate=candidate,
+                content_root=content_root,
+                target_branch=branch,
+            )
+        if (
+            stage == "commit"
+            and mode == "derived"
+            and current_registry is not None
+            and not registry_diagnostics
+            and paths & MAPPED_POLICY_DOCUMENTS
+            and not (paths & MAPPED_POLICY_DOCUMENTS & deletions)
+            and resolved_base is not None
+            and all(
+                _git(root, "cat-file", "-e", f"{resolved_base}:{path}") == b""
+                for path in paths & MAPPED_POLICY_DOCUMENTS
+            )
+            and all(
+                _ordinary_document(
+                    path,
+                    current_registry,
+                    root=content_root,
+                    allow_missing=path in deletions,
+                    allow_mapped_policy=True,
+                )
+                for path in paths
+            )
+        ):
+            return _plan(
+                base,
+                resolved_base,
+                paths,
+                (
+                    *DOCUMENT_MEMBERS,
+                    "workspace-paths",
+                    "doc-readiness",
+                    "doc-governance",
+                    "tracked-markdown-lint",
+                ),
+                ("commit stage: mapped policy documents and ordinary documents",),
+                None,
+                mode,
+                stage,
+                candidate=candidate,
+                application_required=_active_application(content_root),
                 content_root=content_root,
                 target_branch=branch,
             )

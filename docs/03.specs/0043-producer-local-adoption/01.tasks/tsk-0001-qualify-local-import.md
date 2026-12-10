@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.12"
+version: "0.1.13"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -77,6 +77,21 @@ CI/CD rule allowing equivalent explicit human approval. Git Workflow and
 Environment Readiness now refer to their owning review and deployment rules;
 the provenance check and deployment authorization remain required. Roll back
 these document amendments together if the one-person route is withdrawn.
+The user requested right-sized validation for this workspace. The previous
+three-document governance commit selected 22 commit checks. Its Git workflow
+and environment-readiness inputs now have an explicit derived-workspace commit
+mapping retaining document, lifecycle, link, router, readiness, path, Markdown
+and staged-style checks. Unknown policies, deleted mapped policies, code,
+registry changes, authoring and PR stages keep their earlier conservative
+routes. The regression first observed the old full fallback; revert the mapping,
+its test and the Git Workflow amendment together if its consumers change.
+The inventory records why the single impact selector exceeds 800 lines: its
+candidate identity, Git inventory and stage selection share one boundary.
+The mapped and conservative cases passed on Linux and Windows. A broader
+Windows run exposed two test-only assumptions about WSL `bash` and `python3`;
+using Git Bash path conversion and the active Python made both cases pass.
+Linux reran the 23 impact and PR-guard tests successfully. The mapped commit
+does not classify authority changes as ordinary or alter hosted PR selection.
 
 #### Verification Evidence
 
@@ -196,6 +211,9 @@ bounded limit was likewise raised to 120 seconds; an unknown or unsafe result
 continues to block installation. Hosted verification remains pending.
 Hosted head `c3153c6` installed the Windows toolset but its portability test
 job was cancelled at the 15-minute limit. It is not a passing hosted result.
+Hosted head `8da4223` also timed out in the Windows portability suite while
+the update test was inspecting the fixture ACL. This remains unresolved; the
+new commit-impact mapping does not replace that hosted test or its evidence.
 The solo-review checker regression failed before its correction and passed on
 Windows and Linux after it; actual owner review and final hosted CI remain open.
 An isolated native Windows NTFS environment completed actual installation,

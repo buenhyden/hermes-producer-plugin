@@ -1,6 +1,6 @@
 ---
 title: "Git Workflow Governance"
-version: "8.0.2"
+version: "8.0.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -85,7 +85,7 @@ applies.
 | R28 | Authoring acceptance and repeated suites | The authoring acceptance result belongs to the implementation change; relevant executable or contract changes invalidate affected evidence and the affected checks run again; a whole suite is not repeated merely because a commit, push or handoff occurred (section 6). | none | none |
 | R29 | A check that runs after an action has completed | Observes it, records evidence and can hold later delivery, but never claims to have blocked the completed action (section 6). | none | none |
 | R30 | Authoring regression | The direct route is `python3 scripts/validation/cli.py --profile regression`, whose members the profile registry owns; known ordinary document changes select their applicable document and common checks, known implementation changes use affected regressions and unknown authoring impact retains broader acceptance; commit and PR fallback does not schedule that suite; no cross-invocation PASS cache is created (section 6). | `regression` profile; profile registry | none |
-| R31 | Commit and PR stage selection | Select the affected static or contract checks for current inputs; unknown classification expands to the complete applicable stage scope or reports a blocker and must not silently omit an obligation; an ordinary-document-only PR selects document content checks and common observations, with application verification and coverage reported not applicable; ambiguous, authority or implementation changes retain the conservative stage scope; an explicit generated release candidate retains strict release verification; the stage plan identifies its base, changed paths, selected checks and required tools before execution; local invocations consume no cross-invocation result cache; missing applicable link checks remain incomplete evidence, not an Actions-only N/A (section 6). | stage plan; repository-confined document-link validation | Stage plan (section 6) |
+| R31 | Commit and PR stage selection | Select the affected static or contract checks for current inputs; unknown classification expands to the complete applicable stage scope or reports a blocker and must not silently omit an obligation; an ordinary-document-only PR selects document content checks and common observations, with application verification and coverage reported not applicable; mapped policy-document commits use their documented checks, while ambiguous, other authority or implementation changes retain conservative scope; an explicit generated release candidate retains strict release verification; the stage plan identifies its base, changed paths, selected checks and required tools before execution; local invocations consume no cross-invocation result cache; missing applicable link checks remain incomplete evidence, not an Actions-only N/A (section 6). | stage plan; repository-confined document-link validation | Stage plan (section 6) |
 | R32 | Final-input evidence across handoffs | The integrator applies Quality Standards' final-input evidence rule; neither final handoff nor a Task receipt alone requires a new aggregate; actual index, history or ref changes invalidate checks that consume them even when source bytes are unchanged, and those checks are refreshed rather than relabeled; unknown impact retains the broader applicable scope; generated release bytes and the materialized release tree require their own verification (section 6). | integrator | none |
 | R33 | A failed or unavailable required check | Remains incomplete unless the governing authority permits a scoped, prospectively recorded exception; preserve actual hosted outcomes; a local result supplies no hosted PASS or permission to bypass server protection; historical task-specific merge exceptions grant no standing exception to future work (section 6). | none | Prospectively recorded exception (section 6) |
 | R34 | Admitting a main-based generated release through the normal transition hook | Only when explicit PROJECT_TEMPLATE_RELEASE_SOURCE identifies the current fetched origin/dev commit, HEAD matches current fetched origin/main, full history is readable and the entire candidate index exactly matches a regenerated strict release preview, including paths, bytes, modes and symlinks; the read-only check must not change original documents, index, refs or worktree registrations; without the explicit proof ordinary type/status rules apply; malformed, stale or altered proof fails closed; no historical authoring admission or hook skip is restored (Generated release transition proof). | normal transition hook | Operator and review under Quality Standards bind the exact source/main/candidate to approval and check evidence in the owning delivery Task (Generated release transition proof) |
@@ -292,8 +292,13 @@ An ordinary-document-only PR selects document content checks and common
 diff/style/commit observations at their existing stages; application verification
 and coverage report not applicable for that impact. Common PR style checks
 include code-style hygiene and Markdown linting; these do not select an
-application suite. Ambiguous, authority or implementation changes retain the
-conservative stage scope. An explicit
+application suite. For a derived workspace commit containing only ordinary
+documents and existing mapped policy documents (`git-workflow.md` or
+`environment-readiness.md`), run document contracts, relations, links,
+lifecycle, workspace paths, readiness, router governance, Markdown lint and
+final index style. These are authority changes, not ordinary-document-only
+changes; semantic review still applies. All other authority, ambiguous or
+implementation changes retain conservative stage scope. An explicit
 generated release candidate is a distinct input and retains strict release
 verification. The stage plan identifies its base, changed paths, selected checks
 and required tools before execution. Local invocations run selected checks directly and
