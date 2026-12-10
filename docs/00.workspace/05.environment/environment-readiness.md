@@ -1,6 +1,6 @@
 ---
 title: "Environment Readiness"
-version: "4.3.2"
+version: "4.3.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -238,8 +238,13 @@ NTFS ancestors and the lock file, checks the protected owner, system and adminis
 exclusive byte-range lock and installs only hash-locked wheels. It verifies
 tool versions before publishing an exclusive completion marker. Existing foreign
 or incomplete directories are not overwritten; recoverable completed installs
-are rechecked before their completion marker is published. Update, removal,
-cleanup, `env run` and `env selftest` remain unsupported on Windows.
+are rechecked before their completion marker is published. Windows update and
+remove verify the owner, protected ACL and exclusive lock. An update retains the
+previous environment until the new locked toolset is verified; an interrupted
+update rolls back or finishes cleanup according to its recorded state. Removal
+rejects linked entries and resumes owned cleanup after interruption. The
+private directory and ownership lock remain as a tombstone for safe reinstall.
+`env cleanup`, `env run` and `env selftest` remain unsupported on Windows.
 
 On Windows, `ws validate` requires an installed managed Python toolset and keeps
 its directory and executable pinned and its lock held while checks run. An absent,
@@ -254,6 +259,16 @@ from the caller's PATH and need their own trusted installation and validation.
 untrusted write access. A parent without such grants is still `unverified` by
 that ACL diagnostic alone; it does not prove safe ancestry or race resistance.
 Do not change an existing directory's ACL as an implicit side effect of validation.
+
+The optional Bandit scanner has a separate hash lock, `scripts/setup/bandit.lock`.
+After explicit authorization to install it, create a repository-local Python
+3.12 virtual environment and install with `pip --isolated install --require-hashes
+--no-deps --only-binary=:all: -r scripts/setup/bandit.lock`. For example, use
+`.workspace-env/bandit312/Scripts/python.exe` on Windows or
+`.workspace-env/bandit-linux/bin/python` on Linux, and put the corresponding
+`Scripts` or `bin` directory on PATH when running `scripts/qa/validate-security.sh`.
+These separate environments are not covered by the managed toolset's ACL or
+lock; secure their location independently. Bandit is not installed by `ws setup`.
 
 - `doctor` reports the host, whether bubblewrap can start an isolated child,
   the toolset and the owned runs. It changes nothing.

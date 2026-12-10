@@ -102,14 +102,22 @@ def _info(handle: int) -> _FileInfo:
     return info
 
 
-def _open(stack: ExitStack, path: Path, *, directory: bool) -> tuple[int, _FileInfo]:
-    # Attribute-only access would not enforce the share mode. Hold every
-    # parent and the leaf with data access and neither write nor delete share.
+def _open(
+    stack: ExitStack, path: Path, *, directory: bool, allow_child_writes: bool = False
+) -> tuple[int, _FileInfo]:
+    # Data access enforces the share mode. Never share deletion; the lifecycle
+    # route may share directory writes only while it separately verifies ACLs.
     access = (
         0x81 if directory else 0x80000000
     )  # LIST_DIRECTORY|READ_ATTRIBUTES / GENERIC_READ
     handle = _kernel.CreateFileW(
-        "\\\\?\\" + str(path), access, 1, None, 3, _OPEN_FLAGS, None
+        "\\\\?\\" + str(path),
+        access,
+        3 if directory and allow_child_writes else 1,
+        None,
+        3,
+        _OPEN_FLAGS,
+        None,
     )
     if handle in (_INVALID, None):
         error = ct.get_last_error()

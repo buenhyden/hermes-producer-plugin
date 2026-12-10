@@ -6,12 +6,29 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts" / "lib"))
 import stack_discovery
 
 
 class WorkspaceEnvStackDiscoveryTests(unittest.TestCase):
+    def test_excluded_tools_are_not_stat_ed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            tool = root / ".workspace-env" / "package.json"
+            tool.parent.mkdir()
+            tool.touch()
+            original = Path.is_file
+
+            def is_file(path):
+                if path == tool:
+                    raise OSError("excluded tool cannot be inspected")
+                return original(path)
+
+            with patch.object(Path, "is_file", is_file):
+                self.assertEqual(stack_discovery.active_stack_manifests(root), [])
+
     def test_tool_manifests_are_excluded_but_application_is_detected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

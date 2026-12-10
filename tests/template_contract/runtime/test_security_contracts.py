@@ -11,6 +11,7 @@ import os
 import runpy
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from collections.abc import Callable
@@ -23,6 +24,11 @@ ROOT = Path(__file__).resolve().parents[3]
 SECURITY_OWNER = ROOT / "scripts/validation/security.py"
 WORKSPACE_OWNER = ROOT / "scripts/validation/workspace_constants.py"
 SHARED_POLICY = ROOT / "scripts/lib/detect_secrets_policy.py"
+
+
+def fixture_tool_lookup(name: str) -> str | None:
+    """Use real executable paths for stubbed tools and Git snapshots."""
+    return shutil.which("git") if name == "git" else sys.executable
 
 
 def load_security() -> dict[str, object]:
@@ -297,7 +303,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
     def test_dependency_audit_preserves_manager_commands_and_accumulates(self) -> None:
         security = load_security()
         calls: list[tuple[tuple[str, ...], Path | None]] = []
-        executable = str(Path("/bin/true").resolve())
+        executable = str(Path(sys.executable).resolve())
 
         def runner(
             command: list[str], *, cwd: Path | None = None, timeout: float | None = None
@@ -374,7 +380,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
         self,
     ) -> None:
         security = load_security()
-        executable = str(Path("/bin/true").resolve())
+        executable = str(Path(sys.executable).resolve())
         for returncode in (0, 1):
             with (
                 self.subTest(returncode=returncode),
@@ -455,7 +461,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
             status = security["run_secret_scan"](
                 root=root,
                 command_runner=runner,
-                tool_lookup=lambda _tool: "/bin/true",
+                tool_lookup=fixture_tool_lookup,
                 file_inventory=lambda _root: ["safe-fixture/credential.txt"],
             )
 
@@ -535,7 +541,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
             status = security["run_secret_scan"](
                 root=root,
                 command_runner=runner,
-                tool_lookup=lambda _tool: "/bin/true",
+                tool_lookup=fixture_tool_lookup,
                 file_inventory=lambda _root: [],
             )
 
@@ -723,7 +729,8 @@ class SecurityOwnerContractTests(unittest.TestCase):
             "package-symlink",
             "lock-symlink",
             "requirements-hardlink",
-            "pyproject-fifo",
+            "pyproject-directory",
+            *(("pyproject-fifo",) if hasattr(os, "mkfifo") else ()),
         )
         for case in cases:
             with self.subTest(case=case), tempfile.TemporaryDirectory() as temp:
@@ -740,6 +747,8 @@ class SecurityOwnerContractTests(unittest.TestCase):
                     lockfile.symlink_to(outside)
                 elif case == "requirements-hardlink":
                     os.link(outside, root / "requirements.txt")
+                elif case == "pyproject-directory":
+                    (root / "pyproject.toml").mkdir()
                 else:
                     os.mkfifo(root / "pyproject.toml")
                 calls: list[list[str]] = []
@@ -758,7 +767,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                     status = security["run_dependency_audit"](
                         root=root,
                         command_runner=runner,
-                        tool_lookup=lambda _tool: "/bin/true",
+                        tool_lookup=fixture_tool_lookup,
                         environment={"CI": "true"},
                     )
 
@@ -806,7 +815,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                     status = security["run_secret_scan"](
                         root=root,
                         command_runner=runner,
-                        tool_lookup=lambda _tool: "/bin/true",
+                        tool_lookup=fixture_tool_lookup,
                         file_inventory=lambda _root: [],
                     )
 
@@ -854,7 +863,9 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 status = security["run_secret_scan"](
                     root=root,
                     command_runner=runner,
-                    tool_lookup=lambda _tool: str(alias),
+                    tool_lookup=lambda name: (
+                        shutil.which("git") if name == "git" else str(alias)
+                    ),
                     file_inventory=lambda _root: [".claude/provider.txt"],
                 )
 
@@ -897,7 +908,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 status = security["run_secret_scan"](
                     root=root,
                     command_runner=runner,
-                    tool_lookup=lambda _tool: "/bin/true",
+                    tool_lookup=fixture_tool_lookup,
                     file_inventory=inventory,
                 )
 
@@ -931,7 +942,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 status = security["run_secret_scan"](
                     root=root,
                     command_runner=runner,
-                    tool_lookup=lambda _tool: "/bin/true",
+                    tool_lookup=fixture_tool_lookup,
                     file_inventory=lambda _root: [".claude/linked.txt"],
                 )
 
@@ -978,7 +989,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 status = security["run_secret_scan"](
                     root=root,
                     command_runner=runner,
-                    tool_lookup=lambda _tool: "/bin/true",
+                    tool_lookup=fixture_tool_lookup,
                     file_inventory=lambda _root: [relative],
                 )
 
@@ -1009,7 +1020,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 secret_status = security["run_secret_scan"](
                     root=root,
                     command_runner=timeout_runner,
-                    tool_lookup=lambda _tool: "/bin/true",
+                    tool_lookup=fixture_tool_lookup,
                     file_inventory=lambda _root: [],
                 )
             (root / "package.json").write_text("{}\n", encoding="utf-8")
@@ -1019,7 +1030,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 audit_status = security["run_dependency_audit"](
                     root=root,
                     command_runner=timeout_runner,
-                    tool_lookup=lambda _tool: "/bin/true",
+                    tool_lookup=fixture_tool_lookup,
                     environment={"CI": "true"},
                 )
 

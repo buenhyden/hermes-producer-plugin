@@ -14,7 +14,7 @@ from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 import windows_regular_file as winfile
-from windows_process_job import run_python
+from windows_process_job import run_command, run_python
 
 SOURCE_TREES = ()
 
@@ -104,11 +104,13 @@ def _git_root() -> Path:
     return Path(result.stdout.strip()).parent.absolute()
 
 
-def _pin(stack: ExitStack, path: Path) -> None:
+def _pin(stack: ExitStack, path: Path, *, allow_child_writes: bool = False) -> None:
     if not path.is_absolute() or winfile._kernel.GetDriveTypeW(path.anchor) != 3:
         raise WindowsEnvError("ENV_UNSAFE", "A fixed local drive is required")
     current = Path(path.anchor)
-    root_handle, root_info = winfile._open(stack, current, directory=True)
+    root_handle, root_info = winfile._open(
+        stack, current, directory=True, allow_child_writes=allow_child_writes
+    )
     filesystem = winfile.ct.create_unicode_buffer(32)
     if (
         not winfile._kernel.GetVolumeInformationByHandleW(
@@ -119,7 +121,9 @@ def _pin(stack: ExitStack, path: Path) -> None:
         raise WindowsEnvError("ENV_UNSAFE", "An NTFS volume is required")
     for part in path.parts[1:]:
         current /= part
-        _, info = winfile._open(stack, current, directory=True)
+        _, info = winfile._open(
+            stack, current, directory=True, allow_child_writes=allow_child_writes
+        )
         if info.volume != root_info.volume:
             raise WindowsEnvError("ENV_UNSAFE", "Directory crosses a volume boundary")
 
@@ -302,6 +306,60 @@ def _publish_ready(path: Path, owner: str, digest: str) -> None:
         os.fsync(stream.fileno())
 
 
+def _install_payload(venv: Path, lockfile: Path) -> None:
+    base = Path(getattr(sys, "_base_executable", sys.executable))
+    made = run_command(
+        base,
+        [str(base), "-m", "venv", str(venv)],
+        cwd=venv.parent,
+        env=os.environ.copy(),
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        timeout=300,
+    )
+    if made:
+        raise WindowsEnvError(
+            "ENV_INSTALL", "Could not create the Windows virtual environment"
+        )
+    environment = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith("PIP_")
+        and k not in {"PYTHONHOME", "PYTHONPATH", "PYTHONUSERBASE"}
+    }
+    environment.update(
+        PIP_CONFIG_FILE=os.devnull,
+        PIP_NO_CACHE_DIR="1",
+        PIP_DISABLE_PIP_VERSION_CHECK="1",
+    )
+    result = run_command(
+        base,
+        [
+            str(venv / "Scripts/python.exe"),
+            "-m",
+            "pip",
+            "install",
+            "--require-hashes",
+            "--no-deps",
+            "--only-binary=:all:",
+            "--no-input",
+            "-r",
+            str(lockfile),
+        ],
+        cwd=venv.parent,
+        env=environment,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        timeout=900,
+    )
+    if result or not _tools_ready(venv, lockfile):
+        raise WindowsEnvError(
+            "ENV_INSTALL", "Locked Windows tool installation failed verification"
+        )
+
+
 @contextmanager
 def _verified(root: Path, lockfile: Path, inspect_acl):
     directory = root / ".workspace-env" / "windows-managed"
@@ -322,6 +380,22 @@ def _verified(root: Path, lockfile: Path, inspect_acl):
             )
         descriptor = _lock(directory, create=False)
         try:
+            if _read_marker(directory / "transaction.json") is not None:
+                raise WindowsEnvError(
+                    "ENV_INCOMPLETE", "A Windows toolset transaction requires recovery"
+                )
+            try:
+                (directory / "transaction.json.next").lstat()
+            except FileNotFoundError:
+                pass
+            else:
+                raise WindowsEnvError(
+                    "ENV_INCOMPLETE", "A Windows toolset transaction requires recovery"
+                )
+            if _read_marker(directory / "removed.json") is not None:
+                raise WindowsEnvError(
+                    "ENV_INCOMPLETE", "Windows toolset installation requires recovery"
+                )
             owner = hashlib.sha256(
                 os.path.normcase(str(root)).encode("utf-8")
             ).hexdigest()
@@ -355,8 +429,29 @@ def status(lockfile: Path, inspect_acl) -> dict:
     directory = root / ".workspace-env" / "windows-managed"
     if not _present(root):
         return {"status": "absent", "path": str(directory / "venv")}
-    with _verified(root, lockfile, inspect_acl) as (venv, digest):
-        return {"status": "ready", "path": str(venv), "lock_sha256": digest}
+    try:
+        with _verified(root, lockfile, inspect_acl) as (venv, digest):
+            return {"status": "ready", "path": str(venv), "lock_sha256": digest}
+    except WindowsEnvError as error:
+        if error.code != "ENV_INCOMPLETE":
+            raise
+        from windows_toolset_lifecycle import _exists, _owned
+
+        with _owned(lockfile) as (directory, owner):
+            if _read_marker(directory / "removed.json") == {
+                "workspace": owner,
+                "state": "removed",
+            } and not any(
+                _exists(directory / name)
+                for name in (
+                    "venv",
+                    "ready.json",
+                    "transaction.json",
+                    "transaction.json.next",
+                )
+            ):
+                return {"status": "removed", "path": str(directory / "venv")}
+        raise
 
 
 def validate(lockfile: Path, inspect_acl, arguments: list[str]) -> int:
@@ -397,8 +492,8 @@ def install(apply: bool, lockfile: Path, inspect_acl) -> dict:
             "ENV_INTERPRETER", "Windows installation requires Python 3.12"
         )
     with ExitStack() as stack:
-        _pin(stack, root)
-        _pin(stack, lockfile.parent)
+        _pin(stack, root, allow_child_writes=True)
+        _pin(stack, lockfile.parent, allow_child_writes=True)
         winfile._open(stack, lockfile, directory=False)
         if hashlib.sha256(lockfile.read_bytes()).hexdigest() != digest:
             raise WindowsEnvError(
@@ -406,11 +501,11 @@ def install(apply: bool, lockfile: Path, inspect_acl) -> dict:
             )
         if not parent.exists():
             parent.mkdir()
-        _pin(stack, parent)
+        _pin(stack, parent, allow_child_writes=True)
         created = not directory.exists()
         if created:
             _make_private(directory)
-        _pin(stack, directory)
+        _pin(stack, directory, allow_child_writes=True)
         acl = inspect_acl(directory)
         if not (
             acl.get("owner_is_current") is True
@@ -437,24 +532,80 @@ def install(apply: bool, lockfile: Path, inspect_acl) -> dict:
                     raise WindowsEnvError(
                         "ENV_FOREIGN", "Existing toolset belongs to another workspace"
                     )
+                from windows_toolset_lifecycle import (
+                    _remove_owned_file,
+                    _remove_owned_tree,
+                    _replace_ready,
+                    recover_locked,
+                )
+
+                recover_locked(directory, owner, lockfile)
                 expected = {"workspace": owner, "state": "ready", "lock_sha256": digest}
                 proof = _read_marker(ready)
                 recovered = False
+                removed = _read_marker(directory / "removed.json")
+                if removed not in (None, {"workspace": owner, "state": "removed"}):
+                    raise WindowsEnvError(
+                        "ENV_FOREIGN", "Toolset removal marker is invalid"
+                    )
+                if proof is None and removed is not None:
+                    legacy = _read_marker(directory / "owner.json.new")
+                    if legacy is not None:
+                        if (
+                            set(legacy) != {"workspace", "state", "lock_sha256"}
+                            or legacy.get("workspace") != owner
+                            or legacy.get("state") != "ready"
+                            or not isinstance(legacy.get("lock_sha256"), str)
+                            or len(legacy["lock_sha256"]) != 64
+                            or any(
+                                c not in "0123456789abcdef"
+                                for c in legacy["lock_sha256"]
+                            )
+                        ):
+                            raise WindowsEnvError(
+                                "ENV_FOREIGN", "Legacy toolset marker is invalid"
+                            )
+                        _remove_owned_file(directory / "owner.json.new")
                 if proof is None:
                     proof = _read_marker(directory / "owner.json.new")
                     recovered = proof == expected
+                if proof is None:
+                    for reserved in ("venv-backup", "venv-removed"):
+                        if (directory / reserved).exists():
+                            raise WindowsEnvError(
+                                "ENV_FOREIGN", "Unexpected toolset recovery artifact"
+                            )
+                    _remove_owned_file(directory / "ready.json.next")
+                    _remove_owned_tree(directory, "venv")
+                    _install_payload(venv, lockfile)
+                    _replace_ready(directory, owner, digest)
+                    if removed is not None:
+                        (directory / "removed.json").unlink()
+                    return {
+                        "action": "recover",
+                        "path": str(venv),
+                        "applied": True,
+                        "lock_sha256": digest,
+                    }
                 if proof != expected:
                     raise WindowsEnvError(
                         "ENV_INCOMPLETE",
                         "Existing toolset needs manual recovery or update",
                     )
-                _pin(stack, venv)
+                _pin(stack, venv, allow_child_writes=True)
                 if not _tools_ready(venv, lockfile):
                     raise WindowsEnvError(
                         "ENV_INCOMPLETE", "Installed Windows tools failed verification"
                     )
                 if recovered:
-                    _publish_ready(ready, owner, digest)
+                    _replace_ready(directory, owner, digest)
+                removed = _read_marker(directory / "removed.json")
+                if removed is not None:
+                    if removed != {"workspace": owner, "state": "removed"}:
+                        raise WindowsEnvError(
+                            "ENV_FOREIGN", "Toolset removal marker is invalid"
+                        )
+                    (directory / "removed.json").unlink()
                 return {
                     "action": "recover" if recovered else "none",
                     "path": str(venv),
@@ -463,59 +614,11 @@ def install(apply: bool, lockfile: Path, inspect_acl) -> dict:
                 }
             with marker.open("x", encoding="utf-8") as stream:
                 json.dump({"workspace": owner, "state": "installing"}, stream)
-            base = Path(getattr(sys, "_base_executable", sys.executable))
-            made = subprocess.run(
-                [str(base), "-m", "venv", str(venv)],
-                capture_output=True,
-                timeout=300,
-                check=False,
-            )
-            if made.returncode:
-                raise WindowsEnvError(
-                    "ENV_INSTALL", "Could not create the Windows virtual environment"
-                )
-            environment = {
-                k: v
-                for k, v in os.environ.items()
-                if not k.startswith("PIP_")
-                and k not in {"PYTHONHOME", "PYTHONPATH", "PYTHONUSERBASE"}
-            }
-            environment.update(
-                PIP_CONFIG_FILE=os.devnull,
-                PIP_NO_CACHE_DIR="1",
-                PIP_DISABLE_PIP_VERSION_CHECK="1",
-            )
-            python = venv / "Scripts/python.exe"
-            result = subprocess.run(
-                [
-                    str(python),
-                    "-m",
-                    "pip",
-                    "install",
-                    "--require-hashes",
-                    "--no-deps",
-                    "--only-binary=:all:",
-                    "--no-input",
-                    "-r",
-                    str(lockfile),
-                ],
-                env=environment,
-                capture_output=True,
-                timeout=900,
-                check=False,
-            )
-            if result.returncode:
-                raise WindowsEnvError(
-                    "ENV_INSTALL",
-                    "Locked Windows tool installation failed; owned partial files were retained",
-                )
-            _pin(stack, venv)
-            if not _tools_ready(venv, lockfile):
-                raise WindowsEnvError(
-                    "ENV_INSTALL",
-                    "Installed Windows tools failed verification; owned partial files were retained",
-                )
-            _publish_ready(ready, owner, digest)
+            _install_payload(venv, lockfile)
+            _pin(stack, venv, allow_child_writes=True)
+            from windows_toolset_lifecycle import _replace_ready
+
+            _replace_ready(directory, owner, digest)
             return {
                 "action": "install",
                 "path": str(venv),
@@ -543,7 +646,7 @@ def dispatch(args, lockfile: Path) -> int:
                     },
                     "toolset": {
                         "supported": True,
-                        "operations": ["install"],
+                        "operations": ["install", "update", "remove"],
                         "managed": managed,
                         "parent_acl": inspect_acl(Path.cwd() / ".workspace-env"),
                     },
@@ -552,7 +655,7 @@ def dispatch(args, lockfile: Path) -> int:
             )
         )
         return 0
-    if args.command not in {"install", "_validate"}:
+    if args.command not in {"install", "update", "remove", "_validate"}:
         print(
             json.dumps(
                 {
@@ -566,6 +669,11 @@ def dispatch(args, lockfile: Path) -> int:
     try:
         if args.command == "install":
             print(json.dumps(install(args.apply, lockfile, inspect_acl), indent=2))
+            return 0
+        if args.command in {"update", "remove"}:
+            from windows_toolset_lifecycle import operate
+
+            print(json.dumps(operate(args.command, args.apply, lockfile), indent=2))
             return 0
         arguments = args.arguments
         if arguments and arguments[0] == "--":

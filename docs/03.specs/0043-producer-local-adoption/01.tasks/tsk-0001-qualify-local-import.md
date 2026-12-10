@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.4"
+version: "0.1.5"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -145,6 +145,24 @@ its checker and removes its cached reads.
 The later local secret scan passed over 792 files. A separate Windows run of
 the general security contract suite had 13 failures and two errors involving
 tool setup and POSIX-only cases; that run does not establish a suite pass.
+After portable tool fixtures and platform-appropriate unsafe-input coverage were
+added, the Windows security contracts passed as part of 62 lifecycle, process,
+CI and security tests. Linux ran 48 corresponding tests successfully, with 21
+platform-specific skips. The Windows CI smoke job now includes the security
+contracts. Bandit 1.9.4 was installed in separate repository-local Windows and
+Linux environments from the same hash-locked input; Linux SAST passed.
+Native Windows Git Bash SAST also passed using the repository-local Bandit.
+The final Windows `bash scripts/ws.sh validate` exited 0 after excluding the
+Linux tool environment before Windows file inspection; the secret scan covered
+795 files. Template distribution remained not applicable and was not run.
+An isolated native Windows NTFS environment completed actual installation,
+lock-change update, removal and reinstallation, with readiness verified after
+each installation. Recovery and unsafe ownership, ACL, link and process-tree
+cases are covered by the Windows tests. This does not establish a Windows
+equivalent of the Linux isolated runtime; Windows `env run` and `selftest`
+remain unsupported. The upstream public repository did not expose a license
+for the pinned shared input; permission to modify and redistribute it remains
+unverified, as do the operations owner and handover acceptance.
 
 #### Handoff
 

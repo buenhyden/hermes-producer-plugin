@@ -41,6 +41,7 @@ jobs:
           tests.template_contract.setup.test_windows_installation_atomic
           tests.template_contract.setup.test_windows_process_job
           tests.template_contract.workspace.test_git_bash_validation
+          tests.template_contract.runtime.test_security_contracts
       - name: Verify pinned shared inputs
         run: python tests/application/producer/prepare_ci_shared.py "$env:RUNNER_TEMP/producer-ci"
       - name: Run native Producer regression on Python 3.12

@@ -217,5 +217,8 @@ if ($env:WS_TEST_BROAD -eq '1') {
                     check=False,
                 )
                 self.assertEqual(result.returncode, 2)
-                self.assertEqual(json.loads(result.stderr)["error"], "ENV_UNSUPPORTED")
+                self.assertEqual(
+                    json.loads(result.stderr)["error"],
+                    "ENV_UNSUPPORTED" if command == "cleanup" else "ENV_GIT",
+                )
                 self.assertEqual(existing.read_bytes(), b"existing environment")

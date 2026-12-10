@@ -99,6 +99,90 @@ class WindowsProcessJobTests(unittest.TestCase):
             )
             self.assertEqual(result, 7)
 
+    def test_guarded_command_preserves_exit_and_closed_stdin(self):
+        with tempfile.TemporaryDirectory(prefix="job-command-", dir=ROOT) as directory:
+            root = Path(directory)
+            with open(os.devnull, "rb") as stdin:
+                result = windows_process_job.run_command(
+                    Path(sys.executable),
+                    [
+                        sys.executable,
+                        "-c",
+                        "import sys; assert not sys.stdin.read(); raise SystemExit(9)",
+                    ],
+                    cwd=root,
+                    env=os.environ.copy(),
+                    stdin=stdin,
+                )
+            self.assertEqual(result, 9)
+
+    def test_interrupted_guarded_command_reaps_child_and_grandchild(self):
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        kernel.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+        kernel.WaitForSingleObject.restype = wintypes.DWORD
+        kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+        original_popen = subprocess.Popen
+        handles = []
+        with tempfile.TemporaryDirectory(
+            prefix="job-command-tree-", dir=ROOT
+        ) as directory:
+            root = Path(directory)
+            marker = root / "pids.json"
+            code = (
+                "import json,os,subprocess,sys,time\n"
+                "from pathlib import Path\n"
+                "p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)'])\n"
+                "Path('pids.json').write_text(json.dumps([os.getpid(),p.pid]))\n"
+                "time.sleep(60)\n"
+            )
+
+            def start(*args, **kwargs):
+                process = original_popen(*args, **kwargs)
+                original_wait = process.wait
+                first = True
+
+                def wait(*args, **kwargs):
+                    nonlocal first
+                    if first:
+                        first = False
+                        deadline = time.monotonic() + 20
+                        while not marker.exists() and time.monotonic() < deadline:
+                            time.sleep(0.05)
+                        self.assertTrue(marker.exists(), "command did not start")
+                        for pid in json.loads(marker.read_text(encoding="utf-8")):
+                            handle = kernel.OpenProcess(0x00100000, False, pid)
+                            self.assertTrue(handle)
+                            handles.append(handle)
+                        raise KeyboardInterrupt
+                    return original_wait(*args, **kwargs)
+
+                process.wait = wait
+                return process
+
+            try:
+                with (
+                    open(os.devnull, "rb") as stdin,
+                    patch.object(
+                        windows_process_job.subprocess, "Popen", side_effect=start
+                    ),
+                    self.assertRaises(KeyboardInterrupt),
+                ):
+                    windows_process_job.run_command(
+                        Path(sys.executable),
+                        [sys.executable, "-c", code],
+                        cwd=root,
+                        env=os.environ.copy(),
+                        stdin=stdin,
+                    )
+                self.assertEqual(len(handles), 2)
+                for handle in handles:
+                    self.assertEqual(kernel.WaitForSingleObject(handle, 10000), 0)
+            finally:
+                for handle in handles:
+                    kernel.CloseHandle(handle)
+
     def test_gate_rejects_a_child_that_was_not_assigned(self):
         with tempfile.TemporaryDirectory(prefix="job-gate-", dir=ROOT) as directory:
             root = Path(directory)
@@ -152,9 +236,9 @@ class WindowsProcessJobTests(unittest.TestCase):
                     str(ROOT / "scripts/lib"),
                     str(entry),
                     str(marker),
-                    str(root),
+                    str(ROOT),
                 ],
-                cwd=root,
+                cwd=ROOT,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
             )

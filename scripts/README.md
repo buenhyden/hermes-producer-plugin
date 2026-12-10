@@ -1,10 +1,10 @@
 ---
 title: "Scripts & Utilities"
-version: "3.2.4"
+version: "3.2.5"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-09"
+updated: "2026-12-10"
 scope: {"subject": "Project-Template", "layer": "workspace"}
 ---
 # Scripts & Utilities
@@ -310,7 +310,8 @@ bash scripts/ws.sh format
 | active-ci     | `lib/commit_contract.py`                       | Basis: ci consumer. Commitizen 설정의 단일 문법, 생성된 Git 예외, breaking footer를 릴리스 소비자에 전달합니다. |
 | active-ws     | `qa/format-code-style.sh`              | Basis: ws consumer. 읽기 전용 `ws validate` 밖에서, `ws format`을 통해 저장소를 변경하는 포맷/수정 훅을 실행합니다. |
 | active-ws     | `setup/setup-environment.sh`              | Basis: ws consumer; derived-project conditional value. `ws setup`으로 도구를 설치하거나 파일을 쓰지 않고, 핵심 거버넌스 런타임, 선택된 프로파일 검증 런타임, 명시적 워크플로, 리뷰/게시, docs/lint, 보안, 스택 조건부 전제 조건 상태와 `.env` 키 커버리지를 보고합니다. |
-| active-ws     | `setup/validation-env.py`                 | Basis: ws consumer. `ws env`가 호출하는 [Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md)의 검증 환경 명령입니다. Linux는 `install`·`update`·`remove`와 bubblewrap 격리 실행을 지원합니다. Windows는 `install --apply`로 보호된 Python 도구를 최초 설치하며 격리 실행, 갱신과 삭제는 지원하지 않습니다. 두 운영체제 모두 커밋된 해시 잠금을 사용하고 전역·사용자 site 설정을 변경하지 않습니다. |
+| active-ws     | `setup/validation-env.py`                 | Basis: ws consumer. `ws env`가 호출하는 [Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md)의 검증 환경 명령입니다. Linux와 Windows는 해시 고정 Python 도구의 설치·갱신·삭제를 지원합니다. bubblewrap 격리 실행은 Linux에서만 제공하며 전역·사용자 site 설정을 변경하지 않습니다. |
+| active-ws | `setup/windows_toolset_lifecycle.py` | Basis: ws consumer through Windows toolset dispatch. 소유권·ACL·잠금을 확인하고 Windows 도구 갱신과 삭제를 복구 가능한 트랜잭션으로 처리합니다. |
 | active-ws     | `setup/windows_validation_env.py` | Basis: ws consumer. Windows에서 보호된 ACL과 잠금을 확인한 뒤 해시 잠금된 Python 도구를 최초 설치하며, 검증 실행 중 경로와 잠금을 유지합니다. |
 | active-ws     | `validation/readiness.py`              | Basis: ws consumer and documented direct governance use. 모듈들이 제공하는 준비도 검사를 세 개의 명시적 명령 뒤에 조합하고, DESIGN.md 초기화를 소유합니다. |
 | active-ws     | `validation/docs_scan.py`              | Basis: ws consumer. 준비도 검사가 기반으로 삼는 저장소 스캔 기본 요소를 공유합니다. |

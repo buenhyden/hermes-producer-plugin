@@ -22,6 +22,7 @@ class WindowsCiContractTests(unittest.TestCase):
         self.assertIn("test_validation_env_windows", command)
         self.assertIn("test_windows_installation_atomic", command)
         self.assertIn("test_windows_process_job", command)
+        self.assertIn("test_security_contracts", command)
         self.assertIn("test_build_review_bundle", command)
         self.assertIn("prepare_ci_shared.py", command)
         self.assertIn("run_windows_bundle_tests.py", command)

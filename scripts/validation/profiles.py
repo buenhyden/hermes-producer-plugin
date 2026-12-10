@@ -541,6 +541,20 @@ def _stop_process_group(process: subprocess.Popen[bytes]) -> None:
 def _run_command(command: tuple[str, ...], *, root: Path, stdin: BinaryIO) -> int:
     if os.name == "nt" and command and command[0] == "python3":
         command = (sys.executable, *command[1:])
+    if os.name == "nt":
+        from windows_process_job import run_command
+
+        try:
+            return run_command(
+                Path(sys.executable),
+                list(command),
+                cwd=root,
+                env=os.environ.copy(),
+                stdin=stdin,
+            )
+        except OSError:
+            print("ERROR: validation command could not be started.", file=sys.stderr)
+            return 1
     previous_handler = signal.getsignal(signal.SIGTERM)
     handles_signal = threading.current_thread() is threading.main_thread()
 

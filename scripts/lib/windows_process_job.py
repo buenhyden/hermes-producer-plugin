@@ -104,7 +104,7 @@ _kernel.WaitForSingleObject.restype = wintypes.DWORD
 _kernel.CloseHandle.argtypes = [wintypes.HANDLE]
 _kernel.CloseHandle.restype = wintypes.BOOL
 
-_BOOTSTRAP = r"""
+_GATE = r"""
 import ctypes, runpy, sys
 from ctypes import wintypes
 k = ctypes.WinDLL('kernel32', use_last_error=True)
@@ -127,10 +127,24 @@ if not k.IsProcessInJob(k.GetCurrentProcess(), job, ctypes.byref(member)) or not
     raise SystemExit(125)
 k.CloseHandle(event)
 k.CloseHandle(job)
+"""
+
+_BOOTSTRAP = (
+    _GATE
+    + r"""
 sys.path.insert(0, sys.argv[3])
 sys.argv = sys.argv[4:]
 runpy.run_path(sys.argv[0], run_name='__main__')
 """
+)
+
+_COMMAND_BOOTSTRAP = (
+    _GATE
+    + r"""
+import subprocess
+raise SystemExit(subprocess.call(sys.argv[3:]))
+"""
+)
 
 
 def _stop_job(job) -> None:
@@ -154,6 +168,54 @@ def run_python(
     python: Path, entry: Path, arguments: list[str], *, cwd: Path, env: dict
 ) -> int:
     """Start a gated Python child only after it has joined the owned job."""
+    return _run_guarded(
+        python,
+        _BOOTSTRAP,
+        [str(entry.parent), str(entry), *arguments],
+        cwd=cwd,
+        env=env,
+    )
+
+
+def run_command(
+    python: Path,
+    arguments: list[str],
+    *,
+    cwd: Path,
+    env: dict,
+    stdin,
+    timeout: float | None = None,
+    stdout=None,
+    stderr=None,
+) -> int:
+    """Run an argv command and its descendants inside a gated owned job."""
+    if not arguments:
+        raise ValueError("validation command is empty")
+    return _run_guarded(
+        python,
+        _COMMAND_BOOTSTRAP,
+        arguments,
+        cwd=cwd,
+        env=env,
+        stdin=stdin,
+        timeout=timeout,
+        stdout=stdout,
+        stderr=stderr,
+    )
+
+
+def _run_guarded(
+    python: Path,
+    bootstrap: str,
+    arguments: list[str],
+    *,
+    cwd: Path,
+    env: dict,
+    stdin=None,
+    timeout: float | None = None,
+    stdout=None,
+    stderr=None,
+) -> int:
     token = secrets.token_hex(24)
     job_name, event_name = f"Local\\ws-job-{token}", f"Local\\ws-gate-{token}"
     ctypes.set_last_error(0)
@@ -183,21 +245,22 @@ def run_python(
                 "-X",
                 "utf8",
                 "-c",
-                _BOOTSTRAP,
+                bootstrap,
                 event_name,
                 job_name,
-                str(entry.parent),
-                str(entry),
                 *arguments,
             ],
             cwd=cwd,
             env=env,
+            stdin=stdin,
+            stdout=stdout,
+            stderr=stderr,
         )
         if not _kernel.AssignProcessToJobObject(job, int(process._handle)):
             raise OSError("Windows validation process could not join its job")
         if not _kernel.SetEvent(event):
             raise OSError("Windows validation gate could not be opened")
-        return process.wait()
+        return process.wait(timeout=timeout) if timeout is not None else process.wait()
     finally:
         try:
             if process is not None:
@@ -210,8 +273,9 @@ def run_python(
                 if process.poll() is None:
                     try:
                         process.terminate()
-                    except ProcessLookupError:
-                        pass
+                    except OSError:
+                        if _kernel.WaitForSingleObject(int(process._handle), 0) != 0:
+                            raise
                 if _kernel.WaitForSingleObject(int(process._handle), 10000) != 0:
                     raise OSError("Windows validation process did not exit")
                 process.wait(timeout=10)

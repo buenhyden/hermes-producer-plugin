@@ -55,9 +55,9 @@ def is_dockerfile(path: Path) -> bool:
 def active_stack_manifests(root: Path) -> list[Path]:
     manifests: list[Path] = []
     for path in root.rglob("*"):
-        if not path.is_file() or is_excluded(path, root):
+        if is_excluded(path, root):
             continue
-        if path.name in STACK_MARKER_NAMES or is_dockerfile(path):
+        if (path.name in STACK_MARKER_NAMES or is_dockerfile(path)) and path.is_file():
             manifests.append(path)
     return sorted(manifests)
 
