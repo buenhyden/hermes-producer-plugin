@@ -35,6 +35,7 @@ from stack_discovery import (  # noqa: E402
 )
 from task_proof import _origin_github_repository  # noqa: E402
 from test_impact import affected_test_modules  # noqa: E402
+from archive_invocation import close_revision_checkers  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = (
@@ -184,6 +185,7 @@ def prepared_index(root: Path):
                     "source index unavailable after candidate validation"
                 ) from exc
     finally:
+        close_revision_checkers(snapshot)
         cleanup_temporary_directory(temporary)
 
 

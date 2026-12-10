@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.3"
+version: "0.1.4"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -130,14 +130,18 @@ The Windows job remains blocking until the final PR head passes. The local
 review bundle now resolves `LA` with the Windows SID parser before applying
 the existing ACL policy. The lock records the unmodified shared source, the
 separate patch, and the assembled bytes independently. Local Windows Python
-3.12 and 3.13 each passed the expanded 111-test suite. Hosted checks, review,
+3.12 and 3.13 each passed the expanded 111-test suite. Hosted CI on PR head
+`79269b1` passed, including Windows Python 3.12 and 3.13. Independent review
 and rights for redistribution of shared inputs remain outstanding.
 The Windows document-only commit-stage validation passed its selected checks
 but failed twice while removing its temporary candidate directory with WinError
 32. Investigate the remaining handle before committing this evidence update;
 do not treat either run as a successful commit-stage validation. A bounded
-retry now handles a transient sharing violation and still fails closed if the
-handle persists; the document-only route must be rechecked after this change.
+retry handles transient sharing violations and fails if the handle persists.
+The remaining handle belonged to the snapshot's cached `git cat-file` process;
+closing that checker before cleanup made the actual one-document Windows
+commit-stage validation pass. A regression checks that closing the root reaps
+its checker and removes its cached reads.
 The later local secret scan passed over 792 files. A separate Windows run of
 the general security contract suite had 13 failures and two errors involving
 tool setup and POSIX-only cases; that run does not establish a suite pass.

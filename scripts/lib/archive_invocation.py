@@ -40,11 +40,22 @@ _EXACT_READS: dict[tuple[str, str, str], str] = {}
 _CHECKERS: dict[str, subprocess.Popen[bytes]] = {}
 
 
+def close_revision_checkers(root: Path) -> None:
+    """Close the Git checker and cached reads owned by one repository root."""
+    key = os.fspath(root)
+    checker = _CHECKERS.pop(key, None)
+    if checker is not None:
+        with checker:
+            pass
+    for read_key in tuple(_EXACT_READS):
+        if read_key[0] == key:
+            del _EXACT_READS[read_key]
+
+
 @atexit.register
 def _close_checkers() -> None:
-    for checker in _CHECKERS.values():
-        with checker:  # closes the pipes and waits for Git to exit
-            pass
+    for root in tuple(_CHECKERS):
+        close_revision_checkers(Path(root))
 
 
 def _blob_present(root: Path, name: str) -> bool:
