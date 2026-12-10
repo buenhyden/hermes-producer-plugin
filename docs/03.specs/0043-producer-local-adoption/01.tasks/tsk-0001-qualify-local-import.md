@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.21"
+version: "0.1.22"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -119,6 +119,7 @@ does not classify authority changes as ordinary or alter hosted PR selection.
 | EVD-0008 | AC-0001 | WU1 | automated | Pinned original inputs, separately pinned local metrics permission fix, and verified shared files | Native Windows Python 3.12.10, isolated temporary directory | `python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py --shared-dir "$shared" --scratch "$scratch" --git-usr-bin "$git_usr_bin"` | 0 | PASS | Current validation session: 109 tests, no failures, errors or skips | true | EVD-0006 |
 | EVD-0009 | AC-0001 | WU1 | automated | Same local fix and verified shared files as EVD-0008 | Native Windows Python 3.13.12, isolated temporary directory | `python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py --shared-dir "$shared" --scratch "$scratch" --git-usr-bin "$git_usr_bin"` | 0 | PASS | Current validation session: 109 tests, no failures, errors or skips | true | none |
 | EVD-0010 | AC-0002 | WU1 | review | PR head `236a424` | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
+| EVD-0011 | AC-0002 | WU1 | review | PR head `afeba9d`, including subsequent changes since `236a424` and retirement of isolated validation commands | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
 
 ##### Resolution Links
 
@@ -135,7 +136,7 @@ the separate hash and size for the local compatibility change.
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | undecided | pending | EVD-0002; EVD-0003; EVD-0005 | Native product regression passed; final disposition pending | none | Developer | none |
-| AC-0002 | undecided | pending | EVD-0001; EVD-0010 | Owner review passed for `236a424`; final hosted verification remains pending | none | Developer | none |
+| AC-0002 | undecided | pending | EVD-0001; EVD-0010; EVD-0011 | Owner review and hosted checks passed for `afeba9d`; this evidence-record update still requires its own checks | none | Developer | none |
 | AC-0003 | undecided | pending | EVD-0004 | Owner confirmed shared-input modification and redistribution permission; operational handover remains pending | none | Delivery Lead | none |
 
 ##### Remaining Conditions
@@ -300,7 +301,11 @@ The shared resource and ownership helpers remain in use by the dispatcher and
 legacy cleanup. The retired-command CLI contract failed before the change and
 passed after it on both platforms. Native Windows toolset and process tests
 passed 36 tests; Linux toolset and shared-resource tests passed 66 tests with
-ten Windows-specific skips. Review of this new change remains pending.
+ten Windows-specific skips. EVD-0011 records the owner's subsequent PASS for
+the changes through `afeba9d`. Hosted run 48538170573 passed its Windows
+portability job, including Producer regression steps, and selected aggregate;
+Security CI run 48538170575 also passed. These results predate this
+evidence-record update and do not establish its hosted result.
 Two staged validations failed script inventory because the helper description
 first omitted the required direct-helper label and then joined it to Korean
 text, which did not satisfy the word-boundary check. The corrected description
