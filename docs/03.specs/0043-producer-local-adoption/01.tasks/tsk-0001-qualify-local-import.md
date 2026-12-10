@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.22"
+version: "0.1.23"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -144,6 +144,12 @@ the separate hash and size for the local compatibility change.
 Final-input repository verification and owner handover remain open. The user
 confirmed permission for the eight shared inputs; the license and other terms
 have not been specified. No live rollback of D: was run.
+The handover follow-up checked the pinned source commit's root `LICENSE`,
+`LICENSE.md`, `LICENSE.txt`, and workload `LICENSE` paths; none was found.
+The root, workload and publisher READMEs and first 25 lines of each shared file
+showed no license notice. This limited search does not establish the absence
+of other terms. The runbook now records the user's confirmed eight-file
+permission while keeping license conditions and operational acceptance pending.
 
 On 2026-12-10, native Windows Git Bash `bash scripts/ws.sh validate` exited 0;
 the secret scan passed for 791 repository files. Template distribution was

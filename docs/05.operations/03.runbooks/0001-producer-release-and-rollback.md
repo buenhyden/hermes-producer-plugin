@@ -1,6 +1,6 @@
 ---
 title: "Research Producer release and rollback"
-version: "0.1.1"
+version: "0.1.2"
 type: "operation/runbook"
 status: "draft"
 owner: "Ops Manager"
@@ -74,7 +74,7 @@ A의 `SPEC-0276-TSK-0053` C가 전환 계약입니다. A `RUN-0053`은 n8n 참�
 
 ##### Unverified Conditions
 
-공식 0.4.8과 로컬 ZIP은 멤버 바이트만 동일합니다. 비교 기준 공식 ZIP SHA-256 `671a59205baa5ca6ff6ae2e9dd5b0281c1dc18b0207d7f004ad0e97dbad06037`, manifest SHA-256 `1621c16cb1405a22f5c039a48bdf62ed17e6480b111d3de6ff069ed517cb308d`. 복귀 비교용 0.4.7 커밋 `560b612402043b9213e710c86ee666d114603fbd`와 실제 사용 가능한 아티팩트는 별개입니다. 현재 설치, 실제 로드, RTO, A/B ACK와 권리는 확인되지 않았습니다.
+공식 0.4.8과 로컬 ZIP은 멤버 바이트만 동일합니다. 비교 기준 공식 ZIP SHA-256 `671a59205baa5ca6ff6ae2e9dd5b0281c1dc18b0207d7f004ad0e97dbad06037`, manifest SHA-256 `1621c16cb1405a22f5c039a48bdf62ed17e6480b111d3de6ff069ed517cb308d`. 복귀 비교용 0.4.7 커밋 `560b612402043b9213e710c86ee666d114603fbd`와 실제 사용 가능한 아티팩트는 별개입니다. 소유자는 `source-lock.json`의 공유 파일 8개에 대한 수정·재배포 허락 확보를 확인했습니다. 구체적인 라이선스와 조건, 현재 설치, 실제 로드, RTO, A/B ACK 및 운영 인수는 별도 확인이 필요합니다.
 
 #### Escalation
 
