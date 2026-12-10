@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.22"
+version: "0.1.25"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -120,6 +120,7 @@ does not classify authority changes as ordinary or alter hosted PR selection.
 | EVD-0009 | AC-0001 | WU1 | automated | Same local fix and verified shared files as EVD-0008 | Native Windows Python 3.13.12, isolated temporary directory | `python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py --shared-dir "$shared" --scratch "$scratch" --git-usr-bin "$git_usr_bin"` | 0 | PASS | Current validation session: 109 tests, no failures, errors or skips | true | none |
 | EVD-0010 | AC-0002 | WU1 | review | PR head `236a424` | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
 | EVD-0011 | AC-0002 | WU1 | review | PR head `afeba9d`, including subsequent changes since `236a424` and retirement of isolated validation commands | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
+| EVD-0012 | AC-0003 | WU1 | review | PR head `819c202`, MIT and operational handover documentation | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
 
 ##### Resolution Links
 
@@ -137,13 +138,21 @@ the separate hash and size for the local compatibility change.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | undecided | pending | EVD-0002; EVD-0003; EVD-0005 | Native product regression passed; final disposition pending | none | Developer | none |
 | AC-0002 | undecided | pending | EVD-0001; EVD-0010; EVD-0011 | Owner review and hosted checks passed for `afeba9d`; this evidence-record update still requires its own checks | none | Developer | none |
-| AC-0003 | undecided | pending | EVD-0004 | Owner confirmed shared-input modification and redistribution permission; operational handover remains pending | none | Delivery Lead | none |
+| AC-0003 | undecided | pending | EVD-0004; EVD-0012 | Owner confirmed MIT and modification/redistribution permission for eight shared inputs, reported handover complete and reviewed the record; deployment evidence and final disposition remain pending | none | Delivery Lead | none |
 
 ##### Remaining Conditions
 
-Final-input repository verification and owner handover remain open. The user
-confirmed permission for the eight shared inputs; the license and other terms
-have not been specified. No live rollback of D: was run.
+Final-input repository verification remains open. The owner confirmed the eight
+shared inputs are MIT licensed and reported operational handover complete.
+That response supplies neither a copyright notice nor evidence of an actual
+installation, load, A/B ACK or rollback; no live rollback of D: was run.
+The handover follow-up checked the pinned source commit's root `LICENSE`,
+`LICENSE.md`, `LICENSE.txt`, and workload `LICENSE` paths; none was found.
+The root, workload and publisher READMEs and first 25 lines of each shared file
+showed no license notice. This limited search does not establish the absence
+of other terms. After this search the owner confirmed MIT for the eight shared
+files and reported handover complete. The runbook records these confirmations
+without treating them as proof of production execution.
 
 On 2026-12-10, native Windows Git Bash `bash scripts/ws.sh validate` exited 0;
 the secret scan passed for 791 repository files. Template distribution was
@@ -319,14 +328,17 @@ cases are covered by the Windows tests. This does not establish a Windows
 equivalent of the Linux isolated runtime; Windows `env run` and `selftest`
 remain unsupported. The upstream public repository did not expose a license
 for the pinned shared input. The owner later confirmed permission to modify
-and redistribute the eight shared files; the operations owner and handover
-acceptance remain unverified.
+and redistribute the eight shared files, identified MIT as their license and
+reported operational handover complete; details of any production execution
+remain unverified.
 
 #### Handoff
 
 ##### Promotion Receipt
 
-There is no promotion receipt. Do not use this record as a product acceptance or operational handover receipt.
+The owner reported operational handover complete. No promotion receipt or
+production execution evidence has been supplied; this record does not grant
+production execution or establish product acceptance.
 
 ##### Next Owner
 
