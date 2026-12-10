@@ -24241,9 +24241,10 @@
     "path_identity_match": true,
     "issued_high_water": {
       "AD": 1,
-      "REQ": 1,
-      "RUN": 4,
-      "DATA": 1
+      "ADR": 29,
+      "REQ": 2,
+      "RUN": 1,
+      "SPEC": 42
     },
     "numbering_generations": [
       {

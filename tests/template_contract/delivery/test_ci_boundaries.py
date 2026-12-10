@@ -28,7 +28,9 @@ SOURCE_TREES = ()
 
 
 def workflow(name: str) -> dict:
-    return yaml.safe_load((ROOT / ".github/workflows" / name).read_text())
+    return yaml.safe_load(
+        (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
+    )
 
 
 def step_by_name(name: str, step_name: str) -> dict:
@@ -168,20 +170,25 @@ class CiBoundaryTests(unittest.TestCase):
                 )
                 self.assertEqual(expected, result.returncode, result.stderr)
 
-    def test_workflows_target_the_standard_hosted_image(self) -> None:
-        workflow_dir = ROOT / ".github/workflows"
-        files = sorted((*workflow_dir.glob("*.yml"), *workflow_dir.glob("*.yaml")))
-        self.assertTrue(files)
-        for path in files:
-            job_map = yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"]
-            self.assertTrue(job_map, path.name)
-            for job_id, config in job_map.items():
-                self.assertEqual(
-                    config.get("runs-on"), "ubuntu-24.04", f"{path.name}:{job_id}"
-                )
-        config_path = ROOT / ".github/actionlint.yaml"
-        config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
-        self.assertNotIn("self-hosted-runner", config)
+    def test_every_job_targets_the_standard_github_hosted_runner(self) -> None:
+        """Reject custom labels, groups or dynamic fallback in every workflow."""
+        paths = sorted((ROOT / ".github/workflows").glob("*.y*ml"))
+        self.assertTrue(paths)
+        for path in paths:
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            self.assertTrue(data["jobs"], path.name)
+            for name, job in data["jobs"].items():
+                with self.subTest(workflow=path.name, job=name):
+                    expected = (
+                        "windows-2022"
+                        if path.name == "ci-global.yml" and name == "windows-validation"
+                        else "ubuntu-24.04"
+                    )
+                    self.assertEqual(expected, job.get("runs-on"))
+        linter = yaml.safe_load(
+            (ROOT / ".github/actionlint.yaml").read_text(encoding="utf-8")
+        )
+        self.assertNotIn("self-hosted-runner", linter)
 
     def test_metadata_jobs_reject_elevated_pr_target_event(self) -> None:
         """PR metadata workflows cannot elevate into a write-token event."""
@@ -312,7 +319,9 @@ class CiBoundaryTests(unittest.TestCase):
     ) -> None:
         job = workflow("ci-global.yml")["jobs"]["ci-result"]
         self.assertIn("always()", job["if"])
-        self.assertEqual({"pre-commit", "test-coverage"}, set(job["needs"]))
+        self.assertEqual(
+            {"pre-commit", "test-coverage", "windows-validation"}, set(job["needs"])
+        )
         step = job["steps"][0]
         for prerequisite in ("success", "failure", "cancelled", "skipped", ""):
             for required in ("true", "false", "False", ""):
@@ -329,6 +338,7 @@ class CiBoundaryTests(unittest.TestCase):
                                 "PR_RESULT": prerequisite,
                                 "APPLICATION_REQUIRED": required,
                                 "COVERAGE_RESULT": coverage,
+                                "WINDOWS_RESULT": "success",
                                 "GITHUB_STEP_SUMMARY": os.devnull,
                             },
                         )
@@ -339,6 +349,21 @@ class CiBoundaryTests(unittest.TestCase):
                         self.assertEqual(
                             expected, result.returncode == 0, result.stderr
                         )
+        for windows in ("failure", "cancelled", "skipped", ""):
+            result = subprocess.run(
+                ["bash", "-c", step["run"]],
+                capture_output=True,
+                text=True,
+                check=False,
+                env={
+                    "PR_RESULT": "success",
+                    "APPLICATION_REQUIRED": "false",
+                    "COVERAGE_RESULT": "skipped",
+                    "WINDOWS_RESULT": windows,
+                    "GITHUB_STEP_SUMMARY": os.devnull,
+                },
+            )
+            self.assertNotEqual(result.returncode, 0)
 
     def test_failed_plan_cannot_lose_its_always_run_aggregate(self) -> None:
         workflows = {
@@ -360,6 +385,68 @@ class CiBoundaryTests(unittest.TestCase):
             with self.subTest(corruption=corruption):
                 errors = workflow_roles.validate_ci_skip_substitutes(changed, root=ROOT)
                 self.assertTrue(any("aggregate" in error for error in errors), errors)
+
+    def test_windows_producer_check_cannot_be_removed_or_ignored(self) -> None:
+        workflows = {
+            Path(".github/workflows") / name: workflow(name)
+            for name in ("ci-global.yml", "ci-security.yml")
+        }
+        for corruption in (
+            "removed",
+            "ignored",
+            "not_bound",
+            "suite_removed",
+            "suite_skipped",
+            "suite_312_removed",
+            "wrong_python",
+            "installer_removed",
+        ):
+            changed = copy.deepcopy(workflows)
+            jobs = changed[Path(".github/workflows/ci-global.yml")]["jobs"]
+            aggregate = jobs["ci-result"]
+            if corruption == "removed":
+                del jobs["windows-validation"]
+                aggregate["needs"].remove("windows-validation")
+            elif corruption == "ignored":
+                aggregate["steps"][0]["run"] = aggregate["steps"][0]["run"].replace(
+                    '[[ "$WINDOWS_RESULT" == success ]] || exit 1', ":"
+                )
+            elif corruption == "not_bound":
+                aggregate["steps"][0]["env"]["WINDOWS_RESULT"] = "success"
+            elif corruption == "suite_removed":
+                jobs["windows-validation"]["steps"] = [
+                    step
+                    for step in jobs["windows-validation"]["steps"]
+                    if step.get("name") != "Run native Producer regression"
+                ]
+            elif corruption == "suite_312_removed":
+                jobs["windows-validation"]["steps"] = [
+                    step
+                    for step in jobs["windows-validation"]["steps"]
+                    if step.get("name")
+                    != "Run native Producer regression on Python 3.12"
+                ]
+            elif corruption == "wrong_python":
+                next(
+                    step
+                    for step in jobs["windows-validation"]["steps"]
+                    if step.get("name") == "Set up Python for Producer regression"
+                )["with"]["python-version"] = "3.12"
+            elif corruption == "installer_removed":
+                jobs["windows-validation"]["steps"] = [
+                    step
+                    for step in jobs["windows-validation"]["steps"]
+                    if step.get("name") != "Install managed Windows Python toolset"
+                ]
+            else:
+                next(
+                    step
+                    for step in jobs["windows-validation"]["steps"]
+                    if step.get("name") == "Run native Producer regression"
+                )["if"] = "${{ false }}"
+            with self.subTest(corruption=corruption):
+                errors = workflow_roles.validate_ci_skip_substitutes(changed, root=ROOT)
+                self.assertTrue(any("Windows" in error for error in errors), errors)
 
     def test_coverage_worker_starts_only_after_a_valid_applicable_plan(self) -> None:
         expression = workflow("ci-global.yml")["jobs"]["test-coverage"]["if"]

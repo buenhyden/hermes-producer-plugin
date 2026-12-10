@@ -1,12 +1,12 @@
 ---
 title: "Central Archive Index"
-version: "10.0.1"
+version: "10.0.2"
 type: "archive/catalog"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-11-20"
+updated: "2026-12-09"
 layer: "archive"
-scope: {"subject": "Project-Template reference evidence", "layer": "reference"}
+scope: {"subject": "hermes-producer-plugin reference evidence", "layer": "reference"}
 ---
 # Central Archive Index
 
@@ -18,7 +18,7 @@ scope: {"subject": "Project-Template reference evidence", "layer": "reference"}
 
 ### 책임과 적용 범위
 
-소유자: Docs Governance. 대상: Project-Template reference evidence. 책임 계층: `reference`.
+소유자: Docs Governance. 대상: hermes-producer-plugin reference evidence. 책임 계층: `reference`.
 
 ## 내용 계약
 

@@ -458,7 +458,8 @@ def _select_impact(
     base: str, *, root: Path, content_root: Path, stage: str, candidate: str | None
 ) -> ImpactPlan:
     try:
-        mode = profiles.load_identity(content_root).workspace_mode
+        identity = profiles.load_identity(content_root)
+        mode = identity.workspace_mode
     except (OSError, ValueError, TypeError) as exc:
         raise ImpactError("workspace identity is unavailable") from exc
     branch_bytes = _git(root, "symbolic-ref", "--quiet", "--short", "HEAD")
@@ -567,6 +568,21 @@ def _select_impact(
         # (main) can predate it.
         ".gitleaksignore",
     }
+    # This derived workspace owns these Producer inputs. Its workflow contract
+    # requires the native Producer regression job for the committed candidate.
+    if (
+        mode == "derived"
+        and getattr(identity, "project_name", None) == "hermes-producer-plugin"
+    ):
+        known_roots.update(
+            {
+                "producer",
+                "prompt",
+                "source-lock.json",
+                "build_review_bundle.py",
+                "test_build_review_bundle.py",
+            }
+        )
     manifest_paths = {
         path.relative_to(content_root).as_posix()
         for path in active_stack_manifests(content_root)

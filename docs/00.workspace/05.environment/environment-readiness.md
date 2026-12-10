@@ -1,11 +1,11 @@
 ---
 title: "Environment Readiness"
-version: "4.3.1"
+version: "4.3.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
 updated: "2026-12-10"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Environment Readiness
 
@@ -17,7 +17,7 @@ Document: Environment Readiness. Content: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template. Responsibility layer: `workspace`.
+Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
 
 ## 내용 계약
 
@@ -69,9 +69,9 @@ applies.
 | R12 | A task touches setup, validation, local tooling, runtime readiness, bootstrap, CI portability, or agent-environment consistency | Load this rule; run `bash scripts/ws.sh setup` when tool availability is unknown or relevant; classify missing tools by the Local Prerequisite Classes table before deciding whether the task is blocked; inspect prerequisites directly with `python3 scripts/validation/profiles.py check-prerequisites <profile>` only when needed, not solely for handoff; select affected checks under Git Workflow and Quality Standards; missing required tools or versions leave the selected validation failed or incomplete; check `pre-commit` separately before an explicit pre-commit workflow; in final handoff record final-input evidence and the review its Review risk requires, and label skipped or non-applicable checks `skipped` or `N/A`, neither being a pass (Procedure) | `bash scripts/ws.sh setup`; `python3 scripts/validation/profiles.py check-prerequisites <profile>`; `bash scripts/ws.sh validate` | Final-input evidence in handoff |
 | R13 | Maintaining setup and reusable files | Keep setup commands report-only and non-mutating, with `ws env` as the only install path; do not add default application stack requirements to the base template; do not encode personal paths, local usernames, host-specific paths, secrets, or private endpoints in reusable files; keep each common policy in its one owner, workspace (W) policies under `docs/00.workspace/**` and agent-execution (A) and enforcement (I) policies, roles and Skills under `.agents/**`, with each provider's native runtime folder routing to them without copying them; update this rule, `scripts/setup/setup-environment.sh`, and `scripts/README.md` together when the prerequisite classes change (Constraints) | manual review | none |
 | R14 | Environment availability needs inspection, or a prerequisite or workflow contract changes | Use `bash scripts/ws.sh setup` and retain its report without installing or reconfiguring tools; exercise the affected prerequisite or workflow checks; preserve local commit and server candidate checks at their required stages; missing required tools or versions remain failures or incomplete evidence (Verification) | `bash scripts/ws.sh setup`; the affected checks | The retained report and check results |
-| R16 | Installing, updating or removing the workspace validation toolset | `bash scripts/ws.sh env install\|update\|remove --apply` writes only `.workspace-env/venv` of the main worktree, which Git ignores, from the committed hash lock `scripts/setup/validation-env.lock` with no dependency resolution, user pip configuration or cache; it never changes global, user-site, PATH or shell configuration, refuses a venv this workspace does not own, keeps the previous venv until the new one works, and agents run it with `--apply` only under the user's instruction; the lock's pins match the repository's tool pins (Workspace Validation Environment) | `scripts/setup/validation-env.py`; validation environment tests | The command result |
+| R16 | Installing, updating or removing the workspace validation toolset | Linux `env install\|update\|remove --apply` manages only `.workspace-env/venv`; native Windows `env install --apply` supports first installation only under `.workspace-env/windows-managed/venv`. Both use the committed hash lock without dependency resolution, user pip configuration or cache, refuse foreign toolsets, and require the user's instruction for `--apply`; Windows update and removal remain unsupported (Workspace Validation Environment) | `scripts/setup/validation-env.py`; validation environment tests | The command result |
 | R17 | Validating a commit in isolation | `bash scripts/ws.sh env run` clones the commit's tracked files into an owner-marked run directory and runs the selected profile inside bubblewrap with a read-only `/usr` and `/etc`, empty `/home` and `/tmp`, no `/run`, new network, process and user namespaces, a cleared environment and only the workspace toolset, under mandatory user systemd resource limits; a finished, failed or stopped run removes its own directory, and `cleanup --apply` removes only this workspace's orphaned runs; no container runtime is used (Workspace Validation Environment) | `scripts/setup/validation-env.py`; validation environment tests | The run result |
-| R18 | Claiming the isolated run's boundary | `bash scripts/ws.sh env selftest` must show its positive controls working and every denial holding; a host that cannot start the sandbox leaves isolated-run acceptance blocked, not passed; a sandboxed local run is neither a hosted check nor evidence that the exact candidate ran on GitHub (Workspace Validation Environment) | `bash scripts/ws.sh env selftest` | The selftest result |
+| R18 | Claiming the isolated run's boundary | `bash scripts/ws.sh env selftest` must show its positive controls working and every denial holding; a host that cannot start the sandbox leaves isolated-run acceptance blocked, not passed; a sandboxed local run is not GitHub-hosted PR check evidence (Workspace Validation Environment) | `bash scripts/ws.sh env selftest` | The selftest result |
 | R15 | An optional tool is unavailable | It may be classified unavailable when the task records the affected checks and a safe fallback; missing required tools, credentials, or runtime evidence must remain blockers rather than simulated readiness (Exceptions) | manual review | The task's record of affected checks and fallback |
 
 The rule text below is canonical; this table is its index.
@@ -227,10 +227,33 @@ Agents may mention these paths as local-only examples, but must not read credent
 
 ###### Workspace Validation Environment
 
-`scripts/setup/validation-env.py`, reached through `bash scripts/ws.sh env`,
-gives this workspace an installable toolset and an isolated validation run. The
-user approved it on 2026-11-18 with a hash-locked toolset in the Git-ignored
-`.workspace-env/` of the main worktree.
+On Linux, `scripts/setup/validation-env.py`, reached through
+`bash scripts/ws.sh env`, gives this workspace an installable toolset and an
+isolated validation run. The user approved it on 2026-11-18 with a hash-locked
+toolset in the Git-ignored `.workspace-env/` of the main worktree.
+
+On native Windows, `env install --apply` creates a first Python 3.12 toolset in
+the main worktree at `.workspace-env/windows-managed/venv`. It pins existing
+NTFS ancestors and the lock file, checks the protected owner, system and administrator ACL, holds an
+exclusive byte-range lock and installs only hash-locked wheels. It verifies
+tool versions before publishing an exclusive completion marker. Existing foreign
+or incomplete directories are not overwritten; recoverable completed installs
+are rechecked before their completion marker is published. Update, removal,
+cleanup, `env run` and `env selftest` remain unsupported on Windows.
+
+On Windows, `ws validate` requires an installed managed Python toolset and keeps
+its directory and executable pinned and its lock held while checks run. An absent,
+unsafe or incomplete toolset fails closed and never falls back to another Python.
+The validation child must join an owned kill-on-close Job Object before executing;
+on completion or cancellation its remaining processes are stopped before the
+toolset lock is released. This provides process cleanup, not systemd resource limits.
+The managed Python environment is not an
+isolation boundary: external Node, ShellCheck and other executables still come
+from the caller's PATH and need their own trusted installation and validation.
+`env doctor` reports the managed toolset status and whether the parent grants
+untrusted write access. A parent without such grants is still `unverified` by
+that ACL diagnostic alone; it does not prove safe ancestry or race resistance.
+Do not change an existing directory's ACL as an implicit side effect of validation.
 
 - `doctor` reports the host, whether bubblewrap can start an isolated child,
   the toolset and the owned runs. It changes nothing.
@@ -441,7 +464,7 @@ declarations supply no substitute execution result, and a skipped or
 non-applicable check is not a pass (Verification; Procedure). The isolated run
 depends on bubblewrap and on the host allowing it to create user namespaces;
 its boundary is the one `selftest` observes on that host, it shares the host
-kernel, and it does not establish that the candidate ran on GitHub (Workspace
+kernel, and it does not establish that a GitHub-hosted PR job ran (Workspace
 Validation Environment).
 
 #### Ownership

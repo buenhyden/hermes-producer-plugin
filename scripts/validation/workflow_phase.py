@@ -12,6 +12,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 from delivery_scan import WORKFLOW_DIR, executable_shell_lines, iter_runs  # noqa: E402
 import workflow_shape  # noqa: E402
+from project_template_identity import load_identity  # noqa: E402
 
 
 def workflow_on(data: dict[str, Any]) -> Any:
@@ -286,11 +287,117 @@ def validate_ci_skip_substitutes(
             "PR summary must bind canonical applicability and propagate failure",
         )
     aggregate = ci_jobs.get("ci-result") if isinstance(ci_jobs, dict) else None
+    try:
+        identity = load_identity(root)
+        windows_required = (
+            identity.workspace_mode == "derived"
+            and identity.project_name == "hermes-producer-plugin"
+        )
+    except (OSError, ValueError):
+        fail(ci_path, "Windows producer requirement has unavailable workspace identity")
+        windows_required = False
+    if windows_required:
+        windows = (
+            ci_jobs.get("windows-validation") if isinstance(ci_jobs, dict) else None
+        )
+        steps = aggregate.get("steps", []) if isinstance(aggregate, dict) else []
+        summaries = (
+            [
+                step
+                for step in steps
+                if isinstance(step, dict)
+                and step.get("name") == "Aggregate selected results"
+            ]
+            if isinstance(steps, list)
+            else []
+        )
+        windows_steps = windows.get("steps", []) if isinstance(windows, dict) else []
+        native_runner = (
+            "python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py "
+            '--shared-dir "$env:RUNNER_TEMP/producer-ci/shared" '
+            '--scratch "$env:RUNNER_TEMP" '
+            '--git-usr-bin "$env:ProgramFiles/Git/usr/bin"'
+        )
+        expected_windows_runs = {
+            "Install managed Windows Python toolset": "python scripts/setup/validation-env.py install --apply",
+            "Verify pinned shared inputs": (
+                "python tests/application/producer/prepare_ci_shared.py "
+                '"$env:RUNNER_TEMP/producer-ci"'
+            ),
+            "Run native Producer regression on Python 3.12": native_runner,
+            "Run native Producer regression": native_runner,
+        }
+        windows_run_steps = (
+            [
+                step
+                for step in windows_steps
+                if isinstance(step, dict) and step.get("name") in expected_windows_runs
+            ]
+            if isinstance(windows_steps, list)
+            else []
+        )
+        version_order = (
+            "Set up Python",
+            "Run native Producer regression on Python 3.12",
+            "Set up Python for Producer regression",
+            "Run native Producer regression",
+        )
+        version_steps = (
+            [
+                step
+                for step in windows_steps
+                if isinstance(step, dict) and step.get("name") in version_order
+            ]
+            if isinstance(windows_steps, list)
+            else []
+        )
+        if (
+            not isinstance(windows, dict)
+            or windows.get("runs-on") != "windows-2022"
+            or windows.get("if") is not None
+            or windows.get("continue-on-error") not in (None, False, "false")
+            or len(windows_run_steps) != len(expected_windows_runs)
+            or [step.get("name") for step in version_steps] != list(version_order)
+            or any(
+                not workflow_shape.step_uses_action(
+                    version_steps[index], "actions/setup-python"
+                )
+                or not isinstance(version_steps[index].get("with"), dict)
+                or version_steps[index].get("with", {}).get("python-version") != version
+                or version_steps[index].get("if") is not None
+                or version_steps[index].get("continue-on-error")
+                not in (None, False, "false")
+                for index, version in ((0, "3.12"), (2, "3.13"))
+            )
+            or [step.get("name") for step in windows_run_steps]
+            != list(expected_windows_runs)
+            or any(
+                step.get("run") != expected_windows_runs[step["name"]]
+                or step.get("if") is not None
+                or step.get("continue-on-error") not in (None, False, "false")
+                for step in windows_run_steps
+            )
+            or len(summaries) != 1
+            or not isinstance(summaries[0].get("env"), dict)
+            or summaries[0].get("env", {}).get("WINDOWS_RESULT")
+            != "${{ needs.windows-validation.result }}"
+            or '[[ "$WINDOWS_RESULT" == success ]] || exit 1'
+            not in shell_commands(summaries[0].get("run"))
+        ):
+            fail(ci_path, "Windows producer job must run and block failed results")
+    expected_jobs = {"pre-commit", "test-coverage"}
+    if windows_required or (
+        isinstance(ci_jobs, dict) and "windows-validation" in ci_jobs
+    ):
+        expected_jobs.add("windows-validation")
+    needs = aggregate.get("needs") if isinstance(aggregate, dict) else None
     if (
         not isinstance(aggregate, dict)
         or aggregate.get("if") != "${{ always() }}"
-        or aggregate.get("needs")
-        not in (["pre-commit", "test-coverage"], ["test-coverage", "pre-commit"])
+        or not isinstance(needs, list)
+        or not all(isinstance(name, str) for name in needs)
+        or len(needs) != len(expected_jobs)
+        or set(needs) != expected_jobs
         or aggregate.get("continue-on-error") not in (None, False, "false")
     ):
         fail(

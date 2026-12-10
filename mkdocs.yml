@@ -1,4 +1,4 @@
-site_name: Project-Template Documentation
+site_name: hermes-producer-plugin Documentation
 site_dir: _workspace/repo-support/previews/docs-site
 site_description: Language-agnostic AI-native project governance template with no default application stack
 extra:

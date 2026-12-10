@@ -1,7 +1,7 @@
 ---
-version: <string>
-name: <string>
-description: <string>
+version: "1.0.0"
+name: "hermes-producer-plugin"
+description: "Windows Hermes research report Producer and reproducible v3 plugin builds."
 colors:
   primary-base: <Color>
   surface-base: <Color>

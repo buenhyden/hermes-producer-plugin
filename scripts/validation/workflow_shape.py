@@ -16,6 +16,7 @@ from delivery_scan import (  # noqa: E402
     iter_runs,
     repository_path,
 )
+from project_template_identity import load_identity  # noqa: E402
 
 FULL_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
@@ -533,7 +534,24 @@ def validate_workflow(path: Path) -> list[str]:
         for script_ref in SCRIPT_REF_RE.findall(run_text):
             if not repository_path(script_ref).exists():
                 errors.append(f"{prefix}: references missing script `{script_ref}`")
-        if STACK_PATH_RE.search(run_text):
+        stack_text = run_text
+        if path.name == "ci-global.yml" and job_id == "windows-validation":
+            try:
+                derived = (
+                    load_identity(repository_path(Path("."))).workspace_mode
+                    == "derived"
+                )
+            except (OSError, ValueError):
+                derived = False
+            if derived:
+                for script in (
+                    "tests/application/producer/prepare_ci_shared.py",
+                    "tests/application/producer/run_windows_bundle_tests.py",
+                ):
+                    stack_text = re.sub(
+                        re.escape(script) + r"(?=$|[\s\"'])", "", stack_text
+                    )
+        if STACK_PATH_RE.search(stack_text):
             errors.append(
                 f"{prefix}: active workflow references stack/example path; keep stack workflows under examples/"
             )

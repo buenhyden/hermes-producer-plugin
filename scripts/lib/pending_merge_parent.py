@@ -14,6 +14,12 @@ except ImportError:  # pragma: no cover - direct scripts/lib import mode
 from contextlib import ExitStack
 from pathlib import Path
 
+if os.name == "nt":
+    if __package__:
+        from .windows_regular_file import read_regular_file
+    else:
+        from windows_regular_file import read_regular_file
+
 
 def _git(root: Path, *args: str) -> bytes | None:
     try:
@@ -45,6 +51,15 @@ def merge_marker(root: Path) -> tuple[Path, bytes | None] | None:
     if location is None:
         return None
     path = Path(os.fsdecode(location.strip()))
+    if not path.is_absolute():
+        return None
+    if os.name == "nt":
+        try:
+            return path, read_regular_file(path, max_bytes=128)
+        except FileNotFoundError:
+            return path, None
+        except OSError:
+            return None
     try:
         descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     except FileNotFoundError:
@@ -154,7 +169,7 @@ def retained_merge_parent(root: Path, path: Path) -> str | None:
         return None
     try:
         metadata, actual = entries[0].split(b"\t", 1)
-        mode, kind, _ = metadata.split(b" ", 2)
+        mode, kind, oid = metadata.split(b" ", 2)
     except ValueError:
         return None
     if (
@@ -163,8 +178,22 @@ def retained_merge_parent(root: Path, path: Path) -> str | None:
         or kind != b"blob"
     ):
         return None
-    current = _confined_regular_blob(root, path)
-    if current is None or current[1] != mode:
-        return None
+    if os.name == "nt":
+        # NTFS does not expose Git's executable bit. Require the exact blob
+        # and mode in a unique stage-0 index entry as well as the on-disk bytes.
+        index = _git(
+            root, "--literal-pathspecs", "ls-files", "--stage", "-z", "--", relative
+        )
+        if index != mode + b" " + oid + b" 0\t" + actual + b"\0":
+            return None
+        try:
+            content = read_regular_file(path)
+        except OSError:
+            return None
+    else:
+        current = _confined_regular_blob(root, path)
+        if current is None or current[1] != mode:
+            return None
+        content = current[0]
     committed = _git(root, "show", f"{parent}:{relative}")
-    return parent if committed == current[0] else None
+    return parent if committed == content else None

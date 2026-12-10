@@ -1,11 +1,11 @@
 ---
 title: "Template Document Lifecycle and Ownership"
-version: "11.0.0"
+version: "11.0.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Template Document Lifecycle and Ownership
 
@@ -17,7 +17,7 @@ Document: Template Document Lifecycle and Ownership. Content: [본문과 규칙]
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template. Responsibility layer: `workspace`.
+Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
 
 ## 내용 계약
 

@@ -34,34 +34,35 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
-from execution_resources import (
-    DEFAULT_BUDGET,
-    HOST_BUDGET,
-    MAX_RUNS,
-    Lease,
-    ResourceError,
-    binding,
-    pool_path,
-    recover,
-    validate_timeout,
-)
-from validation_env_support import (
-    PROBE,
-    PUBLISHED_REF,
-    SECRET_NAMES,
-    EnvError,
-    git,
-    git_env,
-    hold_lock,
-    judge,
-    lock_free,
-    private_dir,
-    read_marker,
-    remove_owned,
-    sandbox_command,
-    tail,
-    write_marker,
-)
+if os.name != "nt":
+    from execution_resources import (
+        DEFAULT_BUDGET,
+        HOST_BUDGET,
+        MAX_RUNS,
+        Lease,
+        ResourceError,
+        binding,
+        pool_path,
+        recover,
+        validate_timeout,
+    )
+    from validation_env_support import (
+        PROBE,
+        PUBLISHED_REF,
+        SECRET_NAMES,
+        EnvError,
+        git,
+        git_env,
+        hold_lock,
+        judge,
+        lock_free,
+        private_dir,
+        read_marker,
+        remove_owned,
+        sandbox_command,
+        tail,
+        write_marker,
+    )
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -76,7 +77,11 @@ RUN_TIMEOUT = 3600
 # tests), which the Python toolset does not hold; `lint-format` needs a pinned base
 # commit. The sandbox offers neither.
 PROFILES = ("fast", "task")
-SIGNALS = (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)
+SIGNALS = tuple(
+    getattr(signal, name)
+    for name in ("SIGTERM", "SIGINT", "SIGHUP")
+    if hasattr(signal, name)
+)
 
 
 def _now() -> str:
@@ -668,7 +673,17 @@ def main(argv: list[str] | None = None) -> int:
     runner.add_argument("--keep", action="store_true")
     runner.add_argument("--timeout", type=float, default=RUN_TIMEOUT)
     commands.add_parser("selftest").add_argument("--ref", default="HEAD")
+    commands.add_parser("_validate", add_help=False).add_argument(
+        "arguments", nargs=argparse.REMAINDER
+    )
     args = parser.parse_args(argv)
+    if os.name == "nt":
+        from windows_validation_env import dispatch
+
+        return dispatch(args, LOCK)
+    if args.command == "_validate":
+        print("ERROR: native Windows validation route is unavailable", file=sys.stderr)
+        return 2
     cwd = Path.cwd()
     try:
         if args.command == "doctor":

@@ -1,10 +1,10 @@
 ---
 title: "Scripts & Utilities"
-version: "3.2.2"
+version: "3.2.4"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-11-24"
+updated: "2026-12-09"
 scope: {"subject": "Project-Template", "layer": "workspace"}
 ---
 # Scripts & Utilities
@@ -286,6 +286,8 @@ bash scripts/ws.sh format
 | active-ws | `lib/task_evidence.py` | Basis: ws consumer. Task 검증·수용 증거 표, 실패 해결 귀속, 다른 Task의 Check 참조, 보존된 시작 상태를 읽는 공유 증거 파서입니다. |
 | active-ws | `lib/task_resolution.py` | Basis: ws consumer. 6세대 Task의 구조화된 동일 Task 해소 영수증에서 원래 관측과 이후 PASS·검토 증거의 범위, 순서, Git 보존 여부를 검증합니다. |
 | active-ws | `lib/pending_merge_parent.py` | Basis: ws consumer. 실제 단일 `MERGE_HEAD`를 보존하고, `HEAD`에 없으면서 들어오는 부모와 바이트·모드가 같은 일반 문서에만 기존 이력과 상태를 연결합니다. |
+| active-ws | `lib/windows_regular_file.py` | Basis: ws consumer. Windows NTFS의 reparse point 및 다중 링크를 거절하고 부모와 파일 핸들을 고정하여 워크스페이스 아이덴티티와 병합 근거를 읽습니다. |
+| active-ws | `lib/windows_process_job.py` | Basis: ws consumer. Windows 검증 자식이 Job Object에 들어간 후에만 실행되도록 하고 종료 시 하위 프로세스를 정리합니다. |
 | active-ws | `lib/task_status_sync.py` | Basis: ws consumer. Task에서 도출한 Spec/Plan 상태를 기본 미리보기로 표시하고, 명시적 `--write`에서 두 부모 문서의 status 필드만 갱신하는 범위 제한 CLI 구현입니다. |
 | active-ws     | `lib/approval_text.py`                         | Basis: ws consumer. 승인 지시 칸에 들어간 검사 결과나 역할 문자열을 사용자 지시가 아닌 것으로 거부합니다. 동의를 인증하지는 않습니다. |
 | active-ws     | `lib/form_generations.py`                      | Basis: ws consumer. Spec·Plan·Task 양식 세대의 단일 제목 대응표와 세대 상수를 소유하며, generation-8 문서를 generation-7 판독기 시야로 투영합니다. |
@@ -308,7 +310,8 @@ bash scripts/ws.sh format
 | active-ci     | `lib/commit_contract.py`                       | Basis: ci consumer. Commitizen 설정의 단일 문법, 생성된 Git 예외, breaking footer를 릴리스 소비자에 전달합니다. |
 | active-ws     | `qa/format-code-style.sh`              | Basis: ws consumer. 읽기 전용 `ws validate` 밖에서, `ws format`을 통해 저장소를 변경하는 포맷/수정 훅을 실행합니다. |
 | active-ws     | `setup/setup-environment.sh`              | Basis: ws consumer; derived-project conditional value. `ws setup`으로 도구를 설치하거나 파일을 쓰지 않고, 핵심 거버넌스 런타임, 선택된 프로파일 검증 런타임, 명시적 워크플로, 리뷰/게시, docs/lint, 보안, 스택 조건부 전제 조건 상태와 `.env` 키 커버리지를 보고합니다. |
-| active-ws     | `setup/validation-env.py`                 | Basis: ws consumer. `ws env`가 호출하는 [Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md) Requirements의 작업 공간 검증 환경 direct command(직접 명령)입니다. `doctor`는 호스트·격리 가능성·도구 묶음·실행 디렉터리를 보고만 하고, `install`·`update`·`remove`는 `--apply`에서만 커밋된 hash 잠금(`setup/validation-env.lock`)으로 Git이 무시하는 `.workspace-env/venv`를 만들거나 지웁니다. `run`은 한 커밋을 소유자 표식이 있는 실행 디렉터리에 깨끗하게 clone해 네트워크·호스트 홈·런타임 socket 없이 bubblewrap 안에서 검증하고, `selftest`는 그 경계를 허용 대조와 함께 확인하며, `cleanup`은 이 작업 공간 소유의 고아 실행만 지웁니다. 전역·사용자 site·셸 설정은 바꾸지 않고 Docker·Kubernetes를 쓰지 않습니다. |
+| active-ws     | `setup/validation-env.py`                 | Basis: ws consumer. `ws env`가 호출하는 [Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md)의 검증 환경 명령입니다. Linux는 `install`·`update`·`remove`와 bubblewrap 격리 실행을 지원합니다. Windows는 `install --apply`로 보호된 Python 도구를 최초 설치하며 격리 실행, 갱신과 삭제는 지원하지 않습니다. 두 운영체제 모두 커밋된 해시 잠금을 사용하고 전역·사용자 site 설정을 변경하지 않습니다. |
+| active-ws     | `setup/windows_validation_env.py` | Basis: ws consumer. Windows에서 보호된 ACL과 잠금을 확인한 뒤 해시 잠금된 Python 도구를 최초 설치하며, 검증 실행 중 경로와 잠금을 유지합니다. |
 | active-ws     | `validation/readiness.py`              | Basis: ws consumer and documented direct governance use. 모듈들이 제공하는 준비도 검사를 세 개의 명시적 명령 뒤에 조합하고, DESIGN.md 초기화를 소유합니다. |
 | active-ws     | `validation/docs_scan.py`              | Basis: ws consumer. 준비도 검사가 기반으로 삼는 저장소 스캔 기본 요소를 공유합니다. |
 | active-ws     | `validation/docs_inventory.py`         | Basis: ws consumer. README 색인, Documents 표, 템플릿 인벤토리를 검증합니다. |
@@ -387,6 +390,10 @@ selected-profile prerequisite 검사를 수행합니다. `task` 프로파일은 
 계약 테스트를 실행하지 않으므로 이 모듈이 필요하지 않습니다. `ws setup`은 이
 전제 조건을 보고만 하며 설치하지 않습니다. `pre-commit`은 그 명시적 워크플로가 호출될 때만 필요합니다. full
 프로파일은 거버넌스된 `security.py` 시크릿 스캔과 의존성 감사를 소유합니다.
+Producer 반입에서 검토한 출처·무결성 해시와 작업 식별자는 전체 파일 SHA-256,
+저장소 상대 경로, 줄 번호, 탐지 유형 및 스캐너 지문이 모두 일치할 때만
+이 검사에서 오탐으로 분류합니다. 두 파일도 전체 스캔하며, 승인되지 않은
+탐지와 기대 탐지 누락은 실패합니다. 기준선과 독립 pre-commit 훅은 변경하지 않습니다.
 release 프로파일은 준비된 스켈레톤 위에서 현행 표면 리프들을 유지합니다. 엄격한 배포(distribution) 검증은
 별도의 검사로 남습니다. `bash scripts/ws.sh format`과 포매터/수정 pre-commit
 훅은 명시적 의도와 결과 diff 검토가 있을 때만 변경할 수 있습니다.

@@ -1,11 +1,11 @@
 ---
 title: "Spec Packages"
-version: "8.0.6"
+version: "8.0.7"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Spec Packages
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ### 책임과 적용 범위
 
-소유자: Governance Architect. 대상: Project-Template. 책임 계층: `workspace`.
+소유자: Governance Architect. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
 
 ## 내용 계약
 
@@ -57,6 +57,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 
 | Path | Purpose |
 | --- | --- |
+| [0042-producer-local-adoption](./0042-producer-local-adoption/) | Producer 반입 Spec 패키지 초안 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

@@ -10,6 +10,56 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  windows-validation:
+    name: Windows portability checks
+    runs-on: windows-2022
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install managed Windows Python toolset
+        run: python scripts/setup/validation-env.py install --apply
+      - name: Require Git Bash
+        run: |
+          if (-not (Test-Path "$env:ProgramFiles\Git\bin\bash.exe")) { throw 'Git Bash is required.' }
+      - name: Run Windows portability and bundle checks
+        run: >-
+          python -m unittest
+          test_build_review_bundle
+          tests.template_contract.profiles.test_windows_python_runner
+          tests.template_contract.profiles.test_git_lineage_utf8
+          tests.template_contract.setup.test_validation_env_windows
+          tests.template_contract.setup.test_windows_installation_atomic
+          tests.template_contract.setup.test_windows_process_job
+          tests.template_contract.workspace.test_git_bash_validation
+      - name: Verify pinned shared inputs
+        run: python tests/application/producer/prepare_ci_shared.py "$env:RUNNER_TEMP/producer-ci"
+      - name: Run native Producer regression on Python 3.12
+        run: >-
+          python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py
+          --shared-dir "$env:RUNNER_TEMP/producer-ci/shared"
+          --scratch "$env:RUNNER_TEMP"
+          --git-usr-bin "$env:ProgramFiles/Git/usr/bin"
+      - name: Set up Python for Producer regression
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Run native Producer regression
+        run: >-
+          python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py
+          --shared-dir "$env:RUNNER_TEMP/producer-ci/shared"
+          --scratch "$env:RUNNER_TEMP"
+          --git-usr-bin "$env:ProgramFiles/Git/usr/bin"
+
   pre-commit:
     name: Pre-commit Checks / 정적 분석 및 포맷팅
     runs-on: ubuntu-24.04
@@ -174,7 +224,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
-    needs: [pre-commit, test-coverage]
+    needs: [pre-commit, test-coverage, windows-validation]
     if: ${{ always() }}
     steps:
       - name: Aggregate selected results
@@ -182,10 +232,12 @@ jobs:
           PR_RESULT: ${{ needs.pre-commit.result }}
           APPLICATION_REQUIRED: ${{ needs.pre-commit.outputs.application_required }}
           COVERAGE_RESULT: ${{ needs.test-coverage.result }}
+          WINDOWS_RESULT: ${{ needs.windows-validation.result }}
         run: |
           set -euo pipefail
           printf 'Selected validation: %s\nCoverage job: %s\n' "$PR_RESULT" "$COVERAGE_RESULT" >> "$GITHUB_STEP_SUMMARY"
           [[ "$PR_RESULT" == success ]] || exit 1
+          [[ "$WINDOWS_RESULT" == success ]] || exit 1
           case "$APPLICATION_REQUIRED" in
             true) [[ "$COVERAGE_RESULT" == success ]] || exit 1 ;;
             false)

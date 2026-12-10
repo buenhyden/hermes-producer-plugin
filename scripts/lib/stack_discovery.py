@@ -10,6 +10,7 @@ SOURCE_TREES = ()
 
 EXCLUDED_PARTS = {
     ".git",
+    ".workspace-env",
     "node_modules",
     ".venv",
     "venv",

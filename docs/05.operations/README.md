@@ -1,11 +1,11 @@
 ---
 title: "Operations Hub"
-version: "4.0.0"
+version: "4.0.1"
 type: "common/readme"
 status: "active"
 owner: "Ops Manager"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "product"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # Operations Hub
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template", "layer": "product"}
 
 ### 책임과 적용 범위
 
-소유자: Ops Manager. 대상: Project-Template. 책임 계층: `product`.
+소유자: Ops Manager. 대상: hermes-producer-plugin. 책임 계층: `product`.
 
 ## 내용 계약
 
@@ -51,6 +51,7 @@ Stage 05는 템플릿 워크스페이스 또는 파생 프로젝트의 실제 �
 
 | Path | Purpose |
 | --- | --- |
+| [03.runbooks](./03.runbooks/) | Producer 릴리스 및 복귀 절차 검토 초안 |
 | [04.incidents](./04.incidents/) | Operations Incidents Index |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |

@@ -1,4 +1,4 @@
-title = "Project-Template gitleaks config"
+title = "hermes-producer-plugin gitleaks config"
 
 [extend]
 useDefault = true

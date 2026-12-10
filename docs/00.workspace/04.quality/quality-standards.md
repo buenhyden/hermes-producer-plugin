@@ -1,11 +1,11 @@
 ---
 title: "Agent Quality and Safety Standards"
-version: "8.1.0"
+version: "8.1.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Agent Quality and Safety Standards
 
@@ -17,7 +17,7 @@ Document: Agent Quality and Safety Standards. Content: [본문과 규칙](#본�
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template. Responsibility layer: `workspace`.
+Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
 
 ## 내용 계약
 

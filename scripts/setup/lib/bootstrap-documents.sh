@@ -96,6 +96,7 @@ bootstrap_replace_project_documents() {
 local root_pattern
 root_pattern=$(printf '%s' "$REPO_ROOT" | sed 's/[][*?\\]/\\&/g')
 # Find all relevant files (ignoring .git, node_modules, .venv)
+# Reusable template-contract fixtures assert against the upstream template identity.
 echo "Replacing project identity placeholders..."
 while IFS= read -r -d '' f; do
   replace_project_name "$f"
@@ -113,6 +114,7 @@ done < <(find "$REPO_ROOT" -type f \
   -not -path "$root_pattern/.agents/*" \
   -not -path "$root_pattern/docs/00.workspace/*" \
   -not -path "$root_pattern/scripts/*" \
+  -not -path "$root_pattern/tests/template_contract/*" \
   -not -path "*/docs/99.templates/*" \
   -not -path "*/bootstrap-project.sh" \
   -not -path "$root_pattern/.project-template.json" \

@@ -1,11 +1,11 @@
 ---
 title: "Postflight"
-version: "6.1.0"
+version: "6.1.1"
 type: "governance/control"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-24"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Postflight
 
@@ -17,7 +17,7 @@ Document: Postflight. Content: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template. Responsibility layer: `workspace`.
+Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
 
 ## 내용 계약
 

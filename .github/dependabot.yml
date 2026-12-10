@@ -44,7 +44,7 @@ updates:
   #     - "dependencies"
   #     - "javascript"
   #   reviewers:
-  #     - "your-github-username-or-team"
+  #     - "buenhyden"
   #   groups:
   #     npm-dependencies:
   #       patterns:
@@ -60,7 +60,7 @@ updates:
   #     - "dependencies"
   #     - "docker"
   #   reviewers:
-  #     - "your-github-username-or-team"
+  #     - "buenhyden"
   #   groups:
   #     docker-dependencies:
   #       patterns:

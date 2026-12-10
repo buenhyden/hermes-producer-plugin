@@ -224,8 +224,14 @@ def _clone_index(root: Path, snapshot: Path) -> str:
         raise ImpactError("staged candidate clone unavailable") from exc
 
 
-def _read_confined_blob(snapshot: Path, path: str) -> tuple[os.stat_result, bytes]:
+def _read_confined_blob(
+    snapshot: Path, path: str
+) -> tuple[os.stat_result | None, bytes]:
     """Open a prepared regular blob through confined, non-symlink components."""
+    if os.name == "nt":
+        from windows_regular_file import read_regular_file
+
+        return None, read_regular_file(snapshot / path)
     if snapshot.resolve(strict=True) != snapshot.absolute():
         raise ImpactError("materialized candidate root is redirected")
     parts = Path(path).parts
@@ -330,9 +336,9 @@ def _raw_index_checkout(snapshot: Path, *, verify_only: bool = False) -> None:
             except OSError as exc:
                 raise ImpactError("materialized candidate file unavailable") from exc
             if (
-                bool(file_info.st_mode & 0o111) != (mode == b"100755")
-                or content != data[start:end]
-            ):
+                file_info is not None
+                and bool(file_info.st_mode & 0o111) != (mode == b"100755")
+            ) or content != data[start:end]:
                 raise ImpactError("materialized candidate differs from staged blob")
         else:
             destination.parent.mkdir(parents=True, exist_ok=True)

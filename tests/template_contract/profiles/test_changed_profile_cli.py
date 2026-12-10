@@ -202,6 +202,20 @@ class ChangedProfileCliTests(unittest.TestCase):
             ):
                 impact.select_impact("HEAD", root=root)
 
+            write(root, "producer/hermes-plugin/tools.py", "# product input\n")
+            with patch.object(
+                impact.profiles,
+                "load_identity",
+                return_value=SimpleNamespace(
+                    workspace_mode="derived", project_name="hermes-producer-plugin"
+                ),
+            ):
+                plan = impact.select_impact("HEAD", root=root)
+                self.assertEqual(plan.fallback_profile, "full")
+                write(root, "unmapped/data.bin", "new input\n")
+                with self.assertRaisesRegex(impact.ImpactError, "unmapped"):
+                    impact.select_impact("HEAD", root=root)
+
     def test_phase_is_forwarded_and_unknown_phase_does_not_execute(self) -> None:
         cli = cli_owner()
         for stage in ("author", "commit", "pr"):

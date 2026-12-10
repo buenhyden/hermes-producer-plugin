@@ -1,0 +1,144 @@
+---
+title: "Qualify the pinned Producer local import"
+version: "0.1.0"
+type: "sdlc/task"
+status: "draft"
+owner: "Developer"
+updated: "2026-12-10"
+layer: "specs"
+artifact_id: "SPEC-0042-TSK-0001"
+parent_ids: ["SPEC-0042-PLAN-0001"]
+scope: {"subject": "hermes-producer-plugin", "layer": "product"}
+lifecycle: "draft"
+---
+
+# Qualify the pinned Producer local import
+
+## 문서 개요
+
+### 목적과 독자
+
+This document helps maintainers and reviewers distinguish evidence about the local Producer candidate from the approvals required for production.
+
+### 책임과 적용 범위
+
+The Developer owns the listed review scope for the local hermes-producer-plugin candidate. This document does not grant operational authority.
+
+## 내용 계약
+
+### 입력과 전제
+
+Use the pinned Rev 16 inputs and existing evidence. Read the linked records alongside the execution evidence.
+
+### 본문과 규칙
+
+#### Scope
+
+##### Objective and Parent
+
+Bind the governing documents, bytes and verification for the pinned Producer local intake. Production execution is separate.
+
+##### Inputs and Authority
+
+| Input | Required state | Source |
+| --- | --- | --- |
+| Change kind | Pinned local intake and Producer regression verification | Rev 16 |
+| Plan authority and execution scope | Import into the designated D: checkout; run tests from C: scratch. Publication, cutover and operation have separate requirements. | [Research Producer local adoption plan](../plan.md) |
+| Fixed source | 15 intake files and eight build inputs | Attachments 634 and 632 |
+
+###### Ownership
+
+The Developer records isolated intake evidence. The Delivery Lead checks scope; QA provides the independent verdict. Production execution requires a separately authorized operator.
+
+#### Execution Log
+
+##### Work Performed
+
+Applied the 57-path D: initialization (630), then imported the 32 pinned Rev 16 paths after creating a separate protected backup (668–669). Run 454 recorded three builder tests, two ZIPs with a 19-member comparison, 17 `source_fetch` tests and five synthetic ingest tests. Producer product tests now live in `tests/application/producer/`, apart from template contract tests.
+
+##### Blockers and Decisions
+
+The public Producer repository uses the standard GitHub-hosted `ubuntu-24.04` runner rather than requiring separately registered runners. The change preserves PR and protected-job triggers, references, timeouts and token permissions. Risk: a different VM image can expose an undeclared tool or runtime dependency; require actual CI on the reviewed PR head. This change does not grant permission to publish source or operate a production deployment.
+
+The initial Windows `fcntl` import failure predates the portability fix. The pinned intake and the final inputs after test migration are separate records. The user confirmed that the existing Producer files may be included in the PR and merged. This confirmation does not establish redistribution rights for the eight external shared inputs, MIT licensing, or A/B operational handover.
+
+#### Verification Evidence
+
+##### Results
+
+| Evidence ID | Criteria | Work Unit | Method | Input | Tool and Config | Command | Exit | Result | Location | Required | Resolves |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| EVD-0001 | AC-0002 | WU1 | automated | Pinned ZIP 634 and eight shared files | Native Windows Python, isolated C: | `python3 -B candidate/test_build_review_bundle.py` | 0 | PASS | t_62c01184 attachment 637 | true | none |
+| EVD-0002 | AC-0001 | WU1 | automated | Pinned ZIP 634 and synthetic doubles 638 | Native Windows Python, test audit hook | `python3 -I -B test_ingest_synthetic.py` | 0 | PASS | t_62c01184 attachments 637 and 638 (five synthetic cases only) | false | none |
+| EVD-0003 | AC-0001 | WU1 | automated | Full v3 and NTFS restore scope for the run 454 candidate | Native Windows | Full regression not executed in that run | n/a | NOT_RUN | Run 454 record | true | none |
+| EVD-0004 | AC-0003 | WU1 | review | 32 pinned paths: 10 replaced and 22 added | Native Windows NTFS; reviewed v5 file, Git and protected-backup evidence | review | n/a | PASS | t_62c01184 attachments 668 and 669 | true | none |
+| EVD-0005 | AC-0001 | WU1 | automated | Byte-exact copy of 30 D: product and test inputs, eight pinned shared files from A | Native Windows Python 3.14.9, isolated C: | `python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py --shared-dir "$shared" --scratch "$scratch" --git-usr-bin "$git_usr_bin"` | 0 | PASS | product-native-final.log: same 109 unique tests, no failures, errors or skips | true | none |
+| EVD-0006 | AC-0001 | WU1 | automated | Current checkout and eight SHA-256-verified shared files from locked source commit | Native Windows Python 3.12.10, isolated temporary directory | `python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py --shared-dir "$shared" --scratch "$scratch" --git-usr-bin "$git_usr_bin"` | 1 | FAIL | Current validation session: one of 109 tests failed | true | none |
+| EVD-0007 | AC-0001 | WU1 | automated | Same checkout and verified shared files as EVD-0006 | Native Windows Python 3.13.12, isolated temporary directory | `python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py --shared-dir "$shared" --scratch "$scratch" --git-usr-bin "$git_usr_bin"` | 0 | PASS | Current validation session: 109 tests, no failures, errors or skips | true | none |
+| EVD-0008 | AC-0001 | WU1 | automated | Pinned original inputs, separately pinned local metrics permission fix, and verified shared files | Native Windows Python 3.12.10, isolated temporary directory | `python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py --shared-dir "$shared" --scratch "$scratch" --git-usr-bin "$git_usr_bin"` | 0 | PASS | Current validation session: 109 tests, no failures, errors or skips | true | EVD-0006 |
+| EVD-0009 | AC-0001 | WU1 | automated | Same local fix and verified shared files as EVD-0008 | Native Windows Python 3.13.12, isolated temporary directory | `python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py --shared-dir "$shared" --scratch "$scratch" --git-usr-bin "$git_usr_bin"` | 0 | PASS | Current validation session: 109 tests, no failures, errors or skips | true | none |
+
+##### Resolution Links
+
+EVD-0005 covers the isolated flat package. EVD-0002 and EVD-0005 do not establish production loading, durable writes to the live Gateway, delivery or rollback of a production installation. Keep EVD-0003 as the historical run record.
+EVD-0006 records the original Python 3.12 failure: `os.fchmod` is unavailable
+and the metrics textfile was not written. EVD-0008 verifies the local fix on
+Python 3.12. The lock retains the original `tools.py` hash and size alongside
+the separate hash and size for the local compatibility change.
+
+#### Acceptance Decision
+
+##### Criterion Decisions
+
+| Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AC-0001 | undecided | pending | EVD-0002; EVD-0003; EVD-0005 | Native product regression passed; final disposition pending | none | Developer | none |
+| AC-0002 | undecided | pending | EVD-0001 | Independent review pending | none | Developer | none |
+| AC-0003 | undecided | pending | EVD-0004 | Pinned local intake verified; Producer PR inclusion authorized; shared-input rights and handover unverified | none | Delivery Lead | none |
+
+##### Remaining Conditions
+
+Final-input repository verification, rights for any redistributed shared inputs, an independent verdict and owner handover remain open. No live rollback of D: was run.
+
+On 2026-12-10, native Windows Git Bash `bash scripts/ws.sh validate` exited 0;
+the secret scan passed for 791 repository files. Template distribution was
+not applicable in this derived workspace and was not run. The Windows managed
+environment installation and process-job contract suite passed 21 tests. The
+separately installed Node and ShellCheck tools are outside the managed Python
+environment's protected boundary. Hosted PR checks and independent review
+remain pending on the final committed input.
+
+#### Handoff
+
+##### Promotion Receipt
+
+There is no promotion receipt. Do not use this record as a product acceptance or operational handover receipt.
+
+##### Next Owner
+
+| Relation | Target | Purpose |
+| --- | --- | --- |
+| requires | [Research Producer release and rollback](../../../05.operations/03.runbooks/0001-producer-release-and-rollback.md) | Review the prerequisites and rollback procedure before operations handover. |
+
+## 적용과 확인
+
+### 적용 방법
+
+This is an internal review draft. Do not repeat a verified local import. Publication, cutover and production execution require separate authorization.
+
+### 확인 기준
+
+Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
+
+## 관계와 출처
+
+### 관련 문서
+
+| Relation | Target | Purpose |
+| --- | --- | --- |
+| requires | [Research Producer local adoption plan](../plan.md) | Review the product boundary and supporting evidence together. |
+
+### 외부 근거
+
+- [GitHub Security Advisories](https://github.com/buenhyden/hermes-producer-plugin/security/advisories)
+- [GitHub private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)

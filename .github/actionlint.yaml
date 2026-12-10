@@ -1,2 +1,2 @@
-# Standard GitHub-hosted runners need no custom Actionlint labels.
+# Workflows use a standard GitHub-hosted label recognized by Actionlint.
 {}

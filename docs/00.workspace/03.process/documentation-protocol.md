@@ -1,11 +1,11 @@
 ---
 title: "Documentation Protocol"
-version: "20.1.1"
+version: "20.1.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-23"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Documentation Protocol
 
@@ -17,7 +17,7 @@ Document: Documentation Protocol. Content: [본문과 규칙](#본문과-규칙)
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template. Responsibility layer: `workspace`.
+Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
 
 ## 내용 계약
 

@@ -14,6 +14,39 @@ from tests.template_contract.support.profile_support import *  # noqa: F401,F403
 
 
 class ProfileMarkdownBatchingTests(unittest.TestCase):
+    @unittest.skipUnless(os.name == "nt", "requires the Windows npm launcher")
+    def test_native_npm_shim_uses_node_and_preserves_one_filename_argument(
+        self,
+    ) -> None:
+        owner = profile_owner()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            modules = root / "node_modules"
+            shim = modules / ".bin/markdownlint-cli2.cmd"
+            entry = modules / "markdownlint-cli2/markdownlint-cli2-bin.mjs"
+            entry.parent.mkdir(parents=True)
+            entry.touch()
+            node = root / "node.exe"
+            filename = "docs/한 글.md"
+            inventory = subprocess.CompletedProcess(
+                [], 0, stdout=filename.encode("utf-8") + b"\0", stderr=b""
+            )
+            lookup = {"markdownlint-cli2": str(shim), "node.exe": str(node)}
+            with (
+                open(os.devnull, "rb") as stdin,
+                mock.patch.object(owner.shutil, "which", side_effect=lookup.get),
+                mock.patch.object(owner.subprocess, "run", return_value=inventory),
+                mock.patch.object(
+                    owner, "_run_markdownlint_command", return_value=0
+                ) as launch,
+            ):
+                self.assertEqual(
+                    0, owner._run_tracked_markdown_lint(root=root, stdin=stdin)
+                )
+                launch.assert_called_once_with(
+                    (str(node), str(entry), "--", filename), root=root, stdin=stdin
+                )
+
     def test_tracked_markdown_inventory_failure_has_stable_diagnostic(self) -> None:
         owner = profile_owner()
         stderr = io.StringIO()
@@ -115,7 +148,7 @@ class ProfileMarkdownBatchingTests(unittest.TestCase):
             stderr.getvalue(),
         )
 
-    def test_tracked_markdown_rejects_only_oversized_cr_or_lf_paths(self) -> None:
+    def test_tracked_markdown_rejects_paths_outside_the_argument_contract(self) -> None:
         owner = profile_owner()
         cases = (
             (
@@ -133,6 +166,13 @@ class ProfileMarkdownBatchingTests(unittest.TestCase):
                 "a forbidden CR or LF byte.\n",
             ),
         )
+        if os.name == "nt":
+            cases += (
+                (
+                    b"non-utf8-\xff.md\0",
+                    "ERROR: tracked Markdown inventory contains a non-UTF-8 Windows path.\n",
+                ),
+            )
         for inventory_bytes, expected in cases:
             with self.subTest(inventory=inventory_bytes):
                 owner.MARKDOWNLINT_ARG_BUDGET = 27
@@ -170,8 +210,9 @@ class ProfileMarkdownBatchingTests(unittest.TestCase):
             b"delete\x7fname.md",
             "bidi-\u202ename.md".encode(),
             "zero-width-\u200bname.md".encode(),
-            b"non-utf8-\xff.md",
         ]
+        if os.name != "nt":
+            encoded_paths.append(b"non-utf8-\xff.md")
         inventory = subprocess.CompletedProcess(
             [], 0, stdout=b"\0".join(encoded_paths) + b"\0", stderr=b""
         )
