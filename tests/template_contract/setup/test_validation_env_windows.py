@@ -19,6 +19,15 @@ sys.path[:0] = [str(ROOT / "scripts/lib"), str(SCRIPT.parent)]
 
 @unittest.skipUnless(os.name == "nt", "requires native Windows")
 class WindowsValidationEnvTests(unittest.TestCase):
+    def test_private_directory_creation_has_bounded_hosted_runner_timeout(self):
+        import windows_validation_env as module
+
+        with patch.object(
+            module.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)
+        ) as run:
+            module._make_private(Path("toolset"))
+        self.assertEqual(run.call_args.kwargs["timeout"], 120)
+
     def test_unavailable_error_reports_codes_without_sensitive_text(self):
         import windows_validation_env as module
 

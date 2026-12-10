@@ -160,7 +160,7 @@ foreach ($item in @($sid.Value, 'S-1-5-18', 'S-1-5-32-544')) {
         [str(powershell), "-NoProfile", "-NonInteractive", "-Command", script],
         env=environment,
         capture_output=True,
-        timeout=30,
+        timeout=120,
         check=False,
     )
     if result.returncode:

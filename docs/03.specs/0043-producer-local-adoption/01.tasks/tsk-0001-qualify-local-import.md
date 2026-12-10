@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.8"
+version: "0.1.9"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -170,6 +170,10 @@ On hosted head `f953868`, Windows installation again timed out before the
 contract tests; the failure is intermittent and its operation was not identified
 by the first diagnostic. The redacted diagnostic now retains the nearest known
 operation and timeout duration. Do not treat either attempt as a Windows CI pass.
+Hosted head `393dd19` identified the 30-second timeout in the protected-directory
+ACL creation process. Its bounded timeout was raised to 120 seconds; timeout or
+ACL verification failure still blocks installation. The exact-head hosted result
+is required to establish whether this addresses the runner behavior.
 An isolated native Windows NTFS environment completed actual installation,
 lock-change update, removal and reinstallation, with readiness verified after
 each installation. Recovery and unsafe ownership, ACL, link and process-tree
