@@ -19,6 +19,41 @@ sys.path[:0] = [str(ROOT / "scripts/lib"), str(SCRIPT.parent)]
 
 @unittest.skipUnless(os.name == "nt", "requires native Windows")
 class WindowsValidationEnvTests(unittest.TestCase):
+    def test_acl_inspection_has_bounded_hosted_runner_timeout(self):
+        import windows_validation_env as module
+
+        response = json.dumps(
+            {
+                "owner_is_current": True,
+                "untrusted_write": False,
+                "inheritance_protected": True,
+            }
+        )
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.object(
+                module.subprocess,
+                "run",
+                return_value=subprocess.CompletedProcess([], 0, stdout=response),
+            ) as run,
+        ):
+            self.assertEqual(
+                module.inspect_acl(Path(directory))["status"], "unverified"
+            )
+        self.assertEqual(run.call_args.kwargs["timeout"], 120)
+
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.object(
+                module.subprocess,
+                "run",
+                side_effect=subprocess.TimeoutExpired(["sensitive command"], 120),
+            ),
+        ):
+            result = module.inspect_acl(Path(directory))
+        self.assertEqual(result["status"], "unknown")
+        self.assertEqual(result["reason"], "NTFS ACL inspection timed out")
+
     def test_private_directory_creation_has_bounded_hosted_runner_timeout(self):
         import windows_validation_env as module
 

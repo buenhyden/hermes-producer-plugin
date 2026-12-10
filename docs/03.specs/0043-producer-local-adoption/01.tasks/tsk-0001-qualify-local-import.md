@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.9"
+version: "0.1.10"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -174,6 +174,10 @@ Hosted head `393dd19` identified the 30-second timeout in the protected-director
 ACL creation process. Its bounded timeout was raised to 120 seconds; timeout or
 ACL verification failure still blocks installation. The exact-head hosted result
 is required to establish whether this addresses the runner behavior.
+Hosted head `9fcea01` advanced past directory creation but failed closed when
+the separate ACL inspection returned unknown under its 15-second limit. Its
+bounded limit was likewise raised to 120 seconds; an unknown or unsafe result
+continues to block installation. Hosted verification remains pending.
 An isolated native Windows NTFS environment completed actual installation,
 lock-change update, removal and reinstallation, with readiness verified after
 each installation. Recovery and unsafe ownership, ACL, link and process-tree

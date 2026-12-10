@@ -65,11 +65,19 @@ foreach ($rule in $acl.GetAccessRules($true, $true, [System.Security.Principal.S
             env=environment,
             capture_output=True,
             encoding="utf-8",
-            timeout=15,
+            timeout=120,
             check=False,
         )
-        data = json.loads(result.stdout) if result.returncode == 0 else None
-    except (OSError, UnicodeError, ValueError, subprocess.TimeoutExpired):
+        if result.returncode:
+            return {
+                "status": "unknown",
+                "reason": "ACL inspection process failed",
+                "exit": result.returncode,
+            }
+        data = json.loads(result.stdout)
+    except subprocess.TimeoutExpired:
+        return {"status": "unknown", "reason": "NTFS ACL inspection timed out"}
+    except (OSError, UnicodeError, ValueError):
         data = None
     keys = ("owner_is_current", "untrusted_write", "inheritance_protected")
     if not isinstance(data, dict) or any(
