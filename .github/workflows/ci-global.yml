@@ -28,6 +28,9 @@ jobs:
           python-version: '3.12'
       - name: Install managed Windows Python toolset
         run: python scripts/setup/validation-env.py install --apply
+      - name: Use managed Windows Python toolset
+        run: |
+          "$env:GITHUB_WORKSPACE\.workspace-env\windows-managed\venv\Scripts" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Require Git Bash
         run: |
           if (-not (Test-Path "$env:ProgramFiles\Git\bin\bash.exe")) { throw 'Git Bash is required.' }

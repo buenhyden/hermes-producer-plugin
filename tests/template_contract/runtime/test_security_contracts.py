@@ -315,7 +315,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
             return executable if tool in {"npm", "corepack"} else None
 
         with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
+            root = Path(temp).resolve()
             for name, lockfile in (
                 ("npm-app", "package-lock.json"),
                 ("pnpm-app", "pnpm-lock.yaml"),
@@ -386,7 +386,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 self.subTest(returncode=returncode),
                 tempfile.TemporaryDirectory() as temp,
             ):
-                root = Path(temp)
+                root = Path(temp).resolve()
                 (root / "pyproject.toml").write_text(
                     '[project]\nname = "audit-fixture"\nversion = "1.0"\n',
                     encoding="utf-8",

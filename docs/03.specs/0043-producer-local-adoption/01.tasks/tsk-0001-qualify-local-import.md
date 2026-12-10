@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.6"
+version: "0.1.7"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -159,6 +159,13 @@ Hosted CI for `49a56a6` passed its Linux and security jobs but failed during
 Windows toolset installation with `ENV_UNAVAILABLE`; the error did not identify
 the operation. A redacted error category and numeric OS codes are now reported
 for diagnosis. Hosted Windows validation remains open until a later head passes.
+Hosted head `226b84d` installed the toolset but its newly added security tests
+failed because the job used the base Python without the managed dependencies and
+compared Windows short paths with resolved paths. The workflow now selects the
+managed toolset, and the test fixtures resolve paths. A separate intermittent
+test cleanup error was traced to processes using the temporary directory as
+their working directory; process-exit assertions remain in place with a stable
+working directory. Final hosted verification remains pending.
 An isolated native Windows NTFS environment completed actual installation,
 lock-change update, removal and reinstallation, with readiness verified after
 each installation. Recovery and unsafe ownership, ACL, link and process-tree

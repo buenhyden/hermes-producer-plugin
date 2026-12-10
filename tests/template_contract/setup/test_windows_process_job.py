@@ -37,8 +37,8 @@ class WindowsProcessJobTests(unittest.TestCase):
             marker = root / "pid"
             entry = root / "child.py"
             entry.write_text(
-                "import os,time\nfrom pathlib import Path\n"
-                "Path('pid').write_text(str(os.getpid()))\ntime.sleep(60)\n",
+                "import os,sys,time\nfrom pathlib import Path\n"
+                "Path(sys.argv[1]).write_text(str(os.getpid()))\ntime.sleep(60)\n",
                 encoding="utf-8",
             )
 
@@ -77,7 +77,11 @@ class WindowsProcessJobTests(unittest.TestCase):
                     self.assertRaises(KeyboardInterrupt),
                 ):
                     windows_process_job.run_python(
-                        Path(sys.executable), entry, [], cwd=root, env=os.environ.copy()
+                        Path(sys.executable),
+                        entry,
+                        [str(marker)],
+                        cwd=ROOT,
+                        env=os.environ.copy(),
                     )
                 self.assertEqual(len(handles), 1)
                 stop_job.assert_called_once()
@@ -134,7 +138,7 @@ class WindowsProcessJobTests(unittest.TestCase):
                 "import json,os,subprocess,sys,time\n"
                 "from pathlib import Path\n"
                 "p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)'])\n"
-                "Path('pids.json').write_text(json.dumps([os.getpid(),p.pid]))\n"
+                "Path(sys.argv[1]).write_text(json.dumps([os.getpid(),p.pid]))\n"
                 "time.sleep(60)\n"
             )
 
@@ -171,8 +175,8 @@ class WindowsProcessJobTests(unittest.TestCase):
                 ):
                     windows_process_job.run_command(
                         Path(sys.executable),
-                        [sys.executable, "-c", code],
-                        cwd=root,
+                        [sys.executable, "-c", code, str(marker)],
+                        cwd=ROOT,
                         env=os.environ.copy(),
                         stdin=stdin,
                     )

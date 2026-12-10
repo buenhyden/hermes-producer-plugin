@@ -18,6 +18,8 @@ class WindowsCiContractTests(unittest.TestCase):
         self.assertEqual(job["permissions"], {"contents": "read"})
         command = "\n".join(step.get("run", "") for step in job["steps"])
         self.assertIn("scripts/setup/validation-env.py install --apply", command)
+        self.assertIn("windows-managed\\venv\\Scripts", command)
+        self.assertIn("GITHUB_PATH", command)
         self.assertIn("test_windows_python_runner", command)
         self.assertIn("test_validation_env_windows", command)
         self.assertIn("test_windows_installation_atomic", command)
