@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 from document_path_binding import _posix_glob_match  # noqa: E402
 from index_snapshot import (  # noqa: E402
     ImpactError,
+    cleanup_temporary_directory,
     _clone_index,
     _git,
     _raw_index_checkout,
@@ -158,8 +159,9 @@ def prepared_index(root: Path):
     before_marker = merge_marker(root)
     if before_marker is None:
         raise ImpactError("pending merge marker unavailable")
-    with tempfile.TemporaryDirectory(prefix="p05-index-") as temporary:
-        snapshot = Path(temporary) / "candidate"
+    temporary = tempfile.TemporaryDirectory(prefix="p05-index-")
+    try:
+        snapshot = Path(temporary.name) / "candidate"
         candidate = _clone_index(root, snapshot)
         _raw_index_checkout(snapshot)
         try:
@@ -181,6 +183,8 @@ def prepared_index(root: Path):
                 raise ImpactError(
                     "source index unavailable after candidate validation"
                 ) from exc
+    finally:
+        cleanup_temporary_directory(temporary)
 
 
 @contextmanager

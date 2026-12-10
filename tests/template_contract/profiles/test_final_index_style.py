@@ -17,10 +17,41 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts/validation"))
 import final_index_style  # noqa: E402
+import index_snapshot  # noqa: E402
 import validation_impact  # noqa: E402
 
 
 class FinalIndexStyleTests(unittest.TestCase):
+    def test_windows_snapshot_cleanup_retries_only_sharing_violations(self) -> None:
+        from unittest.mock import Mock
+
+        sharing = PermissionError("sharing violation")
+        sharing.winerror = 32
+        directory = Mock()
+        directory.cleanup.side_effect = [sharing, None]
+        with (
+            patch.object(index_snapshot.os, "name", "nt"),
+            patch.object(index_snapshot.time, "sleep") as sleep,
+        ):
+            index_snapshot.cleanup_temporary_directory(directory)
+        self.assertEqual(directory.cleanup.call_count, 2)
+        sleep.assert_called_once()
+
+        denied = PermissionError("access denied")
+        denied.winerror = 5
+        directory.cleanup.side_effect = denied
+        with patch.object(index_snapshot.os, "name", "nt"):
+            with self.assertRaises(PermissionError):
+                index_snapshot.cleanup_temporary_directory(directory)
+
+        directory.cleanup.side_effect = sharing
+        with (
+            patch.object(index_snapshot.os, "name", "nt"),
+            patch.object(index_snapshot.time, "monotonic", side_effect=(0, 4)),
+            self.assertRaises(PermissionError),
+        ):
+            index_snapshot.cleanup_temporary_directory(directory)
+
     def test_staged_inventory_rejects_control_character_path(self) -> None:
         """A malformed staged name cannot be passed to formatter commands."""
         with patch.object(final_index_style, "_git", return_value=b"bad\nname.py\0"):

@@ -6,6 +6,7 @@ import os
 import re
 import stat
 import subprocess
+import time
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -23,6 +24,23 @@ GIT_TIMEOUT_SECONDS = 10.0
 
 class ImpactError(ValueError):
     """An explicit selection input cannot be resolved safely."""
+
+
+def cleanup_temporary_directory(directory) -> None:
+    """Retry transient Windows sharing violations without hiding cleanup failure."""
+    deadline = time.monotonic() + 3
+    while True:
+        try:
+            directory.cleanup()
+            return
+        except PermissionError as error:
+            if (
+                os.name != "nt"
+                or getattr(error, "winerror", None) != 32
+                or time.monotonic() >= deadline
+            ):
+                raise
+            time.sleep(0.1)
 
 
 def _source_index(root: Path) -> dict[str, str]:

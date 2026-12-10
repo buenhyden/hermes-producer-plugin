@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.2"
+version: "0.1.3"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -122,6 +122,25 @@ retains its boolean inspection result for diagnosis without relaxing policy.
 The local Windows identity-history suite ran 27 tests with two test-environment
 errors: deleting a read-only Git object and creating a merge without a configured
 Git identity. The focused detached-HEAD and gap-reuse tests both passed.
+On PR head `496fe87`, hosted Linux PR validation passed, while the Windows
+Python 3.12 Producer suite failed with 39 errors and 7 failures. The added ACL
+diagnostic reported `access granted to LA`: the pinned shared ACL policy does
+not resolve the local Administrator SDDL alias to the runner's account SID.
+The Windows job remains blocking until the final PR head passes. The local
+review bundle now resolves `LA` with the Windows SID parser before applying
+the existing ACL policy. The lock records the unmodified shared source, the
+separate patch, and the assembled bytes independently. Local Windows Python
+3.12 and 3.13 each passed the expanded 111-test suite. Hosted checks, review,
+and rights for redistribution of shared inputs remain outstanding.
+The Windows document-only commit-stage validation passed its selected checks
+but failed twice while removing its temporary candidate directory with WinError
+32. Investigate the remaining handle before committing this evidence update;
+do not treat either run as a successful commit-stage validation. A bounded
+retry now handles a transient sharing violation and still fails closed if the
+handle persists; the document-only route must be rechecked after this change.
+The later local secret scan passed over 792 files. A separate Windows run of
+the general security contract suite had 13 failures and two errors involving
+tool setup and POSIX-only cases; that run does not establish a suite pass.
 
 #### Handoff
 

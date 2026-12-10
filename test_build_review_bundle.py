@@ -67,6 +67,43 @@ class ReviewAssembly(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source_digest_mismatch"):
             assemble(self.root, self.shared, self.lock)
 
+    def test_shared_windows_patch_requires_both_verified_inputs_and_output(self):
+        original = b"original shared bytes\n"
+        patch = b"reviewed local patch\n"
+        (self.shared / "winfs.py").write_bytes(original)
+        local_patch = self.root / "producer/patches/winfs_local_admin.py"
+        local_patch.parent.mkdir(parents=True)
+        local_patch.write_bytes(patch)
+        row = {
+            "kind": "shared",
+            "canonical_path": "publisher/winfs.py",
+            "bytes": len(original),
+            "sha256": hashlib.sha256(original).hexdigest(),
+            "patch_bytes": len(patch),
+            "patch_sha256": hashlib.sha256(patch).hexdigest(),
+            "assembled_bytes": len(original + patch),
+            "assembled_sha256": hashlib.sha256(original + patch).hexdigest(),
+        }
+        self.rows.append(row)
+        self.lock["bundle_members"] = 3
+        self.assertEqual(
+            assemble(self.root, self.shared, self.lock)["research-report/winfs.py"],
+            original + patch,
+        )
+        local_patch.write_bytes(patch + b"tampered")
+        with self.assertRaisesRegex(ValueError, "shared_patch_digest_mismatch"):
+            assemble(self.root, self.shared, self.lock)
+        local_patch.write_bytes(patch)
+        row["assembled_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "assembled_digest_mismatch"):
+            assemble(self.root, self.shared, self.lock)
+        row["patch_bytes"] = True
+        with self.assertRaisesRegex(ValueError, "invalid_shared_patch"):
+            assemble(self.root, self.shared, self.lock)
+        del row["patch_bytes"]
+        with self.assertRaisesRegex(ValueError, "invalid_shared_patch"):
+            assemble(self.root, self.shared, self.lock)
+
     def test_reviewed_local_producer_change_uses_explicit_local_pin(self):
         target = self.root / "producer/hermes-plugin/tools.py"
         local = b"reviewed local compatibility fix"

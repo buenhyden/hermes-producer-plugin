@@ -18,7 +18,7 @@ DETECT_SECRETS_VERSION = "1.5.0"
 _REVIEWED_SOURCE_LOCK = "source-lock.json"
 _REVIEWED_JOB_MAP = "producer/hermes-plugin/tools.py"
 _REVIEWED_PRODUCER_FILES = {
-    _REVIEWED_SOURCE_LOCK: "sha256:6800cba0da9d53326310c59197cc186c6bbb007faa0ddf1be3e2c24af19e409b",
+    _REVIEWED_SOURCE_LOCK: "sha256:ccd4ae40045557da197712221468984c2f1dcbda44c3c6ce55474fed664e3772",
     _REVIEWED_JOB_MAP: "sha256:c65277032615ce2de132f3b82153d19bbae32fd798804bee437bc967b97c8643",
 }
 _REVIEWED_LOCK_LINES = (
@@ -43,7 +43,9 @@ _REVIEWED_LOCK_LINES = (
     112,
     118,
     124,
-    130,
+    126,
+    128,
+    134,
 )
 _REVIEWED_JOB_LINES = (64, 65, 66)
 FindingKey = tuple[int, str, str]
@@ -51,7 +53,7 @@ FindingKey = tuple[int, str, str]
 
 def _reviewed_lock_values(raw: bytes) -> dict[int, str]:
     pattern = re.compile(
-        r'\s*"(?:source_commit|sha256|local_sha256)": "([a-f0-9]{40}|[a-f0-9]{64})",?'
+        r'\s*"(?:source_commit|sha256|local_sha256|patch_sha256|assembled_sha256)": "([a-f0-9]{40}|[a-f0-9]{64})",?'
     )
     return {
         line: match[1]

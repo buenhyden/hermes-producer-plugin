@@ -1,6 +1,6 @@
 ---
 title: "Research Producer local adoption contract"
-version: "0.1.1"
+version: "0.1.2"
 type: "sdlc/spec"
 status: "draft"
 owner: "Delivery Lead"
@@ -63,8 +63,11 @@ Bind offline inputs to the source lock. Retain the existing submission `schema_v
 The lock retains the original source hash and size for every input. A reviewed
 local Producer compatibility change is identified separately by `local_sha256`
 and `local_bytes`; the bundle verifies the local pin and shared inputs remain
-bound to their original pins. The Windows metrics permission fix is the sole
-current local change and does not change report or submission bytes.
+bound to their original pins. The Windows metrics permission fix does not change
+report or submission bytes. For local review, the assembly also appends a
+separately pinned SID-resolution patch to the verified shared `winfs.py` and
+checks the resulting byte hash. This candidate is not an approved production
+release or a grant of shared-input redistribution rights.
 
 ##### Failure Behavior
 

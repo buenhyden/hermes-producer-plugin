@@ -77,6 +77,26 @@ class Base(unittest.TestCase):
 
 
 class Directory(Base):
+    def test_local_admin_alias_is_resolved_before_acl_comparison(self):
+        local_admin = winfs._local_administrator_sid()
+        descriptor = "O:LAD:P(A;;FA;;;LA)"
+        with mock.patch.object(
+            winfs, "_original_sddl_of_handle", return_value=descriptor
+        ):
+            expanded = winfs.sddl_of_handle(None)
+        self.assertEqual(expanded, f"O:{local_admin}D:P(A;;FA;;;{local_admin})")
+        self.assertEqual(
+            acl_policy.private_acl_problems(
+                expanded, local_admin, require_protected=True
+            ),
+            [],
+        )
+        self.assertTrue(
+            acl_policy.private_acl_problems(
+                expanded, local_admin + "-1", require_protected=True
+            )
+        )
+
     def test_new_private_directory_acl_is_accepted(self):
         winfs.create_private_dir(self.store_path)
         problems = acl_policy.private_acl_problems(

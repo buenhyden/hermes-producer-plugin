@@ -1,6 +1,6 @@
 ---
 title: "Pin shared inputs instead of forking"
-version: "0.1.1"
+version: "0.1.2"
 type: "sdlc/architecture-decision"
 status: "proposed"
 owner: "System Architect"
@@ -52,7 +52,11 @@ The proposal covers the 11 Producer files, eight shared dependencies, the prompt
 
 ##### Trade-offs
 
-Any shared-module change requires a fresh pin from A and consumer regression checks to preserve reproducibility and update safety.
+Production use of a shared-module change requires a fresh pin from A and
+consumer regression checks. A local review candidate may append a separately
+hashed patch to the original verified bytes, provided its assembled hash and
+remaining rights and release decisions are recorded; it does not replace A's
+source or authorize distribution.
 
 #### Decision
 

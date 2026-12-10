@@ -121,7 +121,11 @@
       "kind": "shared",
       "canonical_path": "publisher/winfs.py",
       "bytes": 15876,
-      "sha256": "7467c4eaa982a606338e628c661503acad85eb27f85bb7a4d94271952ca22c44"
+      "sha256": "7467c4eaa982a606338e628c661503acad85eb27f85bb7a4d94271952ca22c44",
+      "patch_bytes": 1363,
+      "patch_sha256": "a88fb060fbe8545d89f215b638c0925e5a1967795639ccf83596b2190cc306df",
+      "assembled_bytes": 17239,
+      "assembled_sha256": "696228fbcfb099b04bcaca27214f5fb345d4998f6b797a66bbe03227e4baafda"
     },
     {
       "kind": "review_prompt",

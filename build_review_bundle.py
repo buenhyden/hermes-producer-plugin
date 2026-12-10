@@ -95,6 +95,48 @@ def assemble(root, shared_dir, lock):
             or len(src) != expected_bytes
         ):
             raise ValueError("source_digest_mismatch: " + canonical)
+        patch_fields = {
+            "patch_bytes",
+            "patch_sha256",
+            "assembled_bytes",
+            "assembled_sha256",
+        }
+        if (
+            kind == "shared"
+            and canonical == "publisher/winfs.py"
+            and not patch_fields.issubset(row)
+        ):
+            raise ValueError("invalid_shared_patch")
+        if patch_fields.intersection(row):
+            if (
+                kind != "shared"
+                or canonical != "publisher/winfs.py"
+                or not patch_fields.issubset(row)
+                or any(
+                    type(row[name]) is not int or row[name] < 0
+                    for name in ("patch_bytes", "assembled_bytes")
+                )
+                or any(
+                    not isinstance(row[name], str)
+                    or not re.fullmatch(r"[a-f0-9]{64}", row[name])
+                    for name in ("patch_sha256", "assembled_sha256")
+                )
+            ):
+                raise ValueError("invalid_shared_patch")
+            patch = read_regular(
+                root / "producer/patches/winfs_local_admin.py", 100_000
+            )
+            if (
+                len(patch) != row["patch_bytes"]
+                or hashlib.sha256(patch).hexdigest() != row["patch_sha256"]
+            ):
+                raise ValueError("shared_patch_digest_mismatch")
+            src += patch
+            if (
+                len(src) != row["assembled_bytes"]
+                or hashlib.sha256(src).hexdigest() != row["assembled_sha256"]
+            ):
+                raise ValueError("assembled_digest_mismatch")
         if leaf is not None:
             members["research-report/" + leaf] = src
     if not members or len(members) != lock["bundle_members"]:
