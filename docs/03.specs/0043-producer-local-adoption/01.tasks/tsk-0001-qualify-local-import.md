@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.13"
+version: "0.1.14"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -69,7 +69,11 @@ check and QA Inspector its tests. The completion check previously rejected the
 documented owner-review alternative. The revised route accepts an explicit
 owner-review record for medium and high risk without claiming a second person;
 the owner still performs the review and owns acceptance. Revert the policy and
-checker together if the route is withdrawn. No owner review is asserted here.
+checker together if the route is withdrawn. No owner review was recorded at
+that point.
+After PR head `4310b38`, the user reported that owner review was complete. This records
+the reported review completion only; the verdict and acceptance are not yet
+specified, and no PASS or merge approval is inferred from that statement.
 The follow-up governance audit found two conflicting descriptions: generated
 release proof named a separate reviewer despite the solo-owner review route,
 and environment readiness required GitHub environment reviewers despite the
@@ -124,12 +128,12 @@ the separate hash and size for the local compatibility change.
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | undecided | pending | EVD-0002; EVD-0003; EVD-0005 | Native product regression passed; final disposition pending | none | Developer | none |
-| AC-0002 | undecided | pending | EVD-0001 | Owner or independent review pending | none | Developer | none |
+| AC-0002 | undecided | pending | EVD-0001 | Owner reported review complete; verdict pending | none | Developer | none |
 | AC-0003 | undecided | pending | EVD-0004 | Pinned local intake verified; Producer PR inclusion authorized; shared-input rights and handover unverified | none | Delivery Lead | none |
 
 ##### Remaining Conditions
 
-Final-input repository verification, rights for any redistributed shared inputs, an independent verdict and owner handover remain open. No live rollback of D: was run.
+Final-input repository verification, rights for any redistributed shared inputs, the owner review verdict and owner handover remain open. No live rollback of D: was run.
 
 On 2026-12-10, native Windows Git Bash `bash scripts/ws.sh validate` exited 0;
 the secret scan passed for 791 repository files. Template distribution was
@@ -214,8 +218,12 @@ job was cancelled at the 15-minute limit. It is not a passing hosted result.
 Hosted head `8da4223` also timed out in the Windows portability suite while
 the update test was inspecting the fixture ACL. This remains unresolved; the
 new commit-impact mapping does not replace that hosted test or its evidence.
+Hosted head `4310b38` completed 73 Windows tests with one failure in the
+provider-surface inventory fixture. The hosted runner uses short Windows temp
+paths; the fixture now resolves its root before the security check, matching
+the production caller. The corrected hosted result is still required.
 The solo-review checker regression failed before its correction and passed on
-Windows and Linux after it; actual owner review and final hosted CI remain open.
+Windows and Linux after it; the owner verdict and final hosted CI remain open.
 An isolated native Windows NTFS environment completed actual installation,
 lock-change update, removal and reinstallation, with readiness verified after
 each installation. Recovery and unsafe ownership, ACL, link and process-tree

@@ -555,7 +555,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
     def test_standalone_inventory_includes_provider_surfaces(self) -> None:
         security = load_security()
         with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
+            root = Path(temp).resolve()
             relatives = [
                 ".claude/provider.txt",
                 ".codex/provider.txt",
