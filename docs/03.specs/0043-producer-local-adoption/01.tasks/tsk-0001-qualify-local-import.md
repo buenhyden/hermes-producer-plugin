@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.17"
+version: "0.1.18"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -237,6 +237,17 @@ following shared-input and Producer regression steps did not run.
 The Windows job limit was raised to 30 minutes so those required steps can
 finish on the observed slow runner; no test or security check was removed.
 The change needs its own review and an actual hosted result on the new head.
+The cancelled hosted stack showed the update test waiting for PowerShell ACL
+inspection. Recovery fixtures now use synthetic ACL responses, while the real
+ACL update, protected-directory diagnostics and managed installation remain
+in the Windows suite; update and removal both reject a simulated unsafe ACL.
+The 19 native Windows installation tests passed before and after, taking
+14.14 and 5.37 seconds locally. These local timings do not establish hosted
+performance or identify why PowerShell was slow on that runner.
+Hosted head `93b5f84` passed with the 30-minute job limit: its 73 portability
+tests took 742.936 seconds, the eight shared inputs verified, and the Producer
+regressions passed 111 tests each on Python 3.12 and 3.13. This observation
+predates the synthetic-fixture optimization; its hosted timing is still pending.
 The workflow and focused Windows timeout contract passed locally; the CI
 boundary suite passed 51 tests on Linux. A native Windows run of that broader
 suite without UTF-8 mode failed with 27 failures and 31 errors, including

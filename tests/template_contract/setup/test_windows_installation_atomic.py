@@ -20,11 +20,27 @@ if os.name == "nt":
 
 @unittest.skipUnless(os.name == "nt", "requires native Windows")
 class WindowsInstallAtomicTests(unittest.TestCase):
-    def owned_fixture(self, root):
+    def owned_fixture(self, root, *, real_acl=False):
         parent = root / ".workspace-env"
         parent.mkdir()
         managed = parent / "windows-managed"
-        windows_env._make_private(managed)
+        if real_acl:
+            windows_env._make_private(managed)
+        else:
+            # Recovery fixtures contain only synthetic data. ACL enforcement
+            # is covered separately and by the real-ACL update case below.
+            managed.mkdir()
+            acl = patch.object(
+                windows_env,
+                "inspect_acl",
+                return_value={
+                    "owner_is_current": True,
+                    "untrusted_write": False,
+                    "inheritance_protected": True,
+                },
+            )
+            acl.start()
+            self.addCleanup(acl.stop)
         venv = managed / "venv"
         (venv / "Scripts").mkdir(parents=True)
         (venv / "Scripts/python.exe").write_bytes(b"original")
@@ -46,7 +62,7 @@ class WindowsInstallAtomicTests(unittest.TestCase):
             prefix="toolset-update-", dir=ROOT
         ) as directory:
             root = Path(directory)
-            managed, lockfile, owner = self.owned_fixture(root)
+            managed, lockfile, owner = self.owned_fixture(root, real_acl=True)
             lockfile.write_bytes(b"new lock")
 
             def install(venv, _lockfile):
@@ -357,10 +373,12 @@ class WindowsInstallAtomicTests(unittest.TestCase):
                         "inheritance_protected": True,
                     },
                 ),
-                self.assertRaises(windows_env.WindowsEnvError) as unsafe,
             ):
-                lifecycle.operate("update", True, lockfile)
-            self.assertEqual(unsafe.exception.code, "ENV_UNSAFE")
+                for action in ("update", "remove"):
+                    with self.subTest(action=action):
+                        with self.assertRaises(windows_env.WindowsEnvError) as unsafe:
+                            lifecycle.operate(action, True, lockfile)
+                        self.assertEqual(unsafe.exception.code, "ENV_UNSAFE")
             with (
                 patch.object(lifecycle.sys, "version_info", (3, 13)),
                 self.assertRaises(windows_env.WindowsEnvError) as version,
