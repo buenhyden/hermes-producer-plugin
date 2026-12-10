@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.15"
+version: "0.1.16"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -76,6 +76,10 @@ the reported review completion only; the verdict and acceptance are not yet
 specified by that statement. The later owner response reported the review PASS;
 EVD-0010 records that response for the then-current head `236a424`. It is one
 owner review, not a second-person review or a grant of shared-input rights.
+After that review, the user confirmed that permission had been secured to
+modify and redistribute all eight shared files identified in `source-lock.json`.
+This is the owner's confirmation of the requested scope; it does not identify
+a license, the rights holders, additional terms, or operational acceptance.
 The follow-up governance audit found two conflicting descriptions: generated
 release proof named a separate reviewer despite the solo-owner review route,
 and environment readiness required GitHub environment reviewers despite the
@@ -132,11 +136,13 @@ the separate hash and size for the local compatibility change.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | undecided | pending | EVD-0002; EVD-0003; EVD-0005 | Native product regression passed; final disposition pending | none | Developer | none |
 | AC-0002 | undecided | pending | EVD-0001; EVD-0010 | Owner review passed for `236a424`; final hosted verification remains pending | none | Developer | none |
-| AC-0003 | undecided | pending | EVD-0004 | Pinned local intake verified; Producer PR inclusion authorized; shared-input rights and handover unverified | none | Delivery Lead | none |
+| AC-0003 | undecided | pending | EVD-0004 | Owner confirmed shared-input modification and redistribution permission; operational handover remains pending | none | Delivery Lead | none |
 
 ##### Remaining Conditions
 
-Final-input repository verification, rights for any redistributed shared inputs and owner handover remain open. No live rollback of D: was run.
+Final-input repository verification and owner handover remain open. The user
+confirmed permission for the eight shared inputs; the license and other terms
+have not been specified. No live rollback of D: was run.
 
 On 2026-12-10, native Windows Git Bash `bash scripts/ws.sh validate` exited 0;
 the secret scan passed for 791 repository files. Template distribution was
@@ -225,6 +231,9 @@ Hosted head `4310b38` completed 73 Windows tests with one failure in the
 provider-surface inventory fixture. The hosted runner uses short Windows temp
 paths; the fixture now resolves its root before the security check, matching
 the production caller. The corrected hosted result is still required.
+Hosted head `236a424` passed Linux PR and security checks but its Windows job
+was cancelled at the 15-minute limit during the portability tests. The
+following shared-input and Producer regression steps did not run.
 The solo-review checker regression failed before its correction and passed on
 Windows and Linux after it; the owner review passed and final hosted CI remains open.
 An isolated native Windows NTFS environment completed actual installation,
@@ -233,8 +242,9 @@ each installation. Recovery and unsafe ownership, ACL, link and process-tree
 cases are covered by the Windows tests. This does not establish a Windows
 equivalent of the Linux isolated runtime; Windows `env run` and `selftest`
 remain unsupported. The upstream public repository did not expose a license
-for the pinned shared input; permission to modify and redistribute it remains
-unverified, as do the operations owner and handover acceptance.
+for the pinned shared input. The owner later confirmed permission to modify
+and redistribute the eight shared files; the operations owner and handover
+acceptance remain unverified.
 
 #### Handoff
 
