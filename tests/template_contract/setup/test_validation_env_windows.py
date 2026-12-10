@@ -1,6 +1,7 @@
 """Native Windows reports unavailable isolation without POSIX import failures."""
 
 import importlib.util
+import io
 import json
 import os
 import subprocess
@@ -18,6 +19,25 @@ sys.path[:0] = [str(ROOT / "scripts/lib"), str(SCRIPT.parent)]
 
 @unittest.skipUnless(os.name == "nt", "requires native Windows")
 class WindowsValidationEnvTests(unittest.TestCase):
+    def test_unavailable_error_reports_codes_without_sensitive_text(self):
+        import windows_validation_env as module
+
+        output = io.StringIO()
+        error = PermissionError(13, "sensitive path or command")
+        with (
+            patch.object(module, "install", side_effect=error),
+            patch("sys.stderr", output),
+        ):
+            self.assertEqual(
+                module.dispatch(
+                    SimpleNamespace(command="install", apply=True), Path("lock")
+                ),
+                2,
+            )
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["detail"]["errno"], 13)
+        self.assertNotIn("sensitive", output.getvalue())
+
     def test_acl_diagnostic_recognizes_a_protected_directory(self):
         spec = importlib.util.spec_from_file_location(
             "windows_validation_acl", SCRIPT.parent / "windows_validation_env.py"

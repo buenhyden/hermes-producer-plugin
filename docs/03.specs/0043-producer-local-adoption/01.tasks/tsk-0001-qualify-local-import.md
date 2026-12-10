@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.5"
+version: "0.1.6"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -155,6 +155,10 @@ Native Windows Git Bash SAST also passed using the repository-local Bandit.
 The final Windows `bash scripts/ws.sh validate` exited 0 after excluding the
 Linux tool environment before Windows file inspection; the secret scan covered
 795 files. Template distribution remained not applicable and was not run.
+Hosted CI for `49a56a6` passed its Linux and security jobs but failed during
+Windows toolset installation with `ENV_UNAVAILABLE`; the error did not identify
+the operation. A redacted error category and numeric OS codes are now reported
+for diagnosis. Hosted Windows validation remains open until a later head passes.
 An isolated native Windows NTFS environment completed actual installation,
 lock-change update, removal and reinstallation, with readiness verified after
 each installation. Recovery and unsafe ownership, ACL, link and process-tree

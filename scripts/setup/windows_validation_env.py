@@ -685,12 +685,41 @@ def dispatch(args, lockfile: Path) -> int:
     except WindowsEnvError as error:
         print(json.dumps({"error": error.code, "message": str(error)}), file=sys.stderr)
         return 2
-    except (OSError, ValueError, subprocess.SubprocessError):
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        frame = error.__traceback__
+        while frame and frame.tb_next:
+            frame = frame.tb_next
+        name = frame.tb_frame.f_code.co_name if frame else "unknown"
+        allowed = {
+            "_open",
+            "_pin",
+            "_make_private",
+            "_lock",
+            "_unlock",
+            "_read_marker",
+            "_publish_ready",
+            "_replace_ready",
+            "_install_payload",
+            "_stop_job",
+            "_run_guarded",
+            "_remove_owned_file",
+            "_remove_owned_tree",
+            "recover_locked",
+        }
+        detail = {
+            "kind": type(error).__name__,
+            "where": name if name in allowed else "external",
+        }
+        for field in ("errno", "winerror"):
+            value = getattr(error, field, None)
+            if type(value) is int:
+                detail[field] = value
         print(
             json.dumps(
                 {
                     "error": "ENV_UNAVAILABLE",
                     "message": "Windows toolset operation could not complete",
+                    "detail": detail,
                 }
             ),
             file=sys.stderr,
