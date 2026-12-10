@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.10"
+version: "0.1.11"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -48,7 +48,7 @@ Bind the governing documents, bytes and verification for the pinned Producer loc
 
 ###### Ownership
 
-The Developer records isolated intake evidence. The Delivery Lead checks scope; QA provides the independent verdict. Production execution requires a separately authorized operator.
+The Developer records isolated intake evidence. The owner checks scope and records the review required by Quality Standards; a one-person project may use its owner-review route. Production execution requires a separately authorized operator.
 
 #### Execution Log
 
@@ -61,6 +61,15 @@ Applied the 57-path D: initialization (630), then imported the 32 pinned Rev 16 
 The public Producer repository uses the standard GitHub-hosted `ubuntu-24.04` runner rather than requiring separately registered runners. The change preserves PR and protected-job triggers, references, timeouts and token permissions. Risk: a different VM image can expose an undeclared tool or runtime dependency; require actual CI on the reviewed PR head. This change does not grant permission to publish source or operate a production deployment.
 
 The initial Windows `fcntl` import failure predates the portability fix. The pinned intake and the final inputs after test migration are separate records. The user confirmed that the existing Producer files may be included in the PR and merged. This confirmation does not establish redistribution rights for the eight external shared inputs, MIT licensing, or A/B operational handover.
+
+The user identified this as a one-person project and requested removal of
+excessive governance. The Governance Architect owns the bounded correction to
+Role Activation and Quality Standards; Platform Engineer owns its completion
+check and QA Inspector its tests. The completion check previously rejected the
+documented owner-review alternative. The revised route accepts an explicit
+owner-review record for medium and high risk without claiming a second person;
+the owner still performs the review and owns acceptance. Revert the policy and
+checker together if the route is withdrawn. No owner review is asserted here.
 
 #### Verification Evidence
 
@@ -93,7 +102,7 @@ the separate hash and size for the local compatibility change.
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | undecided | pending | EVD-0002; EVD-0003; EVD-0005 | Native product regression passed; final disposition pending | none | Developer | none |
-| AC-0002 | undecided | pending | EVD-0001 | Independent review pending | none | Developer | none |
+| AC-0002 | undecided | pending | EVD-0001 | Owner or independent review pending | none | Developer | none |
 | AC-0003 | undecided | pending | EVD-0004 | Pinned local intake verified; Producer PR inclusion authorized; shared-input rights and handover unverified | none | Delivery Lead | none |
 
 ##### Remaining Conditions
@@ -178,6 +187,10 @@ Hosted head `9fcea01` advanced past directory creation but failed closed when
 the separate ACL inspection returned unknown under its 15-second limit. Its
 bounded limit was likewise raised to 120 seconds; an unknown or unsafe result
 continues to block installation. Hosted verification remains pending.
+Hosted head `c3153c6` installed the Windows toolset but its portability test
+job was cancelled at the 15-minute limit. It is not a passing hosted result.
+The solo-review checker regression failed before its correction and passed on
+Windows and Linux after it; actual owner review and final hosted CI remain open.
 An isolated native Windows NTFS environment completed actual installation,
 lock-change update, removal and reinstallation, with readiness verified after
 each installation. Recovery and unsafe ownership, ACL, link and process-tree

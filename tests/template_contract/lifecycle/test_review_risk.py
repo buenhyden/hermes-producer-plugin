@@ -50,6 +50,46 @@ SEPARATE = ("EVD-0004", "Non-author review by a focused reviewer", "PASS")
 
 
 class ReviewRiskTests(unittest.TestCase):
+    def test_solo_owner_review_is_a_distinct_route_for_medium_and_high(self) -> None:
+        solo = ("EVD-0020", "solo_owner_review=performed", "PASS")
+        for risk in ("medium", "high"):
+            with self.subTest(risk=risk):
+                self.assertIsNone(package_review_issue([task(risk, solo)]))
+                self.assertIsNotNone(
+                    package_review_issue(
+                        [
+                            task(
+                                risk,
+                                ("EVD-0021", "solo_owner_review=not_performed", "PASS"),
+                            )
+                        ]
+                    )
+                )
+                self.assertIsNotNone(
+                    package_review_issue(
+                        [
+                            task(
+                                risk,
+                                ("EVD-0022", "solo_owner_review=performed", "FAIL"),
+                            )
+                        ]
+                    )
+                )
+                self.assertIsNotNone(
+                    package_review_issue(
+                        [
+                            task(
+                                risk,
+                                (
+                                    "EVD-0023",
+                                    "solo_owner_review=performed; solo_owner_review=not_performed",
+                                    "PASS",
+                                ),
+                            )
+                        ]
+                    )
+                )
+
     def test_declared_classes_are_read_and_a_missing_row_is_high(self) -> None:
         self.assertEqual("low", review_risk([task("low")]))
         self.assertEqual("medium", review_risk([task("`medium`")]))
