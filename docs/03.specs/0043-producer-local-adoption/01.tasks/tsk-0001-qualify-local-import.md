@@ -1,13 +1,13 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
 updated: "2026-12-10"
 layer: "specs"
-artifact_id: "SPEC-0042-TSK-0001"
-parent_ids: ["SPEC-0042-PLAN-0001"]
+artifact_id: "SPEC-0043-TSK-0001"
+parent_ids: ["SPEC-0043-PLAN-0001"]
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 lifecycle: "draft"
 ---
@@ -107,6 +107,14 @@ environment installation and process-job contract suite passed 21 tests. The
 separately installed Node and ShellCheck tools are outside the managed Python
 environment's protected boundary. Hosted PR checks and independent review
 remain pending on the final committed input.
+The first hosted PR validation rejected reused ADR-0029 and SPEC-0042 identities;
+the new Producer records use ADR-0030 and SPEC-0043 instead. Hosted validation
+must be rerun on the corrected commit.
+The first hosted Windows Producer run on Python 3.12 failed with 39 errors and
+6 failures, primarily `unsafe_directory`, although the local 109-test suite
+passed. A focused private-directory ACL diagnostic was added; the expanded
+110-test suite passed locally on Windows Python 3.12. The hosted ACL cause and
+the corrected PR-head result remain open.
 
 #### Handoff
 

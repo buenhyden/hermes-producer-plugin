@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.7"
+version: "8.0.8"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -57,7 +57,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 
 | Path | Purpose |
 | --- | --- |
-| [0042-producer-local-adoption](./0042-producer-local-adoption/) | Producer 반입 Spec 패키지 초안 |
+| [0043-producer-local-adoption](./0043-producer-local-adoption/) | Producer 반입 Spec 패키지 초안 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

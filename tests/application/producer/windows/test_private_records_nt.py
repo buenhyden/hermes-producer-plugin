@@ -77,6 +77,16 @@ class Base(unittest.TestCase):
 
 
 class Directory(Base):
+    def test_new_private_directory_acl_is_accepted(self):
+        winfs.create_private_dir(self.store_path)
+        problems = acl_policy.private_acl_problems(
+            winfs.sddl_of_path(self.store_path),
+            winfs.current_user_sid(),
+            elevated=winfs.is_elevated(),
+            require_protected=True,
+        )
+        self.assertEqual(problems, [])
+
     def test_creates_missing_directories_private_and_protected(self):
         deep = self.base / "a" / "b" / "store"
         self.open(deep)

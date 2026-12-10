@@ -1,6 +1,6 @@
 ---
 title: "Research Producer release and rollback"
-version: "0.1.0"
+version: "0.1.1"
 type: "operation/runbook"
 status: "draft"
 owner: "Ops Manager"
@@ -88,7 +88,7 @@ A의 `SPEC-0276-TSK-0053` C가 전환 계약입니다. A `RUN-0053`은 n8n 참�
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [Research Producer local adoption contract](../../03.specs/0042-producer-local-adoption/spec.md) | 복귀·검증 범위를 정의한 변경 계약 |
+| requires | [Research Producer local adoption contract](../../03.specs/0043-producer-local-adoption/spec.md) | 복귀·검증 범위를 정의한 변경 계약 |
 
 ## 적용과 확인
 
@@ -106,7 +106,7 @@ A의 `SPEC-0276-TSK-0053` C가 전환 계약입니다. A `RUN-0053`은 n8n 참�
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [Producer 로컬 반입 검증 Task](../../03.specs/0042-producer-local-adoption/01.tasks/tsk-0001-qualify-local-import.md) | 제품 경계와 근거를 함께 검토 |
+| requires | [Producer 로컬 반입 검증 Task](../../03.specs/0043-producer-local-adoption/01.tasks/tsk-0001-qualify-local-import.md) | 제품 경계와 근거를 함께 검토 |
 
 ### 외부 근거
 

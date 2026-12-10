@@ -1,12 +1,12 @@
 ---
 title: "Research Producer local adoption contract"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/spec"
 status: "draft"
 owner: "Delivery Lead"
 updated: "2026-12-10"
 layer: "specs"
-artifact_id: "SPEC-0042"
+artifact_id: "SPEC-0043"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 

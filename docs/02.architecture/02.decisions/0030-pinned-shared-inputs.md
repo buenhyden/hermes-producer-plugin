@@ -1,12 +1,12 @@
 ---
 title: "Pin shared inputs instead of forking"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/architecture-decision"
 status: "proposed"
 owner: "System Architect"
 updated: "2026-12-10"
 layer: "architecture"
-artifact_id: "ADR-0029"
+artifact_id: "ADR-0030"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Research Producer local adoption plan"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/plan"
 status: "draft"
 owner: "Delivery Lead"
 updated: "2026-12-10"
 layer: "specs"
-artifact_id: "SPEC-0042-PLAN-0001"
-parent_ids: ["SPEC-0042"]
+artifact_id: "SPEC-0043-PLAN-0001"
+parent_ids: ["SPEC-0043"]
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 
@@ -69,7 +69,7 @@ Keep the eight shared files from A in the isolated C: build inputs, outside the 
 
 | Work Unit | Task |
 | --- | --- |
-| WU1 | [SPEC-0042-TSK-0001](01.tasks/tsk-0001-qualify-local-import.md) |
+| WU1 | [SPEC-0043-TSK-0001](01.tasks/tsk-0001-qualify-local-import.md) |
 
 ##### Dependency Edges
 
@@ -101,7 +101,7 @@ Do not present historic test output as a new run. Record exact files, commands, 
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0002 | Ops Manager | [Research Producer release and rollback](../../05.operations/03.runbooks/0001-producer-release-and-rollback.md) | Link approved pins and rollback path | V-001, V-003 | [SPEC-0042-TSK-0001](01.tasks/tsk-0001-qualify-local-import.md) |
+| PROM-0001 | AC-0002 | Ops Manager | [Research Producer release and rollback](../../05.operations/03.runbooks/0001-producer-release-and-rollback.md) | Link approved pins and rollback path | V-001, V-003 | [SPEC-0043-TSK-0001](01.tasks/tsk-0001-qualify-local-import.md) |
 
 ###### Durable Meaning
 

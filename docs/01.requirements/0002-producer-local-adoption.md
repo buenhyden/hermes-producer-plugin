@@ -1,6 +1,6 @@
 ---
 title: "Research Producer local adoption requirements"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/requirement"
 status: "draft"
 owner: "Product Manager"
@@ -107,7 +107,7 @@ Verify the exact target, rights and available evidence. Partial and unexecuted c
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [Research Producer local adoption contract](../03.specs/0042-producer-local-adoption/spec.md) | Review the product boundary and supporting evidence together. |
+| requires | [Research Producer local adoption contract](../03.specs/0043-producer-local-adoption/spec.md) | Review the product boundary and supporting evidence together. |
 
 ### 외부 근거
 

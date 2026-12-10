@@ -1,6 +1,6 @@
 ---
 title: "Research Producer ingest boundary"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/architecture-description"
 status: "draft"
 owner: "System Architect"
@@ -77,7 +77,7 @@ External shared-input pins add a build dependency but prevent drift from the Att
 
 ##### Decisions
 
-[Pin shared inputs instead of forking](../02.decisions/0029-pinned-shared-inputs.md) is a proposal pending approval.
+[Pin shared inputs instead of forking](../02.decisions/0030-pinned-shared-inputs.md) is a proposal pending approval.
 
 ##### Adoption Boundaries
 
