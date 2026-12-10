@@ -38,6 +38,21 @@ class WindowsValidationEnvTests(unittest.TestCase):
         self.assertEqual(result["detail"]["errno"], 13)
         self.assertNotIn("sensitive", output.getvalue())
 
+        output = io.StringIO()
+        error = subprocess.TimeoutExpired(["sensitive command"], 30)
+        with (
+            patch.object(module, "install", side_effect=error),
+            patch("sys.stderr", output),
+        ):
+            self.assertEqual(
+                module.dispatch(
+                    SimpleNamespace(command="install", apply=True), Path("lock")
+                ),
+                2,
+            )
+        self.assertEqual(json.loads(output.getvalue())["detail"]["timeout_seconds"], 30)
+        self.assertNotIn("sensitive", output.getvalue())
+
     def test_acl_diagnostic_recognizes_a_protected_directory(self):
         spec = importlib.util.spec_from_file_location(
             "windows_validation_acl", SCRIPT.parent / "windows_validation_env.py"

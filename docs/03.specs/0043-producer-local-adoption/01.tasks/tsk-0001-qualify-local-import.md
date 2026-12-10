@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.7"
+version: "0.1.8"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -166,6 +166,10 @@ managed toolset, and the test fixtures resolve paths. A separate intermittent
 test cleanup error was traced to processes using the temporary directory as
 their working directory; process-exit assertions remain in place with a stable
 working directory. Final hosted verification remains pending.
+On hosted head `f953868`, Windows installation again timed out before the
+contract tests; the failure is intermittent and its operation was not identified
+by the first diagnostic. The redacted diagnostic now retains the nearest known
+operation and timeout duration. Do not treat either attempt as a Windows CI pass.
 An isolated native Windows NTFS environment completed actual installation,
 lock-change update, removal and reinstallation, with readiness verified after
 each installation. Recovery and unsafe ownership, ACL, link and process-tree

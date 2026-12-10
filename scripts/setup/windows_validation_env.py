@@ -686,11 +686,8 @@ def dispatch(args, lockfile: Path) -> int:
         print(json.dumps({"error": error.code, "message": str(error)}), file=sys.stderr)
         return 2
     except (OSError, ValueError, subprocess.SubprocessError) as error:
-        frame = error.__traceback__
-        while frame and frame.tb_next:
-            frame = frame.tb_next
-        name = frame.tb_frame.f_code.co_name if frame else "unknown"
         allowed = {
+            "_git_root",
             "_open",
             "_pin",
             "_make_private",
@@ -706,14 +703,26 @@ def dispatch(args, lockfile: Path) -> int:
             "_remove_owned_tree",
             "recover_locked",
         }
+        name = "external"
+        frame = error.__traceback__
+        while frame:
+            candidate = frame.tb_frame.f_code.co_name
+            if candidate in allowed:
+                name = candidate
+            frame = frame.tb_next
         detail = {
             "kind": type(error).__name__,
-            "where": name if name in allowed else "external",
+            "where": name,
         }
         for field in ("errno", "winerror"):
             value = getattr(error, field, None)
             if type(value) is int:
                 detail[field] = value
+        if isinstance(error, subprocess.TimeoutExpired) and type(error.timeout) in (
+            int,
+            float,
+        ):
+            detail["timeout_seconds"] = error.timeout
         print(
             json.dumps(
                 {
