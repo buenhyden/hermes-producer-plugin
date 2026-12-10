@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.19"
+version: "0.1.20"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -272,6 +272,25 @@ focused tests passed together on Linux and native Windows (nine tests each).
 The first Windows generator invocation failed to import `windows_regular_file`;
 the successful rerun supplied `scripts/lib` on `PYTHONPATH`. The new changes
 require their own semantic review and hosted result.
+The Windows CI boundary suite subsequently passed 51 tests with Python 3.12,
+Git Bash, UTF-8 mode, `scripts/lib` on `PYTHONPATH`, and repository-local rsync
+3.5.2. Linux passed the same 51 tests. The initial Windows rerun had 12 failures
+and 22 errors; using the resolved Git Bash executable, shell path conversion,
+and platform-valid fixtures reduced this to two failures caused by missing
+rsync. Both passed after installing the hash-verified MSYS2 tool and libraries
+under `.workspace-env/rsync-validation/`: rsync 3.5.2-2, popt 1.19-1,
+libxxhash 0.8.4-1 and libopenssl 4.1.1-2 from the MSYS2 package repository.
+This manual test setup also uses the existing Git for Windows runtime; it is
+not part of the managed Python lock or an automated installation route.
+Windows does not run the mode-000
+unreadable-file case; the POSIX case remains in the Linux suite, where it also
+cannot run as root. The Windows release fixture uses a leading-dash filename;
+the POSIX-only Git pathspec filename remains covered on Linux. These results do
+not verify Windows sandbox isolation: this Windows Home host does not expose
+Windows Sandbox, and the Windows Job Object alone does not isolate network or
+the user's files. Windows `env run` and `selftest` remain unsupported. A later
+fix changed Bash summary sinks from the Windows `nul` name to `/dev/null`; the
+two affected aggregate and coverage tests passed again on Windows and Linux.
 The solo-review checker regression failed before its correction and passed on
 Windows and Linux after it; the owner review passed and final hosted CI remains open.
 An isolated native Windows NTFS environment completed actual installation,
