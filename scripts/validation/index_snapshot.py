@@ -6,6 +6,7 @@ import os
 import re
 import stat
 import subprocess
+import time
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -23,6 +24,23 @@ GIT_TIMEOUT_SECONDS = 10.0
 
 class ImpactError(ValueError):
     """An explicit selection input cannot be resolved safely."""
+
+
+def cleanup_temporary_directory(directory) -> None:
+    """Retry transient Windows sharing violations without hiding cleanup failure."""
+    deadline = time.monotonic() + 3
+    while True:
+        try:
+            directory.cleanup()
+            return
+        except PermissionError as error:
+            if (
+                os.name != "nt"
+                or getattr(error, "winerror", None) != 32
+                or time.monotonic() >= deadline
+            ):
+                raise
+            time.sleep(0.1)
 
 
 def _source_index(root: Path) -> dict[str, str]:
@@ -224,8 +242,14 @@ def _clone_index(root: Path, snapshot: Path) -> str:
         raise ImpactError("staged candidate clone unavailable") from exc
 
 
-def _read_confined_blob(snapshot: Path, path: str) -> tuple[os.stat_result, bytes]:
+def _read_confined_blob(
+    snapshot: Path, path: str
+) -> tuple[os.stat_result | None, bytes]:
     """Open a prepared regular blob through confined, non-symlink components."""
+    if os.name == "nt":
+        from windows_regular_file import read_regular_file
+
+        return None, read_regular_file(snapshot / path)
     if snapshot.resolve(strict=True) != snapshot.absolute():
         raise ImpactError("materialized candidate root is redirected")
     parts = Path(path).parts
@@ -330,9 +354,9 @@ def _raw_index_checkout(snapshot: Path, *, verify_only: bool = False) -> None:
             except OSError as exc:
                 raise ImpactError("materialized candidate file unavailable") from exc
             if (
-                bool(file_info.st_mode & 0o111) != (mode == b"100755")
-                or content != data[start:end]
-            ):
+                file_info is not None
+                and bool(file_info.st_mode & 0o111) != (mode == b"100755")
+            ) or content != data[start:end]:
                 raise ImpactError("materialized candidate differs from staged blob")
         else:
             destination.parent.mkdir(parents=True, exist_ok=True)

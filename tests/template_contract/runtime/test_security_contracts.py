@@ -4,21 +4,31 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import os
 import runpy
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
+from collections.abc import Callable
 from pathlib import Path
-
+from types import FunctionType
+from typing import cast
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 SECURITY_OWNER = ROOT / "scripts/validation/security.py"
 WORKSPACE_OWNER = ROOT / "scripts/validation/workspace_constants.py"
 SHARED_POLICY = ROOT / "scripts/lib/detect_secrets_policy.py"
+
+
+def fixture_tool_lookup(name: str) -> str | None:
+    """Use real executable paths for stubbed tools and Git snapshots."""
+    return shutil.which("git") if name == "git" else sys.executable
 
 
 def load_security() -> dict[str, object]:
@@ -34,6 +44,216 @@ def copy_secret_policy_fixture(root: Path) -> None:
 
 
 class SecurityOwnerContractTests(unittest.TestCase):
+    def test_scanner_finding_paths_bind_to_exact_inventory(self) -> None:
+        parse = cast(
+            Callable[[str, set[str]], dict[str, list[object]] | None],
+            load_security()["_finding_rows"],
+        )
+        path = "nested/report.txt"
+        native = "nested\\report.txt"
+
+        def findings(*names: str) -> str:
+            return json.dumps(
+                {"results": {name: [{"type": "fixture"}] for name in names}}
+            )
+
+        expected = {path: [{"type": "fixture"}]}
+        self.assertEqual(expected, parse(findings(path), {path}))
+        self.assertEqual(
+            expected if os.name == "nt" else None, parse(findings(native), {path})
+        )
+        for alternate in (
+            "nested/../nested/report.txt",
+            "nested/REPORT.txt",
+            "C:/nested/report.txt",
+        ):
+            with self.subTest(alternate=alternate):
+                self.assertIsNone(parse(findings(alternate), {path}))
+        self.assertIsNone(parse(findings(path, native), {path}))
+
+    def test_reviewed_metadata_requires_exact_snapshot_bytes_and_path(self) -> None:
+        policy = runpy.run_path(str(SHARED_POLICY))
+        reviewed = policy["reviewed_producer_findings"]
+        path = "producer/hermes-plugin/tools.py"
+        identifiers = [pair * 6 for pair in ("a0", "bc", "de")]
+        entries = "".join(f'    "{item}": "fixture",\n' for item in identifiers)
+        raw = ("\n" * 62 + "_ALLOWED_JOBS = {\n" + entries + "}\n").encode("utf-8")
+        pins = policy["_REVIEWED_PRODUCER_FILES"]
+        with patch.dict(pins, {path: "sha256:" + hashlib.sha256(raw).hexdigest()}):
+            expected = reviewed({path: raw})[path]
+            self.assertEqual({64, 65, 66}, {item[0] for item in expected})
+            self.assertIn(
+                (
+                    64,
+                    "Hex High Entropy String",
+                    hashlib.sha1(
+                        identifiers[0].encode(), usedforsecurity=False
+                    ).hexdigest(),
+                ),
+                expected,
+            )
+            self.assertEqual({}, reviewed({path: raw + b"\n"}))
+            self.assertEqual({}, reviewed({path.upper(): raw}))
+
+    def test_reviewed_metadata_cannot_mask_extra_or_missing_scanner_findings(
+        self,
+    ) -> None:
+        scan = cast(FunctionType, load_security()["_scan_snapshot"])
+        path = "source-lock.json"
+        other = "unreviewed.json"
+        detector = "Hex High Entropy String"
+        fingerprint = "a" * 40
+        reviewed = {path: frozenset({(6, detector, fingerprint)})}
+        record: dict[str, object] = {
+            "filename": path,
+            "type": detector,
+            "line_number": 6,
+            "hashed_secret": fingerprint,
+            "is_verified": False,
+        }
+        for case, status, results, expected in (
+            ("exact", 1, {path: [record]}, 0),
+            ("clean_but_missing", 0, {}, 2),
+            (
+                "same_line_extra",
+                1,
+                {path: [record, record | {"hashed_secret": "b" * 40}]},
+                1,
+            ),
+            ("duplicate", 1, {path: [record, record]}, 1),
+            ("moved", 1, {path: [record | {"line_number": 7}]}, 1),
+            ("wrong_detector", 1, {path: [record | {"type": "other"}]}, 1),
+            ("verified", 1, {path: [record | {"is_verified": True}]}, 1),
+            ("foreign_filename", 1, {path: [record | {"filename": other}]}, 1),
+            (
+                "same_value_other_file",
+                1,
+                {path: [record], other: [record | {"filename": other}]},
+                1,
+            ),
+            ("malformed", 1, {other: [None]}, 1),
+            ("tool_error", 2, {}, 2),
+        ):
+            with self.subTest(case=case):
+                response = json.dumps({"results": results}) if status == 1 else ""
+
+                def runner(command, *, code=status, stdout=response, **_):
+                    return subprocess.CompletedProcess(command, code, stdout, "")
+
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    self.assertEqual(
+                        expected,
+                        scan("scanner", ROOT, [path, other], runner, reviewed=reviewed),
+                    )
+                self.assertNotIn(fingerprint, output.getvalue())
+                if expected == 0:
+                    self.assertIn(
+                        "Reviewed Producer metadata findings: 1.", output.getvalue()
+                    )
+                else:
+                    self.assertNotIn("Secret scan passed", output.getvalue())
+
+    def test_secret_scan_launch_sets_utf8_in_child(self) -> None:
+        run = cast(FunctionType, load_security()["_run_secret_command"])
+        with (
+            patch.dict(os.environ, PYTHONUTF8="0", PYTHONIOENCODING="ascii"),
+            patch("subprocess.run") as child,
+        ):
+            run(["scanner"])
+            options = child.call_args.kwargs
+            self.assertEqual("1", options["env"]["PYTHONUTF8"])
+            self.assertEqual("utf-8", options["env"]["PYTHONIOENCODING"])
+            self.assertEqual("utf-8", options["encoding"])
+
+    @unittest.skipUnless(os.name == "nt", "requires the Windows argument budget")
+    def test_secret_scan_batches_preserve_inventory_and_fail_closed(self) -> None:
+        scan = cast(FunctionType, load_security()["_scan_snapshot"])
+        root = ROOT
+        tool = "C:/Program Files/scanner.exe"
+        files = [f"{index:02d} spaced-한-😀.txt" for index in range(6)]
+        globals_ = scan.__globals__
+        prefix = [
+            tool,
+            "--json",
+            "--baseline",
+            ".secrets.baseline",
+            "--exclude-files",
+            globals_["DETECT_SECRETS_EXCLUDE"],
+            "--",
+        ]
+
+        def width(args):
+            return len(subprocess.list2cmdline(args).encode("utf-16-le")) // 2 + 1
+
+        limit = width(prefix + files[:2])
+        for mode, expected, scanned in (
+            ("clean", 0, files),
+            ("findings", 1, files),
+            ("foreign", 2, files[:4]),
+            ("refresh", 1, files[:4]),
+            ("timeout", 2, files[:4]),
+        ):
+            with self.subTest(mode=mode):
+                calls = []
+
+                def runner(command, *, cwd, timeout):
+                    self.assertEqual(root, cwd)
+                    self.assertGreater(timeout, 0)
+                    self.assertEqual(command[: len(prefix)], prefix)
+                    self.assertLessEqual(width(command), limit)
+                    batch = command[len(prefix) :]
+                    calls.extend(batch)
+                    if batch[0] == files[2]:
+                        if mode == "timeout":
+                            raise subprocess.TimeoutExpired(command, timeout)
+                        if mode == "refresh":
+                            return subprocess.CompletedProcess(command, 3, "", "")
+                        if mode == "foreign":
+                            payload = json.dumps({"results": {files[0]: [{}]}})
+                            return subprocess.CompletedProcess(command, 1, payload, "")
+                    if mode == "findings" and batch[0] in (files[0], files[4]):
+                        payload = json.dumps({"results": {batch[0]: [{}]}})
+                        return subprocess.CompletedProcess(command, 1, payload, "")
+                    return subprocess.CompletedProcess(command, 0, "", "")
+
+                output = io.StringIO()
+                with (
+                    patch.dict(globals_, WINDOWS_COMMAND_LIMIT=limit),
+                    contextlib.redirect_stdout(output),
+                ):
+                    status = scan(tool, root, files, runner)
+                self.assertEqual(expected, status, output.getvalue())
+                self.assertEqual(scanned, calls)
+                if mode == "findings":
+                    self.assertEqual(
+                        2, output.getvalue().count("potential secret detected")
+                    )
+
+    @unittest.skipUnless(os.name == "nt", "requires Windows Native and NTFS")
+    def test_secret_scan_snapshot_reader_uses_confined_windows_paths(self) -> None:
+        read = cast(
+            Callable[[Path, str], bytes], load_security()["_secure_read_relative"]
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "nested").mkdir()
+            fixture = root / "nested" / "fixture.txt"
+            fixture.write_bytes(b"inert fixture\r\n")
+            self.assertEqual(read(root, "nested/fixture.txt"), b"inert fixture\r\n")
+            for invalid in (
+                "nested\\fixture.txt",
+                "nested/fixture.txt:stream",
+                "C:fixture.txt",
+                "nested/../fixture.txt",
+            ):
+                with self.subTest(invalid=invalid):
+                    with self.assertRaisesRegex(OSError, "unsafe repository path"):
+                        read(root, invalid)
+            os.link(fixture, root / "alias.txt")
+            with self.assertRaisesRegex(OSError, "single-link regular file"):
+                read(root, "nested/fixture.txt")
+
     def test_secret_scanner_has_no_sha_line_bypass(self) -> None:
         policy_source = SHARED_POLICY.read_text(encoding="utf-8")
         security_source = SECURITY_OWNER.read_text(encoding="utf-8")
@@ -83,7 +303,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
     def test_dependency_audit_preserves_manager_commands_and_accumulates(self) -> None:
         security = load_security()
         calls: list[tuple[tuple[str, ...], Path | None]] = []
-        executable = str(Path("/bin/true").resolve())
+        executable = str(Path(sys.executable).resolve())
 
         def runner(
             command: list[str], *, cwd: Path | None = None, timeout: float | None = None
@@ -95,7 +315,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
             return executable if tool in {"npm", "corepack"} else None
 
         with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
+            root = Path(temp).resolve()
             for name, lockfile in (
                 ("npm-app", "package-lock.json"),
                 ("pnpm-app", "pnpm-lock.yaml"),
@@ -160,13 +380,13 @@ class SecurityOwnerContractTests(unittest.TestCase):
         self,
     ) -> None:
         security = load_security()
-        executable = str(Path("/bin/true").resolve())
+        executable = str(Path(sys.executable).resolve())
         for returncode in (0, 1):
             with (
                 self.subTest(returncode=returncode),
                 tempfile.TemporaryDirectory() as temp,
             ):
-                root = Path(temp)
+                root = Path(temp).resolve()
                 (root / "pyproject.toml").write_text(
                     '[project]\nname = "audit-fixture"\nversion = "1.0"\n',
                     encoding="utf-8",
@@ -241,7 +461,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
             status = security["run_secret_scan"](
                 root=root,
                 command_runner=runner,
-                tool_lookup=lambda _tool: "/bin/true",
+                tool_lookup=fixture_tool_lookup,
                 file_inventory=lambda _root: ["safe-fixture/credential.txt"],
             )
 
@@ -321,7 +541,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
             status = security["run_secret_scan"](
                 root=root,
                 command_runner=runner,
-                tool_lookup=lambda _tool: "/bin/true",
+                tool_lookup=fixture_tool_lookup,
                 file_inventory=lambda _root: [],
             )
 
@@ -335,7 +555,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
     def test_standalone_inventory_includes_provider_surfaces(self) -> None:
         security = load_security()
         with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
+            root = Path(temp).resolve()
             relatives = [
                 ".claude/provider.txt",
                 ".codex/provider.txt",
@@ -509,7 +729,8 @@ class SecurityOwnerContractTests(unittest.TestCase):
             "package-symlink",
             "lock-symlink",
             "requirements-hardlink",
-            "pyproject-fifo",
+            "pyproject-directory",
+            *(("pyproject-fifo",) if hasattr(os, "mkfifo") else ()),
         )
         for case in cases:
             with self.subTest(case=case), tempfile.TemporaryDirectory() as temp:
@@ -526,6 +747,8 @@ class SecurityOwnerContractTests(unittest.TestCase):
                     lockfile.symlink_to(outside)
                 elif case == "requirements-hardlink":
                     os.link(outside, root / "requirements.txt")
+                elif case == "pyproject-directory":
+                    (root / "pyproject.toml").mkdir()
                 else:
                     os.mkfifo(root / "pyproject.toml")
                 calls: list[list[str]] = []
@@ -544,7 +767,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                     status = security["run_dependency_audit"](
                         root=root,
                         command_runner=runner,
-                        tool_lookup=lambda _tool: "/bin/true",
+                        tool_lookup=fixture_tool_lookup,
                         environment={"CI": "true"},
                     )
 
@@ -592,7 +815,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                     status = security["run_secret_scan"](
                         root=root,
                         command_runner=runner,
-                        tool_lookup=lambda _tool: "/bin/true",
+                        tool_lookup=fixture_tool_lookup,
                         file_inventory=lambda _root: [],
                     )
 
@@ -640,7 +863,9 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 status = security["run_secret_scan"](
                     root=root,
                     command_runner=runner,
-                    tool_lookup=lambda _tool: str(alias),
+                    tool_lookup=lambda name: (
+                        shutil.which("git") if name == "git" else str(alias)
+                    ),
                     file_inventory=lambda _root: [".claude/provider.txt"],
                 )
 
@@ -683,7 +908,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 status = security["run_secret_scan"](
                     root=root,
                     command_runner=runner,
-                    tool_lookup=lambda _tool: "/bin/true",
+                    tool_lookup=fixture_tool_lookup,
                     file_inventory=inventory,
                 )
 
@@ -717,7 +942,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 status = security["run_secret_scan"](
                     root=root,
                     command_runner=runner,
-                    tool_lookup=lambda _tool: "/bin/true",
+                    tool_lookup=fixture_tool_lookup,
                     file_inventory=lambda _root: [".claude/linked.txt"],
                 )
 
@@ -764,7 +989,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 status = security["run_secret_scan"](
                     root=root,
                     command_runner=runner,
-                    tool_lookup=lambda _tool: "/bin/true",
+                    tool_lookup=fixture_tool_lookup,
                     file_inventory=lambda _root: [relative],
                 )
 
@@ -795,7 +1020,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 secret_status = security["run_secret_scan"](
                     root=root,
                     command_runner=timeout_runner,
-                    tool_lookup=lambda _tool: "/bin/true",
+                    tool_lookup=fixture_tool_lookup,
                     file_inventory=lambda _root: [],
                 )
             (root / "package.json").write_text("{}\n", encoding="utf-8")
@@ -805,7 +1030,7 @@ class SecurityOwnerContractTests(unittest.TestCase):
                 audit_status = security["run_dependency_audit"](
                     root=root,
                     command_runner=timeout_runner,
-                    tool_lookup=lambda _tool: "/bin/true",
+                    tool_lookup=fixture_tool_lookup,
                     environment={"CI": "true"},
                 )
 

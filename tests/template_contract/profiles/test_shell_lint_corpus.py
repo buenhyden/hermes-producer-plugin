@@ -22,11 +22,12 @@ PRE_COMMIT = ROOT / ".pre-commit-config.yaml"
 # Run the member in its own interpreter for the same reason the format-check
 # member is run that way: `_run_command` hands the child this process's stdout.
 RUNNER = """
+import os
 import sys
 sys.path.insert(0, "scripts/validation")
 import profiles
 
-with open("/dev/null", "rb") as devnull:
+with open(os.devnull, "rb") as devnull:
     raise SystemExit(profiles.run_member(sys.argv[1], root=__import__(
         "pathlib").Path(sys.argv[2]), stdin=devnull))
 """
@@ -70,7 +71,7 @@ class ShellLintCorpusTests(unittest.TestCase):
         for relative, body in placements.items():
             target = root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(body, encoding="utf-8")
+            target.write_text(body, encoding="utf-8", newline="\n")
         return root
 
     def test_every_tracked_shell_file_is_inside_a_selected_root(self) -> None:
@@ -123,7 +124,9 @@ class ShellLintCorpusTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "scripts").mkdir()
-            (root / "scripts/ok.sh").write_text(GOOD_SCRIPT, encoding="utf-8")
+            (root / "scripts/ok.sh").write_text(
+                GOOD_SCRIPT, encoding="utf-8", newline="\n"
+            )
             self.assertEqual(0, self._run(root).returncode)
 
     def test_this_member_owns_the_whole_provider_corpus(self) -> None:
@@ -143,6 +146,32 @@ class ShellLintCorpusTests(unittest.TestCase):
         roots = profile_owner().SHELL_LINT_ROOTS
         self.assertIn(".codex/", roots)
         self.assertIn(".claude/hooks/", roots)
+
+    @unittest.skipUnless(os.name == "nt", "requires Windows Native junctions")
+    def test_native_shell_lint_does_not_follow_junctions(self) -> None:
+        if shutil.which("shellcheck") is None:
+            self.skipTest("shellcheck is not installed")
+        with tempfile.TemporaryDirectory() as directory:
+            fixture = Path(directory)
+            outside = fixture / "outside"
+            outside.mkdir()
+            (outside / "bad.sh").write_text(BAD_SCRIPT, encoding="utf-8", newline="\n")
+            root = fixture / "repo"
+            (root / "scripts").mkdir(parents=True)
+            (root / "scripts/ok.sh").write_text(
+                GOOD_SCRIPT, encoding="utf-8", newline="\n"
+            )
+            linked = root / "scripts" / "linked"
+            subprocess.run(
+                ["cmd.exe", "/d", "/c", "mklink", "/j", str(linked), str(outside)],
+                check=True,
+                capture_output=True,
+            )
+            try:
+                result = self._run(root)
+                self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+            finally:
+                linked.rmdir()
 
 
 if __name__ == "__main__":

@@ -11,6 +11,7 @@ stack_discovery_find_repo_files_named() {
 
   find "$repo_root" \
     -path "$repo_root/.git" -prune -o \
+    -path "$repo_root/.workspace-env" -prune -o \
     -path "$repo_root/node_modules" -prune -o \
     -path "$repo_root/.venv" -prune -o \
     -path "$repo_root/venv" -prune -o \
@@ -33,6 +34,7 @@ stack_discovery_find_dependency_manifests() {
 
   find "$repo_root" \
     -path "$repo_root/.git" -prune -o \
+    -path "$repo_root/.workspace-env" -prune -o \
     -path "$repo_root/node_modules" -prune -o \
     -path "$repo_root/.venv" -prune -o \
     -path "$repo_root/venv" -prune -o \
@@ -51,6 +53,7 @@ stack_discovery_find_stack_manifests() {
 
   find "$repo_root" \
     -path "$repo_root/.git" -prune -o \
+    -path "$repo_root/.workspace-env" -prune -o \
     -path "$repo_root/node_modules" -prune -o \
     -path "$repo_root/.venv" -prune -o \
     -path "$repo_root/venv" -prune -o \
@@ -69,6 +72,7 @@ stack_discovery_find_dockerfiles() {
 
   find "$repo_root" \
     -path "$repo_root/.git" -prune -o \
+    -path "$repo_root/.workspace-env" -prune -o \
     -path "$repo_root/node_modules" -prune -o \
     -path "$repo_root/.venv" -prune -o \
     -path "$repo_root/venv" -prune -o \

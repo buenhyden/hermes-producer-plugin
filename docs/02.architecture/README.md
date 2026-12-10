@@ -1,11 +1,11 @@
 ---
 title: "Architecture Hub"
-version: "4.0.2"
+version: "4.0.4"
 type: "common/readme"
 status: "active"
 owner: "System Architect"
-updated: "2026-11-23"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Architecture Hub
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ### 책임과 적용 범위
 
-소유자: System Architect. 대상: Project-Template. 책임 계층: `workspace`.
+소유자: System Architect. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
 
 ## 내용 계약
 
@@ -31,7 +31,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ##### Purpose
 
-Stage 02는 배포되는 Project-Template의 제공 기능·공개 인터페이스·구조와 지속적인 제품 결정을 소유합니다. 구조적 경계와 그 결과를 평가하는 아키텍트, Spec 작성자, runtime maintainer, 리뷰어와 agent가 대상입니다.
+Stage 02는 배포되는 hermes-producer-plugin의 제공 기능·공개 인터페이스·구조와 지속적인 제품 결정을 소유합니다. 구조적 경계와 그 결과를 평가하는 아키텍트, Spec 작성자, runtime maintainer, 리뷰어와 agent가 대상입니다.
 
 ###### Inputs and Outputs
 
@@ -53,6 +53,8 @@ superseded된 ADR 본문은 active decision log에 남지 않으며, 그 이동�
 
 | Path | Purpose |
 | --- | --- |
+| [01.descriptions](./01.descriptions/) | Producer ingest 경계 검토 초안 |
+| [02.decisions](./02.decisions/) | A 공유 코드 핀 고정 제안 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 
@@ -90,6 +92,8 @@ superseded된 ADR 본문은 active decision log에 남지 않으며, 그 이동�
 ###### Create and Review
 
 `AD-####` 또는 `ADR-####`와 짝을 이루는 `####-slug.md`를 사용하고, 양식은 [Stage 99 Registry](../99.templates/registry.json)의 `sdlc:architecture-description`과 `sdlc:architecture-decision` profile로 결정합니다. 하나의 architectural concern에는 하나의 current decision만 유지합니다. 작성 후 `python3 scripts/validation/documents.py contracts --mode paths --path <file>`로 문서 계약을, `python3 scripts/validation/documents.py lifecycle`로 생애주기를 확인하고, 전체 검증은 `bash scripts/ws.sh validate`로 실행합니다.
+
+Architecture Description에서 소유 Requirement를 인용할 때는 현재 문서가 있는 디렉터리를 기준으로 내부 링크를 작성합니다. 예를 들어 `01.descriptions/`에서 Stage 01 문서를 인용하면 경로는 `../../01.requirements/`로 시작합니다. `/`로 시작하는 경로는 두 검사 모두 저장소 루트를 기준으로 해석합니다. `documents.py cross-links`는 대상 파일과 앵커를, `documents.py lifecycle`은 해당 문서가 어느 Requirement에 속하는지를 검사합니다. 두 검사 모두 실행합니다.
 
 ###### Transition and Exit
 

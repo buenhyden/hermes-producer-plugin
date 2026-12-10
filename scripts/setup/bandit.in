@@ -1,0 +1,2 @@
+# Match the repository's pre-push and security CI Bandit version.
+bandit==1.9.4

@@ -6,15 +6,16 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from pathlib import Path, PurePosixPath
 import re
 import shutil
 import stat
 import subprocess
 import sys
 import tempfile
+import time
 from collections.abc import Callable, Mapping, Sequence
-
+from pathlib import Path, PurePosixPath
+from typing import cast
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/lib"))
@@ -23,11 +24,16 @@ from detect_secrets_policy import (  # noqa: E402
     DETECT_SECRETS_EXCLUDE,
     DETECT_SECRETS_VERSION,
     STANDALONE_SECRET_SCAN_EXCLUDE,
+    FindingKey,
     load_strict_json_bytes,
+    reviewed_producer_findings,
     validate_baseline_contract,
 )
 from diagnostic_secrets import redact_repository_path  # noqa: E402
 from stack_discovery import is_excluded  # noqa: E402
+
+if os.name == "nt":
+    from windows_regular_file import read_regular_file
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = (
@@ -42,6 +48,9 @@ FileInventory = Callable[[Path], list[str]]
 
 AUDIT_TIMEOUT_SECONDS = 300.0
 SECRET_TIMEOUT_SECONDS = 600.0
+# Leave room below CreateProcessW's limit for the pip launcher to prepend its
+# interpreter and entry point when it forwards the command line.
+WINDOWS_COMMAND_LIMIT = 24000  # UTF-16 code units, including the terminating NUL
 DEPENDENCY_NODE_NAMES = frozenset(
     {
         "package.json",
@@ -79,7 +88,10 @@ def _run_secret_command(
         command,
         cwd=cwd,
         check=False,
-        text=True,
+        encoding="utf-8",
+        # The child opens text with its default encoding and can silently
+        # skip undecodable files. The parent's UTF-8 mode does not propagate.
+        env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},
         capture_output=True,
         timeout=timeout,
     )
@@ -369,6 +381,9 @@ def _valid_relative_path(relative: str) -> PurePosixPath | None:
         or ".." in pure.parts
         or pure.as_posix() != relative
         or not pure.parts
+        # Git paths use `/`; Win32 interprets backslashes and colons as
+        # separators, drive selectors, or alternate stream delimiters.
+        or (os.name == "nt" and ("\\" in relative or ":" in relative))
         or any(ord(character) < 32 or ord(character) == 127 for character in relative)
     ):
         return None
@@ -413,6 +428,8 @@ def _secure_read_relative(root: Path, relative: str) -> bytes:
     pure = _valid_relative_path(relative)
     if pure is None:
         raise OSError("unsafe repository path")
+    if os.name == "nt":
+        return read_regular_file(root.joinpath(*pure.parts))
     nofollow = getattr(os, "O_NOFOLLOW", 0)
     directory_flags = os.O_RDONLY | os.O_DIRECTORY | nofollow
     file_flags = os.O_RDONLY | os.O_NONBLOCK | nofollow
@@ -451,7 +468,9 @@ def _secure_read_relative(root: Path, relative: str) -> bytes:
         os.close(root_fd)
 
 
-def _finding_paths(stdout: str, allowed_files: set[str]) -> list[str] | None:
+def _finding_rows(
+    stdout: str, allowed_files: set[str]
+) -> dict[str, list[object]] | None:
     try:
         payload = load_strict_json_bytes(stdout.encode("utf-8"))
     except (UnicodeEncodeError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
@@ -459,14 +478,168 @@ def _finding_paths(stdout: str, allowed_files: set[str]) -> list[str] | None:
     results = payload.get("results") if isinstance(payload, dict) else None
     if not isinstance(results, dict):
         return None
-    paths: list[str] = []
+    paths: dict[str, list[object]] = {}
     for path, findings in results.items():
-        if not isinstance(path, str) or path not in allowed_files:
+        if not isinstance(path, str):
+            return None
+        # detect-secrets reports some paths with native separators. Normalize
+        # only separators; the result must still name exactly one scanned file.
+        relative = path.replace("\\", "/") if os.name == "nt" else path
+        if relative not in allowed_files or relative in paths:
             return None
         if not isinstance(findings, list) or not findings:
             return None
-        paths.append(path)
-    return sorted(set(paths))
+        paths[relative] = findings
+    return paths
+
+
+def _reviewable_finding(path: str, row: object) -> FindingKey | None:
+    if not isinstance(row, dict):
+        return None
+    fields = cast(Mapping[object, object], row)
+    if set(fields) != {
+        "filename",
+        "type",
+        "line_number",
+        "hashed_secret",
+        "is_verified",
+    }:
+        return None
+    filename, kind, line, fingerprint = (
+        fields["filename"],
+        fields["type"],
+        fields["line_number"],
+        fields["hashed_secret"],
+    )
+    if not isinstance(filename, str):
+        return None
+    if os.name == "nt":
+        filename = filename.replace("\\", "/")
+    if (
+        filename != path
+        or not isinstance(kind, str)
+        or type(line) is not int
+        or line < 1
+        or not isinstance(fingerprint, str)
+        or re.fullmatch(r"[a-f0-9]{40}", fingerprint) is None
+        or fields["is_verified"] is not False
+    ):
+        return None
+    return line, kind, fingerprint
+
+
+def _scan_batches(prefix: list[str], files: list[str]) -> list[list[str]]:
+    if os.name != "nt":
+        return [files]
+
+    def width(arguments: list[str]) -> int:
+        return len(subprocess.list2cmdline(arguments).encode("utf-16-le")) // 2
+
+    base = width(prefix) + 1  # terminating NUL
+    if base > WINDOWS_COMMAND_LIMIT:
+        raise ValueError("scanner command exceeds Windows limit")
+    batches: list[list[str]] = []
+    batch: list[str] = []
+    used = base
+    for file in files:
+        cost = 1 + width([file])  # separating space and quoted argument
+        if base + cost > WINDOWS_COMMAND_LIMIT:
+            raise ValueError("scanner path exceeds Windows command limit")
+        if used + cost > WINDOWS_COMMAND_LIMIT:
+            batches.append(batch)
+            batch = []
+            used = base
+        batch.append(file)
+        used += cost
+    batches.append(batch)
+    return batches
+
+
+def _scan_snapshot(
+    tool: str,
+    snapshot: Path,
+    files: list[str],
+    command_runner: CommandRunner,
+    *,
+    reviewed: Mapping[str, frozenset[FindingKey]] | None = None,
+) -> int:
+    prefix = [
+        tool,
+        "--json",
+        "--baseline",
+        ".secrets.baseline",
+        "--exclude-files",
+        DETECT_SECRETS_EXCLUDE,
+        "--",
+    ]
+    try:
+        batches = _scan_batches(prefix, files)
+    except ValueError:
+        print("[SECRET_SCAN_TOOL] scanner argument exceeds Windows command limit")
+        return 2
+
+    # The governed baseline is exception-free. Do not allow a scanner's
+    # proposed baseline refresh to become policy for later batches.
+    findings: set[str] = set()
+    reviewed = reviewed or {}
+    observed = {path: set[FindingKey]() for path in reviewed}
+    baseline_refresh = False
+    deadline = time.monotonic() + SECRET_TIMEOUT_SECONDS
+    for batch in batches:
+        try:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise subprocess.TimeoutExpired(prefix, SECRET_TIMEOUT_SECONDS)
+            result = command_runner(prefix + batch, cwd=snapshot, timeout=remaining)
+        except subprocess.TimeoutExpired:
+            print("[SECRET_SCAN_TOOL] detect-secrets-hook execution timed out")
+            return 2
+        except (OSError, UnicodeError):
+            print("[SECRET_SCAN_TOOL] detect-secrets-hook execution failed")
+            return 2
+        if result.returncode == 1:
+            paths = _finding_rows(result.stdout, set(batch))
+            if not paths:
+                print("[SECRET_SCAN_OUTPUT] scanner returned invalid redacted results")
+                return 2
+            for path, rows in paths.items():
+                authorized = reviewed.get(path)
+                if authorized is None:
+                    findings.add(path)
+                    continue
+                seen = observed[path]
+                for row in rows:
+                    key = _reviewable_finding(path, row)
+                    if key is None or key not in authorized or key in seen:
+                        findings.add(path)
+                    else:
+                        seen.add(key)
+        elif result.returncode == 3:
+            baseline_refresh = True
+            break
+        elif result.returncode != 0:
+            print("[SECRET_SCAN_TOOL] detect-secrets-hook execution failed")
+            return 2
+
+    if findings:
+        print("Secret scan failed:")
+        for path in sorted(findings):
+            print(f"- [SECRET_SCAN] {_display_path(path)}: potential secret detected")
+    if baseline_refresh:
+        print("[SECRET_SCAN_BASELINE] governed baseline locations require refresh")
+    if findings or baseline_refresh:
+        return 1
+    if any(observed[path] != expected for path, expected in reviewed.items()):
+        print(
+            "[SECRET_SCAN_OUTPUT] expected reviewed findings missing from scanner output"
+        )
+        return 2
+    if observed:
+        print(
+            f"Reviewed Producer metadata findings: {sum(map(len, observed.values()))}."
+        )
+    print(f"Secret scan passed ({len(files)} repository files).")
+    return 0
 
 
 def _prepare_snapshot_repository(snapshot: Path, tool_lookup: ToolLookup) -> bool:
@@ -514,7 +687,7 @@ def run_secret_scan(
     except subprocess.TimeoutExpired:
         print("[SECRET_SCAN_TOOL] detect-secrets-hook execution timed out")
         return 2
-    except OSError:
+    except (OSError, UnicodeError):
         print("[SECRET_SCAN_TOOL] detect-secrets-hook 1.5.0 is required")
         return 2
     if version.returncode != 0 or version.stdout.strip() != DETECT_SECRETS_VERSION:
@@ -575,46 +748,14 @@ def run_secret_scan(
         if not _prepare_snapshot_repository(snapshot, tool_lookup):
             print("[SECRET_SCAN_SNAPSHOT] temporary repository setup failed")
             return 2
-        command = [
-            tool,
-            "--json",
-            "--baseline",
-            ".secrets.baseline",
-            "--exclude-files",
-            DETECT_SECRETS_EXCLUDE,
-            "--",
-            *files,
-        ]
         try:
-            result = command_runner(
-                command,
-                cwd=snapshot,
-                timeout=SECRET_TIMEOUT_SECONDS,
+            reviewed = reviewed_producer_findings(snapshots)
+        except (SyntaxError, ValueError):
+            print(
+                "[SECRET_SCAN_POLICY] reviewed Producer finding policy is inconsistent"
             )
-        except subprocess.TimeoutExpired:
-            print("[SECRET_SCAN_TOOL] detect-secrets-hook execution timed out")
             return 2
-        except OSError:
-            print("[SECRET_SCAN_TOOL] detect-secrets-hook execution failed")
-            return 2
-
-    if result.returncode == 0:
-        print(f"Secret scan passed ({len(files)} repository files).")
-        return 0
-    if result.returncode == 1:
-        paths = _finding_paths(result.stdout, set(files))
-        if paths is None:
-            print("[SECRET_SCAN_OUTPUT] scanner returned invalid redacted results")
-            return 2
-        print("Secret scan failed:")
-        for path in paths:
-            print(f"- [SECRET_SCAN] {_display_path(path)}: potential secret detected")
-        return 1
-    if result.returncode == 3:
-        print("[SECRET_SCAN_BASELINE] governed baseline locations require refresh")
-        return 1
-    print("[SECRET_SCAN_TOOL] detect-secrets-hook execution failed")
-    return 2
+        return _scan_snapshot(tool, snapshot, files, command_runner, reviewed=reviewed)
 
 
 def main(argv: list[str] | None = None) -> int:

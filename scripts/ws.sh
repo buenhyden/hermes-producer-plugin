@@ -15,12 +15,22 @@ SCRIPT_DIR="$(cd "$SCRIPT_DIR_PART" && pwd)"
 REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
 cd "$REPO_ROOT"
 
+WS_PYTHON=python3
+WS_NATIVE_WINDOWS=0
+case "${OSTYPE-}" in
+  msys*|cygwin*)
+    WS_PYTHON=python.exe
+    WS_NATIVE_WINDOWS=1
+    export PYTHONUTF8=1
+    ;;
+esac
+
 show_help() {
   echo "Usage: ws <command> [args]"
   echo ""
   echo "Commands:"
   echo "  setup      - Report local prerequisite status without installing tools"
-  echo "  env        - Workspace validation environment (ws env <doctor|install|update|remove|run|selftest|cleanup>)"
+  echo "  env        - Workspace validation environment (ws env <doctor|install|update|remove|cleanup>)"
   echo "  validate   - Run --profile fast|task|full (default)|release|regression|lint-format|changed"
   echo "               changed: --profile changed --base <commit> [--plan] [--format text|json]"
   echo "  format     - Run mutating repository format/fix hooks when available"
@@ -61,10 +71,14 @@ case "$COMMAND" in
     bash "$REPO_ROOT/scripts/setup/setup-environment.sh"
     ;;
   validate)
-    python3 "$REPO_ROOT/scripts/validation/cli.py" "${@:2}"
+    if (( WS_NATIVE_WINDOWS )); then
+      "$WS_PYTHON" "$REPO_ROOT/scripts/setup/validation-env.py" _validate -- "${@:2}"
+    else
+      "$WS_PYTHON" "$REPO_ROOT/scripts/validation/cli.py" "${@:2}"
+    fi
     ;;
   env)
-    python3 "$REPO_ROOT/scripts/setup/validation-env.py" "${@:2}"
+    "$WS_PYTHON" "$REPO_ROOT/scripts/setup/validation-env.py" "${@:2}"
     ;;
   format)
     bash "$REPO_ROOT/scripts/qa/format-code-style.sh"
@@ -73,7 +87,7 @@ case "$COMMAND" in
     bash "$REPO_ROOT/scripts/validation/validate-derived-activation.sh"
     ;;
   validate-distribution)
-    python3 "$REPO_ROOT/scripts/validation/workspace.py" template-distribution "${@:2}"
+    "$WS_PYTHON" "$REPO_ROOT/scripts/validation/workspace.py" template-distribution "${@:2}"
     ;;
   release-prep)
     bash "$REPO_ROOT/scripts/setup/prepare-release-template.sh" "${@:2}"
@@ -82,7 +96,7 @@ case "$COMMAND" in
     bash "$REPO_ROOT/scripts/harness/dispatch-subagent.sh" "${@:2}"
     ;;
   intelligence)
-    python3 "$REPO_ROOT/scripts/harness/generate-repo-intelligence.py"
+    "$WS_PYTHON" "$REPO_ROOT/scripts/harness/generate-repo-intelligence.py"
     ;;
   bootstrap)
     bash "$REPO_ROOT/scripts/setup/bootstrap-project.sh" "${@:2}"

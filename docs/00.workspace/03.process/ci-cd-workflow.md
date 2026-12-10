@@ -1,11 +1,11 @@
 ---
 title: "CI/CD Workflow Governance"
-version: "5.0.1"
+version: "5.0.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
 updated: "2026-12-10"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # CI/CD Workflow Governance
 
@@ -17,7 +17,7 @@ Document: CI/CD Workflow Governance. Content: [본문과 규칙](#본문과-규�
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template. Responsibility layer: `workspace`.
+Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
 
 ## 내용 계약
 
@@ -61,7 +61,7 @@ applies.
 | R3 | PR titles and commit messages | The PR-title producer reads the trusted base `.cz.toml` and applies its authored Unicode grammar without commit-only generated exceptions; local Commitizen and its separate exact exception guard inspect the actual commit message file; these inputs are not interchangeable proof; no historical-range rewrite or extra commit-range grammar producer is introduced (section 2). | PR-title producer; Commitizen; exception guard | none |
 | R4 | Document-link validation | Applies to local and isolated Actions candidates; source and target paths are checked before reads; network destinations are not fetched; Actions presence alone supplies no N/A (section 2). | repository-confined document-link validation | none |
 | R5 | PR verification | Selects changed-impact checks from a validated comparison between the PR base and candidate, including applicable read-only formatting and linting; changed-impact readiness applies per-package Spec rules only to Spec packages the change touches, including on a global-impact fallback; the integrator's final full run and the release profile still check every package (section 2). | PR verification; final full run; `release` profile | none |
-| R6 | GitHub-hosted CI and PR isolation | Use `ubuntu-24.04` jobs without persistent credentials, trusted workspaces, operator host sockets, or production connectivity exposed to PR code. Keep event, ref and permission gates and verify Actions on the exact candidate (section 2). | GitHub Actions and operator readback | Candidate check results and operator readback (section 2) |
+| R6 | The repository's GitHub-hosted execution boundary | Use `windows-2022` for the PR Windows portability job and `ubuntu-24.04` for other jobs, with a new VM per job. Do not expose persistent credentials, trusted workspaces, operator or production host sockets, or production connectivity to PR code. Events and permissions, not the runner label, define the trust boundary. Require actual hosted check evidence for the candidate (section 2). | workflow contract; hosted readback | Actual Actions run for the candidate (section 2) |
 | R7 | Ordinary PR jobs | Have read-only repository permissions and prepare the pinned validation runtime within the isolated job; the CI installer consumes the validated selected-tool plan; unrelated application tools are not a prerequisite for ordinary documents; selected checks fail when their required tool is unavailable or its required version is wrong; PR jobs do not publish releases, mutate branches or acquire deployment secrets (section 2). | CI installer; selected checks | none |
 | R8 | Stage ownership of QA | Implementation regression acceptance belongs to the authoring stage; PR verification checks its declared changed contracts; integrated `dev` and `main` push jobs perform operational metadata or authorized release work and do not repeat PR or application QA (section 2). | none | none |
 | R9 | The canonical PR plan | One canonical PR plan owns base/candidate, changed paths, selected leaves, prerequisite tools and active affected application scope; workflows bind and consume that plan rather than reclassifying Markdown paths; actual producer failures/unavailable states reach stable outcome summaries (section 2). | canonical PR plan | Stable outcome summaries (section 2) |
@@ -85,7 +85,7 @@ applies.
 | R27 | Workflow-created PRs | Workflows may create or update a PR but may not approve or merge their own PR (section 4). | none | none |
 | R28 | Tags, GitHub Releases and release assets | A `v<SemVer>` tag or GitHub Release is created only by `scripts/setup/versioned-release.py`; a hand-made tag or release stays prohibited; every hosted gate still applies; a release never deletes or moves a tag or a GitHub Release, and never deletes or overwrites a release asset (section 4). | none (conduct rules, not enforced by the guard) | none |
 | R29 | Release steps | No release step pushes to `main` or `dev`; it publishes a work branch and opens a PR (section 4). | none | none |
-| R30 | Generated changes and generated branches | Staged before index-aware validation and validated before publishing their branch; an existing generated branch advances only by normal fast-forward, an identical candidate tree is a no-op and divergence stops for manual reconciliation; generated commits must not include CI-skipping markers; a maintainer's approval to run workflows is separate from the human approving review required before integration (section 4). | index-aware validation | none |
+| R30 | Generated changes and generated branches | Staged before index-aware validation and validated before publishing their branch; an existing generated branch advances only by normal fast-forward, an identical candidate tree is a no-op and divergence stops for manual reconciliation; generated commits must not include CI-skipping markers; a maintainer's approval to run workflows is separate from the human integration authorization required by Git Workflow (section 4). | index-aware validation | none |
 | R31 | Applicable server build, deployment and publication consumers | Run read-only format/lint checks on the candidate they consume; publication uses the canonical `lint-format` profile on its exact candidate; reuse the consuming validation job when purpose, inputs and trust boundary are identical; do not add a second full QA run to integrated pushes; a violation stops that consumer without rewriting candidate bytes (section 4). | `lint-format` profile | none |
 | R32 | A real deployment | Uses a protected environment or equivalent explicit human approval and has current release, rollback, and incident procedures (section 4). | protected environment or human approval | none |
 | R33 | Stack-specific jobs | Remain conditional until derived-project intake declares the stack and its toolchain (section 4). | none | none |
@@ -134,12 +134,15 @@ rewrite or extra commit-range grammar producer is introduced.
   Spec packages the change touches, including when a global-impact change falls
   back to the full check set; the integrator's final full run and the release
   profile still check every package, so a finding in an untouched package stays
-  visible there. Workflow jobs use GitHub-hosted `ubuntu-24.04`. A PR job must
-  not receive persistent credentials, a trusted workspace, an operator host
-  socket, or production connectivity. Trusted jobs retain their existing event,
-  ref and permission gates even when they use the same runner image. Confirm
-  the hosted checks on the exact candidate; a local result cannot substitute
-  for them.
+  visible there. The repository uses GitHub-hosted `windows-2022` for the PR
+  portability job and `ubuntu-24.04` for other jobs, each provisioning a fresh VM without requiring a
+  repository runner registration. Do not expose persistent credentials,
+  trusted workspaces, operator or production host sockets, or production
+  connectivity to untrusted PR code. A standard runner's own disposable VM
+  resources are not operator infrastructure. The same image label does not
+  grant trust to a PR: protected release, scheduled or manual jobs retain their
+  own event, ref and permission gates. A local configuration or lint result is
+  not hosted evidence; record the actual outcome for the exact PR candidate.
 - Ordinary PR jobs have read-only repository permissions and prepare the
   pinned validation runtime within that isolated job. Local changed-impact
   selection reports only its selected prerequisites. The CI installer consumes the validated selected-tool plan; unrelated
@@ -264,7 +267,7 @@ rewrite or extra commit-range grammar producer is introduced.
   stops for manual reconciliation. Generated commits must not include CI-skipping
   markers. GITHUB_TOKEN-created PRs may await a
   maintainer's approval to run workflows; that approval starts checks and is
-  separate from the human approving review required before integration.
+  separate from the human integration authorization required by Git Workflow.
 - Applicable server build and deployment consumers run read-only format/lint
   checks on the candidate they consume, following Git Workflow phase ownership.
   Publication uses the canonical `lint-format` profile on its exact candidate.

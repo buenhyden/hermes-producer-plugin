@@ -1,23 +1,23 @@
 ---
-title: "Project-Template Workspace Glossary"
-version: "2.0.0"
+title: "hermes-producer-plugin Workspace Glossary"
+version: "2.0.1"
 type: "governance/workspace-glossary"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
-# Project-Template Workspace Glossary
+# hermes-producer-plugin Workspace Glossary
 
 ## 문서 개요
 
 ### 목적과 독자
 
-Document: Project-Template Workspace Glossary. Purpose and readers: [Purpose](#purpose).
+Document: hermes-producer-plugin Workspace Glossary. Purpose and readers: [Purpose](#purpose).
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template. Responsibility layer: `workspace`.
+Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
 
 ## 내용 계약
 
@@ -29,39 +29,26 @@ Inputs and assumptions: [Scope](#scope).
 
 #### Purpose
 
-Define this workspace's branch and mode bindings. The
-[Repository Vocabulary](../../../.agents/knowledge/glossary.md) owns common
-meaning; this document links that source without changing or copying it.
+Record this derived workspace's identity bindings. The [Repository Vocabulary](../../../.agents/knowledge/glossary.md) owns common meaning; these local bindings do not redefine it.
 
 #### Scope
 
-Applies to the maintained Project-Template repository and its
-[identity manifest](../../../.project-template.json). Definitions identify
-roles and bindings, not the progress of a branch or a Task. Common terms,
-including Repository Template and Derived project, keep their meaning at the
-common glossary. Another repository records its own local bindings at intake.
+Applies to hermes-producer-plugin and its [identity manifest](../../../.project-template.json). Bootstrap binds the reviewed project name and derived workspace mode; product requirements and application-stack decisions remain with their owners.
 
 #### Local Extensions
 
 | Term ID | Term | Korean | Definition | Not to Confuse | Policy Owner | Contract Version |
 | --- | --- | --- | --- | --- | --- | --- |
-| LOCAL-TEMPLATE-DEV | Template dev | 템플릿 개발 브랜치 | Scope: this Project-Template repository. The branch named dev carries the maintained template source and engineering documents; topic work reaches it through the governed PR route. | The initialized publication branch; the current topic branch | [Git Workflow](../03.process/git-workflow.md) | None |
-| LOCAL-TEMPLATE-MAIN | Template main | 초기화된 배포 브랜치 | Scope: this Project-Template repository. The branch named main carries the initialized distribution surface produced from the approved development source. A dev change does not by itself publish that surface. | The development branch; a generic main branch in another repository | [Git Workflow](../03.process/git-workflow.md) | None |
-| LOCAL-TEMPLATE-MODE | Template workspace mode | 템플릿 작업환경 모드 | Scope: the local .project-template.json binding. workspace_mode=template identifies template maintenance; this repository currently declares that value. It does not activate an application stack. | A branch name; an adopted application stack | [Project Initialization Intake](../03.process/project-initialization-intake.md) | None |
-| LOCAL-DERIVED-MODE | Derived workspace mode | 파생 작업환경 모드 | Scope: the local .project-template.json binding. workspace_mode=derived identifies a personalized project after bootstrap and intake. The common Derived project definition is LOCAL-DERIVED-PROJECT; it is not redefined here. | The current template-mode checkout; model/account availability | [Project Initialization Intake](../03.process/project-initialization-intake.md) | None |
+| LOCAL-WORKSPACE-NAME | Workspace identity name | 작업환경 식별 이름 | Scope: this derived workspace. The identity manifest binds project_name to hermes-producer-plugin. | A common product definition; a branch name | [Project Initialization Intake](../03.process/project-initialization-intake.md) | None |
+| LOCAL-ACTIVE-MODE | Active workspace binding mode | 현재 작업환경 바인딩 모드 | Scope: this workspace's identity manifest. `workspace_mode=derived` records personalization after bootstrap and intake. | Derived project (LOCAL-DERIVED-PROJECT); an adopted application stack | [Project Initialization Intake](../03.process/project-initialization-intake.md) | None |
 
 #### Maintenance
 
-Governance Architect owns these bindings. A local change follows its named
-policy owner and the [Versioning policy](../03.process/versioning.md).
-Local rows use None for Contract Version because they are not an independent
-edition of a common definition. A common-definition change is made at the
-Repository Vocabulary rather than being overridden here.
+Governance Architect owns these local bindings. Update them through their policy owner and the [Versioning policy](../03.process/versioning.md). Local rows use None for Contract Version; change common definitions at the Repository Vocabulary.
 
 #### References
 
 - [Repository Vocabulary](../../../.agents/knowledge/glossary.md)
-- [Git Workflow](../03.process/git-workflow.md)
 - [Project Initialization Intake](../03.process/project-initialization-intake.md)
 - [Workspace Project Map](README.md)
 

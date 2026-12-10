@@ -1,11 +1,11 @@
 ---
 title: "GitHub Repository Surface"
-version: "1.0.1"
+version: "1.0.2"
 type: "common/readme"
 status: "active"
 owner: "Infra DevOps"
 updated: "2026-12-10"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # GitHub Repository Surface
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ### 책임과 적용 범위
 
-소유자: Infra DevOps. 대상: Project-Template. 책임 계층: `workspace`.
+소유자: Infra DevOps. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
 
 ## 내용 계약
 
@@ -69,12 +69,12 @@ issue 및 PR form은 협업 입력을 제공합니다. 아래 Documents 표는 �
 | `scripts/` | 생성 내용을 YAML 밖에 두기 위한 workflow helper |
 | `ISSUE_TEMPLATE/` | 구조화된 bug 및 feature request form |
 | [PULL_REQUEST_TEMPLATE.md](./PULL_REQUEST_TEMPLATE.md) | PR 추적성, validation evidence, risk checklist |
-| [CODEOWNERS](./CODEOWNERS) | placeholder ownership map이며, `@your-org/*`가 교체될 때까지 비활성입니다 |
+| [CODEOWNERS](./CODEOWNERS) | `@buenhyden`을 소유자로 지정하며 서버 측 리뷰 강제 여부는 별도 확인이 필요합니다 |
 | [SECURITY.md](./SECURITY.md) | 취약점 보고 정책 |
 | `dependabot.yml` | dependency update 일정과 그룹 구성 |
 | `labeler.yml` | labeler workflow가 읽는 path-to-label map |
 | [zizmor.yml](./zizmor.yml) | workflow scanner 설정 |
-| [actionlint.yaml](./actionlint.yaml) | 표준 GitHub-hosted 러너용 Actionlint 설정; 실제 실행 증거는 아님 |
+| [actionlint.yaml](./actionlint.yaml) | Actionlint 기본 설정; 표준 GitHub-hosted 러너에는 사용자 정의 라벨이 필요하지 않음 |
 
 ##### Classification
 
@@ -129,8 +129,8 @@ evidence와 조건부 application coverage를 소유합니다. validation profil
 - derived project의 엄격한 검사는 placeholder가 교체되고 `DERIVED_PROJECT_REQUIRED=true`나 활성 stack manifest 같은 활성화 설정이 갖춰진 뒤에만 시작됩니다.
 - 활성 stack의 coverage 기준은 프로젝트가 위험·baseline·측정 환경에 맞게 `COVERAGE_THRESHOLD`로 선언합니다. workflow의 `vars.COVERAGE_THRESHOLD` 참조는 구성 경로일 뿐 GitHub 변수 설정이나 hosted 실행의 증거가 아닙니다.
 - coverage 자동 탐색은 예제·템플릿·빌드 출력 경로를 제외합니다. 그 위치의 보고서를 의도적으로 사용할 때는 `COVERAGE_FILE`을 명시하며, producer가 이번 실행에서 생성한 보고서여야 합니다.
-- PR과 릴리스·예약·수동 작업은 표준 GitHub-hosted `ubuntu-24.04`에서 실행합니다. 같은 이미지가 권한을 같게 만들지는 않으므로 기존 이벤트·브랜치·토큰 제한을 유지합니다.
-- PR에 운영망, 영구 자격 증명 또는 운영 호스트 소켓을 연결하지 않습니다. 로컬 검사가 아닌 정확한 PR 후보의 GitHub Actions 결과와 필수 검사 설정을 확인합니다.
+- PR의 Windows 호환성 및 Producer 회귀 검사는 GitHub-hosted `windows-2022`에서 실행하고, 나머지 job은 `ubuntu-24.04`를 사용합니다. Producer 검사는 공개 원본의 고정 커밋에서 공유 입력을 가져와 해시를 확인합니다. PR 실행에는 운영망 접근, 운영 호스트 소켓, 영구 자격 증명 또는 신뢰 작업 공간을 연결하지 않습니다.
+- 릴리스·예약·수동 작업은 같은 이미지 라벨을 사용하지만, 기존 이벤트·참조·권한 제한은 별도로 유지합니다. 라벨은 실제 실행 증거가 아닙니다. 적용 후 해당 PR과 정확한 후보 SHA의 실행 결과 및 required-check 설정을 소유 Spec Task에 기록합니다.
 - 유지보수 source tree에서 완료한 검사는 `release-template-pr.yml`이 생성한 skeleton bytes의 검사로 전환되지 않습니다. 이 workflow의 committed candidate `release` 검사가 생성 결과를 소유하며, `release.yml`의 publication lint/format은 병합된 정확한 main candidate를 다시 소비합니다.
 
 ###### GitHub Governance Change Boundary

@@ -1,11 +1,11 @@
 ---
 title: "Application Test Surface"
-version: "1.0.0"
+version: "1.0.1"
 type: "common/readme"
 status: "active"
 owner: "QA Inspector"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-10"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Application Test Surface
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ### 책임과 적용 범위
 
-소유자: QA Inspector. 대상: Project-Template. 책임 계층: `workspace`.
+소유자: QA Inspector. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
 
 ## 내용 계약
 
@@ -59,7 +59,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 | Path | Purpose |
 | --- | --- |
-| — | 베이스 템플릿에 추적된 애플리케이션 시험이 없습니다 |
+| [Producer test stack](producer/test-stack.toml) | Windows Native Producer 애플리케이션 시험의 런타임·프레임워크 선언 |
 
 ##### Classification
 
@@ -72,6 +72,12 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 이 테스트들을 실행 가능하게 만드는 스택 매니페스트와 프로젝트 인테이크가 갖추어진
 뒤에만 여기에 테스트를 추가합니다. 저장소 계약 테스트는 `tests/template_contract/`
 아래에 유지하고, 인계(handoff) 전에 `bash scripts/ws.sh validate`를 실행합니다.
+
+Producer 제품 시험은 [Windows 시험 실행기](producer/run_windows_bundle_tests.py)로 실행합니다.
+`--shared-dir`에는 `source-lock.json`이 고정한 공용 입력만, `--scratch`에는 저장소 밖의
+격리 디렉터리를 지정합니다. `--git-usr-bin`에는 OpenSSL을 제공하는 Git의 도구 디렉터리를
+지정합니다. 실행 결과는 Windows Native에서 확인하고, Linux 건너뜀이나 루프백 시험을
+실제 제출·발송 증거로 사용하지 않습니다.
 
 ###### Authority Boundary
 
@@ -89,7 +95,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ##### Upstream and Downstream
 
-상위 색인은 [Project Test Surface](../README.md)이며, 이 디렉터리에는 아직 하위 문서가 없습니다.
+상위 색인은 [Project Test Surface](../README.md)입니다.
 
 ##### Policy and Templates
 

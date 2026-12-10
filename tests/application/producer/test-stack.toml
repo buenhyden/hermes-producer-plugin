@@ -1,0 +1,5 @@
+[producer-tests]
+framework = "unittest"
+platform = "win32"
+minimum-python = [3, 12]
+source-lock = "source-lock.json"

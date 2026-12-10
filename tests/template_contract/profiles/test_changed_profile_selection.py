@@ -56,6 +56,94 @@ def write(root: Path, path: str, content: str) -> None:
 
 
 class ChangedProfileSelectionTests(unittest.TestCase):
+    def test_derived_commit_selects_mapped_policy_document_checks_only(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            git(root, "init", "-q")
+            git(root, "branch", "-M", "dev")
+            registry = root / "docs/99.templates/registry.json"
+            registry.parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / "docs/99.templates/registry.json", registry)
+            policy = "docs/00.workspace/03.process/git-workflow.md"
+            environment = "docs/00.workspace/05.environment/environment-readiness.md"
+            spec = "docs/03.specs/0999-fixture/spec.md"
+            write(root, policy, "initial policy\n")
+            write(root, environment, "initial environment\n")
+            write(root, spec, SPEC_TEXT)
+            git(root, "add", ".")
+            git(
+                root,
+                "-c",
+                "user.name=Fixture",
+                "-c",
+                "user.email=fixture@example.invalid",
+                "commit",
+                "-qm",
+                "fixture",
+            )
+            write(root, policy, "changed policy\n")
+            write(root, environment, "changed environment\n")
+            write(root, spec, SPEC_TEXT + "changed\n")
+            git(root, "add", policy, environment, spec)
+            with patch.object(
+                impact.profiles,
+                "load_identity",
+                return_value=SimpleNamespace(workspace_mode="derived"),
+            ):
+                plan = impact.select_impact("HEAD", root=root, stage="commit")
+            self.assertFalse(plan.fallback)
+            self.assertFalse(plan.ordinary_document_only)
+            self.assertTrue(
+                {
+                    "document-contract-all",
+                    "cross-links",
+                    "lifecycle-transitions",
+                    "doc-readiness",
+                    "doc-governance",
+                    "final-index-style",
+                }.issubset(plan.members)
+            )
+            self.assertNotIn("shell-lint", plan.members)
+            self.assertNotIn("container-validation", plan.members)
+            with (
+                patch.object(
+                    impact.profiles,
+                    "load_identity",
+                    return_value=SimpleNamespace(workspace_mode="derived"),
+                ),
+                patch.dict(
+                    os.environ, {"GITHUB_EVENT_NAME": "", "GITHUB_BASE_REF": ""}
+                ),
+            ):
+                self.assertTrue(
+                    impact.select_impact("HEAD", root=root, stage="author").fallback
+                )
+                self.assertTrue(
+                    impact.select_impact("HEAD", root=root, stage="pr").fallback
+                )
+            unknown = "docs/00.workspace/04.quality/approval-boundaries.md"
+            write(root, unknown, "unmapped policy\n")
+            git(root, "add", unknown)
+            with patch.object(
+                impact.profiles,
+                "load_identity",
+                return_value=SimpleNamespace(workspace_mode="derived"),
+            ):
+                self.assertTrue(
+                    impact.select_impact("HEAD", root=root, stage="commit").fallback
+                )
+            git(root, "rm", "-q", "--cached", unknown)
+            (root / unknown).unlink()
+            git(root, "rm", "-q", "-f", policy)
+            with patch.object(
+                impact.profiles,
+                "load_identity",
+                return_value=SimpleNamespace(workspace_mode="derived"),
+            ):
+                self.assertTrue(
+                    impact.select_impact("HEAD", root=root, stage="commit").fallback
+                )
+
     def test_empty_diff_is_not_applicable_in_each_workspace_mode(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -274,11 +362,20 @@ class ChangedProfileSelectionTests(unittest.TestCase):
                 "build/package.json",
             ):
                 write(root, name, "{}\n")
+            bash = "bash"
+            convert = 'source "$1"; cd "$2"; '
+            if os.name == "nt":
+                bash = str(
+                    Path(os.environ.get("ProgramFiles", "C:/Program Files"))
+                    / "Git/bin/bash.exe"
+                )
+                convert = 'source "$(cygpath -u "$1")"; cd "$(cygpath -u "$2")"; '
             shell = subprocess.run(
                 [
-                    "bash",
+                    bash,
                     "-c",
-                    'source "$1"; stack_discovery_find_stack_manifests "$2"',
+                    convert
+                    + 'stack_discovery_find_stack_manifests "$PWD" | while IFS= read -r p; do printf "%s\\n" "${p#"$PWD"/}"; done',
                     "_",
                     str(ROOT / "scripts/lib/stack-discovery.sh"),
                     str(root),
@@ -287,11 +384,9 @@ class ChangedProfileSelectionTests(unittest.TestCase):
                 capture_output=True,
                 text=True,
             )
-            shell_paths = {
-                str(Path(path).relative_to(root)) for path in shell.stdout.splitlines()
-            }
+            shell_paths = set(shell.stdout.splitlines())
             python_paths = {
-                str(path.relative_to(root))
+                path.relative_to(root).as_posix()
                 for path in stack_discovery.active_application_manifests(root)
             }
             self.assertEqual(
@@ -639,7 +734,7 @@ print(json.dumps([list(plan.changed_paths), contents, style]))
                 self.assertNotIn("contract-tests", plan.members)
                 leaf = impact.profiles.LEAVES["document-relations"]
                 result = subprocess.run(
-                    leaf.argv,
+                    (sys.executable, *leaf.argv[1:]),
                     cwd=prepared[1],
                     capture_output=True,
                     text=True,

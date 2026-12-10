@@ -5,7 +5,6 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from dataclasses import dataclass
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -13,6 +12,14 @@ import stat
 import tempfile
 from typing import Iterator, Literal
 import unicodedata
+
+if os.name == "nt":
+    if __package__:
+        from .windows_regular_file import read_regular_file
+    else:
+        from windows_regular_file import read_regular_file
+else:
+    import fcntl
 
 
 MANIFEST_NAME = ".project-template.json"
@@ -210,6 +217,9 @@ def _parse_identity(content: bytes, *, path: Path) -> WorkspaceIdentity:
 def load_identity(root: Path) -> WorkspaceIdentity:
     """Load and strictly validate the workspace identity at *root*."""
 
+    if os.name == "nt":
+        manifest = Path(root) / MANIFEST_NAME
+        return _parse_identity(read_regular_file(manifest), path=manifest)
     with _open_root_directory(root, lock=False) as (directory, descriptor):
         manifest = directory / MANIFEST_NAME
         snapshot = _read_manifest_snapshot(descriptor, path=manifest)
@@ -272,6 +282,13 @@ def transition_identity(
     if expected == replacement:
         raise ValueError("identity transition must change workspace_mode")
     _validate_identity_pair(mode=replacement, project_name=name)
+
+    if os.name == "nt":
+        # Read-only validation does not provide the lock, durable replacement,
+        # and conditional rollback required by this write contract.
+        raise ValueError(
+            "workspace identity transition requires POSIX filesystem support"
+        )
 
     with _open_root_directory(root, lock=True) as (directory, root_descriptor):
         manifest = directory / MANIFEST_NAME

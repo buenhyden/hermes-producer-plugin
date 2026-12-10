@@ -9,6 +9,11 @@ REPO_ROOT=$(git rev-parse --show-toplevel)
 # shellcheck source=../lib/stack-discovery.sh
 source "$REPO_ROOT/scripts/lib/stack-discovery.sh"
 
+SETUP_PYTHON=python3
+case "${OSTYPE-}" in
+  msys*|cygwin*) SETUP_PYTHON=python.exe ;;
+esac
+
 echo "=== Workspace Prerequisite Check ==="
 
 check_tool() {
@@ -114,7 +119,7 @@ check_python_module() {
   local required="$2"
   local note="${3:-}"
 
-  if python3 -c "import ${module_name}" >/dev/null 2>&1; then
+  if "$SETUP_PYTHON" -c "import ${module_name}" >/dev/null 2>&1; then
     echo "  [OK] python module ${module_name}"
   elif [[ "$required" == "required" ]]; then
     echo "  [MISSING] python module ${module_name}: required for core governance workflows${note:+ - $note}"
@@ -124,9 +129,9 @@ check_python_module() {
 }
 
 check_jsonschema_version() {
-  if ! python3 -c 'import jsonschema' >/dev/null 2>&1; then
+  if ! "$SETUP_PYTHON" -c 'import jsonschema' >/dev/null 2>&1; then
     echo "  [MISSING] Python jsonschema 4.10.3: required by template full contract tests"
-  elif python3 -c 'from importlib.metadata import version; from jsonschema import Draft202012Validator; assert version("jsonschema") == "4.10.3"' >/dev/null 2>&1; then
+  elif "$SETUP_PYTHON" -c 'from importlib.metadata import version; from jsonschema import Draft202012Validator; assert version("jsonschema") == "4.10.3"' >/dev/null 2>&1; then
     echo "  [OK] Python jsonschema 4.10.3: template full contract tests"
   else
     echo "  [MISMATCH] Python jsonschema: expected version 4.10.3 for template full contract tests"
@@ -136,8 +141,11 @@ check_jsonschema_version() {
 echo "[ Core ]"
 check_tool "git" "core" "repository state, validation, and PR workflow"
 check_tool "bash" "core" "workspace command router and shell validators"
-check_tool "python3" "core" "governance validators and bootstrap helpers"
+check_tool "$SETUP_PYTHON" "core" "governance validators and bootstrap helpers"
 check_tool "rg" "core" "fast repository search and reference audits"
+if [[ "$SETUP_PYTHON" == "python.exe" ]]; then
+  echo "  [INFO] Python module checks below inspect the base interpreter; Windows ws validate uses the managed toolset."
+fi
 check_python_module "yaml" "required" "workflow and metadata validators"
 
 echo "[ Selected-profile validation ]"
@@ -360,12 +368,13 @@ if [[ -d "$REPO_ROOT/docs/90.references/03.data/0001-workspace-facts" ]]; then
 fi
 
 echo "[ Workspace validation environment ]"
-# Report-only: the toolset and isolated runs are managed by `ws env`.
-check_tool "bwrap" "optional" "isolated validation runs (ws env run, ws env selftest)"
+# Report-only: the workspace toolset is managed by `ws env`.
 # The common Git directory is absolute here; its parent is the main worktree.
 # Parameter expansion keeps this section free of external commands.
 main_root="${git_common_dir%/*}"
-if [[ -x "$main_root/.workspace-env/venv/bin/python" ]]; then
+if [[ "$SETUP_PYTHON" == "python.exe" && -f "$main_root/.workspace-env/windows-managed/venv/Scripts/python.exe" ]]; then
+  echo "  [INFO] Windows workspace toolset: present; 'bash scripts/ws.sh env doctor' verifies it against the lock."
+elif [[ -x "$main_root/.workspace-env/venv/bin/python" ]]; then
   echo "  [OK] workspace toolset: .workspace-env/venv present; 'bash scripts/ws.sh env doctor' checks it against the lock."
 else
   echo "  [INFO] workspace toolset: not installed; 'bash scripts/ws.sh env install --apply' installs it from the lock."

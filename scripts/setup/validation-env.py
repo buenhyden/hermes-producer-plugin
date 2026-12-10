@@ -1,18 +1,12 @@
 #!/usr/bin/env python3
-"""Install a workspace-owned validation toolset and run checks on an isolated clean clone.
+"""Manage the workspace-owned validation toolset.
 
-`doctor` reports the host, the isolation the host can provide, the workspace
+`doctor` reports the host, the workspace
 toolset and owned runs; it changes nothing. `install`, `update` and `remove`
 manage one virtual environment in the Git-ignored `.workspace-env/` of the
 main worktree from the committed hash lock, only with `--apply`; they never
-touch global, user-site or shell configuration. `run` fetches one commit and
-its history into an owner-marked, locked run directory and validates it inside
-bubblewrap with no network, no host home, no runtime sockets, no inherited
-input or environment and only the workspace toolset. `selftest` probes that
-boundary with positive controls. `cleanup` removes only run directories this
-workspace owns whose lock is free. Docker and Kubernetes are never used: this
-template has no service stack, and the host daemon may run the user's own
-services.
+touch global, user-site or shell configuration. On Linux, `cleanup` recovers
+owned run directories left by earlier isolated validation executions.
 """
 
 from __future__ import annotations
@@ -29,39 +23,29 @@ import signal
 import subprocess
 import sys
 import tempfile
-import time
 from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
-from execution_resources import (
-    DEFAULT_BUDGET,
-    HOST_BUDGET,
-    MAX_RUNS,
-    Lease,
-    ResourceError,
-    binding,
-    pool_path,
-    recover,
-    validate_timeout,
-)
-from validation_env_support import (
-    PROBE,
-    PUBLISHED_REF,
-    SECRET_NAMES,
-    EnvError,
-    git,
-    git_env,
-    hold_lock,
-    judge,
-    lock_free,
-    private_dir,
-    read_marker,
-    remove_owned,
-    sandbox_command,
-    tail,
-    write_marker,
-)
+if os.name != "nt":
+    from execution_resources import (
+        HOST_BUDGET,
+        MAX_RUNS,
+        ResourceError,
+        binding,
+        pool_path,
+        recover,
+    )
+    from validation_env_support import (
+        EnvError,
+        git,
+        hold_lock,
+        lock_free,
+        private_dir,
+        read_marker,
+        remove_owned,
+        write_marker,
+    )
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -71,12 +55,11 @@ VENV = "venv"
 LOCK = Path(__file__).with_name("validation-env.lock")
 TOOLS = ("pre-commit", "detect-secrets-hook", "ruff", "yamllint")
 INSTALL_TIMEOUT = 900
-RUN_TIMEOUT = 3600
-# `full`, `release` and `regression` need Node (prettier, and Node-based contract
-# tests), which the Python toolset does not hold; `lint-format` needs a pinned base
-# commit. The sandbox offers neither.
-PROFILES = ("fast", "task")
-SIGNALS = (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)
+SIGNALS = tuple(
+    getattr(signal, name)
+    for name in ("SIGTERM", "SIGINT", "SIGHUP")
+    if hasattr(signal, name)
+)
 
 
 def _now() -> str:
@@ -191,7 +174,7 @@ def _pip_env() -> dict:
 
 
 def _base_interpreter() -> Path:
-    """The sandbox sees only /usr, so the venv must be built from an interpreter there."""
+    """Build the Linux toolset using a system interpreter under /usr."""
     base = Path(getattr(sys, "_base_executable", sys.executable)).resolve()
     if not base.is_relative_to("/usr"):
         raise EnvError(
@@ -349,213 +332,7 @@ def remove(cwd: Path, apply: bool) -> dict:
     return plan
 
 
-# --- isolation ---------------------------------------------------------------
-
-
-def isolation_probe() -> dict:
-    """Check that bubblewrap can start an isolated child on this host."""
-    bwrap = shutil.which("bwrap")
-    report: dict = {"bwrap": bwrap, "userns_restricted": None, "probe": None}
-    with contextlib.suppress(OSError):
-        flag = Path("/proc/sys/kernel/apparmor_restrict_unprivileged_userns")
-        report["userns_restricted"] = flag.read_text().strip()
-    if not bwrap:
-        report["probe"] = "bubblewrap is not installed"
-        return report
-    version = subprocess.run(
-        [bwrap, "--version"], capture_output=True, text=True, check=False
-    )
-    report["version"] = version.stdout.strip()
-    with tempfile.TemporaryDirectory(prefix="validation-env-probe-") as scratch:
-        (Path(scratch) / "repo").mkdir()
-        result = subprocess.run(sandbox_command(Path(scratch), None, ["true"]),
-                                capture_output=True, text=True, timeout=60, check=False)  # fmt: skip
-    report["probe"] = "ok" if result.returncode == 0 else result.stderr.strip()[-500:]
-    return report
-
-
 # --- runs --------------------------------------------------------------------
-
-
-def _new_run(root: Path, sha: str) -> tuple[Path, int]:
-    """Create a private run directory, lock it for this process, then mark it ours."""
-    base = private_dir(runs_base())
-    directory = base / f"{datetime.now(UTC):%Y%m%dT%H%M%S}-{secrets.token_hex(3)}"
-    directory.mkdir(mode=0o700)
-    held = hold_lock(directory)
-    assert held is not None
-    write_marker(directory, {"workspace": workspace_id(root), "root": str(root),
-                             "run_id": directory.name, "pid": os.getpid(), "ref": sha,
-                             "created_at": _now()})  # fmt: skip
-    return directory, held
-
-
-def _clone(root: Path, sha: str, directory: Path) -> Path:
-    """Fetch the commit, its history and the published main ref; nothing else of the host."""
-    clone = directory / "work" / "repo"
-    clone.parent.mkdir(mode=0o700)
-    git(directory, "init", "--quiet", str(clone))
-    # Fetching a commit that is not a ref tip needs protocol v2; a plain path is
-    # not percent-decoded the way a file:// URL is.
-    git(
-        clone,
-        "-c",
-        "protocol.version=2",
-        "fetch",
-        "--quiet",
-        "--no-tags",
-        str(root),
-        sha,
-    )
-    git(clone, "checkout", "--quiet", "--detach", "FETCH_HEAD")
-    # Release checks compare against the published main, as a CI checkout has it.
-    published = subprocess.run(
-        ["git", "-C", str(root), "rev-parse", "--verify", "--quiet", PUBLISHED_REF],
-        capture_output=True, text=True, check=False, env=git_env(),
-    ).stdout.strip()  # fmt: skip
-    if published:
-        git(clone, "-c", "protocol.version=2", "fetch", "--quiet", "--no-tags", str(root),
-            f"+{PUBLISHED_REF}:{PUBLISHED_REF}")  # fmt: skip
-    (directory / "gitconfig").write_text(
-        "[user]\n\tname = Validation Sandbox\n\temail = sandbox@example.invalid\n",
-        encoding="utf-8",
-    )
-    return clone
-
-
-def _execute(command: list[str], log: Path, lease: Lease) -> int:
-    with log.open("wb") as out:
-        lease.spawn(command, cwd=log.parent, stdout=out)
-        code = lease.wait()
-    if lease.failure_reason == "technical timeout":
-        raise EnvError("ENV_TIMEOUT", "the owned execution exceeded its timeout")
-    if lease.failure_reason:
-        raise EnvError("ENV_RESOURCE", lease.failure_reason)
-    return code
-
-
-def _run_payload(args: list[str]) -> None:
-    """Keep clone preparation and validation inside the same owned hard limits."""
-    raw_root, sha, raw_directory, raw_venv, raw_argv = args
-    directory = Path(raw_directory)
-    clone = _clone(Path(raw_root), sha, directory)
-    venv = Path(raw_venv) if raw_venv else None
-    command = sandbox_command(
-        clone.parent, venv, json.loads(raw_argv), directory / "gitconfig"
-    )
-    # Structured internal argv uses no shell; exec preserves the owned payload PID.
-    os.execvpe(command[0], command, os.environ)  # nosec B606
-
-
-def _sandboxed(
-    cwd: Path, ref: str, keep: bool, timeout: float, argv: list[str], use_env: bool
-):
-    try:
-        validate_timeout(timeout)
-    except ResourceError as error:
-        raise EnvError("ENV_BUDGET", str(error)) from error
-    root = main_root(cwd)
-    # Resolve the ref where the caller stands: a linked worktree has its own HEAD.
-    sha = git(cwd, "rev-parse", "--verify", f"{ref}^{{commit}}")
-    venv = venv_path(root) if use_env else None
-    shared = None
-    if venv is not None:
-        if (root / ENV_DIR).is_dir():
-            shared = hold_lock(root / ENV_DIR, exclusive=False)
-            if shared is None:
-                raise EnvError("ENV_BUSY", "the toolset is being installed or removed")
-        if not env_state(root)["matches_lock"]:
-            if shared is not None:
-                os.close(shared)
-            raise EnvError(
-                "ENV_TOOLSET", "install the toolset first: ws env install --apply"
-            )
-    started = time.monotonic()
-    result: dict = {"ref": sha}
-    directory = held = lease = None
-    try:
-        with _stoppable():
-            directory, held = _new_run(root, sha)
-            result["run_id"] = directory.name
-            lease = Lease.reserve(pool_path(), workspace_id(root), [directory], timeout)
-            marker = read_marker(directory) or {}
-            write_marker(directory, marker | {"resource_token": lease.token})
-            worker = "import runpy,sys; m=runpy.run_path(sys.argv[1]); m['_run_payload'](sys.argv[2:])"
-            command = [
-                sys.executable,
-                "-c",
-                worker,
-                str(Path(__file__).resolve()),
-                str(root),
-                sha,
-                str(directory),
-                str(venv or ""),
-                json.dumps(argv),
-            ]
-            result["limits"] = {
-                "cpu": DEFAULT_BUDGET.cpu,
-                "memory_bytes": DEFAULT_BUDGET.memory_bytes,
-                "owned_disk_bytes": DEFAULT_BUDGET.disk_bytes,
-                "disk_enforcement": "owned-path-monitor",
-            }
-            result["exit"] = _execute(command, directory / "output.log", lease)
-            result["log_tail"] = tail(directory / "output.log")
-    except ResourceError as error:
-        raise EnvError("ENV_RESOURCE", str(error)) from error
-    except _Stop:
-        result["exit"], result["stopped"] = 130, True
-    finally:
-        with _shielded():
-            result["seconds"] = round(time.monotonic() - started, 1)
-            result["kept"] = str(directory) if keep and directory else None
-            removed = False
-            stopped = lease is None or lease.stop()
-            if directory is not None and not keep and stopped:
-                removed = remove_owned(directory, workspace_id(root))
-            result["removed"] = removed
-            if lease is not None:
-                result["reservation_released"] = bool(stopped and lease.release())
-                if keep and stopped:
-                    result["reservation_held_for_retained_paths"] = True
-                elif not result["reservation_released"]:
-                    result["cleanup_blocked"] = True
-                    result["exit"] = 2
-            for fd in (held, shared):
-                if fd is not None:
-                    os.close(fd)
-    return result
-
-
-def run(cwd: Path, profile: str, ref: str, keep: bool, timeout: float) -> dict:
-    """Validate one commit in a clean clone inside the sandbox."""
-    argv = ["bash", "scripts/ws.sh", "validate", "--profile", profile]
-    return {"profile": profile, **_sandboxed(cwd, ref, keep, timeout, argv, True)}
-
-
-def selftest(cwd: Path, ref: str) -> dict:
-    """Probe the sandbox `run` uses: controls must pass and every boundary must hold."""
-    root = main_root(cwd)
-    use_env = env_state(root)["matches_lock"]
-    venv = venv_path(root) if use_env else None
-    canary = "VALIDATION_ENV_PROBE_TOKEN"
-    os.environ[canary] = "synthetic-" + secrets.token_hex(4)
-    argv = ["python3", "-c", PROBE, str(root), str(Path.home()), ",".join(SECRET_NAMES),
-            str(venv or "")]  # fmt: skip
-    try:
-        outcome = _sandboxed(cwd, ref, False, 300, argv, use_env)
-    finally:
-        os.environ.pop(canary, None)
-    try:
-        probe = json.loads(outcome.pop("log_tail", "").strip().splitlines()[-1])
-    except (ValueError, IndexError):
-        return {
-            **outcome,
-            "passed": False,
-            "failures": ["the probe produced no result"],
-        }
-    failures = judge(probe, venv, ENV_DIR)
-    return {**outcome, "toolset": use_env, "probe": probe, "passed": not failures,
-            "failures": failures}  # fmt: skip
 
 
 def owned_runs(root: Path) -> list[dict]:
@@ -639,7 +416,6 @@ def doctor(cwd: Path) -> dict:
             "disk_free_gib": round(usage.free / 2**30, 1),
             "python": platform.python_version(),
         },
-        "isolation": isolation_probe(),
         "container_runtime": {"docker": shutil.which("docker"), "used": False},
         "toolset": env_state(root),
         "runs": owned_runs(root),
@@ -662,13 +438,17 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("doctor")
     for name in ("install", "update", "remove", "cleanup"):
         commands.add_parser(name).add_argument("--apply", action="store_true")
-    runner = commands.add_parser("run")
-    runner.add_argument("--profile", choices=PROFILES, default="fast")
-    runner.add_argument("--ref", default="HEAD")
-    runner.add_argument("--keep", action="store_true")
-    runner.add_argument("--timeout", type=float, default=RUN_TIMEOUT)
-    commands.add_parser("selftest").add_argument("--ref", default="HEAD")
+    commands.add_parser("_validate", add_help=False).add_argument(
+        "arguments", nargs=argparse.REMAINDER
+    )
     args = parser.parse_args(argv)
+    if os.name == "nt":
+        from windows_validation_env import dispatch
+
+        return dispatch(args, LOCK)
+    if args.command == "_validate":
+        print("ERROR: native Windows validation route is unavailable", file=sys.stderr)
+        return 2
     cwd = Path.cwd()
     try:
         if args.command == "doctor":
@@ -679,12 +459,6 @@ def main(argv: list[str] | None = None) -> int:
             result, code = remove(cwd, args.apply), 0
         elif args.command == "cleanup":
             result, code = cleanup(cwd, args.apply), 0
-        elif args.command == "run":
-            result = run(cwd, args.profile, args.ref, args.keep, args.timeout)
-            code = result.get("exit", 1)
-        else:
-            result = selftest(cwd, args.ref)
-            code = 0 if result["passed"] else 1
     except (EnvError, ResourceError) as error:
         print(json.dumps({"error": error.code, "message": str(error)}), file=sys.stderr)
         return 2

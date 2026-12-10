@@ -1,11 +1,11 @@
 ---
 title: "Operations Incidents Index"
-version: "4.0.0"
+version: "4.0.1"
 type: "common/readme"
 status: "active"
 owner: "SRE Ops"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "product"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # Operations Incidents Index
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template", "layer": "product"}
 
 ### 책임과 적용 범위
 
-소유자: SRE Ops. 대상: Project-Template. 책임 계층: `product`.
+소유자: SRE Ops. 대상: hermes-producer-plugin. 책임 계층: `product`.
 
 ## 내용 계약
 

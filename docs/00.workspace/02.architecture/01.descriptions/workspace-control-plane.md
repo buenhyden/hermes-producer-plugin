@@ -1,11 +1,11 @@
 ---
 title: "Workspace Control Plane"
-version: "1.0.0"
+version: "1.0.1"
 type: "governance/workspace-architecture"
 status: "active"
 owner: "System Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Control Plane
 
@@ -17,7 +17,7 @@ Document: Workspace Control Plane. Content: [본문과 규칙](#본문과-규칙
 
 ### 책임과 적용 범위
 
-Owner: System Architect. Subject: Project-Template. Responsibility layer: `workspace`.
+Owner: System Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
 
 ## 내용 계약
 

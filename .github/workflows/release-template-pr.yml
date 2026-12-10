@@ -113,7 +113,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # GitHub "Use this template" consumes the repository default branch by
-          # default, so Project-Template release PRs target the clean main branch.
+          # default, so hermes-producer-plugin release PRs target the clean main branch.
           ref: main
           path: release
           fetch-depth: 0

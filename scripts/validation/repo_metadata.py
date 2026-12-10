@@ -51,8 +51,7 @@ CONDITIONAL_COVERAGE_MARKERS = (
 
 
 HUMAN_APPROVAL_PR_MARKER = (
-    "At least one human approving review is required before merge; "
-    "agent or automated review output is advisory only."
+    "per-PR instruction or standing delegation under Approval Boundaries"
 )
 
 

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import re
 import string
 from html import unescape
@@ -409,8 +411,27 @@ def section_destinations(section: str, document: str) -> list[str]:
 
 def local_markdown_link_paths(text: str) -> list[str]:
     """Return strict decoded local paths in CommonMark processing order."""
-
     return [path for path, _fragment in local_markdown_links(text) if path]
+
+
+def confined_local_link_target(root: Path, source: Path, link: str) -> Path | None:
+    """Resolve a decoded destination with the same in-repository boundary on both OSes."""
+    if not link:
+        return source
+    base = root if link.startswith("/") else source.parent
+    target = Path(os.path.realpath(f"{base}/{link.lstrip('/')}"))
+    return target if target.is_relative_to(root) else None
+
+
+def related_markdown_paths(root: Path, source: Path, text: str) -> tuple[str, ...]:
+    """Provide canonical repository keys for lifecycle traversal, not literal hrefs."""
+    return tuple(
+        dict.fromkeys(
+            target.relative_to(root).as_posix()
+            for link in local_markdown_link_paths(text)
+            if (target := confined_local_link_target(root, source, link)) is not None
+        )
+    )
 
 
 def local_markdown_links(text: str) -> list[tuple[str, str]]:

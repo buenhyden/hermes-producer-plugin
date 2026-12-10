@@ -1,23 +1,23 @@
 ---
-title: "Project-Template"
-version: "3.0.0"
+title: "hermes-producer-plugin"
+version: "3.0.1"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "product"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
-# Project-Template
+# hermes-producer-plugin
 
 ## 문서 개요
 
 ### 목적과 독자
 
-문서: Project-Template. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
+문서: hermes-producer-plugin. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
 
 ### 책임과 적용 범위
 
-소유자: Project Maintainers. 대상: Project-Template. 책임 계층: `product`.
+소유자: Project Maintainers. 대상: hermes-producer-plugin. 책임 계층: `product`.
 
 ## 내용 계약
 
@@ -40,7 +40,7 @@ scope: {"subject": "Project-Template", "layer": "product"}
 
 ##### Outcome
 
-이 저장소(`Project-Template`)는 새 프로젝트가 복제해 사용할 수 있는 language-agnostic,
+이 저장소(`hermes-producer-plugin`)는 새 프로젝트가 복제해 사용할 수 있는 language-agnostic,
 governed autonomous SDLC workspace입니다. 애플리케이션 스택 대신 문서 생명주기, AI agent
 진입점, 검증 명령, Git/CI 경계, 재사용 가능한 문서 양식을 제공합니다.
 

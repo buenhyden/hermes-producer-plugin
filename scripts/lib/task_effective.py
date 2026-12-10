@@ -313,8 +313,8 @@ def _affirmative_review(text: str, *, independent: bool) -> bool:
 def package_review_issue(bodies: list[str]) -> str | None:
     """Quality Standards 4: the review required for the declared package risk.
 
-    Medium names a separate reviewer and high independent review. Legacy rows
-    prove presence only; native markers must succeed, not authenticate permissions.
+    Medium and high also accept a recorded solo owner review. A declaration is
+    not proof of the person's identity, conduct, or approval.
     """
 
     try:
@@ -340,6 +340,11 @@ def package_review_issue(bodies: list[str]) -> str | None:
             )
     reviews = [text for text in reviews if _review_boundary_available(text)]
     risk = review_risk(bodies)
+    if any(
+        re.findall(r"(?:^|;)\s*solo_owner_review\s*=\s*([^;]*)", text) == ["performed"]
+        for text in reviews
+    ):
+        return None
     if risk == "high":
         if not any(_affirmative_review(text, independent=True) for text in reviews):
             return "independent package review is unavailable"

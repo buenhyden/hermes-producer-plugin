@@ -1,10 +1,10 @@
 ---
 title: "Scripts & Utilities"
-version: "3.2.2"
+version: "3.2.6"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-11-24"
+updated: "2026-12-10"
 scope: {"subject": "Project-Template", "layer": "workspace"}
 ---
 # Scripts & Utilities
@@ -243,7 +243,7 @@ bash scripts/ws.sh format
 | active-direct | `lib/session_analysis_support.py` | Basis: documented direct governance use. session-analysis.py가 import하는 direct helper. 수집본의 반복 프롬프트·수집 누락·실패 turn·깨진 줄을 집계하고, 모델 입력을 제한하며, 승인된 모델 명령을 만들고, 입력 사건을 인용하지 않은 모델 제안을 버립니다. |
 | active-direct | `lib/session_analysis_promotion.py` | Basis: documented direct governance use. session-analysis.py가 import하는 direct helper. 검토한 candidate revision·불변 출처·고정 멱등 요청을 pending outbox와 연결하고 기억 결과 revision을 기록하며, 명시 삭제 시 해당 pending payload를 정리합니다. memory→analysis 협력 잠금 순서를 유지하고 DB 쓰기 잠금 중 외부 호출을 하지 않습니다. 기존 analysis DB의 명시적 이관·검증된 고정 복구 사본과 삭제 시 그 사본의 안전한 정리도 지원하며, 별도 CLI·논리 저장소나 복원 명령을 만들지 않습니다. |
 | active-direct | `lib/session_analysis_effects.py` | Basis: documented direct governance use. session-analysis.py `status --effects`가 import하는 읽기 전용 direct helper. 기존 run·candidate 기록과 Task 상태만으로 run 상태별 수, 모델 호출이 있었던 성공 run의 소요 시간 분포, CLI 보고 비용과 상태별 비용 미상 수, 후보의 source→가설→검토→Task→Task 상태→효과 체인을 보고합니다. 효과는 미검토·Task 아님·Task 미완료나 확인 불가·기존 기록으로 측정 불가 등 사유가 붙은 미관측이며 성공이나 실패 0으로 세지 않습니다. 새 저장소를 만들지 않습니다. |
-| active-direct | `lib/validation_env_support.py` | Basis: documented direct governance use. validation-env.py가 import하는 direct helper. 최소 읽기 전용 root(`/usr`, 필요한 `/etc` 항목)와 크기 제한 tmpfs로 bubblewrap 명령을 만들고, 실행 디렉터리를 이 사용자 소유의 비공개 디렉터리로만 만들고 잠그며, 표식을 마지막에 지우는 소유자 한정 제거와 selftest의 경계 probe·판정을 제공합니다. |
+| active-direct | `lib/validation_env_support.py` | Basis: documented direct governance use. Shared direct helper. 도구 환경과 실행 자원의 소유권, 잠금 및 안전한 정리를 지원합니다. |
 | active-ws | `lib/execution_resources.py` | Basis: ws consumer. validation-env.py와 parallel-dispatch.py가 공유하는 내부 모듈. 호스트 사용자 단위의 원자적 자원 예약, 시작 전 소유 의도와 gate, 필수 systemd CPU/메모리 한도, 유한 시간·소유 디스크 감시, 검증된 소유 자원 복구를 담당합니다. 별도 공개 실행기는 만들지 않습니다. |
 | active-ws | `lib/provider_workers.py` | Basis: ws consumer. parallel-dispatch.py의 provider 작업 단위가 쓰는 내부 모듈. 설치된 Claude Code `-p`와 Codex `exec`의 문서화된 옵션만으로 argv·stdin prompt·제한 도구/sandbox·session을 구성하고, 허용 목록 환경만 넘기며, 실행 직전 request_ref가 가리키는 canonical 현재 요청 record·branch·고정한 base commit과 HEAD의 freshness를 확인하고, event stream에서 결과·사용량·비용을 읽습니다. |
 | active-direct | `lib/memory_retrieval.py` | Basis: documented direct governance use. memory_store_support.py가 import하는 direct helper. 실제 Task 범위, 기준선·유효 기간·자격·출처 상태와 미해결 충돌에 따른 기본 조회·검색 제외, 재생성 가능한 검색 투영, 한글·혼합 문자 검색어, cursor와 응답 제한을 담당합니다. 출처 current/changed/unavailable/content_expired를 구분하며 기억 본문의 별도 정본을 만들지 않습니다. |
@@ -286,6 +286,8 @@ bash scripts/ws.sh format
 | active-ws | `lib/task_evidence.py` | Basis: ws consumer. Task 검증·수용 증거 표, 실패 해결 귀속, 다른 Task의 Check 참조, 보존된 시작 상태를 읽는 공유 증거 파서입니다. |
 | active-ws | `lib/task_resolution.py` | Basis: ws consumer. 6세대 Task의 구조화된 동일 Task 해소 영수증에서 원래 관측과 이후 PASS·검토 증거의 범위, 순서, Git 보존 여부를 검증합니다. |
 | active-ws | `lib/pending_merge_parent.py` | Basis: ws consumer. 실제 단일 `MERGE_HEAD`를 보존하고, `HEAD`에 없으면서 들어오는 부모와 바이트·모드가 같은 일반 문서에만 기존 이력과 상태를 연결합니다. |
+| active-ws | `lib/windows_regular_file.py` | Basis: ws consumer. Windows NTFS의 reparse point 및 다중 링크를 거절하고 부모와 파일 핸들을 고정하여 워크스페이스 아이덴티티와 병합 근거를 읽습니다. |
+| active-ws | `lib/windows_process_job.py` | Basis: ws consumer. Windows 검증 자식이 Job Object에 들어간 후에만 실행되도록 하고 종료 시 하위 프로세스를 정리합니다. |
 | active-ws | `lib/task_status_sync.py` | Basis: ws consumer. Task에서 도출한 Spec/Plan 상태를 기본 미리보기로 표시하고, 명시적 `--write`에서 두 부모 문서의 status 필드만 갱신하는 범위 제한 CLI 구현입니다. |
 | active-ws     | `lib/approval_text.py`                         | Basis: ws consumer. 승인 지시 칸에 들어간 검사 결과나 역할 문자열을 사용자 지시가 아닌 것으로 거부합니다. 동의를 인증하지는 않습니다. |
 | active-ws     | `lib/form_generations.py`                      | Basis: ws consumer. Spec·Plan·Task 양식 세대의 단일 제목 대응표와 세대 상수를 소유하며, generation-8 문서를 generation-7 판독기 시야로 투영합니다. |
@@ -308,7 +310,9 @@ bash scripts/ws.sh format
 | active-ci     | `lib/commit_contract.py`                       | Basis: ci consumer. Commitizen 설정의 단일 문법, 생성된 Git 예외, breaking footer를 릴리스 소비자에 전달합니다. |
 | active-ws     | `qa/format-code-style.sh`              | Basis: ws consumer. 읽기 전용 `ws validate` 밖에서, `ws format`을 통해 저장소를 변경하는 포맷/수정 훅을 실행합니다. |
 | active-ws     | `setup/setup-environment.sh`              | Basis: ws consumer; derived-project conditional value. `ws setup`으로 도구를 설치하거나 파일을 쓰지 않고, 핵심 거버넌스 런타임, 선택된 프로파일 검증 런타임, 명시적 워크플로, 리뷰/게시, docs/lint, 보안, 스택 조건부 전제 조건 상태와 `.env` 키 커버리지를 보고합니다. |
-| active-ws     | `setup/validation-env.py`                 | Basis: ws consumer. `ws env`가 호출하는 [Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md) Requirements의 작업 공간 검증 환경 direct command(직접 명령)입니다. `doctor`는 호스트·격리 가능성·도구 묶음·실행 디렉터리를 보고만 하고, `install`·`update`·`remove`는 `--apply`에서만 커밋된 hash 잠금(`setup/validation-env.lock`)으로 Git이 무시하는 `.workspace-env/venv`를 만들거나 지웁니다. `run`은 한 커밋을 소유자 표식이 있는 실행 디렉터리에 깨끗하게 clone해 네트워크·호스트 홈·런타임 socket 없이 bubblewrap 안에서 검증하고, `selftest`는 그 경계를 허용 대조와 함께 확인하며, `cleanup`은 이 작업 공간 소유의 고아 실행만 지웁니다. 전역·사용자 site·셸 설정은 바꾸지 않고 Docker·Kubernetes를 쓰지 않습니다. |
+| active-ws     | `setup/validation-env.py`                 | Basis: ws consumer. `ws env`가 호출하는 [Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md)의 검증 환경 명령입니다. Linux와 Windows에서 해시 고정 Python 도구의 설치·갱신·삭제를 지원합니다. |
+| active-ws | `setup/windows_toolset_lifecycle.py` | Basis: ws consumer through Windows toolset dispatch. 소유권·ACL·잠금을 확인하고 Windows 도구 갱신과 삭제를 복구 가능한 트랜잭션으로 처리합니다. |
+| active-ws     | `setup/windows_validation_env.py` | Basis: ws consumer. Windows에서 보호된 ACL과 잠금을 확인한 뒤 해시 잠금된 Python 도구를 최초 설치하며, 검증 실행 중 경로와 잠금을 유지합니다. |
 | active-ws     | `validation/readiness.py`              | Basis: ws consumer and documented direct governance use. 모듈들이 제공하는 준비도 검사를 세 개의 명시적 명령 뒤에 조합하고, DESIGN.md 초기화를 소유합니다. |
 | active-ws     | `validation/docs_scan.py`              | Basis: ws consumer. 준비도 검사가 기반으로 삼는 저장소 스캔 기본 요소를 공유합니다. |
 | active-ws     | `validation/docs_inventory.py`         | Basis: ws consumer. README 색인, Documents 표, 템플릿 인벤토리를 검증합니다. |
@@ -387,6 +391,10 @@ selected-profile prerequisite 검사를 수행합니다. `task` 프로파일은 
 계약 테스트를 실행하지 않으므로 이 모듈이 필요하지 않습니다. `ws setup`은 이
 전제 조건을 보고만 하며 설치하지 않습니다. `pre-commit`은 그 명시적 워크플로가 호출될 때만 필요합니다. full
 프로파일은 거버넌스된 `security.py` 시크릿 스캔과 의존성 감사를 소유합니다.
+Producer 반입에서 검토한 출처·무결성 해시와 작업 식별자는 전체 파일 SHA-256,
+저장소 상대 경로, 줄 번호, 탐지 유형 및 스캐너 지문이 모두 일치할 때만
+이 검사에서 오탐으로 분류합니다. 두 파일도 전체 스캔하며, 승인되지 않은
+탐지와 기대 탐지 누락은 실패합니다. 기준선과 독립 pre-commit 훅은 변경하지 않습니다.
 release 프로파일은 준비된 스켈레톤 위에서 현행 표면 리프들을 유지합니다. 엄격한 배포(distribution) 검증은
 별도의 검사로 남습니다. `bash scripts/ws.sh format`과 포매터/수정 pre-commit
 훅은 명시적 의도와 결과 diff 검토가 있을 때만 변경할 수 있습니다.
@@ -396,7 +404,7 @@ release 프로파일은 준비된 스켈레톤 위에서 현행 표면 리프들
 | Command                                                       | Use                                                                                                                                                                                |
 | :------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `bash scripts/ws.sh validate --profile changed --base <sha> --stage author\|commit\|pr [--plan] [--format text\|json]` | 실제 Git 기준 커밋과 단계별 후보에서 정규 리프를 선택합니다. `author`는 worktree, `commit`은 설정까지 포함한 정확한 staged index tree, `pr`은 checkout된 후보와 HEAD commit을 입력으로 삼습니다. Commit 단계 리프는 격리된 index checkout에서 읽기 전용으로 실행합니다. 일반 Markdown의 계약·관계·저장소 내부 링크·생애주기 영향도 선택하며 Actions checkout도 링크 검사를 실행합니다. `--plan --format json`은 선택 이유·도구와 `candidate`, `application_required`를 출력합니다. 애플리케이션 검사는 활성화된 파생 스택과 실제 영향이 있을 때 선택하며, 필요한 도구가 없으면 실패합니다. 알 수 없는 영향은 적용 가능한 범위로 확대하거나 명시적으로 실패합니다. Commitizen은 실제 commit message를 한 번 검증합니다. 기본 `bash scripts/ws.sh validate`는 `full`입니다. |
-| `bash scripts/ws.sh env doctor` / `install\|update\|remove [--apply]` / `run [--profile <p>] [--ref <commit>] [--keep] [--timeout <s>]` / `selftest [--ref <commit>]` / `cleanup [--apply]` | 작업 공간 검증 환경을 진단하고, 잠금 파일의 고정 도구를 `.workspace-env/venv`에 설치·갱신·제거하며, 한 커밋의 깨끗한 clone을 격리된 bubblewrap 안에서 검증합니다. 설치·제거·정리는 `--apply`에서만 실행되고, 실행이 끝나거나 취소되면 자기 실행 디렉터리를 지웁니다. |
+| `bash scripts/ws.sh env doctor` / `install\|update\|remove [--apply]` / `cleanup [--apply]` | 작업 공간 도구를 진단·설치·갱신·제거합니다. Linux의 `cleanup`은 이전 격리 실행의 소유 잔여물을 정리합니다. 변경은 `--apply`에서만 실행됩니다. |
 | `bash scripts/ws.sh validate --profile regression` | 템플릿 유지 보수의 전체 계약 회귀 테스트를 구현 authoring 수용에서 한 번 실행합니다. `full`은 현행 저장소 표면 검증을 담당합니다. |
 | `bash scripts/ws.sh validate --profile lint-format --base <40-hex-commit>` | 배포 직전의 고정된 기준 커밋부터 현재 HEAD까지 공백 diff를 검사하고, 추적 Markdown lint·YAML lint·ShellCheck·Python 형식·고정 버전 Prettier를 읽기 전용으로 실행합니다. 선택된 도구나 정확한 포매터 버전이 없으면 실패합니다. |
 | `python3 scripts/validation/final_index_style.py` | staged candidate와 설정을 읽기 전용으로 검사하는 pre-commit hook의 direct command입니다. 실패하면 명시적 `bash scripts/ws.sh format`으로 수정하고 변경을 검토한 뒤 다시 staging합니다. |
@@ -421,7 +429,7 @@ release 프로파일은 준비된 스켈레톤 위에서 현행 표면 리프들
 | `python3 scripts/lib/memory_store_support.py` | 기억 CLI가 import하는 helper의 로딩 가능성만 확인하며 데이터는 읽거나 쓰지 않습니다. 검색·이관·용량 관리 작업은 위의 `memory-store.py` 명령을 사용합니다. |
 | `python3 scripts/lib/memory_lifecycle.py` | 기존 기억 CLI가 import하는 수명 helper의 로딩만 확인합니다. 데이터 작업은 `memory-store.py`의 명시적 명령을 사용합니다. |
 | `python3 scripts/lib/memory_retrieval.py` | 기억 CLI가 import하는 조회·검색 helper의 로딩 가능성만 확인하며 데이터는 읽거나 쓰지 않습니다. 조회와 검색은 `memory-store.py` 명령을 사용합니다. |
-| `python3 scripts/lib/validation_env_support.py` | 작업 공간 검증 환경 CLI가 import하는 helper의 로딩 가능성만 확인하며 데이터는 읽거나 쓰지 않습니다. 설치와 격리 실행은 `bash scripts/ws.sh env` 명령을 사용합니다. |
+| `python3 scripts/lib/validation_env_support.py` | 실행 자원 관리 helper의 로딩 가능성만 확인하며 데이터는 읽거나 쓰지 않습니다. 도구 관리는 `bash scripts/ws.sh env` 명령을 사용합니다. |
 | `python3 scripts/harness/session-capture.py collect` / `status` / `show --provider <p> --session <id>` / `withdraw --provider <p> --session <id> [--apply]` | 세션 수집 spool을 저장소에 한 번씩 반영하고, 세션별 완전성(`complete`·`partial`·`unavailable`)과 누락 구간을 보고하며, 한 세션의 정제된 기록을 `capture:<event_id>` 참조와 함께 보여 줍니다. `withdraw`는 기본이 미리보기이고 `--apply`에서만 그 세션 본문을 지우고 이후 수집을 거부합니다. 종료 hook 하나로 완전성을 판단하지 않습니다. |
 | `python3 scripts/harness/session-analysis.py run` / `status [--effects]` / `candidates [--all]` / `cancel` / `decide --candidate <id> --to memory\|task\|rejected [--ref <r>] [--source <file>] [--expected-revision <n>] [--apply]` / `install-timer [--remove] [--apply]` | 기존 분석·상태·취소·timer 경로를 유지합니다. `decide` 미리보기는 현재 candidate revision을 보고하며, 모든 결정의 `--apply`는 검토한 `--expected-revision`을 요구합니다. memory 결정의 `--source`는 검토 기록이며 검토 revision·고정 요청/key·구조화한 출처 snapshot을 pending outbox에 기록한 뒤 DB 쓰기 잠금 밖에서 기억을 갱신하고 결과 revision을 기록합니다. 중단 후 같은 요청의 재시도는 기존 결과를 이어가고 수정된 후보의 옛 검토는 거절합니다. 후보·기억은 정책·승인·사용자 인수가 아닙니다. `install-timer` 미리보기는 capture 디렉터리를 생성하지 않고 현재 실행 파일의 `ExecStart`를 보여 줍니다. common root의 unit 이름·작업/데이터 경로, 기존 OnCalendar와 예산을 유지하며 `--apply`만 사용자 unit을 변경합니다. 설치 후 현재 실행 파일을 담은 worktree는 런타임 소비자이므로 후속 실행 경로 인계 없이 보관·삭제하지 않습니다. 별도 옛 checkout은 수정하지 않으며 P09가 새 일정·TTL을 추가하지 않습니다. |
 | `python3 scripts/harness/session-analysis.py migrate [--apply]` | 기존 analysis DB의 schema 1→2 명시적 이관입니다. 기본 미리보기는 DB를 읽기 전용으로 열고 바이트·schema를 바꾸지 않습니다. `--apply`는 memory→analysis 잠금 순서와 pending 삭제 gate를 확인하고, 기존 candidate를 검증한 고정 `analysis.schema1.backup.sqlite3` 복구 사본을 만든 뒤 revision/outbox/schema를 한 트랜잭션으로 바꿉니다. 실패하면 트랜잭션을 rollback하며 일반 접근은 자동 이관하지 않습니다. 복구 사본은 명시 기억 삭제의 fence·정리 대상이며 새 논리 DB나 restore CLI가 아닙니다. |

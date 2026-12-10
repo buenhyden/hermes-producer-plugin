@@ -385,6 +385,12 @@ def run(cmd: list[str], *args: Any, **kwargs: Any) -> subprocess.CompletedProces
     listings name current paths and pathspecs also match former paths.
     """
 
+    if (
+        cmd
+        and cmd[0] == "git"
+        and (kwargs.get("text") or kwargs.get("universal_newlines"))
+    ):
+        kwargs.setdefault("encoding", "utf-8")
     root = _root_of(list(cmd), kwargs) if cmd and cmd[0] == "git" else None
     if root is not None and not _DISABLED.get():
         cmd = _with_folder_formers(root, list(cmd))

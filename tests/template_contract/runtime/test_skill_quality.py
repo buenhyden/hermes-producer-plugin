@@ -62,9 +62,10 @@ class SkillQualityBoundaryTests(unittest.TestCase):
                 if diagnostic is None:
                     self.assertEqual([], errors)
                 else:
-                    self.assertTrue(
-                        any(diagnostic in error for error in errors), errors
-                    )
+                    matching = [error for error in errors if diagnostic in error]
+                    self.assertTrue(matching, errors)
+                    if diagnostic == "FM_SKILL":
+                        self.assertTrue(matching[0].startswith("skills/probe/SKILL.md"))
 
     def test_duplicate_nested_name_and_external_resource_fail(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

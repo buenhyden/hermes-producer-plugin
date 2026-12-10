@@ -296,6 +296,32 @@ class BootstrapTransitionTests(unittest.TestCase):
                     f"generated Requirement Package link does not resolve: {target}",
                 )
 
+    def test_bootstrap_preserves_template_contract_fixture_literals(self) -> None:
+        arguments = list(BOOTSTRAP_ARGS)
+        name = "hermes-producer-plugin"
+        arguments[arguments.index("--name") + 1] = name
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "fixture"
+            copy_release_workspace(root)
+            fixture = root / "tests/template_contract/literal.py"
+            fixture.parent.mkdir(parents=True, exist_ok=True)
+            control = root / "tests/application/literal.py"
+            control.parent.mkdir(parents=True, exist_ok=True)
+            upstream = b'LABEL = "Project-Template"\n'
+            fixture.write_bytes(upstream)
+            control.write_bytes(upstream)
+            ws = root / "scripts/ws.sh"
+            ws.write_text("#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
+            result = run(
+                ["bash", "scripts/setup/bootstrap-project.sh", *arguments], cwd=root
+            )
+            self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+            self.assertEqual(upstream, fixture.read_bytes())
+            self.assertEqual(
+                upstream.replace(b"Project-Template", name.encode()),
+                control.read_bytes(),
+            )
+
     def test_shared_name_contract_accepts_a_leading_hyphen(self) -> None:
         arguments = list(BOOTSTRAP_ARGS)
         arguments[arguments.index("--name") + 1] = "-SampleProject"

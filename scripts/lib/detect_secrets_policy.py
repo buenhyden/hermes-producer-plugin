@@ -3,12 +3,114 @@
 
 from __future__ import annotations
 
+import ast
+import hashlib
 import json
 import re
+from collections.abc import Mapping
 from typing import Any
 
-
 DETECT_SECRETS_VERSION = "1.5.0"
+
+# Rev 16 and the Windows compatibility fix: only these byte-exact inputs were reviewed.
+# Whole-file pins authorize adjudicating the named findings, not skipping the
+# scan. New bytes, paths or scanner rows are not approved.
+_REVIEWED_SOURCE_LOCK = "source-lock.json"
+_REVIEWED_JOB_MAP = "producer/hermes-plugin/tools.py"
+_REVIEWED_PRODUCER_FILES = {
+    _REVIEWED_SOURCE_LOCK: "sha256:ccd4ae40045557da197712221468984c2f1dcbda44c3c6ce55474fed664e3772",
+    _REVIEWED_JOB_MAP: "sha256:c65277032615ce2de132f3b82153d19bbae32fd798804bee437bc967b97c8643",
+}
+_REVIEWED_LOCK_LINES = (
+    6,
+    14,
+    20,
+    26,
+    32,
+    38,
+    44,
+    46,
+    52,
+    58,
+    64,
+    70,
+    76,
+    82,
+    88,
+    94,
+    100,
+    106,
+    112,
+    118,
+    124,
+    126,
+    128,
+    134,
+)
+_REVIEWED_JOB_LINES = (64, 65, 66)
+FindingKey = tuple[int, str, str]
+
+
+def _reviewed_lock_values(raw: bytes) -> dict[int, str]:
+    pattern = re.compile(
+        r'\s*"(?:source_commit|sha256|local_sha256|patch_sha256|assembled_sha256)": "([a-f0-9]{40}|[a-f0-9]{64})",?'
+    )
+    return {
+        line: match[1]
+        for line, text in enumerate(raw.decode("utf-8").splitlines(), 1)
+        if (match := pattern.fullmatch(text))
+    }
+
+
+def _reviewed_job_values(raw: bytes) -> dict[int, str]:
+    for node in ast.parse(raw).body:
+        if not isinstance(node, ast.Assign) or not isinstance(node.value, ast.Dict):
+            continue
+        if any(
+            isinstance(target, ast.Name) and target.id == "_ALLOWED_JOBS"
+            for target in node.targets
+        ):
+            return {
+                key.lineno: key.value
+                for key in node.value.keys
+                if isinstance(key, ast.Constant)
+                and isinstance(key.value, str)
+                and re.fullmatch(r"[a-f0-9]{12}", key.value)
+            }
+    return {}
+
+
+def reviewed_producer_findings(
+    snapshots: Mapping[str, bytes],
+) -> dict[str, frozenset[FindingKey]]:
+    """Bind adjudication to reviewed bytes, path, line, detector and fingerprint."""
+    result: dict[str, frozenset[FindingKey]] = {}
+    for path, read_values, lines in (
+        (_REVIEWED_SOURCE_LOCK, _reviewed_lock_values, _REVIEWED_LOCK_LINES),
+        (_REVIEWED_JOB_MAP, _reviewed_job_values, _REVIEWED_JOB_LINES),
+    ):
+        raw = snapshots.get(path)
+        if (
+            raw is None
+            or f"sha256:{hashlib.sha256(raw).hexdigest()}"
+            != _REVIEWED_PRODUCER_FILES[path]
+        ):
+            continue
+        values = read_values(raw)
+        if tuple(values) != lines:
+            raise ValueError("reviewed Producer finding locations do not match policy")
+        result[path] = frozenset(
+            # SHA-1 identifies the scanner result; SHA-256 pins the reviewed bytes.
+            (
+                line,
+                "Hex High Entropy String",
+                hashlib.sha1(value.encode("ascii"), usedforsecurity=False).hexdigest(),
+            )
+            for line, value in values.items()
+        )
+    return result
+
+
 # The pre-commit selector intentionally omits provider-managed surfaces from
 # generic hooks. Standalone repository secret validation is broader and uses
 # its own cache/generated-only boundary below.

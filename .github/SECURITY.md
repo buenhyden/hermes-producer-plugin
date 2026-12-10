@@ -1,50 +1,26 @@
-# Security Policy / 보안 정책
+# Security policy / 보안 정책
 
-> **주의**: 이 저장소를 공개하기 전에 자리표시자(placeholder) 연락처를 실제 채널로 교체하십시오.
+## Report privately / 비공개 신고
 
-## Supported Versions / 지원 버전
+이 저장소의 [GitHub Security Advisories](https://github.com/buenhyden/hermes-producer-plugin/security/advisories)에서 **Report a vulnerability**를 선택해 비공개로 제출하세요. 보안 신고는 공개 Issues, PR, 커밋 메시지에 올리지 마세요.
 
-보안 수정을 지원하는 현재 브랜치 정책을 정의합니다.
+Open **Report a vulnerability** on the repository's Security Advisories page. Do not post vulnerability details in public issues, pull requests, or commit messages.
 
-| Branch / 브랜치 | Purpose / 목적 | Supported / 지원 여부 |
-| :--- | :--- | :--- |
-| main | Production release line / 프로덕션 릴리스 라인 | Yes (예) |
-| dev | Integration validation line / 통합 검증 라인 | Yes (예) |
+보고서에는 영향을 받는 태그 또는 커밋, 환경, 관찰한 동작과 영향을 적어 주세요. 필요한 진단 정보는 민감 값을 가린 뒤 첨부하세요. 실제 토큰, 비밀번호, 인증 헤더, 고객 데이터 또는 운영 보고서는 비공개 양식에도 넣지 마세요.
 
-Security fixes must arrive through reviewed pull requests. Direct pushes to
-`main` or `dev` are prohibited by repository governance.
+## Branch policy / 브랜치 정책
 
-## Reporting a Vulnerability / 취약점 보고 방법
+| Branch | Purpose | Security support |
+| --- | --- | --- |
+| main | Security corrections for the release line | Yes |
+| dev | Integration security checks when the branch exists | Yes |
 
-보안 관련 취약점은 공개 이슈로 생성하지 마십시오. (Please do not open public issues for security vulnerabilities).
+이 표는 브랜치의 역할을 설명합니다. 운영 설치나 지원 중인 릴리스가 있다는 뜻은 아닙니다. 공개 가능한 수정은 검토된 PR로 반영하며, 보호 브랜치에 직접 push하지 않습니다.
 
-1. 보안 담당 채널로 비공개 보고서를 제출하십시오:
-   - 이메일: `security@example.com`
-   - 또는 GitHub 보안 권고: `https://github.com/<owner>/<repo>/security/advisories/new`
-2. 재현 절차, 영향도 및 영향받는 파일을 포함하십시오.
-3. 가능한 경우 PoC(proof-of-concept)와 제안하는 완화책을 포함하십시오.
+## Triage and disclosure / 분류 및 공개
 
-### 예상 응답 목표 (Response Targets)
+- 유지관리자는 GitHub의 비공개 Advisory에서 보고서를 분류하고 신고자와 소통합니다. 조사와 수정은 공개 게시 전까지 그 채널에서 조율합니다.
+- 영향을 받는 버전, 수정 버전 및 완화책은 확인된 내용만 Advisory에 기록합니다. 공개 시점은 신고자와 조율하고, 별도 승인 후 공개합니다.
+- 자격증명 노출이 의심되면 보고서에 값을 붙이지 말고 종류와 노출 위치만 알리세요. 실제 폐기 및 재발급은 해당 자격증명 소유자가 담당합니다.
 
-- 초기 분류 확인: 영업일 기준 2일 이내
-- 심각도 평가: 영업일 기준 5일 이내
-- 수정 계획 공유: 검증 완료 후 공유
-
-## Disclosure Process / 공개 프로세스
-
-1. 보고서 검증 및 심각도 할당.
-2. 비공개 브랜치/저장소에서 수정 사항 준비.
-3. 패치 릴리스 및 관련 문서 업데이트.
-4. 수정 사항 적용 후 공식 보안 권고(Advisory) 게시.
-
-## Secret Exposure Response / 시크릿 노출 대응
-
-저장소 내 토큰·API 키·비밀번호가 커밋 이력에 발견된 경우:
-
-1. **즉시 revoke**: 노출된 자격증명을 다른 조치보다 먼저 무효화합니다.
-2. **Rotate**: 최소 권한으로 새 자격증명을 발급합니다.
-3. **이력 제거**: `git filter-repo` 또는 GitHub 민감 데이터 제거 절차로 모든 브랜치에서 시크릿을 삭제합니다.
-4. **감사**: 노출 기간 동안 해당 자격증명이 무단 사용되었는지 감사 로그를 확인합니다.
-5. **문서화**: `docs/05.operations/04.incidents/` 에 인시던트 기록을 남깁니다.
-
-자세한 내용: `docs/00.workspace/03.process/github-repository-governance.md` §4
+GitHub 안내: [비공개 취약점 신고](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately).

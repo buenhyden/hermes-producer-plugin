@@ -11,6 +11,7 @@ import os
 import re
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import threading
@@ -538,6 +539,22 @@ def _stop_process_group(process: subprocess.Popen[bytes]) -> None:
 
 
 def _run_command(command: tuple[str, ...], *, root: Path, stdin: BinaryIO) -> int:
+    if os.name == "nt" and command and command[0] == "python3":
+        command = (sys.executable, *command[1:])
+    if os.name == "nt":
+        from windows_process_job import run_command
+
+        try:
+            return run_command(
+                Path(sys.executable),
+                list(command),
+                cwd=root,
+                env=os.environ.copy(),
+                stdin=stdin,
+            )
+        except OSError:
+            print("ERROR: validation command could not be started.", file=sys.stderr)
+            return 1
     previous_handler = signal.getsignal(signal.SIGTERM)
     handles_signal = threading.current_thread() is threading.main_thread()
 
@@ -573,24 +590,40 @@ def _run_command(command: tuple[str, ...], *, root: Path, stdin: BinaryIO) -> in
 
 
 def _markdownlint_batches(
-    encoded_paths: list[bytes],
+    encoded_paths: list[bytes], *, launcher: tuple[str, ...] = ("markdownlint-cli2",)
 ) -> list[tuple[str, ...]] | None:
     """Build ordered argv batches without reflecting repository path bytes."""
-    prefix = ("markdownlint-cli2", "--")
-    prefix_bytes = sum(len(os.fsencode(argument)) + 1 for argument in prefix)
+    prefix = (*launcher, "--")
+
+    def argument_width(argument: str) -> int:
+        if os.name == "nt":
+            return len(subprocess.list2cmdline([argument]).encode("utf-16-le")) // 2 + 1
+        return len(os.fsencode(argument)) + 1
+
+    budget = (
+        min(MARKDOWNLINT_ARG_BUDGET, 24000)
+        if os.name == "nt"
+        else MARKDOWNLINT_ARG_BUDGET
+    )
+    prefix_bytes = sum(argument_width(argument) for argument in prefix)
     batches: list[tuple[str, ...]] = []
     current: list[str] = []
     current_bytes = prefix_bytes
 
     for encoded_path in encoded_paths:
-        path_bytes = len(encoded_path) + 1
-        if prefix_bytes + path_bytes > MARKDOWNLINT_ARG_BUDGET:
+        path = (
+            encoded_path.decode("utf-8")
+            if os.name == "nt"
+            else os.fsdecode(encoded_path)
+        )
+        path_bytes = argument_width(path)
+        if prefix_bytes + path_bytes > budget:
             return None
-        if current and current_bytes + path_bytes > MARKDOWNLINT_ARG_BUDGET:
+        if current and current_bytes + path_bytes > budget:
             batches.append((*prefix, *current))
             current = []
             current_bytes = prefix_bytes
-        current.append(os.fsdecode(encoded_path))
+        current.append(path)
         current_bytes += path_bytes
 
     if current:
@@ -625,12 +658,26 @@ def _run_markdownlint_command(
 
 def _run_tracked_markdown_lint(*, root: Path, stdin: BinaryIO) -> int | None:
     binary = LEAVES["tracked-markdown-lint"].optional_binaries[0]
-    if shutil.which(binary) is None:
+    resolved = shutil.which(binary)
+    if resolved is None:
         print(
             "WARNING: markdownlint-cli2 is not installed; Markdown linting was skipped."
         )
         return None
-
+    launcher = (binary,)
+    if os.name == "nt" and Path(resolved).suffix.lower() in {".cmd", ".bat"}:
+        # Do not pass Git path names through cmd.exe expansion. npm exposes
+        # the native shim both in node_modules/.bin and at the global prefix.
+        shim = Path(resolved).parent
+        modules = shim.parent if shim.name == ".bin" else shim / "node_modules"
+        entry = modules / "markdownlint-cli2" / "markdownlint-cli2-bin.mjs"
+        node = shutil.which("node.exe")
+        if node is None or not entry.is_file():
+            print(
+                "ERROR: native markdownlint-cli2 launcher unavailable.", file=sys.stderr
+            )
+            return 1
+        launcher = (node, str(entry))
     try:
         inventory = subprocess.run(
             ("git", "ls-files", "-z", "--", "*.md", "*.mdx"),
@@ -660,7 +707,14 @@ def _run_tracked_markdown_lint(*, root: Path, stdin: BinaryIO) -> int | None:
         print("Skipping markdownlint: no tracked Markdown files.")
         return 0
 
-    batches = _markdownlint_batches(encoded_paths)
+    try:
+        batches = _markdownlint_batches(encoded_paths, launcher=launcher)
+    except UnicodeError:
+        print(
+            "ERROR: tracked Markdown inventory contains a non-UTF-8 Windows path.",
+            file=sys.stderr,
+        )
+        return 1
     if batches is None:
         print(
             "ERROR: tracked Markdown path exceeds the command byte budget.",
@@ -696,7 +750,8 @@ def _run_shell_lint(*, root: Path, stdin: BinaryIO) -> int | None:
     """
 
     binary = LEAVES["shell-lint"].optional_binaries[0]
-    if shutil.which(binary) is None:
+    resolved = shutil.which(binary)
+    if resolved is None:
         print("WARNING: shellcheck is not installed; shell linting was skipped.")
         return None
     # `find` exits non-zero for a path that does not exist, so naming a root a
@@ -705,6 +760,50 @@ def _run_shell_lint(*, root: Path, stdin: BinaryIO) -> int | None:
     if not present:
         print("No shell lint roots are present; there is no shell file to check.")
         return 0
+    if os.name == "nt":
+        if Path(resolved).suffix.lower() != ".exe":
+            print("ERROR: native ShellCheck executable required.", file=sys.stderr)
+            return 1
+
+        # Native Windows' find.exe is a text search tool, not POSIX find.
+        def regular_entry(path: Path, mode_check: Callable[[int], bool]) -> bool:
+            info = path.lstat()
+            return mode_check(info.st_mode) and not (
+                info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
+            )
+
+        def on_error(error: OSError) -> None:
+            raise error
+
+        files = []
+        try:
+            for name in present:
+                start = root / name
+                relative = Path(name)
+                ancestry = (relative, *relative.parents)
+                if not all(
+                    regular_entry(root / part, stat.S_ISDIR) for part in ancestry
+                ):
+                    continue
+                for directory, dirs, names in os.walk(start, onerror=on_error):
+                    path = Path(directory)
+                    dirs[:] = [
+                        d for d in sorted(dirs) if regular_entry(path / d, stat.S_ISDIR)
+                    ]
+                    files.extend(
+                        (path / file).relative_to(root).as_posix()
+                        for file in sorted(names)
+                        if file.endswith(".sh")
+                        and regular_entry(path / file, stat.S_ISREG)
+                    )
+        except OSError:
+            print("ERROR: governed shell inventory could not be read.", file=sys.stderr)
+            return 1
+        status = 0
+        for file in files:
+            if _run_command((resolved, "--", file), root=root, stdin=stdin):
+                status = 1
+        return status
     return _run_command(
         (
             "find",

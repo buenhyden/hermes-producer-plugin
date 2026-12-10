@@ -9,7 +9,6 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import stat
-import subprocess
 import sys
 
 
@@ -27,7 +26,7 @@ from document_contracts import (  # noqa: E402
     validate_template_asset,
 )
 import document_lifecycle  # noqa: E402
-from document_scope import (
+from document_scope import (  # noqa: E402
     current_scope,
     is_link_source,
     is_archive_payload as _is_archive_payload,
@@ -35,9 +34,13 @@ from document_scope import (
     registry_for_scope,
     _tracked_paths,
     parse_registered_frontmatter as _parse_registered_frontmatter,
-)  # noqa: E402
+)
 from lifecycle_types import LifecycleDocument, TaskCancellationObservation  # noqa: E402
-from markdown_links import local_markdown_link_paths, local_markdown_link_occurrences  # noqa: E402
+from markdown_links import (  # noqa: E402
+    confined_local_link_target,
+    local_markdown_link_occurrences,
+    related_markdown_paths,
+)
 from policy_paths import relocated_link_target  # noqa: E402
 from markdown_links import anchor_present as _anchor_present  # noqa: E402
 from registry_loading import resolve_profile  # noqa: E402
@@ -50,11 +53,11 @@ from spec_plan_authority import (  # noqa: E402
     ContractSelectionError,
 )
 from execution_cli import run_execution  # noqa: E402
-from document_projection import (
+from document_projection import (  # noqa: E402
     lifecycle_text as _lifecycle_text,
     lifecycle_relation as _lifecycle_relation,
     lifecycle_date as _lifecycle_date,
-)  # noqa: E402
+)
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -558,7 +561,6 @@ def _validate_cross_links(root: Path | None = None) -> int:
             template_tokens.setdefault(profile.template, set()).update(
                 profile.placeholders["tokens"]
             )
-    root_text = str(root)
     tracked = _tracked_paths(root)
     for source in sources:
         relative = source.relative_to(root).as_posix()
@@ -573,14 +575,8 @@ def _validate_cross_links(root: Path | None = None) -> int:
         for offset, link, fragment in links:
             if not link and not fragment:
                 continue
-            if not link:
-                target = str(source)
-            elif link.startswith("/"):
-                target = root_text + link
-            else:
-                target = f"{source.parent}/{link}"
-            canonical = os.path.realpath(target)
-            if canonical != root_text and not canonical.startswith(root_text + os.sep):
+            canonical = confined_local_link_target(root, source, link)
+            if canonical is None:
                 print(f"  ERROR: ESCAPE: {relative}")
                 print(f"         -> {link} (escapes repository)")
                 broken += 1
@@ -588,10 +584,10 @@ def _validate_cross_links(root: Path | None = None) -> int:
             if any(token in link for token in template_tokens.get(relative, ())):
                 # Copy tokens name future targets; literal links still resolve here.
                 continue
-            if _is_archive_payload(Path(canonical).relative_to(root).as_posix()):
+            if _is_archive_payload(canonical.relative_to(root).as_posix()):
                 # Stage 98 bodies live in Git history; such a link is a reference.
                 continue
-            canonical = relocated_link_target(root, relative, canonical)
+            canonical = relocated_link_target(root, relative, str(canonical))
             if not os.path.exists(canonical):
                 print(f"  ERROR: BROKEN: {relative}")
                 print(f"         -> {link}")
@@ -693,7 +689,7 @@ def lifecycle_snapshot(
                 status=status,
                 owner=owner or "",
                 last_updated=updated,
-                related_paths=tuple(local_markdown_link_paths(text)),
+                related_paths=related_markdown_paths(root, root / relative_path, text),
                 h2_sections=(),
                 stable_identity=stable_identity,
                 relationship_values=tuple(

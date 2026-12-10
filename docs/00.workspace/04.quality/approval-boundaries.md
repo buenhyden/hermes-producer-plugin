@@ -1,11 +1,11 @@
 ---
 title: "Approval Boundaries"
-version: "5.0.0"
+version: "5.0.1"
 type: "governance/control"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Approval Boundaries
 
@@ -17,7 +17,7 @@ Document: Approval Boundaries. Content: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template. Responsibility layer: `workspace`.
+Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
 
 ## 내용 계약
 

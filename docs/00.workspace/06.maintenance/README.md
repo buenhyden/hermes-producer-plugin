@@ -1,11 +1,11 @@
 ---
 title: "Workspace Maintenance"
-version: "2.0.0"
+version: "2.0.1"
 type: "common/readme"
 status: "active"
 owner: "Ops Manager"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Maintenance
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ### 책임과 적용 범위
 
-소유자: Ops Manager. 대상: Project-Template. 책임 계층: `workspace`.
+소유자: Ops Manager. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
 
 ## 내용 계약
 

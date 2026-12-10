@@ -1,9 +1,8 @@
 blank_issues_enabled: false
-# CUSTOMIZE: Update these URLs to point to your repository's Discussions and documentation.
 contact_links:
-  - name: 💬 Project Discussions
-    url: https://github.com/OWNER/REPO/discussions
-    about: Ask questions and share ideas with the community.
-  - name: 📘 Documentation
-    url: https://github.com/OWNER/REPO/tree/main/docs
-    about: Access the project's guides and standards.
+  - name: Report a vulnerability privately
+    url: https://github.com/buenhyden/hermes-producer-plugin/security/advisories
+    about: Use Report a vulnerability on the Security page. Do not disclose security details in a public issue.
+  - name: Project documentation
+    url: https://github.com/buenhyden/hermes-producer-plugin/tree/main/docs
+    about: Find project documentation and development guidelines.

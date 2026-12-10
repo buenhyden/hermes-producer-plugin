@@ -84,6 +84,28 @@ class RevisionReadCacheTests(unittest.TestCase):
                 )
                 self.assertEqual("present", reads[-1])
                 self.assertEqual(9, len(reads))
+            archive_invocation.close_revision_checkers(root)
+
+    def test_closing_one_root_reaps_its_checker_and_discards_its_cache(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            revision = _commit(root, "cached\n")
+            self.assertEqual(
+                "cached\n",
+                archive_invocation.revision_regular_text(root, revision, "note.md"),
+            )
+            self.assertEqual(
+                "cached\n",
+                archive_invocation.revision_regular_text(root, revision, "note.md"),
+            )
+            checker = archive_invocation._CHECKERS[str(root)]
+            archive_invocation.close_revision_checkers(root)
+            self.assertIsNotNone(checker.poll())
+            self.assertNotIn(str(root), archive_invocation._CHECKERS)
+            self.assertFalse(
+                any(key[0] == str(root) for key in archive_invocation._EXACT_READS)
+            )
 
 
 if __name__ == "__main__":

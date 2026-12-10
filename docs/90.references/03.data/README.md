@@ -1,11 +1,11 @@
 ---
 title: "Data Index"
-version: "1.0.0"
+version: "1.0.1"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template reference evidence", "layer": "reference"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin reference evidence", "layer": "reference"}
 ---
 # Data Index
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template reference evidence", "layer": "reference"}
 
 ### 책임과 적용 범위
 
-소유자: Docs Governance. 대상: Project-Template reference evidence. 책임 계층: `reference`.
+소유자: Docs Governance. 대상: hermes-producer-plugin reference evidence. 책임 계층: `reference`.
 
 ## 내용 계약
 

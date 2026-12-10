@@ -17,6 +17,7 @@ import shutil
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
+BASH = shutil.which("bash") or "bash"
 sys.path.insert(0, str(ROOT / "scripts/validation"))
 import profiles  # noqa: E402
 import repo_metadata  # noqa: E402
@@ -27,8 +28,19 @@ import workflow_shape  # noqa: E402
 SOURCE_TREES = ()
 
 
+def shell_path(path: Path) -> str:
+    if os.name != "nt":
+        return str(path)
+    cygpath = shutil.which("cygpath")
+    if cygpath is None:
+        raise RuntimeError("Git Bash cygpath is required for Windows shell fixtures")
+    return subprocess.check_output([cygpath, "-u", str(path)], text=True).strip()
+
+
 def workflow(name: str) -> dict:
-    return yaml.safe_load((ROOT / ".github/workflows" / name).read_text())
+    return yaml.safe_load(
+        (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
+    )
 
 
 def step_by_name(name: str, step_name: str) -> dict:
@@ -121,7 +133,7 @@ class CiBoundaryTests(unittest.TestCase):
             ):
                 with self.subTest(path=path):
                     result = subprocess.run(
-                        ["bash", "-c", step["run"]],
+                        [BASH, "-c", step["run"]],
                         cwd=root,
                         env={
                             **os.environ,
@@ -160,7 +172,7 @@ class CiBoundaryTests(unittest.TestCase):
         ):
             with self.subTest(changes=changes):
                 result = subprocess.run(
-                    ["bash", "-c", check["run"]],
+                    [BASH, "-c", check["run"]],
                     env={**environment, **changes},
                     capture_output=True,
                     text=True,
@@ -168,20 +180,25 @@ class CiBoundaryTests(unittest.TestCase):
                 )
                 self.assertEqual(expected, result.returncode, result.stderr)
 
-    def test_workflows_target_the_standard_hosted_image(self) -> None:
-        workflow_dir = ROOT / ".github/workflows"
-        files = sorted((*workflow_dir.glob("*.yml"), *workflow_dir.glob("*.yaml")))
-        self.assertTrue(files)
-        for path in files:
-            job_map = yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"]
-            self.assertTrue(job_map, path.name)
-            for job_id, config in job_map.items():
-                self.assertEqual(
-                    config.get("runs-on"), "ubuntu-24.04", f"{path.name}:{job_id}"
-                )
-        config_path = ROOT / ".github/actionlint.yaml"
-        config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
-        self.assertNotIn("self-hosted-runner", config)
+    def test_every_job_targets_the_standard_github_hosted_runner(self) -> None:
+        """Reject custom labels, groups or dynamic fallback in every workflow."""
+        paths = sorted((ROOT / ".github/workflows").glob("*.y*ml"))
+        self.assertTrue(paths)
+        for path in paths:
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            self.assertTrue(data["jobs"], path.name)
+            for name, job in data["jobs"].items():
+                with self.subTest(workflow=path.name, job=name):
+                    expected = (
+                        "windows-2022"
+                        if path.name == "ci-global.yml" and name == "windows-validation"
+                        else "ubuntu-24.04"
+                    )
+                    self.assertEqual(expected, job.get("runs-on"))
+        linter = yaml.safe_load(
+            (ROOT / ".github/actionlint.yaml").read_text(encoding="utf-8")
+        )
+        self.assertNotIn("self-hosted-runner", linter)
 
     def test_metadata_jobs_reject_elevated_pr_target_event(self) -> None:
         """PR metadata workflows cannot elevate into a write-token event."""
@@ -250,7 +267,7 @@ class CiBoundaryTests(unittest.TestCase):
             ):
                 summary = Path(directory) / "summary.md"
                 result = subprocess.run(
-                    ["bash", "-c", summary_step["run"]],
+                    [BASH, "-c", summary_step["run"]],
                     cwd=ROOT,
                     capture_output=True,
                     text=True,
@@ -293,9 +310,9 @@ class CiBoundaryTests(unittest.TestCase):
                 threshold=threshold,
             ):
                 result = subprocess.run(
-                    ["bash", "-c", step["run"]],
+                    [BASH, "-c", step["run"]],
                     env={
-                        "GITHUB_STEP_SUMMARY": os.devnull,
+                        "GITHUB_STEP_SUMMARY": "/dev/null",
                         "PR_RESULT": prerequisite,
                         "APPLICATION_REQUIRED": scope,
                         "PRODUCER_RESULT": producer,
@@ -312,7 +329,9 @@ class CiBoundaryTests(unittest.TestCase):
     ) -> None:
         job = workflow("ci-global.yml")["jobs"]["ci-result"]
         self.assertIn("always()", job["if"])
-        self.assertEqual({"pre-commit", "test-coverage"}, set(job["needs"]))
+        self.assertEqual(
+            {"pre-commit", "test-coverage", "windows-validation"}, set(job["needs"])
+        )
         step = job["steps"][0]
         for prerequisite in ("success", "failure", "cancelled", "skipped", ""):
             for required in ("true", "false", "False", ""):
@@ -321,7 +340,7 @@ class CiBoundaryTests(unittest.TestCase):
                         prerequisite=prerequisite, required=required, coverage=coverage
                     ):
                         result = subprocess.run(
-                            ["bash", "-c", step["run"]],
+                            [BASH, "-c", step["run"]],
                             capture_output=True,
                             text=True,
                             check=False,
@@ -329,7 +348,8 @@ class CiBoundaryTests(unittest.TestCase):
                                 "PR_RESULT": prerequisite,
                                 "APPLICATION_REQUIRED": required,
                                 "COVERAGE_RESULT": coverage,
-                                "GITHUB_STEP_SUMMARY": os.devnull,
+                                "WINDOWS_RESULT": "success",
+                                "GITHUB_STEP_SUMMARY": "/dev/null",
                             },
                         )
                         expected = prerequisite == "success" and (
@@ -339,6 +359,21 @@ class CiBoundaryTests(unittest.TestCase):
                         self.assertEqual(
                             expected, result.returncode == 0, result.stderr
                         )
+        for windows in ("failure", "cancelled", "skipped", ""):
+            result = subprocess.run(
+                [BASH, "-c", step["run"]],
+                capture_output=True,
+                text=True,
+                check=False,
+                env={
+                    "PR_RESULT": "success",
+                    "APPLICATION_REQUIRED": "false",
+                    "COVERAGE_RESULT": "skipped",
+                    "WINDOWS_RESULT": windows,
+                    "GITHUB_STEP_SUMMARY": "/dev/null",
+                },
+            )
+            self.assertNotEqual(result.returncode, 0)
 
     def test_failed_plan_cannot_lose_its_always_run_aggregate(self) -> None:
         workflows = {
@@ -361,6 +396,68 @@ class CiBoundaryTests(unittest.TestCase):
                 errors = workflow_roles.validate_ci_skip_substitutes(changed, root=ROOT)
                 self.assertTrue(any("aggregate" in error for error in errors), errors)
 
+    def test_windows_producer_check_cannot_be_removed_or_ignored(self) -> None:
+        workflows = {
+            Path(".github/workflows") / name: workflow(name)
+            for name in ("ci-global.yml", "ci-security.yml")
+        }
+        for corruption in (
+            "removed",
+            "ignored",
+            "not_bound",
+            "suite_removed",
+            "suite_skipped",
+            "suite_312_removed",
+            "wrong_python",
+            "installer_removed",
+        ):
+            changed = copy.deepcopy(workflows)
+            jobs = changed[Path(".github/workflows/ci-global.yml")]["jobs"]
+            aggregate = jobs["ci-result"]
+            if corruption == "removed":
+                del jobs["windows-validation"]
+                aggregate["needs"].remove("windows-validation")
+            elif corruption == "ignored":
+                aggregate["steps"][0]["run"] = aggregate["steps"][0]["run"].replace(
+                    '[[ "$WINDOWS_RESULT" == success ]] || exit 1', ":"
+                )
+            elif corruption == "not_bound":
+                aggregate["steps"][0]["env"]["WINDOWS_RESULT"] = "success"
+            elif corruption == "suite_removed":
+                jobs["windows-validation"]["steps"] = [
+                    step
+                    for step in jobs["windows-validation"]["steps"]
+                    if step.get("name") != "Run native Producer regression"
+                ]
+            elif corruption == "suite_312_removed":
+                jobs["windows-validation"]["steps"] = [
+                    step
+                    for step in jobs["windows-validation"]["steps"]
+                    if step.get("name")
+                    != "Run native Producer regression on Python 3.12"
+                ]
+            elif corruption == "wrong_python":
+                next(
+                    step
+                    for step in jobs["windows-validation"]["steps"]
+                    if step.get("name") == "Set up Python for Producer regression"
+                )["with"]["python-version"] = "3.12"
+            elif corruption == "installer_removed":
+                jobs["windows-validation"]["steps"] = [
+                    step
+                    for step in jobs["windows-validation"]["steps"]
+                    if step.get("name") != "Install managed Windows Python toolset"
+                ]
+            else:
+                next(
+                    step
+                    for step in jobs["windows-validation"]["steps"]
+                    if step.get("name") == "Run native Producer regression"
+                )["if"] = "${{ false }}"
+            with self.subTest(corruption=corruption):
+                errors = workflow_roles.validate_ci_skip_substitutes(changed, root=ROOT)
+                self.assertTrue(any("Windows" in error for error in errors), errors)
+
     def test_coverage_worker_starts_only_after_a_valid_applicable_plan(self) -> None:
         expression = workflow("ci-global.yml")["jobs"]["test-coverage"]["if"]
         expression = expression.removeprefix("${{").removesuffix("}}")
@@ -378,7 +475,7 @@ class CiBoundaryTests(unittest.TestCase):
             for required in ("true", "false", "False", ""):
                 with self.subTest(prerequisite=prerequisite, required=required):
                     result = subprocess.run(
-                        ["bash", "-c", "[[ " + expression + " ]]"],
+                        [BASH, "-c", "[[ " + expression + " ]]"],
                         env={
                             "PR_RESULT": prerequisite,
                             "APPLICATION_REQUIRED": required,
@@ -392,6 +489,32 @@ class CiBoundaryTests(unittest.TestCase):
                         result.returncode == 0,
                         result.stderr,
                     )
+
+    def test_pr_template_accepts_solo_owner_and_human_authorization(self) -> None:
+        template = (ROOT / ".github/PULL_REQUEST_TEMPLATE.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("one-person owner review", template)
+        self.assertIn("per-PR instruction or standing delegation", template)
+        self.assertNotIn("human approving review is required", template)
+        self.assertEqual([], repo_metadata.validate_pr_template())
+        with tempfile.TemporaryDirectory() as directory:
+            github = Path(directory) / ".github"
+            github.mkdir()
+            (github / "PULL_REQUEST_TEMPLATE.md").write_text(
+                template.replace(repo_metadata.HUMAN_APPROVAL_PR_MARKER, ""),
+                encoding="utf-8",
+            )
+            with (
+                mock.patch.object(repo_metadata, "ROOT", Path(directory)),
+                mock.patch.object(repo_metadata, "GITHUB_DIR", github),
+            ):
+                self.assertTrue(
+                    any(
+                        "missing human approval" in error
+                        for error in repo_metadata.validate_pr_template()
+                    )
+                )
 
     def test_coverage_metadata_rejects_implicit_or_missing_threshold(self) -> None:
         current = (ROOT / ".github/checks/check-coverage.sh").read_text(
@@ -433,7 +556,7 @@ class CiBoundaryTests(unittest.TestCase):
                     template.replace(checklist, ""), encoding="utf-8"
                 )
                 self.assertIn(
-                    ".github/PULL_REQUEST_TEMPLATE.md: missing project coverage threshold checklist wording",
+                    f"{Path('.github/PULL_REQUEST_TEMPLATE.md')}: missing project coverage threshold checklist wording",
                     repo_metadata.validate_pr_template(),
                 )
 
@@ -927,7 +1050,7 @@ class DeliveryEvidenceWorkflowTests(unittest.TestCase):
                     0, run_git(root, "commit", "-qm", "release candidate").returncode
                 )
                 result = subprocess.run(
-                    ["bash", "-eu", "-o", "pipefail", "-c", publish_script],
+                    [BASH, "-eu", "-o", "pipefail", "-c", publish_script],
                     cwd=root,
                     env={**os.environ, "RELEASE_BRANCH": branch},
                     capture_output=True,
@@ -1022,7 +1145,7 @@ class DeliveryEvidenceWorkflowTests(unittest.TestCase):
             source.mkdir()
             (source / "same.md").write_text("same\n", encoding="utf-8")
             (source / "new.md").write_text("new\n", encoding="utf-8")
-            adversarial = ":(glob)*.md"
+            adversarial = ":(glob)*.md" if os.name != "nt" else "-literal.md"
             (source / adversarial).write_text("literal\n", encoding="utf-8")
             ignored = source / "__pycache__/noise.pyc"
             ignored.parent.mkdir()
@@ -1049,12 +1172,12 @@ class DeliveryEvidenceWorkflowTests(unittest.TestCase):
             environment = {
                 **os.environ,
                 "PREVIEW_SOURCE": "preview",
-                "RUNNER_TEMP": str(fixture / "runner"),
+                "RUNNER_TEMP": shell_path(fixture / "runner"),
             }
             (fixture / "runner").mkdir()
 
             result = subprocess.run(
-                ["bash", "-eu", "-o", "pipefail", "-c", fragment],
+                [BASH, "-eu", "-o", "pipefail", "-c", fragment],
                 cwd=release,
                 env=environment,
                 capture_output=True,
@@ -1099,12 +1222,12 @@ class DeliveryEvidenceWorkflowTests(unittest.TestCase):
             runner = fixture / "runner"
             runner.mkdir()
             result = subprocess.run(
-                ["bash", "-eu", "-o", "pipefail", "-c", fragment],
+                [BASH, "-eu", "-o", "pipefail", "-c", fragment],
                 cwd=release,
                 env={
                     **os.environ,
                     "PREVIEW_SOURCE": "preview",
-                    "RUNNER_TEMP": str(runner),
+                    "RUNNER_TEMP": shell_path(runner),
                 },
                 capture_output=True,
                 text=True,
@@ -1642,7 +1765,7 @@ class HostedJsExecutionTests(unittest.TestCase):
             **os.environ,
             "CI": "true",
             "PATH": str(tools) + os.pathsep + os.environ["PATH"],
-            "LINT_LOG": str(lint_log),
+            "LINT_LOG": shell_path(lint_log),
         }
         config = yaml.safe_load((ROOT / ".pre-commit-config.yaml").read_text())
         application = next(
@@ -1661,6 +1784,8 @@ class HostedJsExecutionTests(unittest.TestCase):
     def execute(
         root: Path, environment: dict[str, str], command: list[str]
     ) -> subprocess.CompletedProcess[str]:
+        if command and command[0] == "bash":
+            command = [BASH, *command[1:]]
         return subprocess.run(
             command,
             cwd=root,
@@ -1829,7 +1954,7 @@ class StackToolchainTests(unittest.TestCase):
                         )
 
                     result = subprocess.run(
-                        ["bash", "scripts/qa/validate-security.sh"],
+                        [BASH, "scripts/qa/validate-security.sh"],
                         cwd=root,
                         capture_output=True,
                         text=True,
@@ -1881,7 +2006,7 @@ class StackToolchainTests(unittest.TestCase):
                     probe.write_text(fixture_assignment, encoding="utf-8")
 
                 result = subprocess.run(
-                    ["bash", "scripts/qa/validate-security.sh"],
+                    [BASH, "scripts/qa/validate-security.sh"],
                     cwd=root,
                     capture_output=True,
                     text=True,
@@ -1906,7 +2031,7 @@ class StackToolchainTests(unittest.TestCase):
                 shutil.copy2(ROOT / source_relative, destination)
 
             result = subprocess.run(
-                ["bash", "scripts/qa/validate-security.sh"],
+                [BASH, "scripts/qa/validate-security.sh"],
                 cwd=root,
                 capture_output=True,
                 text=True,
@@ -1933,8 +2058,8 @@ class StackToolchainTests(unittest.TestCase):
             ("unreadable", "Policy text only.\n", True, 1, "could not complete"),
         )
         for label, payload, unreadable, status, message in cases:
-            if unreadable and os.geteuid() == 0:
-                continue  # root reads mode-000 files, so grep cannot fail here
+            if unreadable and (os.name == "nt" or os.geteuid() == 0):
+                continue  # chmod mode 000 does not deny reads on these hosts
             with self.subTest(label=label), tempfile.TemporaryDirectory() as temp:
                 root = Path(temp)
                 for relative in (
@@ -1952,7 +2077,7 @@ class StackToolchainTests(unittest.TestCase):
                     policy.chmod(0)
                 try:
                     result = subprocess.run(
-                        ["bash", "scripts/qa/validate-security.sh", "--skip-js-lint"],
+                        [BASH, "scripts/qa/validate-security.sh", "--skip-js-lint"],
                         cwd=root,
                         capture_output=True,
                         text=True,
@@ -1990,7 +2115,7 @@ class StackToolchainTests(unittest.TestCase):
                 (root / "package-lock.json").write_text("{}")
                 subprocess.run(["git", "init", "-q"], cwd=root, check=True)
                 result = subprocess.run(
-                    ["bash", "scripts/qa/validate-security.sh"],
+                    [BASH, "scripts/qa/validate-security.sh"],
                     cwd=root,
                     capture_output=True,
                     text=True,
@@ -2028,7 +2153,7 @@ class StackToolchainTests(unittest.TestCase):
             executable.write_text(program)
             executable.chmod(0o755)
         result = subprocess.run(
-            ["bash", str(ROOT / ".github/checks/install-stack-toolchain.sh"), purpose],
+            [BASH, str(ROOT / ".github/checks/install-stack-toolchain.sh"), purpose],
             cwd=root,
             capture_output=True,
             text=True,
@@ -2093,7 +2218,9 @@ class StackToolchainTests(unittest.TestCase):
                 (root / "requirements.txt").write_text("example==1.0\n")
                 result, calls = self.run_installer(root, purpose)
                 self.assertEqual(0, result.returncode, result.stderr)
-                self.assertEqual([f"python3|{root}|-m pip install {spec}"], calls)
+                self.assertEqual(
+                    [f"python3|{shell_path(root)}|-m pip install {spec}"], calls
+                )
 
     def test_normal_security_skips_js_install_but_rejects_missing_lockfile(
         self,
@@ -2128,9 +2255,11 @@ class StackToolchainTests(unittest.TestCase):
                 (package / lock).write_text("{}")
                 result, calls = self.run_installer(root, "security")
                 self.assertEqual(0, result.returncode, result.stderr)
-                self.assertIn(expected.format(root=root), calls)
+                self.assertIn(expected.format(root=shell_path(root)), calls)
                 if manager != "npm":
-                    self.assertEqual(f"npm|{root}|install -g corepack@0.34.6", calls[0])
+                    self.assertEqual(
+                        f"npm|{shell_path(root)}|install -g corepack@0.34.6", calls[0]
+                    )
 
     def test_installation_failure_propagates(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

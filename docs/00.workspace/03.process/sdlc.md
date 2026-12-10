@@ -1,11 +1,11 @@
 ---
 title: "Autonomous SDLC Workflow"
-version: "14.1.1"
+version: "14.1.2"
 type: "governance/workflow"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-24"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-09"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Autonomous SDLC Workflow
 
@@ -17,7 +17,7 @@ Document: Autonomous SDLC Workflow. Content: [본문과 규칙](#본문과-규�
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template. Responsibility layer: `workspace`.
+Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
 
 ## 내용 계약
 

@@ -699,7 +699,7 @@ def validate_skill_metadata(
             )
     governed_skills.sort()
     for path in governed_skills:
-        rel = display_path(path)
+        rel = path.relative_to(repository).as_posix()
         try:
             text = path.read_text(encoding="utf-8")
         except UnicodeError:

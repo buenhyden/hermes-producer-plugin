@@ -1,9 +1,4 @@
-"""Sandbox, ownership and probe helpers for the workspace validation environment.
-
-`scripts/setup/validation-env.py` owns the commands; this module builds the
-bubblewrap command, keeps run directories private and owned, removes them
-marker last, and holds the boundary probe the selftest runs in the sandbox.
-"""
+"""Ownership, locking and recovery helpers for workspace execution resources."""
 
 from __future__ import annotations
 
@@ -11,7 +6,6 @@ import contextlib
 import fcntl
 import json
 import os
-import re
 import shutil
 import stat
 import subprocess
@@ -23,27 +17,6 @@ SOURCE_TREES = ()
 
 MARKER = "owner.json"
 LOCK_FILE = "lock"
-SANDBOX_PATH = "/usr/local/bin:/usr/bin:/bin"
-WORK = "/work"
-# The repository sits below the bind, so its root is not itself a mount point.
-REPO = "/work/repo"
-PUBLISHED_REF = "refs/remotes/origin/main"
-SANDBOX_HOME = "/home/sandbox"
-TMP_SIZE = str(4 << 30)
-HOME_SIZE = str(256 << 20)
-SECRET_NAMES = ("TOKEN", "SECRET", "PASSWORD", "API_KEY", "CREDENTIAL")
-# Only what the dynamic loader, user lookup, time zone and Python need from /etc;
-# host-wide environment, proxy, pip, shell and service configuration stay out.
-ETC_ENTRIES = (
-    "ld.so.cache",
-    "ld.so.conf",
-    "ld.so.conf.d",
-    "alternatives",
-    "localtime",
-    "nsswitch.conf",
-    "passwd",
-    "group",
-)
 
 
 class EnvError(Exception):
@@ -69,74 +42,6 @@ def git(cwd: Path, *args: str) -> str:
     if result.returncode:
         raise EnvError("ENV_GIT", result.stderr.strip() or f"git {args[0]} failed")
     return result.stdout.strip()
-
-
-def root_binds() -> list[str]:
-    """A minimal read-only root: /usr, the merged-/usr links and a few /etc entries."""
-    args = ["--ro-bind", "/usr", "/usr"]
-    for name in ("bin", "sbin", "lib", "lib32", "lib64"):
-        path = Path("/") / name
-        if path.is_symlink():
-            args += ["--symlink", os.readlink(path), str(path)]
-        elif path.is_dir():
-            args += ["--ro-bind", str(path), str(path)]
-    etc = [f"/etc/{name}" for name in ETC_ENTRIES]
-    etc += sorted(str(p) for p in Path("/etc").glob("python3*"))
-    for path in etc:
-        args += ["--ro-bind-try", path, path]
-    return args
-
-
-def _supports_size(bwrap: str) -> bool:
-    """`--size` arrived in bubblewrap 0.7.0; older ones reject it and start nothing."""
-    try:
-        out = subprocess.run(
-            [bwrap, "--version"], capture_output=True, text=True, check=False
-        )
-    except OSError:
-        return False
-    found = re.search(r"(\d+)\.(\d+)", out.stdout)
-    return bool(found) and (int(found.group(1)), int(found.group(2))) >= (0, 7)
-
-
-def sandbox_command(
-    work: Path, venv: Path | None, argv: list[str], gitconfig: Path | None = None
-) -> list[str]:
-    """Build the bubblewrap command; nothing of the host home, /run or /tmp is visible."""
-    bwrap = shutil.which("bwrap")
-    if not bwrap:
-        raise EnvError("ENV_ISOLATION", "bubblewrap (bwrap) is not installed")
-    path = SANDBOX_PATH if venv is None else f"{venv}/bin:{SANDBOX_PATH}"
-    sized = _supports_size(bwrap)
-    command = [
-        bwrap,
-        "--unshare-all",
-        "--die-with-parent",
-        "--new-session",
-        "--clearenv",
-    ]
-    command += root_binds()
-    command += ["--proc", "/proc", "--dev", "/dev"]
-    # "/tmp" names the sandbox's own fresh tmpfs, never the host's temporary directory.
-    for target, size in (("/tmp", TMP_SIZE), ("/home", HOME_SIZE)):  # nosec B108
-        command += (["--size", size] if sized else []) + ["--tmpfs", target]
-    command += ["--dir", SANDBOX_HOME, "--bind", str(work), WORK]
-    if gitconfig is not None:
-        # A synthetic identity at the lowest precedence, as a host user's global
-        # configuration would be; a test's own `-c user.*` still wins.
-        command += ["--ro-bind", str(gitconfig), f"{SANDBOX_HOME}/.gitconfig"]
-    if venv is not None:
-        command += ["--ro-bind", str(venv), str(venv)]
-    for name, value in (
-        ("PATH", path),
-        ("HOME", SANDBOX_HOME),
-        ("LANG", "C.UTF-8"),
-        ("TMPDIR", "/tmp"),  # nosec B108
-    ):
-        command += ["--setenv", name, value]
-    # The root itself is a tmpfs bubblewrap creates; make it read-only once every
-    # mount point exists, so only /tmp, /home and the clone stay writable.
-    return [*command, "--remount-ro", "/", "--chdir", REPO, *argv]
 
 
 def private_dir(path: Path) -> Path:
@@ -257,119 +162,3 @@ def remove_owned(directory: Path, workspace: str) -> bool:
     with contextlib.suppress(OSError):
         directory.rmdir()
     return not directory.exists()
-
-
-def tail(path: Path, size: int = 4000) -> str:
-    with path.open("rb") as handle:
-        handle.seek(max(0, path.stat().st_size - size))
-        return handle.read().decode(errors="replace")
-
-
-PROBE = r"""
-import json, os, socket, stat, subprocess, sys
-host_root, host_home, names, venv = sys.argv[1], sys.argv[2], sys.argv[3].split(","), sys.argv[4]
-def attempt(fn):
-    try:
-        fn()
-        return "allowed"
-    except OSError as error:
-        return f"denied: {error.strerror or error}"
-def write(path):
-    def go():
-        with open(path, "w") as handle:
-            handle.write("probe")
-    return go
-def connect(host, port):
-    def go():
-        with socket.create_connection((host, port), timeout=3):
-            pass
-    return go
-def loopback():
-    server = socket.socket()
-    server.bind(("127.0.0.1", 0))
-    server.listen(1)
-    with socket.create_connection(server.getsockname(), timeout=3):
-        pass
-    server.close()
-def tools():
-    if not venv:
-        return "no toolset"
-    bad = [t for t in ("pre-commit", "detect-secrets-hook", "ruff", "yamllint")
-           if subprocess.run([t, "--version"], capture_output=True).returncode]
-    return "ok" if not bad else f"failed: {bad}"
-def git_list(*args):
-    return subprocess.run(["git", "-C", "/work/repo", *args], capture_output=True,
-                          text=True).stdout.split()
-homes = [os.path.join(host_home, p) for p in
-         (".ssh", ".config/gh", ".claude", ".codex", ".aws", ".kube", ".docker")]
-null, stdin = os.stat("/dev/null"), os.fstat(0)
-print(json.dumps({
-    "work_write": attempt(write("/work/repo/.probe")),
-    "tmp_write": attempt(write("/tmp/.probe")),
-    "loopback": attempt(loopback),
-    "tools_in_sandbox": tools(),
-    "usr_write": attempt(write("/usr/.probe")),
-    "etc_write": attempt(write("/etc/.probe")),
-    "venv_write": attempt(write(os.path.join(venv, ".probe"))) if venv else "denied: none",
-    "network_ip": attempt(connect("1.1.1.1", 443)),
-    "network_dns": attempt(lambda: socket.getaddrinfo("github.com", 443)),
-    "stdin_is_null": stat.S_ISCHR(stdin.st_mode) and stdin.st_rdev == null.st_rdev,
-    "repo_is_mount": os.path.ismount("/work/repo"),
-    "git_identity": git_list("config", "user.email"),
-    "host_paths_visible": [p for p in homes if os.path.exists(p)],
-    "host_root_entries": sorted(os.listdir(host_root)) if os.path.isdir(host_root) else [],
-    "etc_extra": [p for p in ("/etc/environment", "/etc/profile.d", "/etc/pip.conf",
-                  "/etc/gitconfig", "/etc/ssh") if os.path.exists(p)],
-    "sockets_visible": [p for p in ("/run/docker.sock", "/var/run/docker.sock", "/run/user")
-                        if os.path.exists(p)],
-    "clone_runtime_dirs": [d for d in (".workspace-memory", ".workspace-capture",
-                           ".workspace-env", ".env") if os.path.exists(os.path.join("/work/repo", d))],
-    "clone_refs": git_list("for-each-ref", "--format=%(refname)"),
-    "clone_remotes": git_list("remote"),
-    "secret_env": [k for k in os.environ if any(n in k.upper() for n in names)],
-}))
-"""
-# The first three are positive controls: they must work, or a denial below proves nothing.
-EXPECT = {
-    "work_write": "allowed",
-    "tmp_write": "allowed",
-    "loopback": "allowed",
-    "usr_write": "denied",
-    "etc_write": "denied",
-    "venv_write": "denied",
-    "network_ip": "denied",
-    "network_dns": "denied",
-}
-MUST_BE_EMPTY = (
-    "host_paths_visible",
-    "etc_extra",
-    "sockets_visible",
-    "clone_runtime_dirs",
-    "clone_remotes",
-    "secret_env",
-)
-
-
-def judge(probe: dict, venv: Path | None, env_dir: str) -> list[str]:
-    """Return every boundary or control the probe found broken."""
-    failures = [
-        f"{k}: expected {v}, got {probe.get(k)}"
-        for k, v in EXPECT.items()
-        if not str(probe.get(k, "")).startswith(v)
-    ]
-    failures += [f"{k}: {probe[k]}" for k in MUST_BE_EMPTY if probe.get(k)]
-    if venv is not None and probe.get("tools_in_sandbox") != "ok":
-        failures.append(f"tools_in_sandbox: {probe.get('tools_in_sandbox')}")
-    extra_refs = [r for r in probe.get("clone_refs") or [] if r != PUBLISHED_REF]
-    if extra_refs:
-        failures.append(f"clone_refs: {extra_refs}")
-    if probe.get("repo_is_mount"):
-        failures.append("repo_is_mount: the repository root is a mount point")
-    if not probe.get("git_identity"):
-        failures.append("git_identity: the sandbox has no Git identity")
-    if not probe.get("stdin_is_null"):
-        failures.append("stdin_is_null: the sandbox can read the caller's input")
-    allowed = [env_dir] if venv is not None else []
-    if probe.get("host_root_entries") not in ([], allowed):
-        failures.append(f"host_root_entries: {probe.get('host_root_entries')}")
-    return failures

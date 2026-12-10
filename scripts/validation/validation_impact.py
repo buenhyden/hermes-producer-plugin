@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 from document_path_binding import _posix_glob_match  # noqa: E402
 from index_snapshot import (  # noqa: E402
     ImpactError,
+    cleanup_temporary_directory,
     _clone_index,
     _git,
     _raw_index_checkout,
@@ -34,6 +35,7 @@ from stack_discovery import (  # noqa: E402
 )
 from task_proof import _origin_github_repository  # noqa: E402
 from test_impact import affected_test_modules  # noqa: E402
+from archive_invocation import close_revision_checkers  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = (
@@ -48,6 +50,14 @@ DOCUMENT_MEMBERS = (
     "document-relations",
     "lifecycle-corpus",
     "lifecycle-transitions",
+)
+# These two policy documents have a known commit-time document and router
+# impact. Other authority, executable, registry and unknown changes stay broad.
+MAPPED_POLICY_DOCUMENTS = frozenset(
+    {
+        "docs/00.workspace/03.process/git-workflow.md",
+        "docs/00.workspace/05.environment/environment-readiness.md",
+    }
 )
 # Commit and PR validation answer corpus and static-contract questions. The
 # implementation regression suite belongs to authoring acceptance.
@@ -158,8 +168,9 @@ def prepared_index(root: Path):
     before_marker = merge_marker(root)
     if before_marker is None:
         raise ImpactError("pending merge marker unavailable")
-    with tempfile.TemporaryDirectory(prefix="p05-index-") as temporary:
-        snapshot = Path(temporary) / "candidate"
+    temporary = tempfile.TemporaryDirectory(prefix="p05-index-")
+    try:
+        snapshot = Path(temporary.name) / "candidate"
         candidate = _clone_index(root, snapshot)
         _raw_index_checkout(snapshot)
         try:
@@ -181,6 +192,9 @@ def prepared_index(root: Path):
                 raise ImpactError(
                     "source index unavailable after candidate validation"
                 ) from exc
+    finally:
+        close_revision_checkers(snapshot)
+        cleanup_temporary_directory(temporary)
 
 
 @contextmanager
@@ -383,12 +397,19 @@ def _fallback_members(profile: str, stage: str) -> tuple[str, ...]:
 
 
 def _ordinary_document(
-    path: str, registry: object, *, root: Path, allow_missing: bool
+    path: str,
+    registry: object,
+    *,
+    root: Path,
+    allow_missing: bool,
+    allow_mapped_policy: bool = False,
 ) -> bool:
     if not path.endswith((".md", ".mdx")):
         return False
     # Workspace policies are validator input like `.agents/` (ADR-0028).
-    if path.startswith(
+    if not (
+        allow_mapped_policy and path in MAPPED_POLICY_DOCUMENTS
+    ) and path.startswith(
         (".agents/", "docs/00.workspace/", "docs/99.templates/", "docs/98.archive/")
     ):
         return False
@@ -458,7 +479,8 @@ def _select_impact(
     base: str, *, root: Path, content_root: Path, stage: str, candidate: str | None
 ) -> ImpactPlan:
     try:
-        mode = profiles.load_identity(content_root).workspace_mode
+        identity = profiles.load_identity(content_root)
+        mode = identity.workspace_mode
     except (OSError, ValueError, TypeError) as exc:
         raise ImpactError("workspace identity is unavailable") from exc
     branch_bytes = _git(root, "symbolic-ref", "--quiet", "--short", "HEAD")
@@ -567,6 +589,21 @@ def _select_impact(
         # (main) can predate it.
         ".gitleaksignore",
     }
+    # This derived workspace owns these Producer inputs. Its workflow contract
+    # requires the native Producer regression job for the committed candidate.
+    if (
+        mode == "derived"
+        and getattr(identity, "project_name", None) == "hermes-producer-plugin"
+    ):
+        known_roots.update(
+            {
+                "producer",
+                "prompt",
+                "source-lock.json",
+                "build_review_bundle.py",
+                "test_build_review_bundle.py",
+            }
+        )
     manifest_paths = {
         path.relative_to(content_root).as_posix()
         for path in active_stack_manifests(content_root)
@@ -621,6 +658,49 @@ def _select_impact(
                 stage,
                 ordinary_document_only=True,
                 candidate=candidate,
+                content_root=content_root,
+                target_branch=branch,
+            )
+        if (
+            stage == "commit"
+            and mode == "derived"
+            and current_registry is not None
+            and not registry_diagnostics
+            and paths & MAPPED_POLICY_DOCUMENTS
+            and not (paths & MAPPED_POLICY_DOCUMENTS & deletions)
+            and resolved_base is not None
+            and all(
+                _git(root, "cat-file", "-e", f"{resolved_base}:{path}") == b""
+                for path in paths & MAPPED_POLICY_DOCUMENTS
+            )
+            and all(
+                _ordinary_document(
+                    path,
+                    current_registry,
+                    root=content_root,
+                    allow_missing=path in deletions,
+                    allow_mapped_policy=True,
+                )
+                for path in paths
+            )
+        ):
+            return _plan(
+                base,
+                resolved_base,
+                paths,
+                (
+                    *DOCUMENT_MEMBERS,
+                    "workspace-paths",
+                    "doc-readiness",
+                    "doc-governance",
+                    "tracked-markdown-lint",
+                ),
+                ("commit stage: mapped policy documents and ordinary documents",),
+                None,
+                mode,
+                stage,
+                candidate=candidate,
+                application_required=_active_application(content_root),
                 content_root=content_root,
                 target_branch=branch,
             )
