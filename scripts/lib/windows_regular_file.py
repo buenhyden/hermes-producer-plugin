@@ -202,3 +202,39 @@ def read_regular_file(path: Path, *, max_bytes: int | None = None) -> bytes:
         ):
             raise _refused(path, "file changed while being read")
         return bytes(content)
+
+
+def read_regular_files_in_directory(
+    directory: Path, names: tuple[str, ...], *, max_bytes: int
+) -> tuple[bytes, ...]:
+    """Keep every parent pinned while inspecting several single-link files."""
+    if os.name != "nt":
+        raise NotImplementedError("Windows Native is required")
+    if ".." in directory.parts:
+        raise _refused(directory, "parent traversal is not permitted")
+    directory = directory.absolute()
+    if any(not name or Path(name).name != name for name in names):
+        raise _refused(directory, "expected single-component file names")
+    with ExitStack() as stack:
+        current = Path(directory.anchor)
+        _, root_info = _open(stack, current, directory=True)
+        for part in directory.parts[1:]:
+            current /= part
+            _, info = _open(stack, current, directory=True)
+            if info.volume != root_info.volume:
+                raise _refused(directory, "directory crosses a volume boundary")
+        pinned = []
+        for name in names:
+            handle, info = _open(stack, current / name, directory=False)
+            if info.volume != root_info.volume:
+                raise _refused(directory, "file crosses a volume boundary")
+            pinned.append((handle, info))
+        contents = tuple(
+            read_regular_file(current / name, max_bytes=max_bytes) for name in names
+        )
+        if any(
+            before.fingerprint() != _info(handle).fingerprint()
+            for handle, before in pinned
+        ):
+            raise _refused(directory, "file changed while being read")
+        return contents

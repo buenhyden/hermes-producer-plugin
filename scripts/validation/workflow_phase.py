@@ -325,7 +325,6 @@ def validate_ci_skip_substitutes(
                 '"$env:RUNNER_TEMP/producer-ci"'
             ),
             "Run native Producer regression on Python 3.12": native_runner,
-            "Run native Producer regression": native_runner,
         }
         windows_run_steps = (
             [
@@ -339,8 +338,6 @@ def validate_ci_skip_substitutes(
         version_order = (
             "Set up Python",
             "Run native Producer regression on Python 3.12",
-            "Set up Python for Producer regression",
-            "Run native Producer regression",
         )
         version_steps = (
             [
@@ -357,6 +354,13 @@ def validate_ci_skip_substitutes(
             or windows.get("if") is not None
             or windows.get("continue-on-error") not in (None, False, "false")
             or len(windows_run_steps) != len(expected_windows_runs)
+            or not isinstance(windows_steps, list)
+            or sum(
+                "run_windows_bundle_tests.py" in str(step.get("run", ""))
+                for step in windows_steps
+                if isinstance(step, dict)
+            )
+            != 1
             or [step.get("name") for step in version_steps] != list(version_order)
             or any(
                 not workflow_shape.step_uses_action(
@@ -367,7 +371,7 @@ def validate_ci_skip_substitutes(
                 or version_steps[index].get("if") is not None
                 or version_steps[index].get("continue-on-error")
                 not in (None, False, "false")
-                for index, version in ((0, "3.12"), (2, "3.13"))
+                for index, version in ((0, "3.12"),)
             )
             or [step.get("name") for step in windows_run_steps]
             != list(expected_windows_runs)

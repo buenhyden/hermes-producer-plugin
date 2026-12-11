@@ -203,6 +203,8 @@ class ChangedProfileCliTests(unittest.TestCase):
                 impact.select_impact("HEAD", root=root)
 
             write(root, "producer/hermes-plugin/tools.py", "# product input\n")
+            write(root, "install_producer_windows.py", "# product installer\n")
+            write(root, "test_install_producer_windows.py", "# installer tests\n")
             with patch.object(
                 impact.profiles,
                 "load_identity",
@@ -212,6 +214,8 @@ class ChangedProfileCliTests(unittest.TestCase):
             ):
                 plan = impact.select_impact("HEAD", root=root)
                 self.assertEqual(plan.fallback_profile, "full")
+                self.assertIn("install_producer_windows.py", plan.changed_paths)
+                self.assertIn("test_install_producer_windows.py", plan.changed_paths)
                 write(root, "unmapped/data.bin", "new input\n")
                 with self.assertRaisesRegex(impact.ImpactError, "unmapped"):
                     impact.select_impact("HEAD", root=root)

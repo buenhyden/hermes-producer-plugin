@@ -2,7 +2,7 @@
 
 > Common agent entrypoint for every provider.
 
-`hermes-producer-plugin` is a language-agnostic, AI-native template for governed autonomous SDLC work.
+`hermes-producer-plugin` is a native Windows Hermes research-report Producer; the inherited workspace tools support its governed development and validation.
 
 ## Scope
 

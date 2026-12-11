@@ -1,6 +1,6 @@
 ---
 title: "Pin shared inputs instead of forking"
-version: "0.1.2"
+version: "0.2.0"
 type: "sdlc/architecture-decision"
 status: "proposed"
 owner: "System Architect"
@@ -73,6 +73,49 @@ The decision remains proposed. A is canonical until an approved release and A/B 
 ##### Impacts
 
 Do not place the eight shared files in the local product source tree. Verify distribution rights for each file included in a ZIP separately.
+
+The owner subsequently confirmed permission to modify and redistribute all eight
+locked shared files under MIT. The owner also reported operational handover;
+that report is distinct from a release-specific promotion receipt and evidence
+of execution. See the owning Task for the scope and chronology.
+
+The lock is the single file-level source of repository, commit, path, byte size
+and digest. Its 11 `producer` rows are owned here, its eight `shared` rows are
+owned by Docker, and its `review_prompt` row is a separate input. The builder
+flattens the 19 product members to `research-report/<filename>`; the prompt is
+not a ZIP member. `build_review_bundle.py`,
+`tests/application/producer/prepare_ci_shared.py`, and
+`tests/application/producer/windows/_bundle.py` consume the lock. The review
+bundle is not an installer or release.
+
+| Locked shared file | Producer-side direct consumer or dependency |
+| --- | --- |
+| `publisher/_private_records_nt.py` | `private_records.py` on Windows |
+| `publisher/_private_records_posix.py` | `private_records.py` on POSIX |
+| `publisher/acl_policy.py` | `tools.py`, `operator_file.py`, `report_file.py`, `secret_file.py`, `winfs.py` and the Windows records backend |
+| `publisher/gateway_receipt.py` | `tools.py` |
+| `publisher/private_records.py` | `tools.py` and `source_collection.py` |
+| `publisher/source_check.py` | `source_collection.py` |
+| `publisher/source_fetch.py` | `source_collection.py` and `source_transport.py` |
+| `publisher/winfs.py` | `operator_file.py`, `report_file.py`, `secret_file.py` and the Windows records backend |
+
+This is the Producer-side import view, not an exhaustive inventory of Docker's
+Attester and deployment consumers. Docker owns that inventory and its regression.
+
+In the source layout, `source_transport.py` and `tools.py` include `publisher`
+fallback imports, and Producer-owned `publisher/source_collection.py` depends
+on both Producer-owned and shared modules. The assembled flat package instead
+uses relative imports. Thus a claim that the plugin has no `publisher` imports,
+or that moving only eight plugin-directory files closes the dependency graph,
+is inconsistent with the candidate. Docker owns correction of its own handover
+documentation and must retain its Attester consumers and shared canonical files.
+
+At Docker main `e82a1b2f006adf03e8b8ad575dbfea31b4933cd3`, the Git blobs for
+all eight shared files match the locked commit above, including `winfs.py`.
+This comparison does not establish a new production pin. Keep the separately
+hashed local Administrator SID patch for review until Docker incorporates an
+equivalent fix, its consumers pass regression, and a new pin is verified. The
+modified candidate is not byte-identical to the original 0.4.8 inputs.
 
 ##### Follow-up
 
