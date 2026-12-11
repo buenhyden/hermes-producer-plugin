@@ -206,9 +206,10 @@ class WindowsStagingTests(unittest.TestCase):
         source.mkdir()
         (source / "file.py").write_bytes(b"original")
         destination = self.parent / ("producer-copy-" + "4" * 32)
-        destination.mkdir()
         source_identity = identify_sibling_directory(self.parent, source.name)
-        dest_identity = identify_sibling_directory(self.parent, destination.name)
+        parent_identity = identify_sibling_directory(
+            self.parent.parent, self.parent.name
+        )
         with (
             patch(
                 "windows_producer_filesystem._full_security_digest",
@@ -223,32 +224,39 @@ class WindowsStagingTests(unittest.TestCase):
                     source_identity,
                     self.parent,
                     destination.name,
-                    dest_identity,
+                    parent_identity,
                     {"": ("file.py",)},
                 )
         run.assert_not_called()
-        self.assertEqual(list(destination.iterdir()), [])
+        self.assertFalse(destination.exists())
         self.assertEqual((source / "file.py").read_bytes(), b"original")
 
-    def test_backup_copy_refuses_nonempty_destination(self):
+    def test_backup_copy_refuses_existing_destination(self):
         source = self.parent / "research-report"
         source.mkdir()
         (source / "file.py").write_bytes(b"original")
         destination = self.parent / ("producer-copy-" + "4" * 32)
         destination.mkdir()
-        (destination / "existing.py").write_bytes(b"independent")
         source_identity = identify_sibling_directory(self.parent, source.name)
-        dest_identity = identify_sibling_directory(self.parent, destination.name)
-        with self.assertRaisesRegex(OSError, "copy_destination_not_empty"):
-            copy_verified_tree(
-                self.parent,
-                source.name,
-                source_identity,
-                self.parent,
-                destination.name,
-                dest_identity,
-                {"": ("file.py",)},
-            )
+        parent_identity = identify_sibling_directory(
+            self.parent.parent, self.parent.name
+        )
+        for empty in (True, False):
+            if not empty:
+                (destination / "existing.py").write_bytes(b"independent")
+            with (
+                self.subTest(empty=empty),
+                self.assertRaisesRegex(OSError, "copy_destination_exists"),
+            ):
+                copy_verified_tree(
+                    self.parent,
+                    source.name,
+                    source_identity,
+                    self.parent,
+                    destination.name,
+                    parent_identity,
+                    {"": ("file.py",)},
+                )
         self.assertEqual((destination / "existing.py").read_bytes(), b"independent")
 
     def test_copy_and_restore_data_in_isolated_ntfs_fixture(self):
@@ -258,8 +266,9 @@ class WindowsStagingTests(unittest.TestCase):
         Path(str(source / "file.py") + ":evidence").write_bytes(b"stream")
         backup = self.parent / ("producer-copy-" + "4" * 32)
         restore = self.parent / ("producer-restore-" + "5" * 32)
-        backup.mkdir()
-        restore.mkdir()
+        parent_identity = identify_sibling_directory(
+            self.parent.parent, self.parent.name
+        )
 
         def identity(path):
             return identify_sibling_directory(self.parent, path.name)
@@ -268,7 +277,11 @@ class WindowsStagingTests(unittest.TestCase):
 
         def data_only(command, **kwargs):
             return real_run(
-                ["/copy:DAT" if item == "/copyall" else item for item in command],
+                [
+                    "/copy:DAT" if item == "/copyall" else item
+                    for item in command
+                    if item != "/b"
+                ],
                 **kwargs,
             )
 
@@ -285,7 +298,7 @@ class WindowsStagingTests(unittest.TestCase):
                 identity(source),
                 self.parent,
                 backup.name,
-                identity(backup),
+                parent_identity,
                 {"": ("file.py",)},
             )
             restored = copy_verified_tree(
@@ -294,7 +307,7 @@ class WindowsStagingTests(unittest.TestCase):
                 identity(backup),
                 self.parent,
                 restore.name,
-                identity(restore),
+                parent_identity,
                 {"": ("file.py",)},
             )
         self.assertEqual(copied.copy, restored.copy)
@@ -308,9 +321,9 @@ class WindowsStagingTests(unittest.TestCase):
         source.mkdir()
         (source / "file.py").write_bytes(b"original")
         backup = self.parent / ("producer-copy-" + "4" * 32)
-        backup.mkdir()
 
         def fail_after_writing(*args, **kwargs):
+            backup.mkdir()
             (backup / "partial.py").write_bytes(b"partial")
             return subprocess.CompletedProcess(args[0], 8)
 
@@ -331,7 +344,7 @@ class WindowsStagingTests(unittest.TestCase):
                     identify_sibling_directory(self.parent, source.name),
                     self.parent,
                     backup.name,
-                    identify_sibling_directory(self.parent, backup.name),
+                    identify_sibling_directory(self.parent.parent, self.parent.name),
                     {"": ("file.py",)},
                 )
         self.assertEqual((backup / "partial.py").read_bytes(), b"partial")
@@ -355,7 +368,11 @@ class WindowsStagingTests(unittest.TestCase):
 
         def copy_data(command, **kwargs):
             return real_run(
-                ["/copy:DAT" if item == "/copyall" else item for item in command],
+                [
+                    "/copy:DAT" if item == "/copyall" else item
+                    for item in command
+                    if item != "/b"
+                ],
                 **kwargs,
             )
 
@@ -847,11 +864,14 @@ class PrivilegedSaclCopyTests(unittest.TestCase):
             tempfile.TemporaryDirectory() as temp,
         ):
             root = Path(temp)
-            source = root / "research-report"
-            backup = root / ("producer-copy-" + "4" * 32)
-            restore = root / ("producer-restore-" + "5" * 32)
-            for path in (source, backup, restore, source / "__pycache__"):
-                path.mkdir()
+            home = root / "hermes"
+            source = home / "plugins" / "research-report"
+            backup_root = root / "backups"
+            rehearsal = root / "rehearsal"
+            restore = rehearsal / ("producer-restore-" + "5" * 32)
+            (source / "__pycache__").mkdir(parents=True)
+            backup_root.mkdir()
+            rehearsal.mkdir()
             (source / "file.py").write_bytes(b"original")
             (source / "__pycache__" / "module.pyc").write_bytes(b"cache")
             Path(str(source / "file.py") + ":evidence").write_bytes(b"stream")
@@ -872,36 +892,57 @@ class PrivilegedSaclCopyTests(unittest.TestCase):
             finally:
                 kernel.LocalFree(descriptor)
             layout = {"": ("file.py",), "__pycache__": ("module.pyc",)}
-
-            def identity(path):
-                return identify_sibling_directory(root, path.name)
+            bundle = fixtures.ReviewBundleVerification()
+            bundle.setUp()
+            lock = json.dumps(bundle.lock).encode()
 
             try:
-                copied = copy_verified_tree(
-                    root,
-                    source.name,
-                    identity(source),
-                    root,
-                    backup.name,
-                    identity(backup),
+                prepared = prepare_transaction(
+                    home,
+                    backup_root,
                     layout,
+                    bundle.archive(bundle.members.items()),
+                    lock,
+                    maintenance_confirmed=True,
                 )
             except OSError as error:
-                self.fail(
-                    f"{error}; metadata: {self._metadata_differences(source, backup)}"
+                backup = next(
+                    backup_root.glob("producer-journal-*/producer-copy-*"), None
                 )
+                details = self._metadata_differences(source, backup) if backup else []
+                self.fail(f"{error}; metadata: {details}")
+            journal = Path(prepared["journal_dir"])
+            backup = next(journal.glob("producer-copy-*"))
             restored = copy_verified_tree(
-                root,
+                journal,
                 backup.name,
-                identity(backup),
-                root,
+                identify_sibling_directory(journal, backup.name),
+                rehearsal,
                 restore.name,
-                identity(restore),
+                identify_sibling_directory(root, rehearsal.name),
                 layout,
             )
-            self.assertTrue(copied.copy.sacl_verified)
-            self.assertEqual(copied.copy, restored.copy)
+            self.assertTrue(restored.copy.sacl_verified)
+            self.assertEqual(self._metadata_differences(source, restore), [])
             self.assertEqual((restore / "file.py").read_bytes(), b"original")
             self.assertEqual(
                 Path(str(restore / "file.py") + ":evidence").read_bytes(), b"stream"
             )
+            args = (
+                backup_root,
+                journal.name,
+                tuple(map(int, prepared["journal_identity"].split(":"))),
+                prepared["confirmation"],
+                lock,
+            )
+            self.assertEqual(inspect_prepared_transaction(*args), "original_present")
+            for action, expected in (
+                ("install", "candidate_installed"),
+                ("rollback", "original_present"),
+            ):
+                self.assertEqual(
+                    execute_prepared_transaction(
+                        *args, action, maintenance_confirmed=True
+                    ),
+                    expected,
+                )

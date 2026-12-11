@@ -1,6 +1,6 @@
 """Windows Producer staging, verification and transaction-switch candidate.
 
-Copy destinations must already exist, be trusted and empty. Cooperative
+Copy destinations must be new entries under a trusted parent. Cooperative
 quiescence is required; observations do not fence new directory entries.
 Privileged SACL restoration and the complete release path remain unverified.
 """
@@ -263,10 +263,10 @@ def copy_verified_tree(
     source_identity,
     destination_parent,
     destination_name,
-    destination_identity,
+    destination_parent_identity,
     layout,
 ):
-    """Copy into an existing empty trusted directory, then verify the result.
+    """Copy to a new directory in a trusted parent and verify the result.
 
     Requires cooperative quiescence and a token able to read and copy SACLs.
     A failure can leave partial files and must not trigger destination cleanup.
@@ -278,7 +278,7 @@ def copy_verified_tree(
         r"producer-(?:copy|restore)-[0-9a-f]{32}", destination_name
     ):
         raise ValueError("invalid_copy_destination")
-    for identity in (source_identity, destination_identity):
+    for identity in (source_identity, destination_parent_identity):
         if (
             not isinstance(identity, tuple)
             or len(identity) != 3
@@ -300,22 +300,30 @@ def copy_verified_tree(
         _, _, source_info = fs._pin_sibling(
             stack, source_parent, source_name, delete_access=False
         )
-        _, _, dest_info = fs._pin_sibling(
-            stack, destination_parent, destination_name, delete_access=False
+        _, _, dest_parent_info = fs._pin_sibling(
+            stack,
+            destination_parent.parent,
+            destination_parent.name,
+            delete_access=False,
+            allow_child_writes=True,
         )
         if (
             source_info.volume,
             source_info.index_hi,
             source_info.index_lo,
         ) != source_identity or (
-            dest_info.volume,
-            dest_info.index_hi,
-            dest_info.index_lo,
-        ) != destination_identity:
+            dest_parent_info.volume,
+            dest_parent_info.index_hi,
+            dest_parent_info.index_lo,
+        ) != destination_parent_identity:
             raise OSError("copy_directory_identity_changed")
-        with os.scandir(destination) as entries:
-            if next(entries, None) is not None:
-                raise OSError("copy_destination_not_empty")
+        try:
+            destination.lstat()
+        except FileNotFoundError as error:
+            if error.winerror != 2:
+                raise
+        else:
+            raise OSError("copy_destination_exists")
         with fs.pinned_tree(source_parent, source_name, layout) as original:
             if original.identity != source_identity:
                 raise OSError("copy_source_identity_changed")
@@ -334,6 +342,7 @@ def copy_verified_tree(
                 str(source),
                 str(destination),
                 "/e",
+                "/b",
                 "/copyall",
                 "/dcopy:DAT",
                 "/xj",
@@ -356,6 +365,14 @@ def copy_verified_tree(
             )
             if result.returncode not in (0, 1):
                 raise OSError(f"backup_copy_failed_{result.returncode}")
+            _, _, dest_info = fs._pin_sibling(
+                stack, destination_parent, destination_name, delete_access=False
+            )
+            destination_identity = (
+                dest_info.volume,
+                dest_info.index_hi,
+                dest_info.index_lo,
+            )
             verified = fs.verify_backup_copy(
                 source_parent, source_name, destination_parent, destination_name, layout
             )
@@ -560,15 +577,20 @@ def prepare_transaction(
         _lock_target(stack, parent)
         journal_identity = _create_private_directory(backup_root, journal_name)
         journal_dir = backup_root / journal_name
-        fs._pin_sibling(stack, backup_root, journal_name, delete_access=False)
-        external_identity = _create_private_directory(journal_dir, external)
+        fs._pin_sibling(
+            stack,
+            backup_root,
+            journal_name,
+            delete_access=False,
+            allow_child_writes=True,
+        )
         verified = copy_verified_tree(
             parent,
             target,
             original.identity,
             journal_dir,
             external,
-            external_identity,
+            journal_identity,
             layout,
         )
         if verified.original != original or verified.copy != original_copy:

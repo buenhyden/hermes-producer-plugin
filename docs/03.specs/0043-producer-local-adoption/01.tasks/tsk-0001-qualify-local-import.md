@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.2.1"
+version: "0.2.2"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -802,6 +802,16 @@ In a separate native Windows fixture with simulated SACL reads, a child
 process exited immediately after moving the original NTFS directory. A fresh
 inspection recognized `restore_original`, and explicit recovery restored the
 original before the subsequent install and rollback completed.
+
+The [hosted diagnostic](https://github.com/buenhyden/hermes-producer-plugin/actions/runs/48681677266/job/149633881935)
+on `a1162d5` identified only the destination root's SACL as different.
+The copy now rejects an existing destination and pins the private parent
+before invoking Robocopy with `/e /b /copyall` to create the root.
+The independent comparison still requires the exact security and data
+evidence. The privileged fixture now prepares a transaction under a separate
+backup root, restores into a rehearsal directory, then exercises install
+and rollback using the prepared journal. Microsoft describes the
+[new-root requirement for exact Robocopy pre-seeding](https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/preseed-dfsr-with-robocopy).
 
 Planned independent output: `verify_review_bundle.py` and its root-level
 `test_verify_review_bundle.py` verify a supplied review ZIP against the
