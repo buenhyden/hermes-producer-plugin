@@ -1,0 +1,55 @@
+version = 1
+SPDX-PackageName = "hermes-producer-plugin"
+SPDX-PackageSupplier = "buenhyden"
+SPDX-PackageDownloadLocation = "https://github.com/buenhyden/hermes-producer-plugin"
+
+# Scope separation (Rev 16 §3):
+# MIT applies strictly to the verified Producer-owned code and tests below,
+# where sole authorship by buenhyden and publishing rights have been confirmed.
+# Template-derived files (scripts/, tests/template_contract/, .github/, docs/,
+# etc.) and prompt/research-submission-prompt.txt are intentionally excluded
+# from these annotations until their separate disposition is confirmed.
+# The eight locked shared inputs from buenhyden/hy-home.docker are not stored
+# in this repository; they are pinned by SHA-256 in source-lock.json and
+# owner-confirmed MIT for assembly and redistribution (ADR-0030, PR #3).
+
+[[annotations]]
+path = [
+    "producer/hermes-plugin/**",
+    "producer/publisher/**",
+    "producer/patches/winfs_local_admin.py",
+    "source-lock.json",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 buenhyden"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+    "build_review_bundle.py",
+    "verify_review_bundle.py",
+    "verify_installed_producer.py",
+    "install_producer_windows.py",
+    "windows_producer_filesystem.py",
+    "producer_transaction_journal.py",
+    "producer_transaction_recovery.py",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 buenhyden"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+    "test_build_review_bundle.py",
+    "test_verify_review_bundle.py",
+    "test_verify_installed_producer.py",
+    "test_install_producer_windows.py",
+    "test_windows_producer_filesystem.py",
+    "test_producer_transaction_journal.py",
+    "test_producer_transaction_recovery.py",
+    "test_reuse_licensing.py",
+    "tests/application/producer/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 buenhyden"
+SPDX-License-Identifier = "MIT"
