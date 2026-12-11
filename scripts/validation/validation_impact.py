@@ -597,6 +597,8 @@ def _select_impact(
     ):
         known_roots.update(
             {
+                "LICENSES",
+                "REUSE.toml",
                 "producer",
                 "prompt",
                 "source-lock.json",
@@ -608,6 +610,7 @@ def _select_impact(
                 "test_install_producer_windows.py",
                 "test_producer_transaction_journal.py",
                 "test_producer_transaction_recovery.py",
+                "test_reuse_licensing.py",
                 "test_verify_installed_producer.py",
                 "test_verify_review_bundle.py",
                 "test_windows_producer_filesystem.py",
