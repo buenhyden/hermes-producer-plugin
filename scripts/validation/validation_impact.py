@@ -601,7 +601,19 @@ def _select_impact(
                 "prompt",
                 "source-lock.json",
                 "build_review_bundle.py",
+                "install_producer_windows.py",
+                "producer_transaction_journal.py",
+                "producer_transaction_recovery.py",
                 "test_build_review_bundle.py",
+                "test_install_producer_windows.py",
+                "test_producer_transaction_journal.py",
+                "test_producer_transaction_recovery.py",
+                "test_verify_installed_producer.py",
+                "test_verify_review_bundle.py",
+                "test_windows_producer_filesystem.py",
+                "verify_installed_producer.py",
+                "verify_review_bundle.py",
+                "windows_producer_filesystem.py",
             }
         )
     manifest_paths = {

@@ -80,10 +80,16 @@ class Directory(Base):
     def test_local_admin_alias_is_resolved_before_acl_comparison(self):
         local_admin = winfs._local_administrator_sid()
         descriptor = "O:LAD:P(A;;FA;;;LA)"
-        with mock.patch.object(
-            winfs, "_original_sddl_of_handle", return_value=descriptor
-        ):
-            expanded = winfs.sddl_of_handle(None)
+        normalize = getattr(winfs, "_normalize_local_administrator", None)
+        if normalize is not None:
+            expanded = normalize(descriptor)
+        else:
+            # The current locked candidate supplies the same behavior as an
+            # appended patch until the canonical shared fix is merged and pinned.
+            with mock.patch.object(
+                winfs, "_original_sddl_of_handle", return_value=descriptor
+            ):
+                expanded = winfs.sddl_of_handle(None)
         self.assertEqual(expanded, f"O:{local_admin}D:P(A;;FA;;;{local_admin})")
         self.assertEqual(
             acl_policy.private_acl_problems(

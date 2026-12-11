@@ -1,6 +1,6 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.0.1"
+version: "3.0.2"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
@@ -27,30 +27,46 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ### 본문과 규칙
 
-> 언어와 프레임워크를 강제하지 않는 AI-native 프로젝트 거버넌스 템플릿.
+> Windows Native Hermes 연구 보고서 Producer의 소스와 검토용 배포물 저장소.
 
 #### Purpose
 
 ##### Audience
 
-- 이 템플릿에서 새 저장소를 시작하는 프로젝트 소유자
-- SDLC 문서와 품질 검증을 운영하는 maintainer
+- Hermes 연구 Producer를 유지보수하고 설치를 검토하는 소유자와 운영자
+- 제품 소스와 재현 가능한 번들, 회귀 검증을 담당하는 maintainer
 - `AGENTS.md`, `CLAUDE.md`를 통해 작업하는 AI agents
 - GitHub metadata, CI/CD, 보안 검증을 검토하는 운영자
 
 ##### Outcome
 
-이 저장소(`hermes-producer-plugin`)는 새 프로젝트가 복제해 사용할 수 있는 language-agnostic,
-governed autonomous SDLC workspace입니다. 애플리케이션 스택 대신 문서 생명주기, AI agent
-진입점, 검증 명령, Git/CI 경계, 재사용 가능한 문서 양식을 제공합니다.
+이 저장소는 Hermes의 연구 원천 수집과 로컬 보고서 저장, digest, 기존 v3 Gateway
+ingest 및 내구적 영수증 확인을 담당하는 Producer 후보를 보유합니다. `producer/`의
+11개 제품 파일과 Docker 정본에서 해시로 고정한 공유 입력 8개를 합쳐 19개 파일의
+검토용 패키지를 만듭니다. 연구 프롬프트는 별도 입력입니다.
 
-파생 프로젝트는 product와 stack intake를 완료한 뒤 Stage 01 요구사항에서 시작합니다.
-이 저장소의 `dev` maintenance 문서는 템플릿 자체의 변경 증거이며 새 제품의 요구사항이나
-설계로 자동 승계되지 않습니다.
+기존 반입과 CI 통과는 제품 릴리스, 실제 Hermes 설치·로드 또는 운영 전환의 증거가
+아닙니다. 현재 승인과 미완료 조건은 도입 작업 기록에서 확인합니다.
 
 ###### Boundaries
 
-이 workspace는 다음을 제공합니다.
+제품과 작업 환경의 경계는 다음과 같습니다.
+
+- Producer는 연구 수집·보고서·ingest를 담당합니다. Attester 서명, Receiver·Vault,
+  Email·Telegram 실제 발송과 승인·배달 ACK는 각 기존 소유자의 범위입니다.
+- `report.md`, `email.html`, `telegram.txt`는 기존 로컬 저장·읽기 계약의 일부입니다.
+  발송 소유권과 로컬 산출물의 존재를 혼동하지 않습니다.
+- `source-lock.json`은 원본, 로컬 수정과 공유 패치를 각각 고정합니다. 공유 8개는
+  제품 원본 트리에 별도 정본으로 복사하지 않으며 빌드 시 고정된 입력이 필요합니다.
+- `build_review_bundle.py`는 검토용 ZIP만 조립합니다. 설치·실제 로드·자연 실행을
+  수행하지 않습니다. 대상 경로, 실행 중인 버전과 Hermes 호환성은 인수 때 별도로 확인합니다.
+- `python verify_review_bundle.py <검토-ZIP>`은 같은 lock에 고정된 19개 멤버와
+  로컬 수정·조립 해시를 추출 없이 확인합니다. 성공은 설치·운영 승인이 아닙니다.
+- Windows에서 `python verify_installed_producer.py --home <HERMES_HOME>`은
+  고정된 19개 설치 파일을 읽기 전용으로 확인합니다. 추가 파일이나 실행 중인
+  프로세스의 로드 버전은 판정하지 않습니다.
+
+아래 도구는 제품 실행기가 아닌 개발·검증용 workspace 자산입니다.
 
 - `.agents/`의 governance, roles, skills와 provider adapter 경계
 - Requirement → Architecture ↔ Spec → Plan → Task → 구현·검증 → Acceptance → Promotion → Retirement/Removal의 SDLC 흐름; SDLC 단계는 그것을 기록하는 문서 Stage와 별개의 축
@@ -60,18 +76,17 @@ governed autonomous SDLC workspace입니다. 애플리케이션 스택 대신 �
 - `.claude/`, `.codex/` provider-native adapter와 `scripts/` validation automation
 - `bash scripts/ws.sh validate`로 연결되는 local/CI 품질 검증
 
-기본 application framework, database, deployment platform, production scaffold, 사용자
-전역 설정과 credential은 범위 밖입니다. `_workspace/**`는 분석과 dry-run 같은
+사용자 전역 설정과 credential은 저장소의 관리 범위 밖입니다. `_workspace/**`는 분석과 dry-run 같은
 repo-support 임시 산출물을 격리하며 log, token, auth file, shell history 저장소가 아닙니다.
 
 #### Getting Started
 
 ##### Prerequisites
 
-새 프로젝트에서는 [Project Initialization Intake](docs/00.workspace/03.process/project-initialization-intake.md)를
-완료하고 `bash scripts/ws.sh bootstrap --dry-run ...` 결과를 검토한 뒤 실제 bootstrap을
-실행합니다. 생성된 Stage 01 draft를 프로젝트 사실로 채우고, upstream 문서가 승인될 때만
-다음 stage 문서를 만듭니다.
+이 저장소는 이미 초기화된 파생 프로젝트이므로 bootstrap을 반복하지 않습니다.
+제품 회귀에는 Native Windows와 고정된 공유 입력이 필요합니다. 현재 CI는 Python
+3.12 하나를 검증 기준으로 사용합니다. 이전 3.13 실행 기록은 별도 과거 증거이며,
+CI 통과만으로 설치된 Hermes 버전이나 다른 Python 버전의 운영 지원을 주장하지 않습니다.
 
 ##### First Use
 
@@ -90,6 +105,7 @@ repo-support 임시 산출물을 격리하며 log, token, auth file, shell histo
 ```bash
 bash scripts/ws.sh validate --profile changed --base HEAD --stage author --plan
 bash scripts/ws.sh validate
+python -m unittest test_build_review_bundle test_verify_review_bundle test_verify_installed_producer
 ```
 
 `setup`은 사전 요건을 보고하며 도구를 설치하지 않습니다. `validate`의 기본값은

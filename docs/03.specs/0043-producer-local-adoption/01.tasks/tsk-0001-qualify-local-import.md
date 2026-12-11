@@ -1,10 +1,10 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.1.25"
+version: "0.2.0"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
-updated: "2026-12-10"
+updated: "2026-12-11"
 layer: "specs"
 artifact_id: "SPEC-0043-TSK-0001"
 parent_ids: ["SPEC-0043-PLAN-0001"]
@@ -339,6 +339,581 @@ remain unverified.
 The owner reported operational handover complete. No promotion receipt or
 production execution evidence has been supplied; this record does not grant
 production execution or establish product acceptance.
+
+The migration brief is being continued as WU2 from `origin/main` at
+`eb439692a23cbf5d9c4b1f9222d718c90dba06f0`; the previously merged local intake
+and eleven completed tasks are not repeated. This WU corrects the product
+identity and records the verified source layout and current shared-input
+disposition in ADR-0030. Its review and hosted results must be recorded against
+the new head, not inferred from earlier reviews.
+
+Current independent work remains: define and implement a product-specific
+Windows install, verify and rollback path that consumes the existing lock;
+exercise it with isolated NTFS fixtures; and prepare an exact artifact and
+rollback candidate. Before writing those outputs, record their exact paths,
+failure semantics and evidence in this Task and update the Plan scope. The
+existing `build_review_bundle.py` is only a local review assembler. Do not
+claim its success as product installation.
+
+Proposed implementation boundary: a Windows-native product installer and
+separate tests under `tests/application/producer/` must consume an exact
+candidate built from `source-lock.json`, not download current Docker main. It
+must reject a missing or unexpected member, digest mismatch, reparse point,
+hard link, conflicting writer, ambiguous target or unverifiable backup before
+modifying the target. A private staging area and verified backup precede any
+replacement; an interrupted or failed replacement must either restore the
+verified prior files and their access controls or stop with a precise recovery
+record without overwriting an independently changed target. Verification of the
+disk files, running process and natural execution are three distinct results.
+The installed version, actual plugin layout and account remain target inputs.
+The planned mutation entry point is `install_producer_windows.py` with
+`test_install_producer_windows.py`; they currently provide review staging only,
+not install or rollback. The completed transaction must use the
+selected home's actual `plugins/research-report` directory and the same lock,
+take a single-writer lock, refuse linked or redirected inputs, inventory and
+securely preserve the previous tree and security descriptors, and verify that
+the candidate, backup and target do not change before any switch. Stage and
+backup must stay on the target volume for atomic renames. Persist a recovery
+journal before each destructive transition; recovery must verify target and
+backup identities and ACLs, and refuse to overwrite an independently changed
+target. A failed or interrupted switch must remain recoverable without
+replaying a research submission. Only the installed bytes may be checked by
+the separate verifier; a live process reload and natural run need their own
+evidence. The local-review lock is not a production release authorization.
+
+Recovery design uses the initially verified directory identities and complete
+tree and security-descriptor fingerprints, not path existence alone. The
+following table specifies the required transaction behavior; only the read-only
+classification below is implemented:
+
+| Observed target | Observed backup | Observed stage | Recovery disposition |
+| --- | --- | --- | --- |
+| original | absent | candidate | Leave the original in place; remove staging only after its identity is verified. |
+| absent | original | candidate or absent | Restore the verified original only if the target remains absent. |
+| candidate | original | absent | Keep the verified backup; rollback may replace the candidate only after both trees and identities match their recorded values. |
+| unexpected identity, tree or permissions | any | any | Stop without overwriting and retain the journal and backup for inspection. |
+
+`producer_transaction_recovery.py` and its root-level test now provide a
+read-only decision for these observations. Six focused tests passed on Windows
+Python 3.12 and 3.13 and Linux Python 3.12; they cover interrupted states,
+changed target, backup and ACL fingerprints, duplicate evidence and invalid
+identities. The function does not obtain or persist evidence, create a journal,
+or execute installation or rollback. A caller must never turn an inspection
+failure into the verified-absence value used by this decision. The canonical
+tree and security fingerprint acquisition subsequently described below provides
+bounded observations; constructed evidence alone does not verify a real tree.
+Durable journal storage remains unimplemented.
+
+The journal must be durably created before changing the original tree or its
+security and must retain enough independent evidence to detect a tampered or
+partial record. Tests must inject interruption before and after each rename,
+an independent target replacement, modified backup, changed ACL, lock conflict,
+reparse points and child creation during inspection. Microsoft documents
+[directory oplock breaks](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ni-winioctl-fsctl_request_oplock)
+as advisory for content changes; an oplock alone cannot prove quiescence.
+
+An isolated native Windows Python 3.12 NTFS experiment opened the parent and
+source directories by handle and called `SetFileInformationByHandle` for a
+same-parent rename. The relative-name call with a non-null parent handle
+failed with WinError 87. A separate run with a pinned parent, null
+`RootDirectory` and an absolute destination succeeded and preserved the
+synthetic file bytes. Both fixtures were disposable and removed by the test.
+The result does not identify which argument caused error 87 or prove crash
+recovery, ACL preservation, concurrent-writer safety or behavior on other
+Windows versions. A separate synthetic NTFS trial compared the owner, group
+and DACL descriptors of a directory and its file before and after the
+successful same-parent rename; both descriptors were byte-identical. That does
+not establish preservation for the actual installation, SACLs or every ACL
+shape. No installer was implemented by these experiments.
+
+`windows_producer_filesystem.py` now implements the bounded same-parent
+directory-rename primitive. It pins the NTFS parent chain and source handle,
+refuses a destination collision, reparse-point source and a source identity
+different from the caller's recorded identity, and checks identity again after
+the handle-based rename. A read-only preflight function now returns the pinned
+directory identity for that comparison. Nine synthetic NTFS tests passed on
+Windows Python 3.12 and 3.13, including a conflicting directory handle,
+existing destination, source and parent junctions, path traversal, and
+owner/group/DACL preservation for a directory and its file, plus a non-ASCII
+parent path. Bandit at
+medium-or-higher severity reported no findings. This primitive does not pin
+all descendants, establish quiescence, journal the switch, stage a release,
+or implement install or rollback; callers must not treat it as an installer.
+
+The 2026-12-11 request selects Windows Python 3.12 as the single current CI
+validation version. The earlier 3.13 results remain historical evidence, not
+a continuing second required run. `capture_tree` now fingerprints an explicit
+bounded NTFS layout, including nested files and each directory's and file's
+owner, group and DACL. It pins opened entries and rejects unexpected entries,
+hard links and existing writers. Its returned evidence is a point-in-time
+observation: the handles close on return and it does not include SACLs or prove
+subsequent quiescence. The observed installation contains a `__pycache__`
+directory, so the earlier flat-only fingerprint is not sufficient for its
+complete backup inventory. No installed cache was changed.
+The combined recovery-classification, builder, verifier and directory-primitive
+suite passed all 30 tests on each Windows Python version. Linux ran the same
+suite with 13 native Windows tests skipped and the other 17 tests passing.
+That is historical evidence. The current Windows Python 3.12 run passed 44
+tests including the journal codec, replacement of a file with identical bytes,
+and the CI contract. The first sandboxed attempt could not open the temporary
+directory's parent (WinError 5); the same suite passed with native NTFS access.
+Linux Python 3.12 ran the 42-test product subset: 21 passed and 21 native
+Windows tests were skipped. Bandit reported no medium-or-higher findings in
+the five new product modules; the four new transaction and filesystem files
+passed Ruff formatting. A broader Ruff lint invocation reported 41 findings
+across the selected files and is not a passing check.
+At that point `producer_transaction_journal.py` encoded and validated canonical
+intent only. Its digest must come from an independent trusted source. The
+later bounded write primitive and its remaining limits are recorded below;
+staging, backup, writer fencing, install and rollback remain required.
+In a separate disposable native Windows fixture, another handle could create a
+child file while the parent directory was pinned without write sharing. The
+pin therefore must not be used as proof that descendants or the directory
+listing are quiescent. A complete transaction needs a stronger, tested
+quiescence and recovery boundary before it can change an installed tree.
+
+Two additional disposable NTFS ACL experiments used the current non-elevated
+account. A deny ACE for directory create and delete-child access refused a new
+child, and removing that ACE restored the original directory security
+descriptor in this fixture. A file handle opened before that deny ACE could
+still write to its existing file; the descriptor was again restored in the
+fixture. Consequently, temporary directory ACL restriction alone is not a
+writer fence. Any proposed freeze must journal the original security before
+changing it, account for every descendant and already-open writer, and restore
+each affected descriptor after interruption. These experiments do not prove a
+complete or safe freeze algorithm and did not change the real installation.
+
+On the subsequent continuation, `pinned_tree` was added as a bounded context
+that retains the opened directory and file handles after fingerprinting. Native
+Windows Python 3.12 passed 30 filesystem, journal-codec and recovery tests,
+including refusal of an already-open file writer, refusal of a new writer while
+the context remains open, and handle release after an exception. A separate
+test confirms a new child can still be created during the context; the next
+inspection detects it. Thus these handles alone do not fence the tree or make
+the transaction safe, and the existing rename primitive cannot run while the
+directory pins are held. Durable journal storage and an independent trust
+anchor, safe staging and backup, and integrated install and rollback remain
+open. No installed tree was mutated.
+
+On a later continuation `write_journal` gained a limited NTFS write primitive:
+it checks an independently supplied digest and directory identity, creates a
+new intent without replacement, requests write-through, flushes and reads back
+the file. Windows Python 3.12 passed 27 journal and filesystem tests, including
+wrong digest, replaced directory, existing journal, and injected flush failure;
+the failed record is retained and a retry refuses to overwrite it. This does
+not create or protect the independent digest, establish trusted directory ACLs,
+or establish crash durability of the directory entry. It is not connected to
+installation or rollback and must not authorize target mutation by itself.
+
+The next continuation added `read_journal`: it pins the expected journal
+directory, reads a single-link regular file, and checks both the independently
+supplied journal digest and the separately supplied source-lock digest. Native
+Windows tests cover content tampering, directory replacement and a different
+lock. The function still relies on external protection and retention of those
+trust inputs; at that point no trusted anchor store or install/rollback executor existed.
+Microsoft documents file flushing but does not establish, through that call
+alone, the required persistence of every directory name after power loss.
+The directory-entry durability, writer fencing, staging and backup conditions
+therefore remain open; no live target was changed.
+
+A subsequent continuation implemented `stage_review_bundle` for an existing,
+caller-trusted, empty staging directory: verify the full locked ZIP before
+writing, create each file without replacement, flush it, and compare the staged
+bytes and tree evidence. Windows Python 3.12 passed 55 combined tests,
+including corrupted bundle, pre-existing entry, replaced directory and injected
+flush failure; the original target remained untouched. This is review staging,
+not a complete transaction: at that point it did not establish the stage ACL,
+fence new entries or guarantee post-return immutability. Partial staging is
+retained on failure. Safe staging for a transaction, backup, durable trust
+anchor, directory-entry durability and install/rollback remain open.
+
+The next continuation added protected-DACL stage creation for the current user,
+SYSTEM and Administrators. A native Windows fixture checked the actual owner,
+three allowed trustees, the protected-DACL flag, collision refusal and staging
+of the 19-member review bundle. These permissions do not fence processes using
+the same SID or administrators, and parent security and recovery are not yet
+established. The live target was not changed.
+
+The user requested explicit choices before completing the transaction. Pending
+decisions are: (1) cooperative single-user maintenance with Hermes stopped and
+contention checks, versus a separate-account isolation design; (2) an externally
+retained recovery verification value with manual resolution of ambiguous power
+loss, versus separately protected storage and a tested automatic recovery
+design; and (3) a same-volume preserved original plus an independently
+verified copy elsewhere, versus only the same-volume original. These options
+have different trust and operational assumptions. A same-user process is not
+isolated by a DACL allowing that user, directory oplocks are advisory, and a
+file flush alone is not evidence of complete power-loss namespace durability.
+At that point no option had been selected. Record the chosen assumptions and
+applicable tests before integrating the mutating installer and rollback executor.
+
+The user subsequently selected A1, B1, C1 and D1: cooperative single-user
+maintenance with Hermes stopped; the preserved same-volume original plus an
+independently verified copy; an externally retained recovery confirmation value
+with manual resolution of ambiguous power-loss states; and explicit install,
+verify and rollback commands. These selections authorize implementation and
+isolated testing. The separate backup location and its effective rights are
+still runtime inputs, not established facts. Cooperative maintenance is an
+operational assumption, not a defense against a malicious same-SID process.
+
+Implementation order under the selected options: (1) compare the explicitly
+inventoried original and separate copy using content and owner/group/DACL
+evidence independent of file IDs; (2) establish the external copy, protected
+intent and operator-retained confirmation before any target switch; (3) connect
+explicit install, verify and rollback commands with conflict refusal and
+same-volume original retention; (4) test interruptions before and after each
+transition, existing writers, changed target and backup, and missing or altered
+confirmation. Verify the actual backup location and Hermes quiescence at use.
+`capture_copy_tree` initially implemented the first comparison primitive without
+alternate streams or SACLs. Its evidence has a distinct type that the identity-based recovery
+classifier rejects; it cannot authorize a rename by itself.
+
+The user requested a further choice of implementation details while retaining
+A1, B1, C1 and D1. Open choices are: explicit preservation and verification of
+alternate data streams versus refusing trees containing them; the SACL evidence
+and privilege boundary; manual external retention of the independent recovery
+value versus a separately protected account; and a backup root supplied at
+execution versus a specified fixed root. Windows SACL inspection requires
+ACCESS_SYSTEM_SECURITY and its corresponding privilege; a non-elevated runtime
+must not silently treat unavailable SACL evidence as a successful full backup.
+Those choices were pending at that point and were not inferred from the earlier
+selection.
+
+The user subsequently selected the recommended details: include and verify
+alternate data streams; verify SACLs using the necessary separately available
+privilege, stopping when evidence is unavailable; have the operator retain the
+recovery confirmation independently and enter it for recovery; and accept an
+explicit separate NTFS backup root at execution with an access preflight.
+Implementation and isolated testing are authorized. A real backup root,
+privileged SACL capability and their effective access are not yet established.
+
+The next implementation added bounded named NTFS data-stream enumeration and
+content hashing to both tree evidence types, including streams on directories.
+A pre-fix test reproduced an undetected named-stream change. Windows Python
+3.12 then passed 63 combined tests, including file and directory streams,
+changed copy streams and an already-open stream writer. The inspection still
+requires cooperative quiescence, does not verify SACLs, and is not itself a
+backup, a restore test or a guarantee of post-inspection immutability. Backup
+creation, independent confirmation, interrupted-state handling and the actual
+install/verify/rollback command remain open. No live target was changed.
+
+The next continuation added an explicit `require_sacl` mode for separate-copy
+evidence. It opens each already-pinned entry with `ACCESS_SYSTEM_SECURITY`,
+checks identity and full security descriptors again before returning, and
+marks the resulting evidence as SACL-verified only if every read succeeds.
+It does not enable privileges, create or restore a backup, or authorize a
+switch. On a disposable NTFS fixture, the current test account received Windows
+error 1314 (required privilege not held). Mocked tests cover denial and a
+descriptor change during inspection; a successful privileged SACL read and
+its restoration have not been verified. The separate backup location, working
+SACL privilege and operating account remain runtime prerequisites, not passes.
+The current Windows Python 3.12 combined product and CI-contract suite passed
+68 tests; Bandit medium-or-higher and `git diff --check` passed. The full
+workspace validation encountered `workspace-paths` findings for the supplied
+reference package, including unregistered topology and secret-inspection
+diagnostics. Those diagnostics do not by themselves establish a credential;
+the input was not removed or changed. The aggregate exited 1; YAML lint also
+reported an indentation error in the separate Docker checkout under
+`.workspace-env`, and template-distribution was not applicable. The separate
+checkout was preserved. The updated Task passed its focused document-contract
+check after the aggregate began.
+
+The following continuation added `verify_backup_copy`, which requires distinct
+NTFS directory identities, matching content, alternate streams and SACL-inclusive
+security evidence, then repeats both inspections and refuses changed trees.
+It returns only point-in-time evidence and does not create or restore a backup,
+bind the evidence to the journal, or authorize installation. Windows Python
+3.12 passed 71 product and CI-contract tests; SACL success was simulated in the
+backup comparison tests because the current account lacks the privilege. The
+tests also verify refusal of changed copies, identical directories and denied
+SACL access. Bandit medium-or-higher and `git diff --check` passed. The actual
+backup location and privileged restore test remain open. A subsequent full
+`bash scripts/ws.sh validate` run exited 1 with the same supplied-package
+workspace-path findings and separate Docker checkout YAML indentation error;
+template-distribution was not applicable. The supplied inputs and separate
+checkout were not modified.
+
+The next continuation added a schema-2 prepared intent that binds the target
+parent, external backup location and identity, explicit tree layout, backup
+comparison evidence and source lock to the operator-retained digest. Reading
+requires that digest, and prepared-intent classification refuses a missing or
+different external-backup observation. The NTFS fixture wrote and read this
+intent, refused an incorrect confirmation, and exercised an interrupted-state
+classification. The evidence used for the fixture is synthetic: the codec does
+not independently authenticate its origin, create a backup, prove directory
+entry durability, or execute recovery. Actual backup creation and restoration,
+the live privilege boundary, and install/verify/rollback remain open.
+Windows Python 3.12 passed 74 combined tests after this change. Linux Python
+3.12 ran 17 journal and recovery tests, with 12 passing and five native-Windows
+tests skipped. Bandit medium-or-higher, the focused Task document contract and
+`git diff --check` passed. Full Windows workspace validation exited 1 with the
+same reference-package classification/inspection findings and the YAML error
+in the separate Docker checkout; template-distribution remained not applicable.
+The reference package and separate checkout were preserved.
+
+The next continuation added `copy_verified_tree`, a low-level copy into an
+existing, empty, caller-trusted NTFS directory. It requires the recorded source
+and destination identities, verifies source SACL access before launching the
+Windows system Robocopy with `/copyall`, refuses non-success exit codes and
+rechecks the complete source and copy evidence. A failure retains partial data.
+An isolated data-copy and restore fixture exercised actual Robocopy and named
+streams with `/copy:DAT` substituted and SACL inspection mocked; it is not a
+successful `/copyall` or SACL restore test. In a separate disposable fixture,
+the real `/copyall` run with SACL reads mocked exited 16 under the current
+account. A second disposable `/copyall` probe reported that the account lacks
+the Manage Auditing user right. The caller must establish destination trust, cooperative quiescence
+and external confirmation; this helper is not connected to an installer or
+rollback executor and does not establish backup durability.
+The current Windows Python 3.12 combined product and CI-contract suite passed
+78 tests; Bandit medium-or-higher, the focused Task document contract and
+`git diff --check` passed. These results do not resolve the SACL privilege or
+the missing real install and rollback transaction. The subsequent full Windows
+workspace validation exited 1 with the existing reference-package path and
+inspection diagnostics and the YAML indentation error in the separate Docker
+checkout; template-distribution was not applicable. Neither input was removed.
+
+The subsequent continuation revised the unshipped prepared-intent format to
+schema 3, adding a required SACL-inclusive candidate observation. A read-only
+`inspect_prepared_transaction` now reads the independently confirmed journal,
+checks the exact lock and candidate bytes and security, observes target, backup
+and stage identities, and re-verifies the separate original copy before
+classifying the state. The isolated NTFS test exercised original, intermediate
+and candidate states, wrong confirmation, wrong lock, an open writer and a
+changed external copy. SACL reads were mocked; the current process privilege
+list contained only `SeChangeNotifyPrivilege`, so successful privileged SACL
+copy and restore remain unverified. Windows Python 3.12 passed 79 combined
+tests; Bandit medium-or-higher and `git diff --check` passed.
+Schema 3 rejects the earlier schema-2 draft, which did not bind candidate SACL
+evidence. Preserve any existing schema-2 record for manual investigation;
+do not rewrite or discard it automatically.
+
+A separate disposable nested-tree experiment attempted to rename a directory
+using its own delete-capable handle while keeping all descendant handles pinned
+without delete sharing. Windows returned error 5, so the experimental rename
+implementation was removed. This observation does not establish the precise
+failing handle or prove all Windows configurations behave identically. It does
+show that the existing point-in-time inspection cannot simply be combined with
+the current rename primitive while retaining those handles. No live target was
+changed. At that point install, rollback, and interruption recovery executors
+and a privileged SACL restore test remained open.
+
+The next continuation connected explicit `install`, `rollback`, `recover` and
+read-only `verify` operations for an already prepared schema-3 intent. Mutation
+requires an explicit maintenance assertion and an exclusive operation lock;
+each transition checks the operator confirmation, lock, candidate files and
+security, original and external copy before proceeding. It uses the existing
+same-parent no-replace rename and rechecks state after each transition; it
+retains the trees and intent on failure. Isolated Windows tests with simulated
+SACL evidence exercised install, rollback, recovery after the first and second
+move, a conflicting target, writer and operation-lock contention. The current
+account still cannot verify SACLs and no privileged full-security copy or
+restore has passed. The CLI does not yet prepare the external copy or journal;
+cooperative quiescence, backup durability, release authorization, hosted
+checks and real execution remain open. This is not operational acceptance.
+The initial executor created `operation.lock` before checking an incorrect
+confirmation; a focused test reproduced that mutation. The executor now reads
+and validates the intent before creating the lock and re-reads it after locking.
+The corrected isolated test passed, including an already-open original writer,
+an independently created target, nested cache files, and failures after each
+rename. It also exercises explicit recovery and rollback. Candidate SACL
+evidence is bound to schema 3 and candidate bytes are checked against the lock.
+The SACL success path in these tests remains simulated, and the separate copy
+and prepared journal still lack an integrated operator-facing preparation
+command. No privileged full-security backup/restore or live cutover was run.
+The final focused Windows Python 3.12 product and CI-contract suite passed 80
+tests, including a simulated interruption during rollback; Bandit at medium or
+higher, Ruff E/F and `git diff --check` passed. Linux ran 17 journal/recovery
+tests with 12 passing and five Windows-only tests skipped; invoking the Windows
+CLI on Linux failed explicitly with `native_windows_required`. The workspace
+aggregate was rerun and exited 1 for the already recorded reference-package and
+nested Docker YAML findings; template-distribution was not applicable. Some
+focused edits were made during its run and rechecked separately. The aggregate
+is not a passing final-input result.
+
+The next continuation researched a privileged isolated test route. This host
+reported Windows `EditionID=Core` and no `System32\\WindowsSandbox.exe`; the
+feature-state query itself required elevation and did not establish its state.
+Microsoft documents [Windows Sandbox availability](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-sandbox/windows-sandbox-overview)
+as excluding Home. The existing `windows-2022` GitHub-hosted job is the
+proposed isolated route: GitHub documents its Windows VMs as administrator
+sessions, but that alone does not establish the privileges actually assigned
+or enabled in this job. In its own process, the dedicated test attempts to
+enable already-assigned `SeSecurityPrivilege`, `SeBackupPrivilege`, and
+`SeRestorePrivilege`, checks `ERROR_NOT_ALL_ASSIGNED`, and restores previous
+states on exit. It changes no machine privilege policy. It creates disposable
+NTFS files, nested directories, named streams and explicit audit ACEs; runs
+real `/copyall` backup and restore; and compares SACL-inclusive evidence.
+The separate required CI step sets `HERMES_REQUIRE_PRIVILEGED_NTFS=1`; missing
+privileges or a failed copy must fail that step, not skip it. The regular
+portability suite skips this dedicated test when the flag is absent.
+
+Forced execution in the current non-elevated environment failed explicitly at
+`SeSecurityPrivilege` with Windows error 1300; it did not reach the copy. The
+workflow shape contract and a real parse of the synthetic audit descriptor
+passed locally. The Windows Python 3.12 combined suite ran 82 tests: 81 passed
+and the privileged test was skipped in the ordinary suite. Linux ran 18 journal,
+recovery and privileged-fixture tests: 12 passed and six Windows tests were
+skipped. A hosted run at the new commit does not
+yet exist, so privileged copy, restore and hosted acceptance are NOT RUN, not
+passes. This route requires an authorized reviewable candidate and an actual
+hosted run; it neither deploys nor changes the real Hermes installation.
+The subsequent full Windows `bash scripts/ws.sh validate` exited 1 on the
+previously recorded supplied-package inspection/topology findings and nested
+Docker YAML indentation error; template-distribution was not applicable.
+The audit-descriptor parse and Task edits were refreshed separately after the
+aggregate began. The supplied input and the other checkout remain unchanged.
+
+The next continuation connected `prepare` to bundle and original-inventory
+checks, SACL access, a private journal directory below the explicit backup
+root, full-security copy verification, staging, and journal write/readback.
+The operator retains the printed journal identity and confirmation
+independently. Preparation leaves the installed tree in place. Transactions
+for the same target now share an exclusive lock. A Windows sharing violation
+during rename was resolved by allowing write sharing on the pinned parent
+while disallowing deletion. The CLI temporarily enables assigned maintenance
+privileges and restores them on exit. The preparation test exercised actual
+Robocopy data transfer and no-replace moves with simulated SACL evidence.
+Windows Python 3.12 ran 84 tests. 83 passed, and the dedicated privileged test
+was skipped in the ordinary suite. Privileged copy remains a hosted validation
+obligation. The release runbook records the operator sequence.
+
+For a suitable disposable native Windows runner, run the dedicated test with
+Python 3.12 from the checkout:
+
+```powershell
+$env:HERMES_REQUIRE_PRIVILEGED_NTFS = '1'
+python -m unittest -v test_install_producer_windows.PrivilegedSaclCopyTests
+```
+
+The test must report a pass with no skipped case; missing token privileges,
+`/copyall` failure or any SACL, ADS, identity or data mismatch is a failure.
+Record the actual runner, exact commit, command and verdict before considering
+it evidence. A hosted fixture cannot establish the live host's effective
+rights, backup destination, shutdown, process load or operational handover.
+
+Planned independent output: `verify_review_bundle.py` and its root-level
+`test_verify_review_bundle.py` verify a supplied review ZIP against the
+existing `source-lock.json`. They reject unknown, duplicate, missing or
+modified members and use assembled shared-patch and local Producer pins where
+present. They neither install nor contact a service. This completes an offline
+artifact check only; it is not a product installer or operational receipt.
+
+`verify_installed_producer.py` and `test_verify_installed_producer.py`
+independently check all 19 pinned files below an explicitly selected Windows
+Hermes home using the same lock and pinned NTFS handles. It performs no writes,
+does not inspect credentials and does not claim to identify the loaded process,
+the runtime configuration or unlisted files.
+
+The installed-file verifier is implemented. On native Windows Python 3.12 and
+3.13, four NTFS fixture tests passed for matching files, modified or missing
+files, hard links and junctions; the combined builder and verifier suite passed
+15 tests on each. Linux ran the same suite with the four Windows-only tests
+skipped. A
+read-only run against the observed Hermes home correctly returned exit 1 because
+the installed tree lacks `source_transport.py`. This is a failed match against
+the candidate, not an installed-release or process-load verification.
+
+The verifier and its tests were implemented. Six verifier tests and five
+builder tests passed on Windows Python 3.12 and 3.13 and Linux Python 3.12.
+The verifier CLI also accepted a newly assembled 19-member locked review ZIP
+with SHA-256 `fc919bf88f35d39f8a5ec90aa3b1995ebebbf84d193338588814cb299d87e68d`.
+Bandit at medium-or-higher severity reported no findings in the verifier.
+Native Windows Python 3.12 and 3.13 each passed the 111-test flat-package regression
+using pinned shared inputs and an isolated temporary home, with no skips; it
+used synthetic transport and loopback TLS rather than production services. The
+first invocation did not start the suite because this session omitted
+`USERPROFILE`; the successful rerun supplied the actual profile to the parent,
+and the child used the runner's isolated profile.
+
+The Docker owner must implement the canonical shared `winfs.py` correction,
+validate its consumers, and supply a new verifiable pin before retiring the
+local review patch. This is not a request to repeat the already confirmed MIT
+permission or reported handover. At the initial observation, actual host identity,
+execution account, `HERMES_HOME`, installed and loaded versions, target backup
+and release-specific natural-run and promotion receipts were unverified. An attempted local
+`hermes --version` was denied access to the installation lock, so it provides
+no installed version evidence. No live install, schedule change or submission
+was attempted.
+
+The user subsequently requested the Docker correction explicitly. A separate
+Docker checkout based on `af952b6371097805ad676f500241573e47f43126` now has a
+local `fix/winfs-local-administrator` change and focused Windows tests. The
+producer pin remains unchanged until the Docker change is reviewed, merged and
+its final commit and consumer regressions are verified. Python 3.12's broad
+Docker Windows suite exposed the older Producer metrics failure, while 3.13
+reported six skips; the direct SID/ACL/private-record suite passed 63 tests on
+each of 3.12 and 3.13. Docker document lifecycle, changed-document metadata
+and both link checks passed after obtaining its full Git history. The scoped
+infrastructure check remains blocked by an external absolute input-graph path
+and fixture cleanup on the mounted filesystem. The pinned YAML linter was
+installed in the isolated Docker environment and is no longer missing. These
+results are not evidence of a merged Docker fix. A value-redacted diagnostic
+localized the blocked input to an existing Restic Compose absolute bind; the
+temporary diagnostic and its fixture were removed without relaxing the rule.
+
+An isolated integration fixture then combined the existing Producer files with
+the unmerged Docker `winfs.py` candidate (SHA-256
+`b6662e54b54613d3dd15268a08adfe39c9aa2c406f9f956bb8486113aecab8de`). Its
+temporary lock used a synthetic source commit and an empty append patch solely
+to exercise the candidate bytes; no repository lock or canonical input was
+changed. The initial 111-test run on each Windows Python version exposed one
+test coupled to the old append patch's private wrapper. The test now checks
+the same ACL outcome for either implementation. Both isolated reruns passed
+111 tests with no skips on Python 3.12 and 3.13, and the current locked patch
+also passed the focused regression. This does not establish a merged source
+commit, release or production pin.
+
+Subsequent read-only host inspection found the designated Windows host and an
+existing plugin directory. Its `plugin.yaml` reports version `0.4.6`; comparison
+with the 19 locked candidate members found 13 matching, five different and one
+missing. The missing candidate member is `source_transport.py`. The remaining
+differences are `plugin.yaml`, `tools.py`, `source_collection.py`,
+`source_fetch.py` and `winfs.py`. This observes disk files, not the version
+loaded by a running process. The research account exists and is enabled, while
+the observed Hermes desktop processes and related scheduled tasks run as the
+existing interactive account. The user-level `HERMES_HOME` variable was unset;
+the existing directory is consistent with the documented Windows default, but
+the effective environment of the actual research process remains unverified.
+The plugin directory's recorded owner is the local Administrators group and
+its DACL inherits entries. That observation alone does not establish effective
+write access for either account or a valid recovery copy. No credentials or
+process command lines were inspected.
+On a later read-only access-open check, the observed interactive account was
+not elevated. Windows allowed opening the parent with add-subdirectory access
+and the target with DELETE and WRITE_DAC access. No directory or ACL was
+changed. This does not establish rights for the distinct research account,
+quiescence, or successful backup and restoration.
+Later read-only process and scheduler metadata showed Hermes-directory Python
+processes under the existing interactive account and a successful prior gateway
+task invocation. Some short-lived process owner lookups raced with process exit.
+Neither observation identifies the loaded plugin bytes or a natural research
+run, and no process was restarted.
+
+WU2 local evidence: native Windows Python 3.12 passed the five review-bundle
+unit tests, six changed-document contracts, cross-links, lifecycle corpus and
+transitions. In-memory assembly using the existing eight pinned shared files
+produced 19 members and two identical ZIP byte streams with SHA-256
+`fc919bf88f35d39f8a5ec90aa3b1995ebebbf84d193338588814cb299d87e68d`;
+this is a review artifact, not a production release. The initial README readiness failure was corrected and its focused
+check passed. The full Windows `bash scripts/ws.sh validate` initially could not
+find Prettier; adding the existing repository-local Node tool directory resolved
+that prerequisite. Its `workspace-paths` member then failed because
+`is_input_package_root` used POSIX-only `os.O_DIRECTORY` on Windows. A focused
+native Windows regression reproduced that exception, then passed with the
+existing NTFS handle-based regular-file checks and pinned parent directories.
+Both marker handles remain open for the complete read; a native Windows test
+confirms a conflicting writer is rejected. The focused classifier test also
+rejects a hard-linked marker and duplicate manifest keys; it passed on native
+Windows and WSL Linux, together with the existing Linux inspection regression.
+The supplied package's `MANIFEST.json`
+uses `revision` and `files`, while the workspace's input classifier expects
+`package` and `version`; its contents also produced secret-inspection
+diagnostics. Those findings require classification and do not prove a real
+credential. No supplied input was deleted or edited. Complete validation and a
+new hosted result remain open. Windows changed-profile author validation also
+returned exit 1 on `workspace-paths`; its template-distribution and
+contract-tests members were reported not applicable to the derived workspace,
+not as passes. Its other completed members do not erase that failure.
 
 ##### Next Owner
 

@@ -38,6 +38,12 @@ jobs:
         run: >-
           python -m unittest
           test_build_review_bundle
+          test_verify_review_bundle
+          test_verify_installed_producer
+          test_windows_producer_filesystem
+          test_producer_transaction_recovery
+          test_producer_transaction_journal
+          test_install_producer_windows
           tests.template_contract.profiles.test_windows_python_runner
           tests.template_contract.profiles.test_git_lineage_utf8
           tests.template_contract.setup.test_validation_env_windows
@@ -45,6 +51,10 @@ jobs:
           tests.template_contract.setup.test_windows_process_job
           tests.template_contract.workspace.test_git_bash_validation
           tests.template_contract.runtime.test_security_contracts
+      - name: Verify privileged SACL copy and restore
+        env:
+          HERMES_REQUIRE_PRIVILEGED_NTFS: '1'
+        run: python -m unittest test_install_producer_windows.PrivilegedSaclCopyTests
       - name: Verify pinned shared inputs
         run: python tests/application/producer/prepare_ci_shared.py "$env:RUNNER_TEMP/producer-ci"
       - name: Run native Producer regression on Python 3.12
@@ -53,17 +63,6 @@ jobs:
           --shared-dir "$env:RUNNER_TEMP/producer-ci/shared"
           --scratch "$env:RUNNER_TEMP"
           --git-usr-bin "$env:ProgramFiles/Git/usr/bin"
-      - name: Set up Python for Producer regression
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.13'
-      - name: Run native Producer regression
-        run: >-
-          python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py
-          --shared-dir "$env:RUNNER_TEMP/producer-ci/shared"
-          --scratch "$env:RUNNER_TEMP"
-          --git-usr-bin "$env:ProgramFiles/Git/usr/bin"
-
   pre-commit:
     name: Pre-commit Checks / 정적 분석 및 포맷팅
     runs-on: ubuntu-24.04

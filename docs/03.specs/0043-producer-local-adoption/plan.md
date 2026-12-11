@@ -1,10 +1,10 @@
 ---
 title: "Research Producer local adoption plan"
-version: "0.1.1"
+version: "0.2.0"
 type: "sdlc/plan"
 status: "draft"
 owner: "Delivery Lead"
-updated: "2026-12-10"
+updated: "2026-12-11"
 layer: "specs"
 artifact_id: "SPEC-0043-PLAN-0001"
 parent_ids: ["SPEC-0043"]
@@ -64,16 +64,23 @@ Keep the eight shared files from A in the isolated C: build inputs, outside the 
 | Work Unit | Outcome | Depends On | Owner | Write Scope | Acceptance | Checks |
 | --- | --- | --- | --- | --- | --- | --- |
 | WU1 | Pinned intake and Producer regression verification | none | Developer | Pinned 32 paths and `tests/application/producer/`; test outputs isolated on C: | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
+| WU2 | Reconcile the existing candidate with the migration brief and prepare a release-specific installation and recovery path | WU1 | Developer | Root product documentation, ADR-0030, release runbook, this Spec, Plan and Task; Windows input-package path validation and focused regression; Windows CI workflow, its workflow validator and focused delivery tests; `tests/application/producer/windows/test_private_records_nt.py`; `verify_review_bundle.py`, `verify_installed_producer.py`, `windows_producer_filesystem.py`, `producer_transaction_recovery.py`, `producer_transaction_journal.py`, `install_producer_windows.py` and their root-level tests | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
 
 ##### Work Units
 
 | Work Unit | Task |
 | --- | --- |
 | WU1 | [SPEC-0043-TSK-0001](01.tasks/tsk-0001-qualify-local-import.md) |
+| WU2 | [SPEC-0043-TSK-0001](01.tasks/tsk-0001-qualify-local-import.md) |
 
 ##### Dependency Edges
 
 Existing initialization and design drafts precede t_62c01184 intake and review, which precede t_516a5bac rights and cutover. Do not create production jobs or temporary schedules.
+
+The owner has since confirmed MIT redistribution rights for the locked eight
+inputs and reported handover. Do not repeat those confirmations as open work.
+Release-specific installation, loaded-version and natural-run evidence, and the
+Docker-side shared fix and consumer regression remain separate dependencies.
 
 ###### Change and Rollback
 

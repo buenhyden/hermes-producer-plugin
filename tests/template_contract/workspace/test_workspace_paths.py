@@ -9,6 +9,7 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[3]))
 
 import unittest
+from unittest.mock import patch
 
 from tests.template_contract.support.workspace_support import *  # noqa: F401,F403
 import workspace_constants  # noqa: E402
@@ -24,6 +25,53 @@ SOURCE_TREES = ()
 
 
 class ProducerPathTests(WorkspacePathTestCase):
+    @unittest.skipUnless(os.name == "nt", "requires Windows file sharing")
+    def test_windows_marker_files_stay_pinned_during_both_reads(self) -> None:
+        import windows_regular_file
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            readme = root / "README.md"
+            manifest = root / "manifest.json"
+            readme.write_bytes(b"readme")
+            manifest.write_bytes(b"manifest")
+            original = windows_regular_file.read_regular_file
+
+            def read_while_checking_lock(path, *, max_bytes):
+                with self.assertRaises(PermissionError):
+                    readme.write_bytes(b"changed")
+                return original(path, max_bytes=max_bytes)
+
+            with patch.object(
+                windows_regular_file, "read_regular_file", read_while_checking_lock
+            ):
+                result = windows_regular_file.read_regular_files_in_directory(
+                    root, ("README.md", "manifest.json"), max_bytes=100
+                )
+            self.assertEqual((b"readme", b"manifest"), result)
+
+    def test_input_package_root_requires_regular_single_link_markers(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            package = root / "input"
+            package.mkdir()
+            readme = package / "README.md"
+            readme.write_text("Input data.\n", encoding="utf-8")
+            manifest = package / "manifest.json"
+            manifest.write_text(
+                json.dumps({"package": "Synthetic input", "version": "1.0.0"}),
+                encoding="utf-8",
+            )
+            self.assertTrue(path_references.is_input_package_root(root, "input"))
+            manifest.write_text('{"package":"x","package":"y"}', encoding="utf-8")
+            self.assertFalse(path_references.is_input_package_root(root, "input"))
+            manifest.write_text(
+                json.dumps({"package": "Synthetic input", "version": "1.0.0"}),
+                encoding="utf-8",
+            )
+            os.link(readme, root / "linked-readme")
+            self.assertFalse(path_references.is_input_package_root(root, "input"))
+
     def test_input_package_classification_preserves_security_inspection(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -445,6 +445,23 @@ def is_input_package_root(workspace_root: Path, name: str) -> bool:
         return False
 
     try:
+        if os.name == "nt":
+            if Path(name).name != name:
+                return False
+            from windows_regular_file import read_regular_files_in_directory
+
+            _, raw = read_regular_files_in_directory(
+                workspace_root / name,
+                ("README.md", "manifest.json"),
+                max_bytes=MAX_INSPECTABLE_BYTES,
+            )
+            manifest = load_strict_json_bytes(raw)
+            return (
+                isinstance(manifest, dict)
+                and isinstance(manifest.get("package"), str)
+                and bool(manifest["package"].strip())
+                and valid_document_version(manifest.get("version"))
+            )
         with ExitStack() as opened:
             directory = os.open(
                 workspace_root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW

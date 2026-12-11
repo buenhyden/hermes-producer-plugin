@@ -407,7 +407,7 @@ class CiBoundaryTests(unittest.TestCase):
             "not_bound",
             "suite_removed",
             "suite_skipped",
-            "suite_312_removed",
+            "duplicate_runner",
             "wrong_python",
             "installer_removed",
         ):
@@ -427,12 +427,6 @@ class CiBoundaryTests(unittest.TestCase):
                 jobs["windows-validation"]["steps"] = [
                     step
                     for step in jobs["windows-validation"]["steps"]
-                    if step.get("name") != "Run native Producer regression"
-                ]
-            elif corruption == "suite_312_removed":
-                jobs["windows-validation"]["steps"] = [
-                    step
-                    for step in jobs["windows-validation"]["steps"]
                     if step.get("name")
                     != "Run native Producer regression on Python 3.12"
                 ]
@@ -440,8 +434,18 @@ class CiBoundaryTests(unittest.TestCase):
                 next(
                     step
                     for step in jobs["windows-validation"]["steps"]
-                    if step.get("name") == "Set up Python for Producer regression"
-                )["with"]["python-version"] = "3.12"
+                    if step.get("name") == "Set up Python"
+                )["with"]["python-version"] = "3.13"
+            elif corruption == "duplicate_runner":
+                runner = next(
+                    step
+                    for step in jobs["windows-validation"]["steps"]
+                    if step.get("name")
+                    == "Run native Producer regression on Python 3.12"
+                )
+                duplicate = copy.deepcopy(runner)
+                duplicate["name"] = "Additional Producer regression"
+                jobs["windows-validation"]["steps"].append(duplicate)
             elif corruption == "installer_removed":
                 jobs["windows-validation"]["steps"] = [
                     step
@@ -452,7 +456,8 @@ class CiBoundaryTests(unittest.TestCase):
                 next(
                     step
                     for step in jobs["windows-validation"]["steps"]
-                    if step.get("name") == "Run native Producer regression"
+                    if step.get("name")
+                    == "Run native Producer regression on Python 3.12"
                 )["if"] = "${{ false }}"
             with self.subTest(corruption=corruption):
                 errors = workflow_roles.validate_ci_skip_substitutes(changed, root=ROOT)

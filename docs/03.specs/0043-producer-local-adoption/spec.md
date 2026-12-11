@@ -1,6 +1,6 @@
 ---
 title: "Research Producer local adoption contract"
-version: "0.1.2"
+version: "0.2.0"
 type: "sdlc/spec"
 status: "draft"
 owner: "Delivery Lead"
@@ -52,7 +52,10 @@ Scope: 11 Producer files, one v3 prompt, three builder, lock and builder-test fi
 
 ##### Out of Scope
 
-Excludes live Gateway changes, B Vault and ACKs, credentials, schedule changes, direct delivery, and unauthorized publication, MIT licensing or cutover.
+Excludes live Gateway changes, B Vault and ACKs, credentials, schedule changes,
+direct delivery, and unauthorized publication or cutover. The owner confirmed
+MIT redistribution permission for the eight shared inputs; that confirmation
+does not itself establish release-specific operational acceptance.
 
 #### Behavior Contract
 
@@ -67,7 +70,7 @@ bound to their original pins. The Windows metrics permission fix does not change
 report or submission bytes. For local review, the assembly also appends a
 separately pinned SID-resolution patch to the verified shared `winfs.py` and
 checks the resulting byte hash. This candidate is not an approved production
-release or a grant of shared-input redistribution rights.
+release. The owner's shared-input rights confirmation is recorded in the Task.
 
 ##### Failure Behavior
 
