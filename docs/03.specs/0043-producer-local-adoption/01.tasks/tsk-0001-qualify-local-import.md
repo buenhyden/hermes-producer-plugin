@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.2.3"
+version: "0.2.4"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -822,6 +822,15 @@ space. Copy validation distinguishes data or stream mismatches from security
 mismatches. Prepared journal schema 4 identifies the new fingerprint format.
 An earlier journal requires manual inspection with its original tooling.
 [Microsoft security descriptor format](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtyp/7d4dac05-9cef-4563-a058-f108abecce1d)
+
+The [next hosted run](https://github.com/buenhyden/hermes-producer-plugin/actions/runs/48683516417/job/149640244162)
+on `acd9f4d` narrowed the mismatch to the binary security fingerprint.
+The data and alternate streams matched. The per-component Windows SDDL
+descriptions and control flags also matched. Schema 4 now uses the Windows
+SDDL conversion for owner, group, DACL and SACL and also binds ACL presence
+and control values other than storage layout and default provenance.
+This keeps the effective ACEs, audit rules and inheritance protection in
+the comparison. [Windows security descriptor string format](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format)
 
 Planned independent output: `verify_review_bundle.py` and its root-level
 `test_verify_review_bundle.py` verify a supplied review ZIP against the

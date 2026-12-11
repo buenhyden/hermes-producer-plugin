@@ -100,56 +100,48 @@ def identify_sibling_directory(parent, name):
 
 
 def _full_descriptor_fingerprint(descriptor):
-    """Hash SID, ACL and control values independent of Windows buffer layout."""
+    """Hash the Windows SDDL identity, access and audit policy."""
     if len(descriptor) < 20:
         raise OSError("invalid_security_descriptor")
-    revision, manager, flags, owner, group, sacl, dacl = struct.unpack_from(
+    revision, manager, flags, _, _, sacl, dacl = struct.unpack_from(
         "<BBH4I", descriptor
     )
     if revision != 1 or not flags & 0x8000:
         raise OSError("invalid_security_descriptor")
-
-    def sid(offset):
-        if not offset:
-            return None
-        if not 20 <= offset <= len(descriptor) - 8 or descriptor[offset] != 1:
+    api = ctypes.WinDLL("advapi32", use_last_error=True)
+    api.ConvertSecurityDescriptorToStringSecurityDescriptorW.argtypes = [
+        ctypes.c_void_p,
+        wintypes.DWORD,
+        wintypes.DWORD,
+        ctypes.POINTER(ctypes.c_void_p),
+        ctypes.POINTER(wintypes.DWORD),
+    ]
+    api.ConvertSecurityDescriptorToStringSecurityDescriptorW.restype = wintypes.BOOL
+    pointer = ctypes.c_void_p()
+    size = wintypes.DWORD()
+    if not api.ConvertSecurityDescriptorToStringSecurityDescriptorW(
+        ctypes.create_string_buffer(descriptor),
+        1,
+        15,
+        ctypes.byref(pointer),
+        ctypes.byref(size),
+    ):
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        if not pointer.value or not 1 < size.value <= 65536:
             raise OSError("invalid_security_descriptor")
-        end = offset + 8 + 4 * descriptor[offset + 1]
-        if end > len(descriptor):
-            raise OSError("invalid_security_descriptor")
-        return descriptor[offset:end].hex()
-
-    def acl(offset):
-        if not offset:
-            return None
-        if not 20 <= offset <= len(descriptor) - 8:
-            raise OSError("invalid_security_descriptor")
-        acl_revision, _, allocation, count, _ = struct.unpack_from(
-            "<BBHHH", descriptor, offset
+        evidence = (
+            ctypes.wstring_at(pointer, size.value - 1),
+            flags
+            & 0x7FD4,  # Preserve controls other than layout and default provenance.
+            manager if flags & 0x4000 else None,
+            bool(sacl),
+            bool(dacl),
         )
-        end = offset + allocation
-        cursor = offset + 8
-        if not cursor <= end <= len(descriptor):
-            raise OSError("invalid_security_descriptor")
-        entries = []
-        for _ in range(count):
-            if cursor + 4 > end:
-                raise OSError("invalid_security_descriptor")
-            size = struct.unpack_from("<H", descriptor, cursor + 2)[0]
-            if size < 4 or cursor + size > end:
-                raise OSError("invalid_security_descriptor")
-            entries.append(descriptor[cursor : cursor + size].hex())
-            cursor += size
-        return acl_revision, entries
-
-    evidence = (
-        flags & 0x7FFF,
-        manager if flags & 0x4000 else None,
-        sid(owner),
-        sid(group),
-        acl(sacl),
-        acl(dacl),
-    )
+    finally:
+        win._kernel.LocalFree.argtypes = [ctypes.c_void_p]
+        win._kernel.LocalFree.restype = ctypes.c_void_p
+        win._kernel.LocalFree(pointer)
     return hashlib.sha256(
         json.dumps(evidence, separators=(",", ":")).encode()
     ).hexdigest()

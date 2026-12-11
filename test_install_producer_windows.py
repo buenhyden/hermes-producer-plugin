@@ -24,7 +24,10 @@ from install_producer_windows import (
     stage_review_bundle,
 )
 import test_verify_review_bundle as fixtures
-from windows_producer_filesystem import identify_sibling_directory
+from windows_producer_filesystem import (
+    _full_descriptor_fingerprint,
+    identify_sibling_directory,
+)
 
 _FIXTURE_AUDIT_SDDL = "S:(AU;SAFA;FA;;;WD)"
 
@@ -817,6 +820,8 @@ class PrivilegedSaclCopyTests(unittest.TestCase):
                 str(path), field, descriptor, size, ctypes.byref(size)
             ):
                 raise ctypes.WinError(ctypes.get_last_error())
+            if field == 15:
+                return _full_descriptor_fingerprint(descriptor.raw), 0
             pointer = ctypes.c_void_p()
             if not api.ConvertSecurityDescriptorToStringSecurityDescriptorW(
                 descriptor, 1, field, ctypes.byref(pointer), None
@@ -836,7 +841,13 @@ class PrivilegedSaclCopyTests(unittest.TestCase):
                 continue
             if old.stat().st_file_attributes != new.stat().st_file_attributes:
                 differences.append((relative, "attributes"))
-            for flag, label in ((1, "owner"), (2, "group"), (4, "DACL"), (8, "SACL")):
+            for flag, label in (
+                (1, "owner"),
+                (2, "group"),
+                (4, "DACL"),
+                (8, "SACL"),
+                (15, "combined descriptor"),
+            ):
                 old_descriptor, old_flags = describe(old, flag)
                 new_descriptor, new_flags = describe(new, flag)
                 if old_descriptor != new_descriptor:
