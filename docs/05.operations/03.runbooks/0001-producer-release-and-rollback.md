@@ -1,10 +1,10 @@
 ---
 title: "Research Producer release and rollback"
-version: "0.2.0"
+version: "0.2.1"
 type: "operation/runbook"
 status: "draft"
 owner: "Ops Manager"
-updated: "2026-12-09"
+updated: "2026-12-11"
 layer: "operations"
 artifact_id: "RUN-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -89,7 +89,11 @@ Windows 계정으로 제품을 실행할 수 있는지, 유지보수 프로세�
    보관합니다. `verify`에 `--journal-dir`, `--journal-identity`,
    `--confirmation`, `--lock`을 전달해 원본 상태를 확인합니다.
 3. 같은 인자와 `--maintenance-confirmed`를 사용해 `install`을 실행합니다.
-   `verify`로 `candidate_installed`를 확인합니다.
+   `verify`로 `candidate_installed`를 확인합니다. 재가동 전 실제 Hermes
+   Python 실행이 설치 트리에 `__pycache__`를 쓰지 않도록 확인합니다.
+   Python 실행 인자에 `-B`를 적용하거나, 환경 변수를 읽는 실행 방식에서는
+   `PYTHONDONTWRITEBYTECODE=1`을 적용합니다. 격리 모드 `-I`에서는 `-B`를
+   사용합니다. [Python 3.12 명령행 및 환경 변수](https://docs.python.org/3.12/using/cmdline.html#envvar-PYTHONDONTWRITEBYTECODE)
 4. 복귀가 필요하면 `candidate_installed`에서 `rollback`을, 중단 뒤
    `restore_original`에서 `recover`를 실행합니다. 두 명령 모두 유지보수
    확인이 필요합니다. 그 밖의 불일치나 정전으로 확인할 수 없는 상태에서는

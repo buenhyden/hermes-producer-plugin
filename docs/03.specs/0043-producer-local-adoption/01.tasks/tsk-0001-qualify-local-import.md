@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.2.0"
+version: "0.2.1"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -790,6 +790,18 @@ The test must report a pass with no skipped case; missing token privileges,
 Record the actual runner, exact commit, command and verdict before considering
 it evidence. A hosted fixture cannot establish the live host's effective
 rights, backup destination, shutdown, process load or operational handover.
+
+On [PR #4, first Windows run](https://github.com/buenhyden/hermes-producer-plugin/actions/runs/48679420814/job/149626017307),
+head `7cc4289` passed the Windows portability suite. The privileged fixture
+obtained all required rights and Robocopy returned success. The strict NTFS
+backup comparison then rejected the result with
+`backup_content_or_security_mismatch`. The final Windows steps did not run.
+The next hosted attempt runs the privileged fixture immediately after Python
+setup and reports which metadata categories disagree in the synthetic fixture.
+In a separate native Windows fixture with simulated SACL reads, a child
+process exited immediately after moving the original NTFS directory. A fresh
+inspection recognized `restore_original`, and explicit recovery restored the
+original before the subsequent install and rollback completed.
 
 Planned independent output: `verify_review_bundle.py` and its root-level
 `test_verify_review_bundle.py` verify a supplied review ZIP against the

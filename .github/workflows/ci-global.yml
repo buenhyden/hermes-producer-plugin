@@ -26,6 +26,10 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Verify privileged SACL copy and restore
+        env:
+          HERMES_REQUIRE_PRIVILEGED_NTFS: '1'
+        run: python -m unittest test_install_producer_windows.PrivilegedSaclCopyTests
       - name: Install managed Windows Python toolset
         run: python scripts/setup/validation-env.py install --apply
       - name: Use managed Windows Python toolset
@@ -51,10 +55,6 @@ jobs:
           tests.template_contract.setup.test_windows_process_job
           tests.template_contract.workspace.test_git_bash_validation
           tests.template_contract.runtime.test_security_contracts
-      - name: Verify privileged SACL copy and restore
-        env:
-          HERMES_REQUIRE_PRIVILEGED_NTFS: '1'
-        run: python -m unittest test_install_producer_windows.PrivilegedSaclCopyTests
       - name: Verify pinned shared inputs
         run: python tests/application/producer/prepare_ci_shared.py "$env:RUNNER_TEMP/producer-ci"
       - name: Run native Producer regression on Python 3.12

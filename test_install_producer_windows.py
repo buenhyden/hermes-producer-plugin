@@ -7,6 +7,7 @@ from io import StringIO
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -397,6 +398,59 @@ class WindowsStagingTests(unittest.TestCase):
                 b"original",
             )
             self.assertEqual(inspect_prepared_transaction(*args), "original_present")
+            interrupted = real_run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-c",
+                    """
+import os
+import sys
+from pathlib import Path
+from unittest.mock import patch
+import install_producer_windows as installer
+
+rename = installer.fs.rename_sibling_directory
+
+def exit_after_rename(*args, **kwargs):
+    rename(*args, **kwargs)
+    os._exit(73)
+
+parent, name, identity, confirmation, lock = sys.argv[1:]
+with (
+    patch.object(installer.fs, "_full_security_digest", return_value="a" * 64),
+    patch.object(installer.fs, "rename_sibling_directory", exit_after_rename),
+):
+    installer.execute_prepared_transaction(
+        Path(parent),
+        name,
+        tuple(map(int, identity.split(":"))),
+        confirmation,
+        Path(lock).read_bytes(),
+        "install",
+        maintenance_confirmed=True,
+    )
+""",
+                    str(root),
+                    journal.name,
+                    result["journal_identity"],
+                    result["confirmation"],
+                    str(lock_file),
+                ],
+                cwd=Path(__file__).resolve().parent,
+                stdin=subprocess.DEVNULL,
+                timeout=30,
+                check=False,
+            )
+            self.assertEqual(interrupted.returncode, 73)
+            self.assertFalse(target.exists())
+            self.assertEqual(inspect_prepared_transaction(*args), "restore_original")
+            self.assertEqual(
+                execute_prepared_transaction(
+                    *args, "recover", maintenance_confirmed=True
+                ),
+                "original_present",
+            )
             self.assertEqual(
                 execute_prepared_transaction(
                     *args, "install", maintenance_confirmed=True
@@ -715,6 +769,59 @@ class WindowsStagingTests(unittest.TestCase):
     "requires dedicated privileged Windows NTFS test",
 )
 class PrivilegedSaclCopyTests(unittest.TestCase):
+    def _metadata_differences(self, source, destination):
+        api = ctypes.WinDLL("advapi32", use_last_error=True)
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        api.GetFileSecurityW.argtypes = [
+            wintypes.LPCWSTR,
+            wintypes.DWORD,
+            ctypes.c_void_p,
+            wintypes.DWORD,
+            ctypes.POINTER(wintypes.DWORD),
+        ]
+        api.GetFileSecurityW.restype = wintypes.BOOL
+        api.ConvertSecurityDescriptorToStringSecurityDescriptorW.argtypes = [
+            ctypes.c_void_p,
+            wintypes.DWORD,
+            wintypes.DWORD,
+            ctypes.POINTER(ctypes.c_void_p),
+            ctypes.c_void_p,
+        ]
+        api.ConvertSecurityDescriptorToStringSecurityDescriptorW.restype = wintypes.BOOL
+        kernel.LocalFree.argtypes = [ctypes.c_void_p]
+        kernel.LocalFree.restype = ctypes.c_void_p
+
+        def describe(path, field):
+            size = wintypes.DWORD()
+            api.GetFileSecurityW(str(path), field, None, 0, ctypes.byref(size))
+            descriptor = ctypes.create_string_buffer(size.value)
+            if not api.GetFileSecurityW(
+                str(path), field, descriptor, size, ctypes.byref(size)
+            ):
+                raise ctypes.WinError(ctypes.get_last_error())
+            pointer = ctypes.c_void_p()
+            if not api.ConvertSecurityDescriptorToStringSecurityDescriptorW(
+                descriptor, 1, field, ctypes.byref(pointer), None
+            ):
+                raise ctypes.WinError(ctypes.get_last_error())
+            try:
+                return ctypes.wstring_at(pointer)
+            finally:
+                kernel.LocalFree(pointer)
+
+        differences = []
+        for relative in (".", "file.py", "__pycache__", "__pycache__/module.pyc"):
+            old, new = source / relative, destination / relative
+            if not new.exists():
+                differences.append((relative, "missing"))
+                continue
+            if old.stat().st_file_attributes != new.stat().st_file_attributes:
+                differences.append((relative, "attributes"))
+            for flag, label in ((1, "owner"), (2, "group"), (4, "DACL"), (8, "SACL")):
+                if describe(old, flag) != describe(new, flag):
+                    differences.append((relative, label))
+        return differences
+
     def test_real_sacl_and_stream_copy_and_restore(self):
         api = ctypes.WinDLL("advapi32", use_last_error=True)
         kernel = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -769,15 +876,20 @@ class PrivilegedSaclCopyTests(unittest.TestCase):
             def identity(path):
                 return identify_sibling_directory(root, path.name)
 
-            copied = copy_verified_tree(
-                root,
-                source.name,
-                identity(source),
-                root,
-                backup.name,
-                identity(backup),
-                layout,
-            )
+            try:
+                copied = copy_verified_tree(
+                    root,
+                    source.name,
+                    identity(source),
+                    root,
+                    backup.name,
+                    identity(backup),
+                    layout,
+                )
+            except OSError as error:
+                self.fail(
+                    f"{error}; metadata: {self._metadata_differences(source, backup)}"
+                )
             restored = copy_verified_tree(
                 root,
                 backup.name,
