@@ -6,6 +6,7 @@ import hashlib
 from io import StringIO
 import json
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
@@ -822,7 +823,8 @@ class PrivilegedSaclCopyTests(unittest.TestCase):
             ):
                 raise ctypes.WinError(ctypes.get_last_error())
             try:
-                return ctypes.wstring_at(pointer)
+                control = struct.unpack_from("<H", descriptor, 2)[0]
+                return ctypes.wstring_at(pointer), control
             finally:
                 kernel.LocalFree(pointer)
 
@@ -835,8 +837,12 @@ class PrivilegedSaclCopyTests(unittest.TestCase):
             if old.stat().st_file_attributes != new.stat().st_file_attributes:
                 differences.append((relative, "attributes"))
             for flag, label in ((1, "owner"), (2, "group"), (4, "DACL"), (8, "SACL")):
-                if describe(old, flag) != describe(new, flag):
+                old_descriptor, old_flags = describe(old, flag)
+                new_descriptor, new_flags = describe(new, flag)
+                if old_descriptor != new_descriptor:
                     differences.append((relative, label))
+                if old_flags != new_flags:
+                    differences.append((relative, f"{label} flags differ"))
         return differences
 
     def test_real_sacl_and_stream_copy_and_restore(self):

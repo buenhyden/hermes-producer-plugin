@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.2.2"
+version: "0.2.3"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -812,6 +812,16 @@ evidence. The privileged fixture now prepares a transaction under a separate
 backup root, restores into a rehearsal directory, then exercises install
 and rollback using the prepared journal. Microsoft describes the
 [new-root requirement for exact Robocopy pre-seeding](https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/preseed-dfsr-with-robocopy).
+
+On [Windows head `2257c50`](https://github.com/buenhyden/hermes-producer-plugin/actions/runs/48682520720/job/149636775195),
+the backup's owner, group, DACL, SACL and file attributes matched the source
+in the diagnostic. The aggregate comparison still failed. The full security
+fingerprint now hashes exact SIDs, ordered ACE bytes, ACL revisions and control
+flags, disregarding where Windows stores those components and unused buffer
+space. Copy validation distinguishes data or stream mismatches from security
+mismatches. Prepared journal schema 4 identifies the new fingerprint format.
+An earlier journal requires manual inspection with its original tooling.
+[Microsoft security descriptor format](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtyp/7d4dac05-9cef-4563-a058-f108abecce1d)
 
 Planned independent output: `verify_review_bundle.py` and its root-level
 `test_verify_review_bundle.py` verify a supplied review ZIP against the

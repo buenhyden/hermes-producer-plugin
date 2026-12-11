@@ -162,7 +162,7 @@ def _prepared_bytes(journal):
             children
         ):
             raise ValueError("invalid_journal_layout")
-    data = {"schema": 3, "target": "research-report", **asdict(journal)}
+    data = {"schema": 4, "target": "research-report", **asdict(journal)}
     payload = json.dumps(
         data, sort_keys=True, separators=(",", ":"), ensure_ascii=True
     ).encode("ascii")
@@ -311,7 +311,7 @@ def decode_prepared_journal(payload, trusted_digest):
                 "layout",
             }
             or type(data["schema"]) is not int
-            or data["schema"] != 3
+            or data["schema"] != 4
             or data["target"] != "research-report"
         ):
             raise ValueError("invalid_prepared_journal")

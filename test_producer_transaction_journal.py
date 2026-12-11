@@ -170,10 +170,11 @@ class TransactionJournalTests(unittest.TestCase):
         self.assertNotEqual(raw, tampered)
         with self.assertRaises(ValueError):
             decode_prepared_journal(tampered, hashlib.sha256(tampered).hexdigest())
-        legacy = raw.replace(b'"schema":3', b'"schema":2')
-        self.assertNotEqual(raw, legacy)
-        with self.assertRaises(ValueError):
-            decode_prepared_journal(legacy, hashlib.sha256(legacy).hexdigest())
+        for schema in (2, 3):
+            with self.subTest(schema=schema), self.assertRaises(ValueError):
+                legacy = raw.replace(b'"schema":4', f'"schema":{schema}'.encode())
+                self.assertNotEqual(raw, legacy)
+                decode_prepared_journal(legacy, hashlib.sha256(legacy).hexdigest())
 
     @unittest.skipUnless(os.name == "nt", "requires native Windows NTFS")
     def test_prepared_journal_persists_and_requires_confirmation(self):

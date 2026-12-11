@@ -4,6 +4,7 @@ from ctypes import wintypes
 import os
 from pathlib import Path
 import subprocess
+import struct
 import sys
 import tempfile
 import unittest
@@ -14,6 +15,7 @@ import windows_regular_file  # noqa: E402
 from producer_transaction_recovery import recovery_disposition  # noqa: E402
 from windows_producer_filesystem import (  # noqa: E402
     CopyEvidence,
+    _full_descriptor_fingerprint,
     capture_flat_tree,
     capture_copy_tree,
     capture_tree,
@@ -22,6 +24,42 @@ from windows_producer_filesystem import (  # noqa: E402
     rename_sibling_directory,
     verify_backup_copy,
 )
+
+
+class FullSecurityFingerprintTests(unittest.TestCase):
+    def descriptor(self, *, storage_padding=0, control=0, audit_mask=1):
+        sid = bytes.fromhex("010100000000000100000000")
+        audit = struct.pack("<BBHI", 2, 0x40, 8 + len(sid), audit_mask) + sid
+        acl = struct.pack("<BBHHH", 2, 0, 8 + len(audit) + storage_padding, 1, 0)
+        sacl = acl + audit + bytes(storage_padding)
+        # The same SID and ACL may occupy different offsets in the buffer.
+        owner_offset = 20 + storage_padding
+        sacl_offset = owner_offset + len(sid)
+        return (
+            struct.pack(
+                "<BBH4I", 1, 0, 0x8010 | control, owner_offset, 0, sacl_offset, 0
+            )
+            + bytes(storage_padding)
+            + sid
+            + sacl
+        )
+
+    def test_padding_and_offsets_do_not_change_fingerprint(self):
+        self.assertEqual(
+            _full_descriptor_fingerprint(self.descriptor()),
+            _full_descriptor_fingerprint(self.descriptor(storage_padding=4)),
+        )
+
+    def test_audit_ace_and_inheritance_protection_change_fingerprint(self):
+        original = _full_descriptor_fingerprint(self.descriptor())
+        self.assertNotEqual(
+            original, _full_descriptor_fingerprint(self.descriptor(audit_mask=2))
+        )
+        self.assertNotEqual(
+            original, _full_descriptor_fingerprint(self.descriptor(control=0x2000))
+        )
+        with self.assertRaisesRegex(OSError, "invalid_security_descriptor"):
+            _full_descriptor_fingerprint(self.descriptor()[:-1])
 
 
 @unittest.skipUnless(os.name == "nt", "requires native Windows NTFS")

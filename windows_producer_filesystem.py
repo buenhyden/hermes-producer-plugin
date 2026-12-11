@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import re
+import struct
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts" / "lib"))
@@ -98,6 +99,62 @@ def identify_sibling_directory(parent, name):
         return (info.volume, info.index_hi, info.index_lo)
 
 
+def _full_descriptor_fingerprint(descriptor):
+    """Hash SID, ACL and control values independent of Windows buffer layout."""
+    if len(descriptor) < 20:
+        raise OSError("invalid_security_descriptor")
+    revision, manager, flags, owner, group, sacl, dacl = struct.unpack_from(
+        "<BBH4I", descriptor
+    )
+    if revision != 1 or not flags & 0x8000:
+        raise OSError("invalid_security_descriptor")
+
+    def sid(offset):
+        if not offset:
+            return None
+        if not 20 <= offset <= len(descriptor) - 8 or descriptor[offset] != 1:
+            raise OSError("invalid_security_descriptor")
+        end = offset + 8 + 4 * descriptor[offset + 1]
+        if end > len(descriptor):
+            raise OSError("invalid_security_descriptor")
+        return descriptor[offset:end].hex()
+
+    def acl(offset):
+        if not offset:
+            return None
+        if not 20 <= offset <= len(descriptor) - 8:
+            raise OSError("invalid_security_descriptor")
+        acl_revision, _, allocation, count, _ = struct.unpack_from(
+            "<BBHHH", descriptor, offset
+        )
+        end = offset + allocation
+        cursor = offset + 8
+        if not cursor <= end <= len(descriptor):
+            raise OSError("invalid_security_descriptor")
+        entries = []
+        for _ in range(count):
+            if cursor + 4 > end:
+                raise OSError("invalid_security_descriptor")
+            size = struct.unpack_from("<H", descriptor, cursor + 2)[0]
+            if size < 4 or cursor + size > end:
+                raise OSError("invalid_security_descriptor")
+            entries.append(descriptor[cursor : cursor + size].hex())
+            cursor += size
+        return acl_revision, entries
+
+    evidence = (
+        flags & 0x7FFF,
+        manager if flags & 0x4000 else None,
+        sid(owner),
+        sid(group),
+        acl(sacl),
+        acl(dacl),
+    )
+    return hashlib.sha256(
+        json.dumps(evidence, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
 def _security_digest(handle, *, include_sacl=False):
     """Hash selected security descriptors read from an open Windows handle."""
     api = ctypes.WinDLL("advapi32", use_last_error=True)
@@ -135,7 +192,10 @@ def _security_digest(handle, *, include_sacl=False):
         length = api.GetSecurityDescriptorLength(descriptor)
         if not 0 < length <= 65536:
             raise OSError("invalid_security_descriptor")
-        return hashlib.sha256(ctypes.string_at(descriptor, length)).hexdigest()
+        raw = ctypes.string_at(descriptor, length)
+        if include_sacl:
+            return _full_descriptor_fingerprint(raw)
+        return hashlib.sha256(raw).hexdigest()
     finally:
         win._kernel.LocalFree(descriptor)
 
@@ -281,7 +341,12 @@ def verify_backup_copy(source_parent, source_name, backup_parent, backup_name, l
         backup_parent, backup_name, layout, require_sacl=True
     )
     if original_copy != backup_copy:
-        raise OSError("backup_content_or_security_mismatch")
+        reason = (
+            "content_or_streams"
+            if original_copy.tree_digest != backup_copy.tree_digest
+            else "security"
+        )
+        raise OSError(f"backup_content_or_security_mismatch: {reason}")
     if (
         capture_tree(source_parent, source_name, layout) != original
         or capture_tree(backup_parent, backup_name, layout) != backup
