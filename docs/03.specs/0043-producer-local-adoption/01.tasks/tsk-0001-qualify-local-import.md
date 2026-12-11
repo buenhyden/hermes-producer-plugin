@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.2.6"
+version: "0.2.7"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -122,6 +122,7 @@ does not classify authority changes as ordinary or alter hosted PR selection.
 | EVD-0011 | AC-0002 | WU1 | review | PR head `afeba9d`, including subsequent changes since `236a424` and retirement of isolated validation commands | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
 | EVD-0012 | AC-0003 | WU1 | review | PR head `819c202`, MIT and operational handover documentation | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
 | EVD-0013 | AC-0001 | WU2 | automated | PR #4 head `52f90384a8b5704b64dda35f38d7cc578a9fbfb1` | GitHub-hosted Windows Server 2022, Python 3.12, assigned SACL and backup/restore privileges, `HERMES_REQUIRE_PRIVILEGED_NTFS=1` | `python -m unittest test_install_producer_windows.PrivilegedSaclCopyTests` | 0 | PASS | [Windows job](https://github.com/buenhyden/hermes-producer-plugin/actions/runs/48685178708/job/149645934636) | true | none |
+| EVD-0014 | AC-0001 | WU2 | review | PR #4 head `32b98b8ebb332c4b70ebf87d21be344eadb40ddc`, including product commit `52f9038` | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner confirmed completion of the review required for merging [PR #4](https://github.com/buenhyden/hermes-producer-plugin/pull/4) | true | none |
 
 ##### Resolution Links
 
@@ -135,6 +136,10 @@ including SACLs and alternate data streams. It also covers installation and
 rollback through the confirmed journal in the hosted fixture. Live host access,
 process loading and the next scheduled execution remain separate acceptance
 conditions.
+The [hosted checks on `32b98b8`](https://github.com/buenhyden/hermes-producer-plugin/actions/runs/48686314737)
+passed for the reviewed change. EVD-0014 records the owner's merge review for
+that input. This entry records the review and leaves operational acceptance
+pending.
 
 #### Acceptance Decision
 
