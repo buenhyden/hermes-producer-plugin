@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.2.5"
+version: "0.2.6"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -121,6 +121,7 @@ does not classify authority changes as ordinary or alter hosted PR selection.
 | EVD-0010 | AC-0002 | WU1 | review | PR head `236a424` | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
 | EVD-0011 | AC-0002 | WU1 | review | PR head `afeba9d`, including subsequent changes since `236a424` and retirement of isolated validation commands | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
 | EVD-0012 | AC-0003 | WU1 | review | PR head `819c202`, MIT and operational handover documentation | buenhyden; solo_owner_review=performed | review | n/a | PASS | Owner response in the current session | true | none |
+| EVD-0013 | AC-0001 | WU2 | automated | PR #4 head `52f90384a8b5704b64dda35f38d7cc578a9fbfb1` | GitHub-hosted Windows Server 2022, Python 3.12, assigned SACL and backup/restore privileges, `HERMES_REQUIRE_PRIVILEGED_NTFS=1` | `python -m unittest test_install_producer_windows.PrivilegedSaclCopyTests` | 0 | PASS | [Windows job](https://github.com/buenhyden/hermes-producer-plugin/actions/runs/48685178708/job/149645934636) | true | none |
 
 ##### Resolution Links
 
@@ -129,6 +130,11 @@ EVD-0006 records the original Python 3.12 failure: `os.fchmod` is unavailable
 and the metrics textfile was not written. EVD-0008 verifies the local fix on
 Python 3.12. The lock retains the original `tools.py` hash and size alongside
 the separate hash and size for the local compatibility change.
+EVD-0013 covers the real backup and restore through separate NTFS locations,
+including SACLs and alternate data streams. It also covers installation and
+rollback through the confirmed journal in the hosted fixture. Live host access,
+process loading and the next scheduled execution remain separate acceptance
+conditions.
 
 #### Acceptance Decision
 
