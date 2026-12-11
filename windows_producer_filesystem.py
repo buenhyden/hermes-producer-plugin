@@ -147,8 +147,8 @@ def _full_descriptor_fingerprint(descriptor):
     ).hexdigest()
 
 
-def _security_digest(handle, *, include_sacl=False):
-    """Hash selected security descriptors read from an open Windows handle."""
+def _security_digest(handle):
+    """Hash the owner, group and DACL read from an open Windows handle."""
     api = ctypes.WinDLL("advapi32", use_last_error=True)
     api.GetSecurityInfo.argtypes = [
         wintypes.HANDLE,
@@ -165,15 +165,15 @@ def _security_digest(handle, *, include_sacl=False):
     api.GetSecurityDescriptorLength.restype = wintypes.DWORD
     win._kernel.LocalFree.argtypes = [ctypes.c_void_p]
     win._kernel.LocalFree.restype = ctypes.c_void_p
-    owner, group, dacl, sacl, descriptor = (ctypes.c_void_p() for _ in range(5))
+    owner, group, dacl, descriptor = (ctypes.c_void_p() for _ in range(4))
     status = api.GetSecurityInfo(
         handle,
         1,
-        15 if include_sacl else 7,
+        7,
         ctypes.byref(owner),
         ctypes.byref(group),
         ctypes.byref(dacl),
-        ctypes.byref(sacl) if include_sacl else None,
+        None,
         ctypes.byref(descriptor),
     )
     if status:
@@ -184,19 +184,17 @@ def _security_digest(handle, *, include_sacl=False):
         length = api.GetSecurityDescriptorLength(descriptor)
         if not 0 < length <= 65536:
             raise OSError("invalid_security_descriptor")
-        raw = ctypes.string_at(descriptor, length)
-        if include_sacl:
-            return _full_descriptor_fingerprint(raw)
-        return hashlib.sha256(raw).hexdigest()
+        return hashlib.sha256(ctypes.string_at(descriptor, length)).hexdigest()
     finally:
         win._kernel.LocalFree(descriptor)
 
 
 def _full_security_digest(stack, path, expected):
-    """Read SACL only if the calling token already has the required privilege."""
+    """Read the complete descriptor while the validated NTFS entry is pinned."""
     kernel = win._kernel
+    absolute = "\\\\?\\" + str(path)
     handle = kernel.CreateFileW(
-        "\\\\?\\" + str(path),
+        absolute,
         0x01020080,  # ACCESS_SYSTEM_SECURITY | READ_CONTROL | READ_ATTRIBUTES
         1,
         None,
@@ -210,7 +208,32 @@ def _full_security_digest(stack, path, expected):
     current = win._info(handle)
     if current.fingerprint() != expected.fingerprint():
         raise win._refused(path, "security_object_changed")
-    return _security_digest(handle, include_sacl=True)
+    api = ctypes.WinDLL("advapi32", use_last_error=True)
+    api.GetFileSecurityW.argtypes = [
+        wintypes.LPCWSTR,
+        wintypes.DWORD,
+        ctypes.c_void_p,
+        wintypes.DWORD,
+        ctypes.POINTER(wintypes.DWORD),
+    ]
+    api.GetFileSecurityW.restype = wintypes.BOOL
+    size = wintypes.DWORD()
+    # Without a buffer, the only expected result is ERROR_INSUFFICIENT_BUFFER.
+    if api.GetFileSecurityW(absolute, 15, None, 0, ctypes.byref(size)):
+        raise OSError("invalid_security_descriptor")
+    error = ctypes.get_last_error()
+    if error != 122:
+        raise ctypes.WinError(error)
+    if not 20 <= size.value <= 65536:
+        raise OSError("invalid_security_descriptor")
+    descriptor = ctypes.create_string_buffer(size.value)
+    if not api.GetFileSecurityW(
+        absolute, 15, descriptor, len(descriptor), ctypes.byref(size)
+    ):
+        raise ctypes.WinError(ctypes.get_last_error())
+    if current.fingerprint() != win._info(handle).fingerprint():
+        raise win._refused(path, "security_object_changed")
+    return _full_descriptor_fingerprint(descriptor.raw)
 
 
 def _alternate_streams(stack, path, volume, budget):

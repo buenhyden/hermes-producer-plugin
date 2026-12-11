@@ -1,6 +1,6 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.2.4"
+version: "0.2.5"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
@@ -831,6 +831,14 @@ SDDL conversion for owner, group, DACL and SACL and also binds ACL presence
 and control values other than storage layout and default provenance.
 This keeps the effective ACEs, audit rules and inheritance protection in
 the comparison. [Windows security descriptor string format](https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format)
+
+On [Windows head `f659fd7`](https://github.com/buenhyden/hermes-producer-plugin/actions/runs/48684426062/job/149643345605),
+the full path-based descriptor also matched under the same normalization.
+The handle-based comparison still failed. The full security read now uses
+`GetFileSecurityW` with the leaf and each ancestor pinned in the inspection,
+checks the pinned identity before and after the read, and repeats the
+full observation before accepting a tree fingerprint. An unavailable or
+changed descriptor remains a failure.
 
 Planned independent output: `verify_review_bundle.py` and its root-level
 `test_verify_review_bundle.py` verify a supplied review ZIP against the
