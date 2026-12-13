@@ -508,6 +508,7 @@ CANONICAL_KEYS = (
     "status",
     "owner",
     "updated",
+    "created",
     "layer",
     "artifact_id",
     "parent_ids",
@@ -519,7 +520,10 @@ CANONICAL_KEYS = (
     "resolution_evidence",
     "supersedes",
     "superseded_by",
+    "archived_at",
+    "archive_reason",
     "review_trigger",
+    "target_persistent_owner",
     "scope",
     "lifecycle",
 )

@@ -11,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import architecture_archive  # noqa: E402
 import docs_inventory  # noqa: E402
 import docs_links  # noqa: E402
 import docs_ledger  # noqa: E402
@@ -92,6 +93,7 @@ def main(packages: set[str] | None = None) -> int:
     errors.extend(docs_relations.superseded_reference_findings())
     errors.extend(docs_vocabulary.vocabulary_findings())
     errors.extend(docs_ledger.ledger_findings())
+    errors.extend(architecture_archive.findings())
     errors.extend(evaluation_records.findings())
     errors.extend(docs_links.validate_at_imports())
     errors.extend(docs_links.docs_stage_link_findings())

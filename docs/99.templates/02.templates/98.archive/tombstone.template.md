@@ -7,6 +7,8 @@ owner: "{{OWNER}}"
 updated: "{{UPDATED}}"
 layer: "archive"
 artifact_id: "{{ARTIFACT_ID}}"
+archived_at: "{{ARCHIVED_AT}}"
+archive_reason: "{{ARCHIVE_REASON}}"
 scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "reference"}
 ---
 # {{TITLE}}

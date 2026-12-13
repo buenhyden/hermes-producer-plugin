@@ -237,6 +237,12 @@ CONTRACT_SOURCES = {
         "QA-STAGES-1",
         "1.0.0",
     ): "sha256:12d8962c96c769cd3bbc12bcc2e9d29b31d4e60e9a48190c2d1ad6934030e873",
+    # The A02B contract's canonical JSON digest; architecture_archive.py
+    # re-hashes the file before using it.
+    (
+        "ARCHITECTURE-ARCHIVE-CONTRACT",
+        "1.0.0",
+    ): "sha256:141ef03a14eab62dcc060b838797f0295df2143dce352335627948abb15f6e65",
 }
 ADOPTION_STATES = {"draft", "approved", "adopted"}
 

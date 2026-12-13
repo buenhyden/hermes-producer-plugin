@@ -28,6 +28,7 @@ _ARTIFACT_ID_PATTERN = re.compile(
     r"|(?:AUD|RES|DATA)-[0-9]{4}-m[0-9]{4}"
     r"|inc-[0-9]{4}-[0-9]{4}(?:-PM)?"
     r"|tomb-[A-Z]+-[0-9]{4}"
+    r"|WS-(?:PRJ|ADR|PRC|QUA|ENV|MNT|AD)-[0-9]{4}"
     r")$"
 )
 _ISO_DATE_IN_PATH_SEGMENT = re.compile(r"(?<![0-9])[0-9]{4}-[0-9]{2}-[0-9]{2}(?![0-9])")
@@ -242,7 +243,10 @@ def validate_repository_contracts(
                 owner_scope = f"{owner_key}={owner.value}"
                 break
         if declaration is not None:
-            if excluded:
+            # An A02B workspace kind binds its WS-* identity through its
+            # Registry identity form, so only unbound Stage 00/99 declarations
+            # remain forbidden there.
+            if excluded and not form_bound_declaration:
                 add(
                     document,
                     "ARTIFACT_ID_FORBIDDEN",

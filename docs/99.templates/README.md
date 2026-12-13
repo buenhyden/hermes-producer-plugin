@@ -1,10 +1,10 @@
 ---
 title: "Template Catalog"
-version: "7.1.1"
+version: "7.2.0"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-11-23"
+updated: "2026-12-13"
 scope: {"subject": "Project-Template document templates", "layer": "template"}
 ---
 # Template Catalog
@@ -253,6 +253,11 @@ workspace 전체 sequence가 아니라 그 소유자 안에서 고유하고 의�
 | `reference:research` | `RES-{directory_number}-m{filename_number}` |
 | `reference:data` | `DATA-{directory_number}-m{filename_number}` |
 | `archive:tombstone` | `tomb-{retired_prefix}-{filename_number}` |
+| `governance:workspace-project` | `WS-PRJ-{filename_number}` |
+| `governance:workspace-decision` | `WS-ADR-{filename_number}` |
+| `governance:workspace-process` | `WS-PRC-{filename_number}` |
+| `governance:workspace-quality` | `WS-QUA-{filename_number}` |
+| `governance:workspace-environment` | `WS-ENV-{filename_number}` |
 
 닫힌 `identity_controls.issued_high_water` object는 owner-level prefix마다 가장 큰
 발급 번호를 기록합니다. 현재 owner 문서가 없어도 도달 가능한 history에서 발급이
@@ -382,6 +387,7 @@ TemplateDefinition, QA-STAGES-1)의 범위는 profile 대신 실제 저장소 �
 | QA-STAGES-1 | 1.0.0 | approved | 2026-11-12 | 1 |
 | workspace-document-role-design | 4.0.0 | adopted | 2026-11-17 | 32 |
 | WORKSPACE-DOCUMENT-CORE | 1.1.0 | adopted | 2026-11-23 | 4 |
+| ARCHITECTURE-ARCHIVE-CONTRACT | 1.0.0 | adopted | 2026-12-13 | 4 |
 
 공통 문서 양식을 따르는 역할들은 조건부 H2를 두지 않으며, 이전 조건부 절과 관련 문서 링크는 등록된 H3로 옮깁니다. 검사는 H2와
 H3의 누락, 순서, 중복, 미등록 제목, 빈 내용과 선언된 표의 열 순서를 확인하고,
