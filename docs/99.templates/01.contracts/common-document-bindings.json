@@ -651,6 +651,76 @@
       },
       "target_overrides": {}
     },
+    "governance:workspace-project": {
+      "kind": "knowledge",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:workspace-decision": {
+      "kind": "architecture-decision",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:workspace-process": {
+      "kind": "policy",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:workspace-quality": {
+      "kind": "control",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
+    "governance:workspace-environment": {
+      "kind": "knowledge",
+      "native_payload": false,
+      "scope_layer": "workspace",
+      "status_mapping": {
+        "draft": "draft",
+        "in-review": "draft",
+        "active": "active",
+        "deprecated": "deprecated",
+        "superseded": "deprecated",
+        "retired": "deprecated"
+      },
+      "target_overrides": {}
+    },
     "governance:project-map": {
       "kind": "knowledge",
       "native_payload": false,

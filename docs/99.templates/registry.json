@@ -19,6 +19,7 @@
     "status",
     "owner",
     "updated",
+    "created",
     "layer",
     "artifact_id",
     "parent_ids",
@@ -30,7 +31,10 @@
     "resolution_evidence",
     "supersedes",
     "superseded_by",
+    "archived_at",
+    "archive_reason",
     "review_trigger",
+    "target_persistent_owner",
     "scope",
     "lifecycle"
   ],
@@ -140,6 +144,18 @@
       ],
       "lifecycle": "Set by the writer on each revision.",
       "migration": "None: the key keeps its current meaning and format."
+    },
+    "created": {
+      "purpose": "The date an A02B workspace-kind document was first issued.",
+      "value_type": "date",
+      "writer": "authored",
+      "duplicates": "Git history records the first commit; `created` is the writer's declared issue date and never changes afterwards.",
+      "consumers": [
+        "scripts/lib/architecture_archive.py",
+        "scripts/lib/document_validation.py"
+      ],
+      "lifecycle": "Set once when the document is issued.",
+      "migration": "New key: required only by the five A02B workspace-kind profiles added in SPEC-0044."
     },
     "layer": {
       "purpose": "The SDLC layer of a Stage 01 to 03 document.",
@@ -279,6 +295,30 @@
       "lifecycle": "Set once, when the document becomes superseded.",
       "migration": "None: the key keeps its current meaning and format."
     },
+    "archived_at": {
+      "purpose": "The date a formally deprecated persistent document entered Stage 98.",
+      "value_type": "date",
+      "writer": "authored",
+      "duplicates": "The disposition commit records the move; `archived_at` is the declared disposition date.",
+      "consumers": [
+        "scripts/lib/architecture_archive.py",
+        "scripts/lib/document_validation.py"
+      ],
+      "lifecycle": "Written in the disposition change before the body freezes; never edited afterwards.",
+      "migration": "New key: optional on profiles with Stage 98 targets and required on Tombstones; the A02B archive check requires it for every Stage 98 payload."
+    },
+    "archive_reason": {
+      "purpose": "Why a formally deprecated persistent document was archived instead of removed.",
+      "value_type": "text",
+      "writer": "authored",
+      "duplicates": "none",
+      "consumers": [
+        "scripts/lib/architecture_archive.py",
+        "scripts/lib/document_validation.py"
+      ],
+      "lifecycle": "Written in the disposition change before the body freezes; never edited afterwards.",
+      "migration": "New key: optional on profiles with Stage 98 targets and required on Tombstones; the A02B archive check requires it for every Stage 98 payload."
+    },
     "review_trigger": {
       "purpose": "The condition under which an active guide is reviewed again, so stale guidance does not stay active indefinitely.",
       "value_type": "text",
@@ -289,6 +329,18 @@
       ],
       "lifecycle": "Required while the guide is active; changed when the guide is reviewed.",
       "migration": "New key: the two active guides gained it in SPEC-0097."
+    },
+    "target_persistent_owner": {
+      "purpose": "The persistent document path that will receive the durable meaning of a development-time product architecture description.",
+      "value_type": "text",
+      "writer": "authored",
+      "duplicates": "The description's Adoption Boundaries section explains the promotion plan; this key names its target.",
+      "consumers": [
+        "scripts/lib/architecture_archive.py",
+        "scripts/lib/document_validation.py"
+      ],
+      "lifecycle": "Set while the description is current; removed with the description at P17.",
+      "migration": "New optional key on sdlc:architecture-description added in SPEC-0044."
     },
     "scope": {
       "purpose": "The explicit subject and responsibility layer of a document under WORKSPACE-DOCUMENT-CORE; stage layer remains a distinct legacy path binding.",
@@ -8680,12 +8732,16 @@
       "optional_keys": [
         "supersedes",
         "superseded_by",
+        "archived_at",
+        "archive_reason",
         "scope"
       ],
       "forbidden_keys": [],
       "scalar_formats": {
         "updated": "quoted-date",
-        "version": "semver"
+        "version": "semver",
+        "archived_at": "quoted-date",
+        "archive_reason": "non-empty"
       },
       "allowed_statuses": [
         "draft",
@@ -9693,12 +9749,18 @@
       "optional_keys": [
         "supersedes",
         "superseded_by",
+        "archived_at",
+        "archive_reason",
+        "target_persistent_owner",
         "scope"
       ],
       "forbidden_keys": [],
       "scalar_formats": {
         "updated": "quoted-date",
-        "version": "semver"
+        "version": "semver",
+        "archived_at": "quoted-date",
+        "archive_reason": "non-empty",
+        "target_persistent_owner": "non-empty"
       },
       "allowed_statuses": [
         "draft",
@@ -10275,13 +10337,17 @@
         "initial_authorization",
         "supersedes",
         "superseded_by",
+        "archived_at",
+        "archive_reason",
         "scope"
       ],
       "forbidden_keys": [],
       "scalar_formats": {
         "initial_authorization": "stable-task-id",
         "updated": "quoted-date",
-        "version": "semver"
+        "version": "semver",
+        "archived_at": "quoted-date",
+        "archive_reason": "non-empty"
       },
       "allowed_statuses": [
         "proposed",
@@ -14718,13 +14784,17 @@
       "optional_keys": [
         "supersedes",
         "superseded_by",
+        "archived_at",
+        "archive_reason",
         "review_trigger",
         "scope"
       ],
       "forbidden_keys": [],
       "scalar_formats": {
         "updated": "quoted-date",
-        "version": "semver"
+        "version": "semver",
+        "archived_at": "quoted-date",
+        "archive_reason": "non-empty"
       },
       "allowed_statuses": [
         "draft",
@@ -15307,12 +15377,16 @@
       "optional_keys": [
         "supersedes",
         "superseded_by",
+        "archived_at",
+        "archive_reason",
         "scope"
       ],
       "forbidden_keys": [],
       "scalar_formats": {
         "updated": "quoted-date",
-        "version": "semver"
+        "version": "semver",
+        "archived_at": "quoted-date",
+        "archive_reason": "non-empty"
       },
       "allowed_statuses": [
         "draft",
@@ -15815,12 +15889,16 @@
       "optional_keys": [
         "supersedes",
         "superseded_by",
+        "archived_at",
+        "archive_reason",
         "scope"
       ],
       "forbidden_keys": [],
       "scalar_formats": {
         "updated": "quoted-date",
-        "version": "semver"
+        "version": "semver",
+        "archived_at": "quoted-date",
+        "archive_reason": "non-empty"
       },
       "allowed_statuses": [
         "draft",
@@ -16391,6 +16469,8 @@
       "optional_keys": [
         "resolved_at",
         "resolution_evidence",
+        "archived_at",
+        "archive_reason",
         "scope",
         "lifecycle"
       ],
@@ -16408,7 +16488,9 @@
       "scalar_formats": {
         "updated": "quoted-date",
         "version": "semver",
-        "resolved_at": "iso8601-offset-datetime"
+        "resolved_at": "iso8601-offset-datetime",
+        "archived_at": "quoted-date",
+        "archive_reason": "non-empty"
       },
       "allowed_statuses": [
         "open",
@@ -16881,12 +16963,16 @@
       "optional_keys": [
         "supersedes",
         "superseded_by",
+        "archived_at",
+        "archive_reason",
         "scope"
       ],
       "forbidden_keys": [],
       "scalar_formats": {
         "updated": "quoted-date",
-        "version": "semver"
+        "version": "semver",
+        "archived_at": "quoted-date",
+        "archive_reason": "non-empty"
       },
       "allowed_statuses": [
         "draft",
@@ -20755,7 +20841,9 @@
         "owner",
         "updated",
         "layer",
-        "artifact_id"
+        "artifact_id",
+        "archived_at",
+        "archive_reason"
       ],
       "optional_keys": [
         "scope"
@@ -20763,7 +20851,9 @@
       "forbidden_keys": [],
       "scalar_formats": {
         "updated": "quoted-date",
-        "version": "semver"
+        "version": "semver",
+        "archived_at": "quoted-date",
+        "archive_reason": "non-empty"
       },
       "allowed_statuses": [
         "sealed"
@@ -20784,6 +20874,8 @@
       },
       "placeholders": {
         "tokens": [
+          "{{ARCHIVED_AT}}",
+          "{{ARCHIVE_REASON}}",
           "{{ARTIFACT_ID}}",
           "{{CURRENT_ROUTE_OR_NONE}}",
           "{{OWNER}}",
@@ -22824,6 +22916,1142 @@
       ]
     },
     {
+      "id": "governance:workspace-project",
+      "type": "governance",
+      "profile": "workspace-project",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "WS-PRJ-{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/00.workspace/01.project/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "created",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "initial_authorization",
+        "scope"
+      ],
+      "forbidden_keys": [
+        "layer",
+        "parent_ids"
+      ],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date",
+        "created": "quoted-date",
+        "initial_authorization": "stable-task-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "active",
+        "deprecated",
+        "superseded",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "draft",
+          "active"
+        ],
+        "active": [
+          "in-review",
+          "deprecated",
+          "superseded",
+          "retired"
+        ],
+        "deprecated": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Identity and Purpose",
+        "Support Scope and Non-goals",
+        "Directory and Ownership Boundaries"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/02.templates/00.workspace/workspace-project.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Directory and Ownership Boundaries"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{CREATED}}",
+          "{{OWNER}}",
+          "{{SCOPE_SUBJECT}}",
+          "{{TITLE}}",
+          "{{UPDATED}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place",
+      "prose_language": "en-first",
+      "initial_status": "draft",
+      "template_definition": {
+        "template_id": "TPL-GOVERNANCE-WORKSPACE-PROJECT",
+        "role": "Workspace Project",
+        "contract_version": "0.1.0",
+        "purpose": "Record the workspace identity, supported scope and directory ownership boundaries as Diataxis explanation and reference.",
+        "responsibility": "Owns one workspace project document under docs/00.workspace/01.project/ identified as WS-PRJ-####; canonical operating rules stay with their existing policy owners.",
+        "non_goals": [
+          "Product requirement allocation",
+          "Duplicated common policy",
+          "Task execution or acceptance state"
+        ],
+        "policy_refs": [
+          "docs/00.workspace/03.process/documentation-protocol.md",
+          "docs/00.workspace/03.process/template-document-lifecycle.md"
+        ],
+        "vocabulary_refs": [
+          ".agents/knowledge/glossary.md"
+        ],
+        "applicability": "Numbered workspace project documents under docs/00.workspace/01.project/.",
+        "headings": [
+          {
+            "section_id": "workspace-project-identity-purpose",
+            "level": 2,
+            "parent_id": null,
+            "title": "Identity and Purpose",
+            "order": 1,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the identity and purpose for this workspace project; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the identity and purpose for this workspace project; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-project-support-scope-non-goals",
+            "level": 2,
+            "parent_id": null,
+            "title": "Support Scope and Non-goals",
+            "order": 2,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the support scope and non-goals for this workspace project; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the support scope and non-goals for this workspace project; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-project-directory-ownership-boundaries",
+            "level": 2,
+            "parent_id": null,
+            "title": "Directory and Ownership Boundaries",
+            "order": 3,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the directory and ownership boundaries for this workspace project; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the directory and ownership boundaries for this workspace project; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          }
+        ],
+        "extensions": [],
+        "conditions": [],
+        "tables": [],
+        "relationships": [
+          "authority",
+          "promotion",
+          "change_impact"
+        ],
+        "consumer_paths": [
+          "docs/99.templates/02.templates/00.workspace/workspace-project.template.md",
+          "scripts/lib/architecture_archive.py",
+          "tests/template_contract/documents/test_architecture_archive_contract.py"
+        ],
+        "validation": {
+          "positive": [
+            "A numbered document under docs/00.workspace/01.project/ with WS-PRJ-#### resolves to this profile and carries every A02B required section."
+          ],
+          "negative": [
+            "A wrong folder prefix, a missing A02B required section or an unregistered path fails."
+          ],
+          "regression": [
+            "`tests/template_contract/documents/test_architecture_archive_contract.py` protects the A02B kinds, prefixes and sections."
+          ]
+        },
+        "migration": {
+          "meaning_map": "SPEC-0044 adds this A02B workspace kind; no existing document is migrated by the registration.",
+          "retained_history": "Earlier committed records and frozen contracts remain unchanged.",
+          "rollback": "Revert this profile with its template, binding and consumers."
+        }
+      }
+    },
+    {
+      "id": "governance:workspace-decision",
+      "type": "governance",
+      "profile": "workspace-decision",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "WS-ADR-{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/00.workspace/02.architecture/02.decisions/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "created",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "initial_authorization",
+        "scope"
+      ],
+      "forbidden_keys": [
+        "layer",
+        "parent_ids"
+      ],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date",
+        "created": "quoted-date",
+        "initial_authorization": "stable-task-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "active",
+        "deprecated",
+        "superseded",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "draft",
+          "active"
+        ],
+        "active": [
+          "in-review",
+          "deprecated",
+          "superseded",
+          "retired"
+        ],
+        "deprecated": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Context and Decision Drivers",
+        "Considered Options",
+        "Decision and Rationale",
+        "Consequences and Follow-up"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/02.templates/00.workspace/workspace-decision.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Consequences and Follow-up"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{CREATED}}",
+          "{{OWNER}}",
+          "{{SCOPE_SUBJECT}}",
+          "{{TITLE}}",
+          "{{UPDATED}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place",
+      "prose_language": "en-first",
+      "initial_status": "draft",
+      "template_definition": {
+        "template_id": "TPL-GOVERNANCE-WORKSPACE-DECISION",
+        "role": "Workspace Decision",
+        "contract_version": "0.1.0",
+        "purpose": "Record one durable workspace control-plane decision in MADR form.",
+        "responsibility": "Owns one workspace decision document under docs/00.workspace/02.architecture/02.decisions/ identified as WS-ADR-####; canonical operating rules stay with their existing policy owners.",
+        "non_goals": [
+          "Product requirement allocation",
+          "Duplicated common policy",
+          "Task execution or acceptance state"
+        ],
+        "policy_refs": [
+          "docs/00.workspace/03.process/documentation-protocol.md",
+          "docs/00.workspace/03.process/template-document-lifecycle.md"
+        ],
+        "vocabulary_refs": [
+          ".agents/knowledge/glossary.md"
+        ],
+        "applicability": "Numbered workspace decision documents under docs/00.workspace/02.architecture/02.decisions/.",
+        "headings": [
+          {
+            "section_id": "workspace-decision-context-decision-drivers",
+            "level": 2,
+            "parent_id": null,
+            "title": "Context and Decision Drivers",
+            "order": 1,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the context and decision drivers for this workspace decision; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the context and decision drivers for this workspace decision; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-decision-considered-options",
+            "level": 2,
+            "parent_id": null,
+            "title": "Considered Options",
+            "order": 2,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the considered options for this workspace decision; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the considered options for this workspace decision; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-decision-decision-rationale",
+            "level": 2,
+            "parent_id": null,
+            "title": "Decision and Rationale",
+            "order": 3,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the decision and rationale for this workspace decision; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the decision and rationale for this workspace decision; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-decision-consequences-follow-up",
+            "level": 2,
+            "parent_id": null,
+            "title": "Consequences and Follow-up",
+            "order": 4,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the consequences and follow-up for this workspace decision; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the consequences and follow-up for this workspace decision; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          }
+        ],
+        "extensions": [],
+        "conditions": [],
+        "tables": [],
+        "relationships": [
+          "authority",
+          "promotion",
+          "change_impact"
+        ],
+        "consumer_paths": [
+          "docs/99.templates/02.templates/00.workspace/workspace-decision.template.md",
+          "scripts/lib/architecture_archive.py",
+          "tests/template_contract/documents/test_architecture_archive_contract.py"
+        ],
+        "validation": {
+          "positive": [
+            "A numbered document under docs/00.workspace/02.architecture/02.decisions/ with WS-ADR-#### resolves to this profile and carries every A02B required section."
+          ],
+          "negative": [
+            "A wrong folder prefix, a missing A02B required section or an unregistered path fails."
+          ],
+          "regression": [
+            "`tests/template_contract/documents/test_architecture_archive_contract.py` protects the A02B kinds, prefixes and sections."
+          ]
+        },
+        "migration": {
+          "meaning_map": "SPEC-0044 adds this A02B workspace kind; no existing document is migrated by the registration.",
+          "retained_history": "Earlier committed records and frozen contracts remain unchanged.",
+          "rollback": "Revert this profile with its template, binding and consumers."
+        }
+      }
+    },
+    {
+      "id": "governance:workspace-process",
+      "type": "governance",
+      "profile": "workspace-process",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "WS-PRC-{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/00.workspace/03.process/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "created",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "initial_authorization",
+        "scope"
+      ],
+      "forbidden_keys": [
+        "layer",
+        "parent_ids"
+      ],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date",
+        "created": "quoted-date",
+        "initial_authorization": "stable-task-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "active",
+        "deprecated",
+        "superseded",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "draft",
+          "active"
+        ],
+        "active": [
+          "in-review",
+          "deprecated",
+          "superseded",
+          "retired"
+        ],
+        "deprecated": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Normative Rules",
+        "State Transitions and Approval",
+        "Exceptions and Expiry"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/02.templates/00.workspace/workspace-process.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Exceptions and Expiry"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{CREATED}}",
+          "{{OWNER}}",
+          "{{SCOPE_SUBJECT}}",
+          "{{TITLE}}",
+          "{{UPDATED}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place",
+      "prose_language": "en-first",
+      "initial_status": "draft",
+      "template_definition": {
+        "template_id": "TPL-GOVERNANCE-WORKSPACE-PROCESS",
+        "role": "Workspace Process",
+        "contract_version": "0.1.0",
+        "purpose": "State one workspace process policy with indexed rules, approval transitions and exception expiry.",
+        "responsibility": "Owns one workspace process document under docs/00.workspace/03.process/ identified as WS-PRC-####; canonical operating rules stay with their existing policy owners.",
+        "non_goals": [
+          "Product requirement allocation",
+          "Duplicated common policy",
+          "Task execution or acceptance state"
+        ],
+        "policy_refs": [
+          "docs/00.workspace/03.process/documentation-protocol.md",
+          "docs/00.workspace/03.process/template-document-lifecycle.md"
+        ],
+        "vocabulary_refs": [
+          ".agents/knowledge/glossary.md"
+        ],
+        "applicability": "Numbered workspace process documents under docs/00.workspace/03.process/.",
+        "headings": [
+          {
+            "section_id": "workspace-process-normative-rules",
+            "level": 2,
+            "parent_id": null,
+            "title": "Normative Rules",
+            "order": 1,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the normative rules for this workspace process; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the normative rules for this workspace process; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-process-state-transitions-approval",
+            "level": 2,
+            "parent_id": null,
+            "title": "State Transitions and Approval",
+            "order": 2,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the state transitions and approval for this workspace process; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the state transitions and approval for this workspace process; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-process-exceptions-expiry",
+            "level": 2,
+            "parent_id": null,
+            "title": "Exceptions and Expiry",
+            "order": 3,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the exceptions and expiry for this workspace process; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the exceptions and expiry for this workspace process; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          }
+        ],
+        "extensions": [],
+        "conditions": [],
+        "tables": [],
+        "relationships": [
+          "authority",
+          "promotion",
+          "change_impact"
+        ],
+        "consumer_paths": [
+          "docs/99.templates/02.templates/00.workspace/workspace-process.template.md",
+          "scripts/lib/architecture_archive.py",
+          "tests/template_contract/documents/test_architecture_archive_contract.py"
+        ],
+        "validation": {
+          "positive": [
+            "A numbered document under docs/00.workspace/03.process/ with WS-PRC-#### resolves to this profile and carries every A02B required section."
+          ],
+          "negative": [
+            "A wrong folder prefix, a missing A02B required section or an unregistered path fails."
+          ],
+          "regression": [
+            "`tests/template_contract/documents/test_architecture_archive_contract.py` protects the A02B kinds, prefixes and sections."
+          ]
+        },
+        "migration": {
+          "meaning_map": "SPEC-0044 adds this A02B workspace kind; no existing document is migrated by the registration.",
+          "retained_history": "Earlier committed records and frozen contracts remain unchanged.",
+          "rollback": "Revert this profile with its template, binding and consumers."
+        }
+      }
+    },
+    {
+      "id": "governance:workspace-quality",
+      "type": "governance",
+      "profile": "workspace-quality",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "WS-QUA-{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/00.workspace/04.quality/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "created",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "initial_authorization",
+        "scope"
+      ],
+      "forbidden_keys": [
+        "layer",
+        "parent_ids"
+      ],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date",
+        "created": "quoted-date",
+        "initial_authorization": "stable-task-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "active",
+        "deprecated",
+        "superseded",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "draft",
+          "active"
+        ],
+        "active": [
+          "in-review",
+          "deprecated",
+          "superseded",
+          "retired"
+        ],
+        "deprecated": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Quality Attributes and Risk Levels",
+        "Stage Verification Matrix",
+        "Failure Handling and Exceptions"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/02.templates/00.workspace/workspace-quality.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Failure Handling and Exceptions"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{CREATED}}",
+          "{{OWNER}}",
+          "{{SCOPE_SUBJECT}}",
+          "{{TITLE}}",
+          "{{UPDATED}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place",
+      "prose_language": "en-first",
+      "initial_status": "draft",
+      "template_definition": {
+        "template_id": "TPL-GOVERNANCE-WORKSPACE-QUALITY",
+        "role": "Workspace Quality",
+        "contract_version": "0.1.0",
+        "purpose": "State one workspace quality standard with ISO/IEC 25010 attributes, stage gates and failure handling.",
+        "responsibility": "Owns one workspace quality document under docs/00.workspace/04.quality/ identified as WS-QUA-####; canonical operating rules stay with their existing policy owners.",
+        "non_goals": [
+          "Product requirement allocation",
+          "Duplicated common policy",
+          "Task execution or acceptance state"
+        ],
+        "policy_refs": [
+          "docs/00.workspace/03.process/documentation-protocol.md",
+          "docs/00.workspace/03.process/template-document-lifecycle.md"
+        ],
+        "vocabulary_refs": [
+          ".agents/knowledge/glossary.md"
+        ],
+        "applicability": "Numbered workspace quality documents under docs/00.workspace/04.quality/.",
+        "headings": [
+          {
+            "section_id": "workspace-quality-quality-attributes-risk-levels",
+            "level": 2,
+            "parent_id": null,
+            "title": "Quality Attributes and Risk Levels",
+            "order": 1,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the quality attributes and risk levels for this workspace quality; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the quality attributes and risk levels for this workspace quality; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-quality-stage-verification-matrix",
+            "level": 2,
+            "parent_id": null,
+            "title": "Stage Verification Matrix",
+            "order": 2,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the stage verification matrix for this workspace quality; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the stage verification matrix for this workspace quality; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-quality-failure-handling-exceptions",
+            "level": 2,
+            "parent_id": null,
+            "title": "Failure Handling and Exceptions",
+            "order": 3,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the failure handling and exceptions for this workspace quality; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the failure handling and exceptions for this workspace quality; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          }
+        ],
+        "extensions": [],
+        "conditions": [],
+        "tables": [],
+        "relationships": [
+          "authority",
+          "promotion",
+          "change_impact"
+        ],
+        "consumer_paths": [
+          "docs/99.templates/02.templates/00.workspace/workspace-quality.template.md",
+          "scripts/lib/architecture_archive.py",
+          "tests/template_contract/documents/test_architecture_archive_contract.py"
+        ],
+        "validation": {
+          "positive": [
+            "A numbered document under docs/00.workspace/04.quality/ with WS-QUA-#### resolves to this profile and carries every A02B required section."
+          ],
+          "negative": [
+            "A wrong folder prefix, a missing A02B required section or an unregistered path fails."
+          ],
+          "regression": [
+            "`tests/template_contract/documents/test_architecture_archive_contract.py` protects the A02B kinds, prefixes and sections."
+          ]
+        },
+        "migration": {
+          "meaning_map": "SPEC-0044 adds this A02B workspace kind; no existing document is migrated by the registration.",
+          "retained_history": "Earlier committed records and frozen contracts remain unchanged.",
+          "rollback": "Revert this profile with its template, binding and consumers."
+        }
+      }
+    },
+    {
+      "id": "governance:workspace-environment",
+      "type": "governance",
+      "profile": "workspace-environment",
+      "lifecycle_class": "authority",
+      "stable_identity": {
+        "kind": "artifact",
+        "keys": [
+          "artifact_id"
+        ],
+        "path_number_source": "filename",
+        "prefixes": {},
+        "identity_forms": {
+          "artifact_id": "WS-ENV-{filename_number}"
+        }
+      },
+      "targets": [
+        "docs/00.workspace/05.environment/[0-9][0-9][0-9][0-9]-*.md"
+      ],
+      "required_keys": [
+        "title",
+        "version",
+        "type",
+        "status",
+        "owner",
+        "updated",
+        "created",
+        "artifact_id"
+      ],
+      "optional_keys": [
+        "initial_authorization",
+        "scope"
+      ],
+      "forbidden_keys": [
+        "layer",
+        "parent_ids"
+      ],
+      "scalar_formats": {
+        "version": "semver",
+        "updated": "quoted-date",
+        "created": "quoted-date",
+        "initial_authorization": "stable-task-id"
+      },
+      "allowed_statuses": [
+        "draft",
+        "in-review",
+        "active",
+        "deprecated",
+        "superseded",
+        "retired"
+      ],
+      "transitions": {
+        "draft": [
+          "in-review"
+        ],
+        "in-review": [
+          "draft",
+          "active"
+        ],
+        "active": [
+          "in-review",
+          "deprecated",
+          "superseded",
+          "retired"
+        ],
+        "deprecated": [
+          "superseded",
+          "retired"
+        ],
+        "superseded": [],
+        "retired": []
+      },
+      "required_sections": [
+        "Supported OS and Toolchain Matrix",
+        "Agent Sandbox and Permission Boundaries",
+        "Runner and Secret Boundaries",
+        "Unsupported and Unobserved Boundaries"
+      ],
+      "optional_sections": [],
+      "forbidden_sections": [],
+      "template": "docs/99.templates/02.templates/00.workspace/workspace-environment.template.md",
+      "readme": {
+        "documents_table": false,
+        "index": false,
+        "related_section": "Unsupported and Unobserved Boundaries"
+      },
+      "placeholders": {
+        "tokens": [
+          "{{ARTIFACT_ID}}",
+          "{{CREATED}}",
+          "{{OWNER}}",
+          "{{SCOPE_SUBJECT}}",
+          "{{TITLE}}",
+          "{{UPDATED}}"
+        ],
+        "reject_authoring_comments": true
+      },
+      "exception_class": "none",
+      "retention_mode": "retain-in-place",
+      "prose_language": "en-first",
+      "initial_status": "draft",
+      "template_definition": {
+        "template_id": "TPL-GOVERNANCE-WORKSPACE-ENVIRONMENT",
+        "role": "Workspace Environment",
+        "contract_version": "0.1.0",
+        "purpose": "Specify the workspace execution environment as Diataxis reference, keeping unobserved support explicit.",
+        "responsibility": "Owns one workspace environment document under docs/00.workspace/05.environment/ identified as WS-ENV-####; canonical operating rules stay with their existing policy owners.",
+        "non_goals": [
+          "Product requirement allocation",
+          "Duplicated common policy",
+          "Task execution or acceptance state"
+        ],
+        "policy_refs": [
+          "docs/00.workspace/03.process/documentation-protocol.md",
+          "docs/00.workspace/03.process/template-document-lifecycle.md"
+        ],
+        "vocabulary_refs": [
+          ".agents/knowledge/glossary.md"
+        ],
+        "applicability": "Numbered workspace environment documents under docs/00.workspace/05.environment/.",
+        "headings": [
+          {
+            "section_id": "workspace-environment-supported-os-toolchain-matrix",
+            "level": 2,
+            "parent_id": null,
+            "title": "Supported OS and Toolchain Matrix",
+            "order": 1,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the supported os and toolchain matrix for this workspace environment; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the supported os and toolchain matrix for this workspace environment; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-environment-agent-sandbox-permission-boundaries",
+            "level": 2,
+            "parent_id": null,
+            "title": "Agent Sandbox and Permission Boundaries",
+            "order": 2,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the agent sandbox and permission boundaries for this workspace environment; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the agent sandbox and permission boundaries for this workspace environment; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-environment-runner-secret-boundaries",
+            "level": 2,
+            "parent_id": null,
+            "title": "Runner and Secret Boundaries",
+            "order": 3,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the runner and secret boundaries for this workspace environment; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the runner and secret boundaries for this workspace environment; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          },
+          {
+            "section_id": "workspace-environment-unsupported-unobserved-boundaries",
+            "level": 2,
+            "parent_id": null,
+            "title": "Unsupported and Unobserved Boundaries",
+            "order": 4,
+            "requiredness": "required",
+            "condition": "always",
+            "content": "State the unsupported and unobserved boundaries for this workspace environment; distinguish actual observations, current responsibilities and limitations.",
+            "required_content": [
+              "State the unsupported and unobserved boundaries for this workspace environment; distinguish actual observations, current responsibilities and limitations."
+            ],
+            "prohibited_content": [
+              "Do not duplicate another owner, invent an execution result or substitute empty scaffolding."
+            ],
+            "empty_policy": "explain_none_or_not_applicable",
+            "validation_ids": [
+              "FORM-STRUCTURE",
+              "FORM-CONTENT-REVIEW"
+            ],
+            "children": []
+          }
+        ],
+        "extensions": [],
+        "conditions": [],
+        "tables": [],
+        "relationships": [
+          "authority",
+          "promotion",
+          "change_impact"
+        ],
+        "consumer_paths": [
+          "docs/99.templates/02.templates/00.workspace/workspace-environment.template.md",
+          "scripts/lib/architecture_archive.py",
+          "tests/template_contract/documents/test_architecture_archive_contract.py"
+        ],
+        "validation": {
+          "positive": [
+            "A numbered document under docs/00.workspace/05.environment/ with WS-ENV-#### resolves to this profile and carries every A02B required section."
+          ],
+          "negative": [
+            "A wrong folder prefix, a missing A02B required section or an unregistered path fails."
+          ],
+          "regression": [
+            "`tests/template_contract/documents/test_architecture_archive_contract.py` protects the A02B kinds, prefixes and sections."
+          ]
+        },
+        "migration": {
+          "meaning_map": "SPEC-0044 adds this A02B workspace kind; no existing document is migrated by the registration.",
+          "retained_history": "Earlier committed records and frozen contracts remain unchanged.",
+          "rollback": "Revert this profile with its template, binding and consumers."
+        }
+      }
+    },
+    {
       "id": "governance:project-map",
       "type": "governance",
       "profile": "project-map",
@@ -24207,6 +25435,33 @@
         "registered role payload and interface_refs table"
       ],
       "consumer_version": "11.0.0"
+    },
+    {
+      "contract_id": "ARCHITECTURE-ARCHIVE-CONTRACT",
+      "version": "1.0.0",
+      "single_authoring_owner": "Docs Governance",
+      "approved_by": "User",
+      "approved_at": "2026-12-13",
+      "state": "adopted",
+      "source_revision": "docs/99.templates/01.contracts/architecture-archive-contract.json: the A02B architecture, template-kind and archive contract authored under SPEC-0044.",
+      "content_digest": "sha256:141ef03a14eab62dcc060b838797f0295df2143dce352335627948abb15f6e65",
+      "approval_ref": "User instruction of 2026-12-13 approving A02B implementation with the existing flat grammar and existing template paths (SPEC-0044-TSK-0001).",
+      "scope": [
+        "docs/99.templates/01.contracts/architecture-archive-contract.json",
+        "scripts/lib/architecture_archive.py",
+        "scripts/validation/documents.py",
+        "scripts/validation/readiness.py"
+      ],
+      "exceptions": [
+        "Existing unprefixed Stage 00 documents, the recorded missing maintenance sections and the recorded runbook reference remain explicit migration exceptions until P17.",
+        "Stage 02 keeps the registered AD/ADR grammar as its legacy prefix until a P17 numbering generation issues PROD-AD/PROD-ADR."
+      ],
+      "effective_from": "2026-12-13",
+      "migration": "New A02B workspace kinds are registered; existing documents migrate at P17 under the recorded exceptions.",
+      "rollback": "Revert the adopting change; the contract, profiles, templates, validator and tests return together.",
+      "local_adapter": "architecture_archive.py reads the contract and the Registry; documents.py architecture-archive and readiness run it.",
+      "extensions": [],
+      "consumer_version": "11.0.0"
     }
   ],
   "topology_controls": {
@@ -24244,7 +25499,7 @@
       "ADR": 30,
       "REQ": 2,
       "RUN": 1,
-      "SPEC": 43
+      "SPEC": 44
     },
     "numbering_generations": [
       {

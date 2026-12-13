@@ -40,6 +40,11 @@ NON_POLICY_PROFILES = frozenset(
         "governance:workspace-architecture",
         "governance:workspace-glossary",
         "governance:workspace-maintenance",
+        "governance:workspace-project",
+        "governance:workspace-decision",
+        "governance:workspace-process",
+        "governance:workspace-quality",
+        "governance:workspace-environment",
     }
 )
 # A Stage 00 policy is workspace (W), agent-execution (A) or enforcement (I).

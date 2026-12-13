@@ -17,6 +17,7 @@
         "status",
         "owner",
         "updated",
+        "created",
         "layer",
         "artifact_id",
         "parent_ids",
@@ -28,7 +29,10 @@
         "resolution_evidence",
         "supersedes",
         "superseded_by",
+        "archived_at",
+        "archive_reason",
         "review_trigger",
+        "target_persistent_owner",
         "scope",
         "lifecycle"
       ],
@@ -73,6 +77,22 @@
     "updated": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "archived_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "archive_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_persistent_owner": {
+      "type": "string",
+      "minLength": 1
     },
     "layer": {
       "type": "string",

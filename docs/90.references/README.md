@@ -1,10 +1,10 @@
 ---
 title: "References Hub"
-version: "5.0.1"
+version: "5.1.0"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-09"
+updated: "2026-12-13"
 scope: {"subject": "hermes-producer-plugin reference evidence", "layer": "reference"}
 ---
 # References Hub
@@ -118,7 +118,11 @@ Research 갱신은 출처 식별, 조회 일자, 증거 등급, 한계, 요구�
 
 패키지 상태는 draft, in-review, published, superseded 순서로 옮겨 가며, 각 상태의 의미는 Registry lifecycle이 정합니다.
 
-정책 또는 구현 변경은 소유 Stage의 Spec으로 넘깁니다.
+정책 또는 구현 변경은 소유 Stage의 Spec으로 넘깁니다. P17 완료 후
+`docs/90.references/`에는 `README.md`, `01.research/README.md`,
+`02.audits/README.md`, `03.data/README.md`와 폴더 라우터만 남기며, 지속 운영에
+필요한 최신 내용은 P17 이전에 `docs/00.workspace/` 또는 `docs/05.operations/`로
+이관합니다.
 
 ## 적용과 확인
 

@@ -42,6 +42,11 @@ DECLARED_G7_PROFILES = frozenset(
         "governance:workspace-architecture",
         "governance:workspace-glossary",
         "governance:workspace-maintenance",
+        "governance:workspace-project",
+        "governance:workspace-decision",
+        "governance:workspace-process",
+        "governance:workspace-quality",
+        "governance:workspace-environment",
     }
 )
 STATUSLESS_NATIVE_PROFILES = frozenset(

@@ -767,9 +767,13 @@ def _main(argv: list[str] | None = None) -> int:
             safe_selector=_safe_selector,
             parser_type=DocumentArgumentParser,
         )
+    if command == "architecture-archive":
+        import architecture_archive
+
+        return architecture_archive.run_cli(raw_arguments[1:], default_root=SCRIPT_ROOT)
     if command != "contracts":
         sys.stderr.write(
-            "usage: documents.py {contracts,cross-links,lifecycle,sync-status,execution} [options]\n"
+            "usage: documents.py {contracts,cross-links,lifecycle,sync-status,execution,architecture-archive} [options]\n"
         )
         return 2
     raw_arguments = raw_arguments[1:]

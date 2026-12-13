@@ -58,6 +58,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | Path | Purpose |
 | --- | --- |
 | [0043-producer-local-adoption](./0043-producer-local-adoption/) | Producer 반입 Spec 패키지 초안 |
+| [0044-architecture-archive-contract](./0044-architecture-archive-contract/) | A02B 아키텍처·템플릿·아카이브 계약 구현 패키지 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

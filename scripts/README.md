@@ -268,6 +268,7 @@ bash scripts/ws.sh format
 | active-ws     | `lib/archive_history.py`                     | Basis: ws consumer. 정확한 Git revision에서 일반 파일과 하위 경로를 읽고 과거 Plan의 Promotion 유효성을 판정합니다. |
 | active-ws     | `lib/archive_invocation.py`                  | Basis: ws consumer. 정확한 Git revision의 일반 blob을 읽고 프로세스 안에서 재사용합니다. |
 | active-ws     | `lib/document_projection.py`                 | Basis: ws consumer. 작성된 Markdown을 보이는 본문으로 투영하고 정책 잔여물을 읽습니다. |
+| active-ws | `lib/architecture_archive.py` | Basis: ws consumer. A02B 아키텍처·템플릿·아카이브 계약의 폴더 접두사, kind별 필수 H4, Stage 98 메타데이터, 지속 문서 참조 방향을 결정론적으로 검증합니다. |
 | active-ws | `lib/common_document.py` | Basis: ws consumer. 채택된 공통 계약과 실제 profile/target 바인딩에서 문서 외피·메타데이터·논리 payload를 읽고 검증하며, native 정의에서는 별도 출력 payload만 추출합니다. 원문 줄 위치와 기존 역할 의미를 보존하고 잘못된 변환·알 수 없는 kind/state를 거부합니다. |
 | active-ws | `lib/common_relations.py` | Basis: ws consumer. 기존 문서 관계 검사와 읽기 전용 export에서 공통 외피의 명시적 Relation/Target/Purpose 표를 읽어 일곱 의미 관계를 구분하고, 실제 내부 대상·렌더러 anchor·외부 인용 경계를 확인합니다. 외부 HTTP 요청이나 보편 양방향 링크 의무는 만들지 않습니다. |
 | active-ws     | `lib/repository_contracts.py`                | Basis: ws consumer. 아티팩트 식별자를 그것을 소유하는 저장소 경로에 바인딩합니다. |

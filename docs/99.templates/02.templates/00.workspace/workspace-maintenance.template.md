@@ -33,6 +33,10 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 
 <!-- 작성 규칙: State the overview for the registered owner; distinguish actual observations, current responsibilities and limitations. -->
 
+##### Assets and Retention
+
+<!-- 작성 규칙: 대상 자산과 보존 기간(TTL)을 명시합니다. -->
+
 #### Prerequisites
 
 <!-- 작성 규칙: State the prerequisites for the registered owner; distinguish actual observations, current responsibilities and limitations. -->
@@ -40,6 +44,18 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 #### Procedure
 
 <!-- 작성 규칙: State the procedure for the registered owner; distinguish actual observations, current responsibilities and limitations. -->
+
+##### Inspection and Analysis Procedure
+
+<!-- 작성 규칙: 정기 점검 및 분석 절차를 단계별로 적습니다. -->
+
+##### Recovery and Rollback
+
+<!-- 작성 규칙: 장애 복구 및 롤백 절차를 단계별로 적습니다. -->
+
+##### Stop Conditions
+
+<!-- 작성 규칙: 작업을 즉시 중단해야 하는 중단 조건(Stop Conditions)을 명시합니다. -->
 
 #### Validation
 
