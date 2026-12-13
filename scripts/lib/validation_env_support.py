@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import contextlib
-import fcntl
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - Windows
+    fcntl = None
 import json
 import os
 import shutil
@@ -11,6 +15,8 @@ import stat
 import subprocess
 import tempfile
 from pathlib import Path
+
+from workspace_platform import acquire_file_lock, release_file_lock
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -49,11 +55,11 @@ def private_dir(path: Path) -> Path:
     with contextlib.suppress(FileExistsError):
         path.mkdir(mode=0o700, parents=True)
     info = path.lstat()
-    if (
-        not stat.S_ISDIR(info.st_mode)
-        or info.st_uid != os.getuid()
-        or info.st_mode & 0o077
-    ):
+    if not stat.S_ISDIR(info.st_mode):
+        raise EnvError(
+            "ENV_UNSAFE", f"{path} is not a private directory owned by this user"
+        )
+    if hasattr(os, "getuid") and (info.st_uid != os.getuid() or info.st_mode & 0o077):
         raise EnvError(
             "ENV_UNSAFE", f"{path} is not a private directory owned by this user"
         )
@@ -62,9 +68,12 @@ def private_dir(path: Path) -> Path:
 
 def hold_lock(directory: Path, exclusive: bool = True) -> int | None:
     """Take a non-blocking lock in `directory`; return its descriptor or None when held."""
-    fd = os.open(directory / LOCK_FILE, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    flags = os.O_RDWR | os.O_CREAT
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    fd = os.open(directory / LOCK_FILE, flags, 0o600)
     try:
-        fcntl.flock(fd, (fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH) | fcntl.LOCK_NB)
+        acquire_file_lock(fd, exclusive=exclusive, blocking=False)
     except BlockingIOError:
         os.close(fd)
         return None
@@ -73,14 +82,19 @@ def hold_lock(directory: Path, exclusive: bool = True) -> int | None:
 
 def lock_free(directory: Path) -> bool:
     """Whether no process holds the run's lock; never creates the lock file."""
+    flags = os.O_RDWR if os.name == "nt" else os.O_RDONLY
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
     try:
-        fd = os.open(directory / LOCK_FILE, os.O_RDONLY | os.O_NOFOLLOW)
+        fd = os.open(directory / LOCK_FILE, flags)
     except FileNotFoundError:
         return True
     try:
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        acquire_file_lock(fd, exclusive=True, blocking=False)
     except BlockingIOError:
         return False
+    else:
+        release_file_lock(fd)
     finally:
         os.close(fd)
     return True

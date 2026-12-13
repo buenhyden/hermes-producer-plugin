@@ -7,7 +7,11 @@ runner. Disk monitoring covers named owned paths, not arbitrary host writes.
 from __future__ import annotations
 
 import contextlib
-import fcntl
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - Windows
+    fcntl = None
 import hashlib
 import json
 import math
@@ -22,6 +26,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from validation_env_support import EnvError, atomic_json, private_dir
+from workspace_platform import DEFAULT_KILL_SIGNAL, acquire_file_lock, release_file_lock
 
 SOURCE_TREES = ()
 TOKEN_ENV = "WORKSPACE_EXECUTION_TOKEN"
@@ -59,7 +64,11 @@ def validate_timeout(timeout: float) -> None:
 
 def pool_path() -> Path:
     # Placement overrides must never create another production capacity pool.
-    return Path("/tmp") / f"project-template-env-{os.getuid()}" / "admission"  # nosec B108
+    if hasattr(os, "getuid"):
+        return Path("/tmp") / f"project-template-env-{os.getuid()}" / "admission"  # nosec B108
+    import tempfile
+
+    return Path(tempfile.gettempdir()) / "project-template-env" / "admission"
 
 
 def binding(cwd: Path) -> dict:
@@ -91,7 +100,7 @@ def _alive(identity: dict | None) -> bool:
     return bool(identity and _identity(identity["pid"]) == identity)
 
 
-def signal_identity(identity: dict | None, sig: int = signal.SIGKILL) -> bool:
+def signal_identity(identity: dict | None, sig: int = DEFAULT_KILL_SIGNAL) -> bool:
     """Pin the process before checking its birth; a recycled numeric PID is never signalled."""
     if identity is None:
         return True
@@ -143,11 +152,14 @@ def _store(pool: Path):
         if pool == pool_path():
             private_dir(pool.parent)
         private_dir(pool)
-        fd = os.open(pool / "lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+        flags = os.O_RDWR | os.O_CREAT
+        if hasattr(os, "O_NOFOLLOW"):
+            flags |= os.O_NOFOLLOW
+        fd = os.open(pool / "lock", flags, 0o600)
     except (OSError, EnvError) as error:
         raise ResourceError(str(error), "RESOURCE_UNSAFE") from error
     try:
-        fcntl.flock(fd, fcntl.LOCK_EX)
+        acquire_file_lock(fd, exclusive=True, blocking=True)
         path = pool / "state.json"
         if path.is_symlink():
             raise ResourceError(
