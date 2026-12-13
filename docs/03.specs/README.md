@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.14"
+version: "8.0.15"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -64,6 +64,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0047-a02a-ssot-contract](./0047-a02a-ssot-contract/) | A02A 공통 core 1.1.1 및 소유권 계약 1.0.1 채택 Spec 패키지 |
 | [0048-t02-portable-runtime](./0048-t02-portable-runtime/) | T02 운영체제 중립 런타임 및 3OS 스케줄러 어댑터 Spec 패키지 |
 | [0049-a03-native](./0049-a03-native/) | A03 Antigravity 공급자 매트릭스 및 Task 질문 예산(2.0.0) Spec 패키지 |
+| [0050-a04-memory-sessions](./0050-a04-memory-sessions/) | A04 공유 메모리 상태 펜싱·목적 검사·TTL·Antigravity 이벤트 Spec 패키지 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 
