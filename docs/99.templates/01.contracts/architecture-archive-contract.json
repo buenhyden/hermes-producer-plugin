@@ -17,9 +17,21 @@
       "profile": "governance:workspace-project",
       "folder": "docs/00.workspace/01.project/",
       "sections": [
-        {"id": "project-identity", "label": "프로젝트 정체성과 목적", "heading": "Identity and Purpose"},
-        {"id": "project-scope", "label": "지원 범위와 비대상", "heading": "Support Scope and Non-goals"},
-        {"id": "project-boundaries", "label": "디렉터리 및 책임 경계", "heading": "Directory and Ownership Boundaries"}
+        {
+          "id": "project-identity",
+          "label": "프로젝트 정체성과 목적",
+          "heading": "Identity and Purpose"
+        },
+        {
+          "id": "project-scope",
+          "label": "지원 범위와 비대상",
+          "heading": "Support Scope and Non-goals"
+        },
+        {
+          "id": "project-boundaries",
+          "label": "디렉터리 및 책임 경계",
+          "heading": "Directory and Ownership Boundaries"
+        }
       ]
     },
     {
@@ -27,9 +39,9 @@
       "profile": "governance:workspace-glossary",
       "folder": "docs/00.workspace/01.project/",
       "sections": [
-        {"id": "glossary-rules", "label": "용어 정의 규칙", "heading": "Scope"},
-        {"id": "glossary-table", "label": "로컬 용어 표", "heading": "Local Extensions"},
-        {"id": "glossary-boundary", "label": "공통 용어집과의 경계", "heading": "References"}
+        { "id": "glossary-rules", "label": "용어 정의 규칙", "heading": "Scope" },
+        { "id": "glossary-table", "label": "로컬 용어 표", "heading": "Local Extensions" },
+        { "id": "glossary-boundary", "label": "공통 용어집과의 경계", "heading": "References" }
       ]
     },
     {
@@ -37,11 +49,19 @@
       "profile": "governance:workspace-architecture",
       "folder": "docs/00.workspace/02.architecture/01.descriptions/",
       "sections": [
-        {"id": "ws-ad-stakeholders", "label": "이해관계자와 관심사", "heading": "Audience and Boundary"},
-        {"id": "ws-ad-boundary", "label": "제어 평면 및 시스템 경계", "heading": "Subject"},
-        {"id": "ws-ad-components", "label": "구성 요소와 인터페이스", "heading": "Components and Flows"},
-        {"id": "ws-ad-runtime", "label": "실행·수명주기 관점", "heading": "Runtime"},
-        {"id": "ws-ad-quality", "label": "품질 속성 및 제약", "heading": "Evidence and Limits"}
+        {
+          "id": "ws-ad-stakeholders",
+          "label": "이해관계자와 관심사",
+          "heading": "Audience and Boundary"
+        },
+        { "id": "ws-ad-boundary", "label": "제어 평면 및 시스템 경계", "heading": "Subject" },
+        {
+          "id": "ws-ad-components",
+          "label": "구성 요소와 인터페이스",
+          "heading": "Components and Flows"
+        },
+        { "id": "ws-ad-runtime", "label": "실행·수명주기 관점", "heading": "Runtime" },
+        { "id": "ws-ad-quality", "label": "품질 속성 및 제약", "heading": "Evidence and Limits" }
       ]
     },
     {
@@ -49,10 +69,22 @@
       "profile": "governance:workspace-decision",
       "folder": "docs/00.workspace/02.architecture/02.decisions/",
       "sections": [
-        {"id": "ws-adr-context", "label": "현재 맥락과 결정 동인", "heading": "Context and Decision Drivers"},
-        {"id": "ws-adr-options", "label": "검토한 대안", "heading": "Considered Options"},
-        {"id": "ws-adr-decision", "label": "선택된 결정과 이유", "heading": "Decision and Rationale"},
-        {"id": "ws-adr-consequences", "label": "긍정적·부정적 영향 및 후속 조치", "heading": "Consequences and Follow-up"}
+        {
+          "id": "ws-adr-context",
+          "label": "현재 맥락과 결정 동인",
+          "heading": "Context and Decision Drivers"
+        },
+        { "id": "ws-adr-options", "label": "검토한 대안", "heading": "Considered Options" },
+        {
+          "id": "ws-adr-decision",
+          "label": "선택된 결정과 이유",
+          "heading": "Decision and Rationale"
+        },
+        {
+          "id": "ws-adr-consequences",
+          "label": "긍정적·부정적 영향 및 후속 조치",
+          "heading": "Consequences and Follow-up"
+        }
       ]
     },
     {
@@ -60,9 +92,17 @@
       "profile": "governance:workspace-process",
       "folder": "docs/00.workspace/03.process/",
       "sections": [
-        {"id": "process-rules", "label": "규범 규칙 표", "heading": "Normative Rules"},
-        {"id": "process-transitions", "label": "상태 전이 및 승인 절차", "heading": "State Transitions and Approval"},
-        {"id": "process-exceptions", "label": "예외 처리 및 만료 규칙", "heading": "Exceptions and Expiry"}
+        { "id": "process-rules", "label": "규범 규칙 표", "heading": "Normative Rules" },
+        {
+          "id": "process-transitions",
+          "label": "상태 전이 및 승인 절차",
+          "heading": "State Transitions and Approval"
+        },
+        {
+          "id": "process-exceptions",
+          "label": "예외 처리 및 만료 규칙",
+          "heading": "Exceptions and Expiry"
+        }
       ]
     },
     {
@@ -70,9 +110,21 @@
       "profile": "governance:workspace-quality",
       "folder": "docs/00.workspace/04.quality/",
       "sections": [
-        {"id": "quality-attributes", "label": "품질 속성과 위험 등급", "heading": "Quality Attributes and Risk Levels"},
-        {"id": "quality-matrix", "label": "단계별 검증 매트릭스", "heading": "Stage Verification Matrix"},
-        {"id": "quality-failures", "label": "실패 처리 및 예외 기준", "heading": "Failure Handling and Exceptions"}
+        {
+          "id": "quality-attributes",
+          "label": "품질 속성과 위험 등급",
+          "heading": "Quality Attributes and Risk Levels"
+        },
+        {
+          "id": "quality-matrix",
+          "label": "단계별 검증 매트릭스",
+          "heading": "Stage Verification Matrix"
+        },
+        {
+          "id": "quality-failures",
+          "label": "실패 처리 및 예외 기준",
+          "heading": "Failure Handling and Exceptions"
+        }
       ]
     },
     {
@@ -80,10 +132,26 @@
       "profile": "governance:workspace-environment",
       "folder": "docs/00.workspace/05.environment/",
       "sections": [
-        {"id": "environment-matrix", "label": "지원 OS 및 툴체인 매트릭스", "heading": "Supported OS and Toolchain Matrix"},
-        {"id": "environment-sandbox", "label": "AI Agent 샌드박스 및 권한 경계", "heading": "Agent Sandbox and Permission Boundaries"},
-        {"id": "environment-runner", "label": "러너 및 시크릿 경계", "heading": "Runner and Secret Boundaries"},
-        {"id": "environment-unobserved", "label": "미지원·미관측 경계", "heading": "Unsupported and Unobserved Boundaries"}
+        {
+          "id": "environment-matrix",
+          "label": "지원 OS 및 툴체인 매트릭스",
+          "heading": "Supported OS and Toolchain Matrix"
+        },
+        {
+          "id": "environment-sandbox",
+          "label": "AI Agent 샌드박스 및 권한 경계",
+          "heading": "Agent Sandbox and Permission Boundaries"
+        },
+        {
+          "id": "environment-runner",
+          "label": "러너 및 시크릿 경계",
+          "heading": "Runner and Secret Boundaries"
+        },
+        {
+          "id": "environment-unobserved",
+          "label": "미지원·미관측 경계",
+          "heading": "Unsupported and Unobserved Boundaries"
+        }
       ]
     },
     {
@@ -91,10 +159,22 @@
       "profile": "governance:workspace-maintenance",
       "folder": "docs/00.workspace/06.maintenance/",
       "sections": [
-        {"id": "maintenance-assets", "label": "대상 자산과 보존 기간(TTL)", "heading": "Assets and Retention"},
-        {"id": "maintenance-inspection", "label": "정기 점검 및 분석 절차", "heading": "Inspection and Analysis Procedure"},
-        {"id": "maintenance-recovery", "label": "장애 복구 및 롤백 절차", "heading": "Recovery and Rollback"},
-        {"id": "maintenance-stop", "label": "중단 조건", "heading": "Stop Conditions"}
+        {
+          "id": "maintenance-assets",
+          "label": "대상 자산과 보존 기간(TTL)",
+          "heading": "Assets and Retention"
+        },
+        {
+          "id": "maintenance-inspection",
+          "label": "정기 점검 및 분석 절차",
+          "heading": "Inspection and Analysis Procedure"
+        },
+        {
+          "id": "maintenance-recovery",
+          "label": "장애 복구 및 롤백 절차",
+          "heading": "Recovery and Rollback"
+        },
+        { "id": "maintenance-stop", "label": "중단 조건", "heading": "Stop Conditions" }
       ]
     },
     {
@@ -102,10 +182,22 @@
       "profile": "sdlc:architecture-description",
       "folder": "docs/02.architecture/01.descriptions/",
       "sections": [
-        {"id": "prod-ad-boundary", "label": "설계 대상과 제품 경계", "heading": "System Boundary"},
-        {"id": "prod-ad-components", "label": "컴포넌트 및 데이터 흐름", "heading": "Building Blocks"},
-        {"id": "prod-ad-topology", "label": "배포·운영 토폴로지", "heading": "Runtime Behavior"},
-        {"id": "prod-ad-promotion", "label": "지속 운영 문서 승격 계획", "heading": "Adoption Boundaries"}
+        {
+          "id": "prod-ad-boundary",
+          "label": "설계 대상과 제품 경계",
+          "heading": "System Boundary"
+        },
+        {
+          "id": "prod-ad-components",
+          "label": "컴포넌트 및 데이터 흐름",
+          "heading": "Building Blocks"
+        },
+        { "id": "prod-ad-topology", "label": "배포·운영 토폴로지", "heading": "Runtime Behavior" },
+        {
+          "id": "prod-ad-promotion",
+          "label": "지속 운영 문서 승격 계획",
+          "heading": "Adoption Boundaries"
+        }
       ]
     },
     {
@@ -113,23 +205,39 @@
       "profile": "sdlc:architecture-decision",
       "folder": "docs/02.architecture/02.decisions/",
       "sections": [
-        {"id": "prod-adr-context", "label": "개발 맥락과 제약", "heading": "Problem and Drivers"},
-        {"id": "prod-adr-options", "label": "검토한 기술 대안", "heading": "Considered Options"},
-        {"id": "prod-adr-choice", "label": "선택과 근거", "heading": "Chosen Option"},
-        {"id": "prod-adr-impact", "label": "운영 영향 및 이관 대상", "heading": "Impacts"}
+        { "id": "prod-adr-context", "label": "개발 맥락과 제약", "heading": "Problem and Drivers" },
+        { "id": "prod-adr-options", "label": "검토한 기술 대안", "heading": "Considered Options" },
+        { "id": "prod-adr-choice", "label": "선택과 근거", "heading": "Chosen Option" },
+        { "id": "prod-adr-impact", "label": "운영 영향 및 이관 대상", "heading": "Impacts" }
       ]
     }
   ],
   "folder_prefixes": [
-    {"folder": "docs/00.workspace/01.project/", "prefix": "WS-PRJ", "legacy_prefixes": []},
-    {"folder": "docs/00.workspace/02.architecture/01.descriptions/", "prefix": "WS-AD", "legacy_prefixes": []},
-    {"folder": "docs/00.workspace/02.architecture/02.decisions/", "prefix": "WS-ADR", "legacy_prefixes": []},
-    {"folder": "docs/00.workspace/03.process/", "prefix": "WS-PRC", "legacy_prefixes": []},
-    {"folder": "docs/00.workspace/04.quality/", "prefix": "WS-QUA", "legacy_prefixes": []},
-    {"folder": "docs/00.workspace/05.environment/", "prefix": "WS-ENV", "legacy_prefixes": []},
-    {"folder": "docs/00.workspace/06.maintenance/", "prefix": "WS-MNT", "legacy_prefixes": []},
-    {"folder": "docs/02.architecture/01.descriptions/", "prefix": "PROD-AD", "legacy_prefixes": ["AD"]},
-    {"folder": "docs/02.architecture/02.decisions/", "prefix": "PROD-ADR", "legacy_prefixes": ["ADR"]}
+    { "folder": "docs/00.workspace/01.project/", "prefix": "WS-PRJ", "legacy_prefixes": [] },
+    {
+      "folder": "docs/00.workspace/02.architecture/01.descriptions/",
+      "prefix": "WS-AD",
+      "legacy_prefixes": []
+    },
+    {
+      "folder": "docs/00.workspace/02.architecture/02.decisions/",
+      "prefix": "WS-ADR",
+      "legacy_prefixes": []
+    },
+    { "folder": "docs/00.workspace/03.process/", "prefix": "WS-PRC", "legacy_prefixes": [] },
+    { "folder": "docs/00.workspace/04.quality/", "prefix": "WS-QUA", "legacy_prefixes": [] },
+    { "folder": "docs/00.workspace/05.environment/", "prefix": "WS-ENV", "legacy_prefixes": [] },
+    { "folder": "docs/00.workspace/06.maintenance/", "prefix": "WS-MNT", "legacy_prefixes": [] },
+    {
+      "folder": "docs/02.architecture/01.descriptions/",
+      "prefix": "PROD-AD",
+      "legacy_prefixes": ["AD"]
+    },
+    {
+      "folder": "docs/02.architecture/02.decisions/",
+      "prefix": "PROD-ADR",
+      "legacy_prefixes": ["ADR"]
+    }
   ],
   "navigation_files": ["README.md", "AGENTS.md", "CLAUDE.md"],
   "archive": {
@@ -183,7 +291,12 @@
     "missing_sections": [
       {
         "path": "docs/00.workspace/06.maintenance/workspace-maintenance.md",
-        "missing": ["Assets and Retention", "Inspection and Analysis Procedure", "Recovery and Rollback", "Stop Conditions"]
+        "missing": [
+          "Assets and Retention",
+          "Inspection and Analysis Procedure",
+          "Recovery and Rollback",
+          "Stop Conditions"
+        ]
       }
     ],
     "references": [

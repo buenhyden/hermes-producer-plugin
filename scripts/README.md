@@ -1,10 +1,10 @@
 ---
 title: "Scripts & Utilities"
-version: "3.2.6"
+version: "3.2.7"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-10"
+updated: "2026-12-13"
 scope: {"subject": "Project-Template", "layer": "workspace"}
 ---
 # Scripts & Utilities

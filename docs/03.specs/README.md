@@ -1,10 +1,10 @@
 ---
 title: "Spec Packages"
-version: "8.0.8"
+version: "8.0.9"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-13"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Spec Packages

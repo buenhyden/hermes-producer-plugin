@@ -87,9 +87,7 @@ def _files(root: Path) -> list[str]:
                 check=True,
             ).stdout.decode("utf-8")
             return sorted(
-                path
-                for path in listed.split("\0")
-                if path and (root / path).is_file()
+                path for path in listed.split("\0") if path and (root / path).is_file()
             )
     except (OSError, subprocess.CalledProcessError, UnicodeDecodeError):
         pass
@@ -267,9 +265,7 @@ def archive_findings(root: Path, contract: dict, files: list[str]) -> list[str]:
         ):
             missing.append("superseded_by")
         if missing:
-            findings.append(
-                f"{path}: ARCHIVE_CONTRACT_METADATA is missing {missing}"
-            )
+            findings.append(f"{path}: ARCHIVE_CONTRACT_METADATA is missing {missing}")
         if fields.get("archived_at") and not _valid_date(fields.get("archived_at")):
             findings.append(
                 f"{path}: ARCHIVE_CONTRACT_METADATA archived_at is not YYYY-MM-DD"
