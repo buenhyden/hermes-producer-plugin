@@ -1,0 +1,192 @@
+{
+  "contract_id": "WORKSPACE-GOVERNANCE-OWNERSHIP",
+  "version": "1.0.1",
+  "entries": [
+    {
+      "rule_id": "DOC-CORE",
+      "owner_role": "Governance Architect",
+      "scope": "workspace",
+      "status": "active",
+      "normative_owner": {
+        "path": "docs/00.workspace/03.process/documentation-protocol.md",
+        "format": "markdown"
+      },
+      "value_owner": {
+        "path": "docs/99.templates/01.contracts/common-document-contract.json",
+        "format": "json",
+        "pointer": ""
+      },
+      "consumers": [
+        {
+          "path": "docs/99.templates/01.contracts/common-document-bindings.json",
+          "format": "json",
+          "pointer": ""
+        },
+        {
+          "path": "scripts/lib/common_document.py",
+          "format": "native"
+        }
+      ],
+      "projections": [
+        {
+          "path": "docs/99.templates/README.md",
+          "format": "markdown",
+          "generated_from": {
+            "path": "docs/99.templates/registry.json",
+            "format": "json",
+            "pointer": "/contract_adoptions"
+          },
+          "generator": "scripts/docs/derive-adoption-view.py"
+        }
+      ]
+    },
+    {
+      "rule_id": "DOC-REFERENCE",
+      "owner_role": "Docs Governance",
+      "scope": "workspace",
+      "status": "active",
+      "normative_owner": {
+        "path": "docs/00.workspace/03.process/documentation-protocol.md",
+        "format": "markdown"
+      },
+      "value_owner": {
+        "path": "docs/99.templates/01.contracts/architecture-archive-contract.json",
+        "format": "json",
+        "pointer": ""
+      },
+      "consumers": [
+        {
+          "path": "scripts/validation/docs_links.py",
+          "format": "native"
+        },
+        {
+          "path": "scripts/lib/architecture_archive.py",
+          "format": "native"
+        }
+      ],
+      "projections": []
+    },
+    {
+      "rule_id": "DOC-LIFECYCLE",
+      "owner_role": "Docs Governance",
+      "scope": "workspace",
+      "status": "active",
+      "normative_owner": {
+        "path": "docs/00.workspace/03.process/template-document-lifecycle.md",
+        "format": "markdown"
+      },
+      "consumers": [
+        {
+          "path": "scripts/validation/documents.py",
+          "format": "native"
+        },
+        {
+          "path": "scripts/lib/lifecycle_events.py",
+          "format": "native"
+        }
+      ],
+      "projections": []
+    },
+    {
+      "rule_id": "GIT-FLOW",
+      "owner_role": "Governance Architect",
+      "scope": "workspace",
+      "status": "active",
+      "normative_owner": {
+        "path": "docs/00.workspace/03.process/git-workflow.md",
+        "format": "markdown"
+      },
+      "consumers": [
+        {
+          "path": "scripts/validation/delivery.py",
+          "format": "native"
+        }
+      ],
+      "projections": []
+    },
+    {
+      "rule_id": "QUALITY-SCOPE",
+      "owner_role": "Governance Architect",
+      "scope": "workspace",
+      "status": "active",
+      "normative_owner": {
+        "path": "docs/00.workspace/04.quality/quality-standards.md",
+        "format": "markdown"
+      },
+      "consumers": [
+        {
+          "path": "scripts/validation/profiles.py",
+          "format": "native"
+        }
+      ],
+      "projections": []
+    },
+    {
+      "rule_id": "AGENT-ENTRY",
+      "owner_role": "Governance Architect",
+      "scope": "agent",
+      "status": "active",
+      "normative_owner": {
+        "path": ".agents/governance/bootstrap.md",
+        "format": "markdown"
+      },
+      "consumers": [
+        {
+          "path": "AGENTS.md",
+          "format": "markdown"
+        },
+        {
+          "path": "scripts/validation/runtime_contracts.py",
+          "format": "native"
+        }
+      ],
+      "projections": []
+    },
+    {
+      "rule_id": "GOV-VOCABULARY",
+      "owner_role": "Governance Architect",
+      "scope": "agent",
+      "status": "active",
+      "normative_owner": {
+        "path": ".agents/knowledge/glossary.md",
+        "format": "markdown"
+      },
+      "consumers": [
+        {
+          "path": "scripts/validation/docs_vocabulary.py",
+          "format": "native"
+        }
+      ],
+      "projections": []
+    },
+    {
+      "rule_id": "WORKSPACE-VOCABULARY",
+      "owner_role": "Governance Architect",
+      "scope": "workspace",
+      "status": "active",
+      "normative_owner": {
+        "path": "docs/00.workspace/01.project/glossary.md",
+        "format": "markdown"
+      },
+      "consumers": [
+        {
+          "path": "scripts/validation/docs_vocabulary.py",
+          "format": "native"
+        }
+      ],
+      "projections": []
+    },
+    {
+      "rule_id": "PROVIDER-ANTIGRAVITY",
+      "owner_role": "Governance Architect",
+      "scope": "provider",
+      "status": "planned",
+      "normative_owner": {
+        "path": ".agents/governance/provider-support.md",
+        "format": "markdown"
+      },
+      "consumers": [],
+      "projections": []
+    }
+  ]
+}
