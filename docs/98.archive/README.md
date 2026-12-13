@@ -1,10 +1,10 @@
 ---
 title: "Central Archive Index"
-version: "10.0.2"
+version: "10.1.0"
 type: "archive/catalog"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-09"
+updated: "2026-12-13"
 layer: "archive"
 scope: {"subject": "hermes-producer-plugin reference evidence", "layer": "reference"}
 ---
@@ -36,7 +36,14 @@ Stage 98은 활성 stage가 더 이상 다루지 않는 문서를 보관합니�
 Git 이력이 보관합니다. 각 디렉터리는 그것을 처음 사용하는 변경이 만듭니다.
 
 보관 본문은 당시의 증거이며 현재 실행을 승인하지 않습니다. 현재 규칙은 현재
-소유자 문서에서 확인합니다.
+소유자 문서에서 확인합니다. `docs/98.archive/`는 감사·보안 근거가 필요한 공식
+폐기(`deprecated`) 지속 문서만 보관하며, 보관 문서(`README.md` 제외)는
+`deprecated` 수명주기와 `archived_at`, `archive_reason`, 대체 문서가 있는 경우
+`superseded_by` 메타데이터를 갖추어야 합니다. 구현 완료 후 승격된
+`docs/02.architecture/`와 완료된 `docs/03.specs/`, 일회성 `.workspace/` 산출물은
+아카이브하지 않고 P17에서 폐기하며, P17 완료 시 `docs/98.archive/`는 이
+`README.md`만 남은 초기 상태로 전환합니다. 보관 문서는 읽기 전용이며 활성 지속
+문서에서 현재 규범으로 참조할 수 없습니다.
 
 | 디렉터리 | 담는 것 |
 | --- | --- |
