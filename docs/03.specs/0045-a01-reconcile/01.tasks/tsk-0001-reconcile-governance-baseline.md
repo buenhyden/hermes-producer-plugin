@@ -1,0 +1,152 @@
+---
+title: "Reconcile derived governance baseline (A01-RECONCILE)"
+version: "1.0.0"
+type: "sdlc/task"
+status: "in-progress"
+owner: "Governance Architect"
+updated: "2026-12-13"
+layer: "specs"
+artifact_id: "SPEC-0045-TSK-0001"
+parent_ids: ["SPEC-0045-PLAN-0001"]
+scope: {"subject": "hermes-producer-plugin", "layer": "product"}
+lifecycle: "active"
+---
+
+# Reconcile derived governance baseline (A01-RECONCILE)
+
+## 문서 개요
+
+### 목적과 독자
+
+This Task records the A01-RECONCILE (1/19) reconciliation findings, preserved-completion exclusions, derived-repository scope boundaries, `_workspace` consumer handoff inventory for `A04A`, next-stage input order, and selective verification evidence for [SPEC-0045](../spec.md).
+
+### 책임과 적용 범위
+
+The Governance Architect owns this reconciliation record for `hermes-producer-plugin` (`main`).
+
+## 내용 계약
+
+### 입력과 전제
+
+Work runs in `.worktrees/a01-reconcile` on branch `docs/a01-reconcile` from `main` (`886fef8`).
+
+### 본문과 규칙
+
+#### Scope
+
+##### Objective and Parent
+
+Deliver WU1 of [SPEC-0045-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
+
+##### Inputs and Authority
+
+###### Ownership
+
+Governance Architect executes WU1 under the user's explicit 2026-12-13 instruction to apply common governance items to `hermes-producer-plugin` (`main`), complete `A01-RECONCILE` (1/19), and proceed sequentially through the derived-applicable stages.
+
+| Input | Required state | Source |
+| --- | --- | --- |
+| Change kind | documentation | [Quality Standards](../../../00.workspace/04.quality/quality-standards.md) |
+| Plan authority and execution scope | User approved derived-only common governance application (excluding `T01`, `T03`, `A11`, and `P17` Git history reset) and sequential execution from `A01-RECONCILE` | [SPEC-0045-PLAN-0001](../plan.md) |
+
+###### Lifecycle Authorizations
+
+| Artifact | Path | Approving instruction | Authority | Evidence |
+| --- | --- | --- | --- | --- |
+| SPEC-0045 | docs/03.specs/0045-a01-reconcile/spec.md | User instruction 2026-12-13 (`hermes-producer-plugin(main) 파생 기준으로 A01-RECONCILE(1/19)을 완료·병합·정리하고, 19/19를 진행한다`) | User | Current session record |
+| SPEC-0045-PLAN-0001 | docs/03.specs/0045-a01-reconcile/plan.md | User instruction 2026-12-13 | User | Current session record |
+
+#### Execution Log
+
+##### Work Performed
+
+1. **Workspace State Verified (`2026-12-13`):**
+   - Repository: `buenhyden/hermes-producer-plugin`, `workspace_mode: "derived"` (`.project-template.json`), default branch `main`, base HEAD `886fef8` (after PR #7 `SPEC-0044` squash-merge and worktree cleanup).
+   - Active worktrees before A01: root checkout only (`D:/projects/hermes-producer-plugin`); clean working tree.
+   - Local `.workspace-memory/` directory: not present on disk (unobserved/not yet initialized; deferred to `A04`/`A04A`).
+   - `P17_READY`: `false`. No P17 action, runtime/DB reset, or Git history rewrite executed.
+
+2. **Preserved Completions (Not Re-Executed):**
+   - `SPEC-0043` (`0043-producer-local-adoption`): Producer local import evidence, 109 Windows bundle tests, and owner review `EVD-0010` preserved as-is.
+   - `SPEC-0044` (`0044-architecture-archive-contract`, PR #7 `886fef8`): A02B architecture dual-track templates (10 kinds under existing `docs/99.templates/02.templates/` paths), flat Frontmatter extensions, `architecture-archive-contract.json` (`1.0.0`), Stage 00/90/98 policies, deterministic `scripts/lib/architecture_archive.py` enforcement, and 4 negative counterexample tests — merged with 100% hosted CI PASS.
+
+3. **Derived-Scope Exclusions (Per User Decision 2026-12-13):**
+   - Excluded Template-only stages: `T01-MAIN-CONTRACT` (4/19), `T03-PROJECT-INTAKE` (14/19), `A11-PRODUCT` (16/19).
+   - Excluded from `P17-FINAL-CUTOVER` (19/19): Git commit/tag history reset (`Q01`). Only non-destructive derived state cleanup/verification applies when `P17_READY` becomes true after `A13-ACCEPT`.
+
+4. **`_workspace` Consumer Handoff Inventory for `A04A`:**
+   - Observed `git grep -l "_workspace"` on `886fef8`: **121 tracked files** across `.agents/` (9), `.github/` (3), `.gitignore`, `.graphifyignore`, `README.md`, `_workspace/**/README.md` (6), `docs/00.workspace/**` (9), `docs/99.templates/**` (2), `mkdocs.yml`, `scripts/**` (34), and `tests/template_contract/**` (55).
+   - Prepared `/.workspace/` ignore entry in `.gitignore` without deleting `_workspace/` so `_workspace/workspace-governance-precutover-6.1.0-20261211/` remains readable until final stage consumption.
+
+5. **Ordered Next-Stage Queue (Derived-Applicable Sequence):**
+   - `A02-DOCUMENTS` (2/19) -> `A02A-SSOT-CONTRACT` (3/19) -> `T02-PORTABLE-RUNTIME` (5/19) -> `A03-NATIVE` (6/19) -> `A04-MEMORY-SESSIONS` (7/19) -> `A04A-MEMORY-LAYOUT` (8/19) -> `A05-PARALLEL-ROLES` (9/19) -> `A06-HOOKS` (10/19) -> `A07-SKILLS` (11/19) -> `A08-QUALITY-GIT` (12/19) -> `A09-RUNNERS-BOTS` (13/19) -> `A10-FORECAST-OBSERVABILITY` (15/19) -> `A12-PREPARE-CUTOVER` (17/19, derived-adapted) -> `A13-ACCEPT` (18/19) -> `P17-FINAL-CUTOVER` (19/19, derived cleanup without Git history reset).
+
+##### Blockers and Decisions
+
+No blocking conflicts. Unobserved local DB, Antigravity/Codex/Claude live provider registrations, macOS/Linux host runtimes, and self-hosted runner states remain explicitly unverified until their owning stages observe them.
+
+#### Verification Evidence
+
+##### Results
+
+| Evidence ID | Criteria | Work Unit | Method | Input | Tool and Config | Command | Exit | Result | Location | Required | Resolves |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| EVD-0001 | AC-0001 | WU1 | automated | Stage 99 Registry (`SPEC = 45`) | Local Windows Python 3.13 | `python -X utf8 scripts/validation/documents.py contracts --mode registry` | 0 | PASS | Worktree `.worktrees/a01-reconcile` (`validated=1`, `diagnostics=0`) | true | none |
+| EVD-0002 | AC-0001 | WU1 | automated | SPEC-0045 documents and `docs/03.specs/README.md` | Local Windows Python 3.13 | `python -X utf8 scripts/validation/documents.py contracts --mode paths --path docs/03.specs/README.md --path docs/03.specs/0045-a01-reconcile/spec.md --path docs/03.specs/0045-a01-reconcile/plan.md --path docs/03.specs/0045-a01-reconcile/01.tasks/tsk-0001-reconcile-governance-baseline.md` | 0 | PASS | Worktree `.worktrees/a01-reconcile` (`validated=4`, `diagnostics=0`) | true | none |
+| EVD-0003 | AC-0001 | WU1 | automated | Architecture-archive contract and cross-links | Local Windows Python 3.13 | `python -X utf8 scripts/validation/documents.py architecture-archive` | 0 | PASS | `diagnostics=0` | true | none |
+| EVD-0004 | AC-0001 | WU1 | automated | Repository cross-links | Local Windows Python 3.13 | `python -X utf8 scripts/validation/documents.py cross-links` | 0 | PASS | All internal links valid | true | none |
+| EVD-0005 | AC-0002 | WU1 | automated | Workspace paths and `.gitignore` boundary | Local Windows Python 3.13 | `python -X utf8 scripts/validation/workspace.py paths` | 0 | PASS | Workspace path validation passed | true | none |
+| EVD-0006 | AC-0003 | WU1 | automated | Template readiness checks | Local Windows Python 3.13 | `python -X utf8 scripts/validation/readiness.py doc-readiness` | 0 | PASS | Template readiness validation passed | true | none |
+| EVD-0007 | AC-0002 | WU1 | automated | Pinned Prettier check on `registry.json` | Local pinned Prettier | `prettier --check docs/99.templates/registry.json` | 0 | PASS | All matched files use Prettier code style | true | none |
+
+##### Resolution Links
+
+EVD-0001 through EVD-0007 verify all changed files in `.worktrees/a01-reconcile` locally; hosted CI checks on the PR will confirm full-history `contracts --mode all`, `lifecycle-transitions`, and Windows portability.
+
+#### Acceptance Decision
+
+##### Criterion Decisions
+
+| Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0002; EVD-0003; EVD-0004 | Reconciliation baseline, preserved exclusions, 121-file `_workspace` inventory, next order, and `P17_READY = false` recorded | Governance Architect | Governance Architect | none |
+| AC-0002 | accept | accepted | EVD-0005; EVD-0007 | `/.workspace/` added to `.gitignore` without disturbing `_workspace/`; path and Prettier checks passed | Governance Architect | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0006 | Selective readiness checks passed; hosted CI pending PR creation | Governance Architect | Governance Architect | none |
+
+##### Remaining Conditions
+
+Hosted CI on the PR must pass before squash-merge and worktree cleanup; `P17_READY` remains `false` until `A13-ACCEPT`.
+
+#### Handoff
+
+##### Promotion Receipt
+
+| Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PROM-0001 | SPEC-0045 registration | docs/03.specs/README.md | Current Contents / Documents | pending PR commit | yes | PASS | Governance Architect | Pending PR merge |
+
+##### Next Owner
+
+Governance Architect merges A01-RECONCILE after hosted CI passes and hands off to `A02-DOCUMENTS` (2/19).
+
+## 적용과 확인
+
+### 적용 방법
+
+Track all A01-RECONCILE baseline evidence and next-stage handoff conditions in this Task.
+
+### 확인 기준
+
+Every required local check and hosted PR check must exit 0 before merge.
+
+## 관계와 출처
+
+### 관련 문서
+
+| Relation | Target | Purpose |
+| --- | --- | --- |
+| requires | [A01 derived workspace governance reconciliation plan](../plan.md) | Direct parent Plan. |
+
+### 외부 근거
+
+- Reference package `workspace-governance-precutover-6.1.0-20261211` (`A01-RECONCILE.md`, `D01`, `D13`, `D15`, `D16`)
