@@ -177,6 +177,28 @@
       "projections": []
     },
     {
+      "rule_id": "INTERACTION-POLICY",
+      "owner_role": "Governance Architect",
+      "scope": "agent",
+      "status": "active",
+      "normative_owner": {
+        "path": ".agents/governance/provider-support.md",
+        "format": "markdown"
+      },
+      "value_owner": {
+        "path": ".agents/governance/interaction-policy.json",
+        "format": "json",
+        "pointer": "/clarification"
+      },
+      "consumers": [
+        {
+          "path": "scripts/lib/question_budget.py",
+          "format": "native"
+        }
+      ],
+      "projections": []
+    },
+    {
       "rule_id": "PROVIDER-ANTIGRAVITY",
       "owner_role": "Governance Architect",
       "scope": "provider",

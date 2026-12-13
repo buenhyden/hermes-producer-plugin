@@ -1,10 +1,10 @@
 ---
 title: "Provider Support Matrix"
-version: "8.2.2"
+version: "8.3.0"
 type: "governance/provider"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-24"
+updated: "2026-12-13"
 scope: {"subject": "Project-Template provider support", "layer": "provider"}
 ---
 # Provider Support Matrix
@@ -30,7 +30,7 @@ Content: [본문과 규칙](#본문과-규칙).
 #### Purpose
 
 Separate product support, repository adoption and execution evidence for common
-governance capabilities in Claude and Codex.
+governance capabilities in Claude, Codex and Antigravity.
 
 #### Runtime Surface
 
@@ -91,6 +91,17 @@ evidence named in Gaps and Fallbacks.
 | Codex | `hooks/*.py` | not documented as a hook location | not adopted |
 | Codex | `.agents/skills/*/SKILL.md` | Skills read from `.agents/skills` up to the repository root | adopted as the common Skill source |
 | Codex | `agents/openai.yaml` in a Skill | display and `allow_implicit_invocation` metadata | generated; implicit invocation off |
+| Antigravity | `AGENTS.md` (workspace root) | workspace root instructions loaded up to repository root; nested `docs/**/AGENTS.md` are not auto-rediscovered on file access | adopted as the common entrypoint; nested folder routing requires explicit root routing |
+| Antigravity | native `hooks.json` under `.agents/` | official events `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` | planned (`A06-HOOKS`); live runtime `NOT_RUN` |
+| Antigravity | `.agents/rules/*.md` and `.agents/agents/*.md` | provider-native rules (explicit `trigger`) and subagent definitions | planned (`A06-HOOKS`); native-asset syntax preserved without common Markdown envelope |
+| Antigravity | `.agents/skills/*/SKILL.md` | Skills discovered under `.agents/skills/` | shared common Skill source; live Antigravity loading requires separate observation |
+
+Antigravity (`provider_id: antigravity`) is distinct from legacy `gemini-cli`:
+a model name containing `gemini` does not establish a runtime provider ID, and
+legacy `.gemini/settings.json` or `BeforeAgent`/`BeforeTool` events are
+non-targets. File presence never proves live loading, sandbox isolation, or
+hook enforcement (`officially-documented` != `installed` != `loaded` !=
+`observed` != `accepted`).
 
 Each native adapter routes to one canonical `roles/<id>.md` file. The closed
 [common manifest](../roles/role-projections.json) assigns descriptions and abstract
