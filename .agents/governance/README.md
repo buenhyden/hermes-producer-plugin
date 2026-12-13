@@ -1,6 +1,6 @@
 ---
 title: "Governance Policies Index"
-version: "4.0.1"
+version: "4.0.2"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -73,6 +73,7 @@ scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 | [provider-support.md](./provider-support.md) | Provider Support Matrix |
 | [role-activation.md](./role-activation.md) | Role Activation |
 | [role-routing.md](./role-routing.md) | Role Routing |
+| [shared-memory-contract.json](./shared-memory-contract.json) | 공유 메모리 3DB·세대 배치 계약(2.0.0) |
 
 ##### Owners
 

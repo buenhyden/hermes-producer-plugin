@@ -1,0 +1,42 @@
+{
+  "contract_id": "workspace-shared-memory",
+  "contract_version": "2.0.0",
+  "status": "adopted",
+  "scope": "one canonical workspace, all linked worktrees, codex/claude/antigravity",
+  "canonical_root": ".workspace-memory",
+  "temporary_root": ".workspace",
+  "worktree_root": ".worktrees",
+  "stores": {
+    "workspace-memory": {
+      "path": ".workspace-memory/memory.sqlite3",
+      "purpose": "workspace-memory"
+    },
+    "session-capture": {
+      "path": ".workspace-memory/capture.sqlite3",
+      "purpose": "session-capture"
+    },
+    "session-analysis": {
+      "path": ".workspace-memory/analysis.sqlite3",
+      "purpose": "session-analysis"
+    }
+  },
+  "identity": {
+    "file": ".workspace-memory/identity.json",
+    "required": ["workspace_id", "generation", "contract_version", "state", "started_at"],
+    "states": ["uninitialized", "active", "maintenance", "fenced", "verify_only"],
+    "allowed_transitions": [
+      ["uninitialized", "maintenance"],
+      ["active", "maintenance"],
+      ["maintenance", "fenced"],
+      ["fenced", "verify_only"],
+      ["verify_only", "active"],
+      ["verify_only", "fenced"]
+    ]
+  },
+  "providers": ["codex", "claude", "antigravity"],
+  "generation_policy": {
+    "field": "generation",
+    "duplicate_runtime_epoch_field": false,
+    "derived_from_git_sha": false
+  }
+}
