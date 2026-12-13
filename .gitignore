@@ -101,6 +101,7 @@ graphify-out/
 .agent-work/
 
 # Shared memory store and session capture runtime (never tracked or exported)
+/.workspace/
 /.workspace-memory/
 /.workspace-capture/
 /.workspace-env/
