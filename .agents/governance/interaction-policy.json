@@ -1,0 +1,10 @@
+{
+  "schema_version": "2.0.0",
+  "clarification": {
+    "max_questions_per_task": 5,
+    "budget_scope": "task",
+    "count_question_items_not_calls": true,
+    "on_exhausted": "block_affected_mutations",
+    "plain_text_bypass": false
+  }
+}
