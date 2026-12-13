@@ -1,6 +1,6 @@
 ---
 title: "A01 derived workspace governance reconciliation"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
@@ -21,7 +21,7 @@ This Spec establishes the A01-RECONCILE (1/19) baseline for applying the common 
 
 ### 책임과 적용 범위
 
-The Governance Architect owns the reconciliation ledger, preserved-completion exclusions, derived-only scope boundaries, `_workspace` consumer handoff inventory for `A04A`, and `P17_READY` gating recorded in this package.
+The Governance Architect owns the reconciliation ledger, preserved-completion exclusions, derived-only scope boundaries, `_workspace/**` consumer handoff inventory for `A04A`, and `P17_READY` gating recorded in this package.
 
 ## 내용 계약
 
@@ -35,7 +35,7 @@ This reconciliation uses `hermes-producer-plugin` (`workspace_mode: "derived"`, 
 
 ##### Goal
 
-Record the current repository state, preserved completions, derived-scope exclusions, `_workspace` migration handoff inventory, `.workspace/` ignore boundary, and ordered next-stage execution plan (`A02-DOCUMENTS` through derived `P17` state cleanup) without re-executing completed work or triggering P17.
+Record the current repository state, preserved completions, derived-scope exclusions, `_workspace/**` migration handoff inventory, `.workspace/` ignore boundary, and ordered next-stage execution plan (`A02-DOCUMENTS` through derived `P17` state cleanup) without re-executing completed work or triggering P17.
 
 ###### Owning Requirements
 
@@ -49,17 +49,17 @@ Workspace maintainers, Governance Architect, Docs Governance, Platform Engineer,
 
 ##### In Scope
 
-Scope: `SPEC-0045` reconciliation package (`spec.md`, `plan.md`, `01.tasks/tsk-0001-reconcile-governance-baseline.md`), `docs/03.specs/README.md` registration, `docs/99.templates/registry.json` (`issued_high_water.SPEC = 45`), and adding `/.workspace/` to `.gitignore` to prepare the transient workspace ignore boundary without removing `_workspace/` before `A04A`.
+Scope: `SPEC-0045` reconciliation package (`spec.md`, `plan.md`, `01.tasks/tsk-0001-reconcile-governance-baseline.md`), `docs/03.specs/README.md` registration, `docs/99.templates/registry.json` (`issued_high_water.SPEC = 45`), and adding `/.workspace/` to `.gitignore` to prepare the transient workspace ignore boundary without removing `_workspace/**` before `A04A`.
 
 ##### Out of Scope
 
-Excludes re-executing completed `SPEC-0043` or `SPEC-0044`, Template-only `T01-MAIN-CONTRACT`, `T03-PROJECT-INTAKE`, `A11-PRODUCT`, Git commit/tag history reset (`Q01`), runtime/DB reset, deleting `_workspace/` before `A04A`, or executing `P17`.
+Excludes re-executing completed `SPEC-0043` or `SPEC-0044`, Template-only `T01-MAIN-CONTRACT`, `T03-PROJECT-INTAKE`, `A11-PRODUCT`, Git commit/tag history reset (`Q01`), runtime/DB reset, deleting `_workspace/**` before `A04A`, or executing `P17`.
 
 #### Behavior Contract
 
 ##### Inputs and Outputs
 
-Reconciliation produces: (1) an explicit preserved-completion exclusion list (`SPEC-0043` local import evidence and owner review, `SPEC-0044` A02B architecture-archive contract merged at `886fef8`), (2) a derived-applicable stage sequence of 15 stages (`A01`, `A02`, `A02A`, `T02`, `A03`, `A04`, `A04A`, `A05`, `A06`, `A07`, `A08`, `A09`, `A10`, `A12`, `A13`, and derived `P17` state cleanup excluding Git history reset), (3) an observed `_workspace` consumer inventory of 121 tracked files handed off to `A04A`, (4) `/.workspace/` registered in `.gitignore`, and (5) `P17_READY = false`.
+Reconciliation produces: (1) an explicit preserved-completion exclusion list (`SPEC-0043` local import evidence and owner review, `SPEC-0044` A02B architecture-archive contract merged at `886fef8`), (2) a derived-applicable stage sequence of 15 stages (`A01`, `A02`, `A02A`, `T02`, `A03`, `A04`, `A04A`, `A05`, `A06`, `A07`, `A08`, `A09`, `A10`, `A12`, `A13`, and derived `P17` state cleanup excluding Git history reset), (3) an observed `_workspace/**` consumer inventory of 121 tracked files handed off to `A04A`, (4) `/.workspace/` registered in `.gitignore`, and (5) `P17_READY = false`.
 
 ##### Failure Behavior
 
@@ -77,8 +77,8 @@ Reject any attempt to re-execute preserved completions, apply Template-only stag
 
 | ID | Observable result | Requirement ID |
 | --- | --- | --- |
-| AC-0001 | Preserved completions, derived-scope exclusions, `_workspace` 121-file consumer inventory, next input order, and `P17_READY = false` are recorded in `SPEC-0045` | REQ-0001-FR-0003 |
-| AC-0002 | `/.workspace/` ignore boundary is registered in `.gitignore` while `_workspace/` remains intact for package consumption until `A04A` | REQ-0001-FR-0003 |
+| AC-0001 | Preserved completions, derived-scope exclusions, `_workspace/**` 121-file consumer inventory, next input order, and `P17_READY = false` are recorded in `SPEC-0045` | REQ-0001-FR-0003 |
+| AC-0002 | `/.workspace/` ignore boundary is registered in `.gitignore` while `_workspace/**` remains intact for package consumption until `A04A` | REQ-0001-FR-0003 |
 | AC-0003 | All selective document, readiness, path, and lifecycle-transition checks exit 0 | REQ-0001-FR-0003 |
 
 ##### Verification Strategy

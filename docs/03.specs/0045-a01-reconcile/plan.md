@@ -1,6 +1,6 @@
 ---
 title: "A01 derived workspace governance reconciliation plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
@@ -36,11 +36,11 @@ Work runs in `.worktrees/a01-reconcile` on branch `docs/a01-reconcile` from `mai
 
 ##### Outcome
 
-Establish the A01-RECONCILE baseline for `hermes-producer-plugin` (`main`), prepare the `/.workspace/` ignore boundary in `.gitignore`, record the 121-file `_workspace` consumer handoff inventory for `A04A`, and keep `P17_READY = false`.
+Establish the A01-RECONCILE baseline for `hermes-producer-plugin` (`main`), prepare the `/.workspace/` ignore boundary in `.gitignore`, record the 121-file `_workspace/**` consumer handoff inventory for `A04A`, and keep `P17_READY = false`.
 
 ##### Constraints
 
-Do not commit directly to `main`, do not delete `_workspace/` while the reference package is still being consumed, do not touch `.workspace-memory/` or unrelated worktrees, and do not include Template-only stages (`T01`, `T03`, `A11`) or Git history reset (`Q01`).
+Do not commit directly to `main`, do not delete `_workspace/**` while the reference package is still being consumed, do not touch `.workspace-memory/` or unrelated worktrees, and do not include Template-only stages (`T01`, `T03`, `A11`) or Git history reset (`Q01`).
 
 ###### Risks and Mitigations
 
