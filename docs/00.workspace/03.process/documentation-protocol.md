@@ -1,10 +1,10 @@
 ---
 title: "Documentation Protocol"
-version: "20.1.2"
+version: "20.2.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-13"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Documentation Protocol
@@ -141,6 +141,7 @@ follow section 5.
 | R79 | Document verification | Run `python3 scripts/validation/documents.py contracts --mode all`, `python3 scripts/validation/documents.py cross-links`, and `python3 scripts/validation/readiness.py doc-readiness`; confirm each governed path resolves once, active links target current authority, the Archive index, or a former Stage 98 body as a Git-history reference, no redirect, compatibility copy, or unregistered output surface remains, no replaced or withdrawn document remains current authority, Stage 03 holds only packages with unfinished work or completed ones whose retention reason a Task records, and every retained document follows its profile (Verification). | `scripts/validation/documents.py`; `scripts/validation/readiness.py` (Verification) | none |
 | R80 | A governed path the working tree changes against `HEAD` | A changed status moves only along an edge its profile declares; a new document starts at a status no declared edge reaches; a relocated document keeps the lifecycle of its previous path; a path that cannot be paired with exactly one previous path, or resolved to one profile, is reported rather than passed; an edit to a native-format path is not a lifecycle movement (Verification). | `scripts/validation/transitions.py` (Verification) | none |
 | R81 | A narrower profile rule or a Stage 98 Tombstone | A registered profile may define a narrower language, lifecycle, or evidence rule for its artifact family; Stage 98 Tombstones remain exceptional, are reviewed against their Registry profile, and do not create general Archive, redirect, or active-stage link behavior (Exceptions). | manual review | none |
+| R82 | Antigravity native files under `.agents/` versus common `.agents/` governance | Antigravity provider-native surfaces under `.agents/` (native `hooks.json`, `.agents/rules/*.md`, and `.agents/agents/*.md`) are governed by their native format and local native-asset binding, separate from common `.agents/governance/**`, `.agents/roles/**`, `.agents/skills/**`, `.agents/knowledge/**`, and `.agents/prompts/**`; do not force the shared Markdown envelope onto them, do not treat file presence as proof of live provider loading or hook enforcement, and defer root versus nested `AGENTS.md` loading differences to Provider Support (section 4). | manual review and native runtime checks | none |
 
 The rule text below is canonical; this table is its index.
 
@@ -551,6 +552,16 @@ receipt; Spec states acceptance and Tasks link verification evidence to it.
   grammar. A native document follows its native format and actual readers and
   gets no shared Markdown envelope. A frozen Archive and completed records keep
   the language and contract of their time.
+- Under `.agents/`, file-level responsibility distinguishes Antigravity
+  provider-native files (native `hooks.json`, `.agents/rules/*.md`, and
+  `.agents/agents/*.md`) from common governance assets
+  (`.agents/governance/**`, `.agents/roles/**`, `.agents/skills/**`,
+  `.agents/knowledge/**`, and `.agents/prompts/**`). Antigravity native files
+  keep their native format and local native-asset binding without forcing the
+  shared Markdown envelope; the presence of a provider file in the repository
+  never proves live loading or hook enforcement, and root versus nested
+  `AGENTS.md` loading differences belong to
+  [Provider Support Matrix](../../../.agents/governance/provider-support.md).
 - A form's explanations and author-prompt comments follow the language of the
   documents the form creates, and so does the comment label (`작성 안내` in
   Korean, `Author prompt` in English). Profiles that share a form choose
@@ -876,7 +887,7 @@ source evidence may live in Stage 90; this does not duplicate the current fact,
 copy policy or import provider memory. Correction, expiry, source change and
 erasure invalidate dependent summaries before they can be used again.
 
-`_workspace/**`, `.agent-work/**`, and provider-native memory are transient and
+`_workspace/**`, `/.workspace/**`, `.agent-work/**`, and provider-native memory are transient and
 non-authoritative. The exceptions are the README indexes registered as
 targets of the `governance:readme-workspace` profile: the root index and the
 indexes of `diagnostics/`, `diagnostics/ci/`, `diagnostics/validation/`,
