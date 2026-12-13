@@ -1,6 +1,6 @@
 ---
 title: "Scripts & Utilities"
-version: "3.2.7"
+version: "3.2.8"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
@@ -319,6 +319,7 @@ bash scripts/ws.sh format
 | active-ws     | `validation/docs_inventory.py`         | Basis: ws consumer. README 색인, Documents 표, 템플릿 인벤토리를 검증합니다. |
 | active-ws     | `validation/docs_topology.py`          | Basis: ws consumer. docs 디렉터리, 스테이지, 패키지 토폴로지를 검증합니다. |
 | active-ws     | `validation/docs_links.py`             | Basis: ws consumer. 문서 링크 대상, 경로 레이블, import 경로를 검증합니다. |
+| active-ws     | `validation/docs_ownership.py`         | Basis: ws consumer. `WORKSPACE-GOVERNANCE-OWNERSHIP` 계약과 1.0.1 워크스페이스 상대경로 경계를 검증합니다. |
 | active-ws     | `validation/docs_relations.py`         | Basis: ws consumer. `fast`와 일반 문서 `changed`의 `document-relations` 리프는 Requirement와 Architecture의 담당 관계를 대조하고, 규범 관계에 쓰인 보관 문서나 대체된 권위를 거부합니다. 넓은 범위의 `doc-readiness`도 같은 관계 검사를 실행합니다. `--consumers <요구사항 ID>`는 Spec Criteria에서 파생한 Spec 소비자를, `--propagation <artifact ID>`는 변경이 닿는 현재 문서를 출력합니다. 선언되지 않은 ID나 필수 인자 누락은 오류로 종료합니다. |
 | active-ws     | `validation/docs_vocabulary.py`        | Basis: ws consumer. Repository Vocabulary의 Term ID·용어가 공통·로컬 표 전체에서 한 번만 정의되고, 공통 행의 계약 판본과 Not to Confuse의 Term ID가 맞는지 읽기 전용으로 검사합니다. |
 | active-ws     | `validation/docs_ledger.py`            | Basis: ws consumer. Registry의 채택 원장(`contract_adoptions`, `retention_mode`)과 Stage 99 README의 생성 표, 본문의 판본 사본, Documentation Protocol 5절의 stage별 보존 방식이 같은지 읽기 전용으로 검사합니다. |

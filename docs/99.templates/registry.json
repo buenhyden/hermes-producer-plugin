@@ -25409,14 +25409,14 @@
     },
     {
       "contract_id": "WORKSPACE-DOCUMENT-CORE",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "single_authoring_owner": "Docs Governance",
       "approved_by": "User",
-      "approved_at": "2026-11-23",
+      "approved_at": "2026-12-13",
       "state": "adopted",
-      "source_revision": "docs/99.templates/01.contracts/common-document-contract.json: the supplied common 1.1.0 meaning contract (D04 with D19 section_rules), unchanged in content; its state field is the common design state, local adoption is this record.",
-      "content_digest": "sha256:d9f359861a84544f8d042cb531372292af22345e61aca7c64737a9213f5373d0",
-      "approval_ref": "Current user R02-CONTRACT instruction adopts common 1.1.0 section_rules under SPEC-0132-TSK-0001, over the P04-TEMPLATES common outer, metadata and consumer migration recorded in SPEC-0126-TSK-0001 under ADR-0030.",
+      "source_revision": "docs/99.templates/01.contracts/common-document-contract.json: common 1.1.1 authority and profile_payload_owner patch (removing transient D04 dependency while preserving identical 4 H2 / 8 H3 / 32 payload semantics).",
+      "content_digest": "sha256:06557d66f41bcd69ba4523c2dabfe21b897848689259a3a65602546db6b0fc48",
+      "approval_ref": "User instruction of 2026-12-13 adopting A02A-SSOT-CONTRACT common 1.1.1 patch in hermes-producer-plugin (SPEC-0047-TSK-0001), superseding 1.1.0 adoption.",
       "scope": [
         "docs/99.templates/01.contracts/common-document-contract.json",
         "docs/99.templates/01.contracts/common-document-bindings.json",
@@ -25427,13 +25427,39 @@
         "Declared old Spec Package and frozen event/evidence records remain under their original meaning through P05/P17; these records are not newly accepted or relabelled active.",
         "Provider-native outputs and non-Markdown assets retain native grammar; their definitions use the common meaning contract."
       ],
-      "effective_from": "2026-11-23",
-      "migration": "Current non-native documents and Markdown definitions use the common outer; existing role payload, conditions and native producers/readers migrate together.",
+      "effective_from": "2026-12-13",
+      "migration": "Current non-native documents and Markdown definitions use the common outer; 1.1.1 preserves all 1.1.0 headings and 32 payload semantics.",
       "rollback": "Recover through an ordinary revert commit/PR that restores the affected contract, profile bindings and consumers together; preserve frozen evidence and issued identifiers.",
       "local_adapter": "common-document-bindings.json and common_document.py give each actual profile/target one kind, scope, lifecycle mapping and native payload boundary.",
       "extensions": [
         "registered role payload and interface_refs table"
       ],
+      "consumer_version": "11.0.0"
+    },
+    {
+      "contract_id": "WORKSPACE-GOVERNANCE-OWNERSHIP",
+      "version": "1.0.1",
+      "single_authoring_owner": "Docs Governance",
+      "approved_by": "User",
+      "approved_at": "2026-12-13",
+      "state": "adopted",
+      "source_revision": "docs/99.templates/01.contracts/governance-ownership.schema.json: declarative ownership 1.0.1 schema enforcing workspace-relative path boundaries across source, consumer, projection, and generator fields.",
+      "content_digest": "sha256:e0fe4a75ff542b52e7f97551e8bbe9755726bb179b6cf061dc00a4dbbeb3d213",
+      "approval_ref": "User instruction of 2026-12-13 adopting A02A-SSOT-CONTRACT governance ownership 1.0.1 in hermes-producer-plugin (SPEC-0047-TSK-0001).",
+      "scope": [
+        "docs/99.templates/01.contracts/governance-ownership.schema.json",
+        "docs/99.templates/01.contracts/governance-ownership.json",
+        "scripts/validation/docs_ownership.py",
+        "scripts/validation/readiness.py"
+      ],
+      "exceptions": [
+        "Planned entries (such as PROVIDER-ANTIGRAVITY) remain status=planned until their owning stages implement and verify their concrete consumers and projections."
+      ],
+      "effective_from": "2026-12-13",
+      "migration": "Reader accepts 1.0.0 and 1.0.1 instances; repository instance and writer emit 1.0.1 with strict workspaceRelativePath and canonical root containment.",
+      "rollback": "Revert the adopting commit/PR to restore prior Stage 99 contracts and readiness checks together.",
+      "local_adapter": "scripts/validation/docs_ownership.py validates schema compliance, path syntax, canonical root containment, and active source/pointer resolution.",
+      "extensions": [],
       "consumer_version": "11.0.0"
     },
     {
@@ -25499,7 +25525,7 @@
       "ADR": 30,
       "REQ": 2,
       "RUN": 1,
-      "SPEC": 46
+      "SPEC": 47
     },
     "numbering_generations": [
       {

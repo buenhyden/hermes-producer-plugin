@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.11"
+version: "8.0.12"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -61,6 +61,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0044-architecture-archive-contract](./0044-architecture-archive-contract/) | A02B 아키텍처·템플릿·아카이브 계약 구현 패키지 |
 | [0045-a01-reconcile](./0045-a01-reconcile/) | A01 파생 워크스페이스 거버넌스 정합화 기준선 Spec 패키지 |
 | [0046-a02-documents](./0046-a02-documents/) | A02 문서 책임·Antigravity native 경계 정합화 Spec 패키지 |
+| [0047-a02a-ssot-contract](./0047-a02a-ssot-contract/) | A02A 공통 core 1.1.1 및 소유권 계약 1.0.1 채택 Spec 패키지 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 
