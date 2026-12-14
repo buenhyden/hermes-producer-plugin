@@ -1,10 +1,10 @@
 ---
 title: "Budget and Context Control"
-version: "5.0.0"
+version: "5.0.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Budget and Context Control
@@ -63,7 +63,7 @@ govern the rule sets inside a provider's own product.
 | R4 | Subscription usage, API cost, output tokens, context-window occupancy, and total task resource consumption | Are recorded as advisory, and the advisory record names the provider account or runtime that could enforce them; writing an advisory limit as enforced is a defect in the document (section 3) | manual review | The advisory record |
 | R5 | Work run through the correction helper | An explicit caller-requested cap names an actual resource purpose; use the approved caller or workflow timeout when one exists and record who owns it; do not claim a new timeout mechanism from an iteration-count test (section 3) | `scripts/harness/correction-loop.py` and its local tests | The owner of the timeout recorded |
 | R6 | A correction loop | A loop must not be made to pass by weakening what it observes; the helper ends a loop when its check command or a declared check-definition path changes, and the change belongs to a separate contract-change Task (section 3) | `scripts/harness/correction-loop.py` | none |
-| R7 | Reaching a loop limit | Produces a recorded outcome in the owning Spec Task that names the last failure and the next action; a `_workspace/**` projection is not authority and is not evidence that the outcome was recorded (section 3) | manual review | The owning Spec Task record |
+| R7 | Reaching a loop limit | Produces a recorded outcome in the owning Spec Task that names the last failure and the next action; a `.workspace/**` projection is not authority and is not evidence that the outcome was recorded (section 3) | manual review | The owning Spec Task record |
 | R8 | A billed model or API call | Requires an approval that names the purpose, the ceiling, and the stopping condition, under Approval Boundaries; absent it, complete the local and unbilled work and record the billed step as not run, with its owner and resume condition; comparative evaluation that makes billed calls needs this approval; record actual cost only when measured, otherwise mark it unknown (section 4) | manual review | The approval; the not-run record |
 | R9 | Retrying | Record externally enforced or explicitly authorized resource limits when applicable; technical process or network timeouts need a named resource/safety purpose and must not become a work deadline or reserve gate; classify a failure before retrying; for an approved API integration that exists, honor applicable retry guidance and `Retry-After`, use bounded backoff with jitter, and stop at the first approved attempt, token or cost limit; missing tools, invalid input and unavailable authorization require a correction or decision, not a blind repeated invocation (section 5) | manual review | none |
 | R10 | A limit, quota or denial | Cannot be evaded by switching accounts, keys or projects, disabling checks, or silently choosing a costlier model; a permitted model substitution must already satisfy the model policy's approved profile; preserve partial results, last failure, attempts used and the next owner/action when a retry is not allowed or the budget is exhausted (section 5) | manual review | The preserved partial results and failure record |
@@ -158,7 +158,7 @@ separate contract-change Task rather than to the loop's budget.
 
 Reaching a loop limit produces a recorded outcome in the owning Spec Task that
 names the last failure and the next action. A transient packet under
-`_workspace/**` may project that outcome for a runtime's convenience, but the
+`.workspace/**` may project that outcome for a runtime's convenience, but the
 Task is the record; the projection is not authority and is not evidence that the
 outcome was recorded.
 

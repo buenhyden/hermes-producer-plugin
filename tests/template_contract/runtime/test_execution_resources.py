@@ -104,7 +104,7 @@ class AdmissionTests(unittest.TestCase):
             },
         ):
             self.assertEqual(self.er.pool_path(), original)
-        self.assertNotIn("_workspace", original.parts)
+        self.assertNotIn(".workspace", original.parts)
 
     def rewrite(self, lease, **changes) -> None:
         state = json.loads(lease.state_path.read_text())

@@ -95,7 +95,7 @@ class RetiredAdmissionTests(unittest.TestCase):
                 registry,
                 Path("/tmp"),
                 selected,
-                "_workspace/README.md",
+                ".workspace/README.md",
                 "draft",
                 "active",
             )

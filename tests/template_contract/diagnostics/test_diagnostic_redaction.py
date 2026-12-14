@@ -29,7 +29,7 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
             root = Path(directory)
             (root / "README.md").write_text("fixture\n", encoding="utf-8")
             self.initialize_fixture_repository(root)
-            workspace = root / "_workspace"
+            workspace = root / ".workspace"
             secret_path = workspace / "repo-support/analysis/task/access-token.txt"
             secret_path.parent.mkdir(parents=True)
             secret_path.write_text("placeholder\n", encoding="utf-8")
@@ -45,9 +45,9 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
             self.assertNotEqual(0, result.returncode)
             output = result.stdout + result.stderr
             self.assertIn(
-                "_workspace/repo-support/analysis/task/access-token.txt", output
+                ".workspace/repo-support/analysis/task/access-token.txt", output
             )
-            self.assertIn("_workspace/diagnostics/hooks/failure.txt", output)
+            self.assertIn(".workspace/diagnostics/hooks/failure.txt", output)
             self.assertNotIn(credential, output)
 
     def test_github_fine_grained_pat_is_redacted_by_shared_cli(self) -> None:
@@ -231,7 +231,7 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
                 root = Path(directory)
                 (root / "README.md").write_text("fixture\n", encoding="utf-8")
                 self.initialize_fixture_repository(root)
-                diagnostic = root / "_workspace/diagnostics/ci/context.txt"
+                diagnostic = root / ".workspace/diagnostics/ci/context.txt"
                 diagnostic.parent.mkdir(parents=True)
                 diagnostic.write_text(diagnostic_text, encoding="utf-8")
 
@@ -239,7 +239,7 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
 
                 self.assertNotEqual(0, result.returncode)
                 output = result.stdout + result.stderr
-                self.assertIn("_workspace/diagnostics/ci/context.txt", output)
+                self.assertIn(".workspace/diagnostics/ci/context.txt", output)
                 self.assertNotIn("secret", output.lower().replace("unredacted", ""))
                 self.assertNotIn(diagnostic_text.strip(), output)
 
@@ -247,7 +247,7 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
             root = Path(directory)
             (root / "README.md").write_text("fixture\n", encoding="utf-8")
             self.initialize_fixture_repository(root)
-            diagnostic = root / "_workspace/diagnostics/ci/context.txt"
+            diagnostic = root / ".workspace/diagnostics/ci/context.txt"
             diagnostic.parent.mkdir(parents=True)
             diagnostic.write_text(
                 'password="[REDACTED]"\n'
@@ -275,15 +275,15 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
             (root / "README.md").write_text("fixture\n", encoding="utf-8")
             self.initialize_fixture_repository(root)
             credential = "git" + "hub_" + "pat_" + "A" * 40
-            diagnostic = root / "_workspace/diagnostics/ci/context.txt"
+            diagnostic = root / ".workspace/diagnostics/ci/context.txt"
             diagnostic.parent.mkdir(parents=True)
             diagnostic.write_text(f"credential={credential}\n", encoding="utf-8")
 
-            result = self.run_validator(root, workspace_root=root / "_workspace")
+            result = self.run_validator(root, workspace_root=root / ".workspace")
 
             self.assertNotEqual(0, result.returncode)
             output = result.stdout + result.stderr
-            self.assertIn("_workspace/diagnostics/ci/context.txt", output)
+            self.assertIn(".workspace/diagnostics/ci/context.txt", output)
             self.assertNotIn(credential, output)
 
     def test_repo_support_secret_content_and_auth_names_are_path_only_failures(
@@ -293,7 +293,7 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
             root = Path(directory)
             (root / "README.md").write_text("fixture\n", encoding="utf-8")
             self.initialize_fixture_repository(root)
-            workspace = root / "_workspace"
+            workspace = root / ".workspace"
             support = workspace / "repo-support/analysis/task"
             support.mkdir(parents=True)
             credential = "support-secret-value-must-never-appear"
@@ -310,10 +310,10 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
             self.assertNotEqual(0, result.returncode)
             output = result.stdout + result.stderr
             for relative in (
-                "_workspace/repo-support/analysis/task/notes.txt",
-                "_workspace/repo-support/analysis/task/.netrc",
-                "_workspace/repo-support/analysis/task/.npmrc",
-                "_workspace/repo-support/analysis/task/.ssh",
+                ".workspace/repo-support/analysis/task/notes.txt",
+                ".workspace/repo-support/analysis/task/.netrc",
+                ".workspace/repo-support/analysis/task/.npmrc",
+                ".workspace/repo-support/analysis/task/.ssh",
             ):
                 self.assertIn(relative, output)
             self.assertNotIn(credential, output)
@@ -325,7 +325,7 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
             root = Path(directory)
             (root / "README.md").write_text("fixture\n", encoding="utf-8")
             self.initialize_fixture_repository(root)
-            support = root / "_workspace/repo-support/analysis/security"
+            support = root / ".workspace/repo-support/analysis/security"
             support.mkdir(parents=True)
             for name in (".netrc.bak", ".npmrc.backup"):
                 (support / name).write_text("placeholder\n", encoding="utf-8")
@@ -337,14 +337,14 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
                 encoding="utf-8",
             )
 
-            result = self.run_validator(root, workspace_root=root / "_workspace")
+            result = self.run_validator(root, workspace_root=root / ".workspace")
 
             self.assertNotEqual(0, result.returncode)
             output = result.stdout + result.stderr
             for relative in (
-                "_workspace/repo-support/analysis/security/.netrc.bak",
-                "_workspace/repo-support/analysis/security/.npmrc.backup",
-                "_workspace/repo-support/analysis/security/review-input.txt",
+                ".workspace/repo-support/analysis/security/.netrc.bak",
+                ".workspace/repo-support/analysis/security/.npmrc.backup",
+                ".workspace/repo-support/analysis/security/review-input.txt",
             ):
                 self.assertIn(relative, output)
             self.assertNotIn(private_material, output)
@@ -390,7 +390,7 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
             )
 
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-            bundles = list((root / "_workspace/diagnostics/ci").iterdir())
+            bundles = list((root / ".workspace/diagnostics/ci").iterdir())
             self.assertEqual(1, len(bundles))
             diff = (bundles[0] / "uncommitted_changes.diff").read_text(encoding="utf-8")
             self.assertIn("[REDACTED]", diff)
@@ -443,7 +443,7 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
             )
 
             self.assertNotEqual(0, result.returncode)
-            diagnostics = root / "_workspace/diagnostics/ci"
+            diagnostics = root / ".workspace/diagnostics/ci"
             for path in diagnostics.rglob("*"):
                 if path.is_file():
                     self.assertNotIn(
@@ -488,7 +488,7 @@ class DiagnosticRedactionTests(WorkspacePathTestCase):
             )
 
             self.assertNotEqual(0, result.returncode)
-            diagnostics = root / "_workspace/diagnostics/ci"
+            diagnostics = root / ".workspace/diagnostics/ci"
             self.assertEqual(
                 [], [path for path in diagnostics.rglob("*") if path.is_file()]
             )

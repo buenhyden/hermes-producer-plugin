@@ -1,19 +1,19 @@
 ---
-title: "Diagnostics Support Branch"
-version: "1.0.0"
+title: "Repository Support Branch"
+version: "1.0.1"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template", "layer": "workspace"}
 ---
-# Diagnostics Support Branch
+# Repository Support Branch
 
 ## 문서 개요
 
 ### 목적과 독자
 
-문서: Diagnostics Support Branch. 내용: [본문과 규칙](#본문과-규칙).
+문서: Repository Support Branch. 내용: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
@@ -31,35 +31,38 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ##### Purpose and Readers
 
-이 브랜치는 검증·CI·훅 실행이 남기는 일시적 진단 출력을 담습니다. 이 README만 추적되고, 하위 산출물은 모두 무시되며 권위나 실행 증거가 아닙니다.
+이 브랜치는 분석, 감사, 디스패치, 리허설, 인텔리전스, 미리보기 같은 저장소 지원 산출물을 담습니다. 이 README만 추적됩니다.
 
 ##### Inputs and Outputs
 
-포함: 실패 진단, 훅 실행 출력, 로컬 검증 출력과 보정 루프 상태. 제외: 승인, 블로커, 진행 상황, 수용 판정. 이는 소유 Spec Task가 기록합니다. 등록되지 않은 리프 경로는 `python3 scripts/validation/workspace.py paths`가 거부합니다.
+포함: 생성된 미리보기와 분석 출력. 제외: 정책, 결정, 실행 증거. 등록되지 않은 리프 경로는 `python3 scripts/validation/workspace.py paths`가 거부합니다.
 
 #### Contents
 
 ##### Current Items
 
-물리 위치는 이 checkout의 `_workspace/diagnostics/`입니다. 각 worktree는 자신의 사본을 가지며 서로 공유하지 않습니다.
+물리 위치는 이 checkout의 `.workspace/repo-support/`입니다. 각 worktree는 자신의 사본을 가집니다.
 
 ###### Documents
 
 | Path | Purpose |
 | --- | --- |
-| `ci/` | CI 실패 후 수집한 진단 정보 |
-| `hooks/` | 프로바이더 훅 런타임 출력 (README 없음, 상위 색인이 설명) |
-| `validation/` | 로컬 검증 출력과 보정 루프 상태 |
+| `analysis/` | 작업용 분석 출력 |
+| `audit/` | SBOM과 의존성 감사 출력 (README 없음) |
+| `dispatch/` | 일시적 거버넌스 디스패치 패킷 (README 없음) |
+| `dry-run/` | 아무것도 바꾸지 않는 리허설 출력 (README 없음) |
+| `intelligence/` | 저장소 인텔리전스 아티팩트 (README 없음) |
+| `previews/` | 릴리스 템플릿과 문서 사이트 미리보기 |
 
 ##### Classification
 
-하위 구분은 위 Documents 표의 `ci/`, `hooks/`, `validation/` 리프입니다. 이 브랜치의 산출물은 정본이 아니며, README가 없는 `hooks/`는 이 README가 설명합니다.
+하위 구분은 위 Documents 표의 `analysis/`, `audit/`, `dispatch/`, `dry-run/`, `intelligence/`, `previews/` 리프입니다. 등록되지 않은 리프는 `python3 scripts/validation/workspace.py paths`가 거부합니다.
 
 #### Workflow
 
 ##### Create and Review
 
-출력을 읽기 전에 생성한 checkout HEAD와 명령을 확인합니다. HEAD가 바뀌었으면 출력은 오래된 관찰이므로 다시 생성합니다.
+산출물을 읽기 전에 생성 명령과 checkout HEAD를 확인합니다.
 
 ##### Change and Retirement
 

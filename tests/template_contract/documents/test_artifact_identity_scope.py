@@ -642,7 +642,7 @@ class IssuedIdentityHistoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             repository = Path(directory)
             self._history_root(repository)
-            nested = repository / "_workspace/repo-support/previews/release-template"
+            nested = repository / ".workspace/repo-support/previews/release-template"
             nested.mkdir(parents=True)
 
             snapshot = self._fallback_snapshot(nested)
@@ -663,7 +663,7 @@ class IssuedIdentityHistoryTests(unittest.TestCase):
                 "historical high-water",
             )
             self._git(repository, "checkout", "-q", "main")
-            nested = repository / "_workspace/repo-support/previews/release-template"
+            nested = repository / ".workspace/repo-support/previews/release-template"
             nested.mkdir(parents=True)
 
             snapshot = self._fallback_snapshot(nested)

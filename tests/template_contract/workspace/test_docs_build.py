@@ -41,7 +41,7 @@ class DocsBuildTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / relative, target)
         (self.root / "mkdocs.yml").write_text(
-            "site_name: Test\nsite_dir: _workspace/repo-support/previews/docs-site\n"
+            "site_name: Test\nsite_dir: .workspace/repo-support/previews/docs-site\n"
             "extra:\n  project_template_root_sources: true\n"
             "nav:\n  - Home: README.md\n  - Governance: .agents/README.md\n"
         )
@@ -445,7 +445,7 @@ class DocsBuildTests(unittest.TestCase):
             ".agents",
             ".codex",
             ".claude",
-            "_workspace/diagnostics",
+            ".workspace/diagnostics",
         ):
             with self.subTest(output=output):
                 config.write_text(baseline + f'site_dir: "{output}"\n')

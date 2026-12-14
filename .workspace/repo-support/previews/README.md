@@ -1,19 +1,19 @@
 ---
-title: "Repository Support Branch"
-version: "1.0.0"
+title: "Preview Outputs"
+version: "1.0.1"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template", "layer": "workspace"}
 ---
-# Repository Support Branch
+# Preview Outputs
 
 ## 문서 개요
 
 ### 목적과 독자
 
-문서: Repository Support Branch. 내용: [본문과 규칙](#본문과-규칙).
+문서: Preview Outputs. 내용: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
@@ -31,38 +31,34 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ##### Purpose and Readers
 
-이 브랜치는 분석, 감사, 디스패치, 리허설, 인텔리전스, 미리보기 같은 저장소 지원 산출물을 담습니다. 이 README만 추적됩니다.
+릴리스 템플릿 미리보기(`release-template/`)와 문서 사이트 미리보기(`docs-site/`)를 보관합니다. 이 README만 추적됩니다.
 
 ##### Inputs and Outputs
 
-포함: 생성된 미리보기와 분석 출력. 제외: 정책, 결정, 실행 증거. 등록되지 않은 리프 경로는 `python3 scripts/validation/workspace.py paths`가 거부합니다.
+생산자: `scripts/setup/prepare-release-template.sh`(`ws release-prep`), `.github/workflows/ci-global.yml`, `scripts/docs/build-docs.sh`(`ws docs build`). 미리보기는 검토용이며 배포 산출물이나 릴리스 승인이 아닙니다.
 
 #### Contents
 
 ##### Current Items
 
-물리 위치는 이 checkout의 `_workspace/repo-support/`입니다. 각 worktree는 자신의 사본을 가집니다.
+이 checkout의 `.workspace/repo-support/previews/` 아래 생성 디렉터리로 존재합니다. 생성 디렉터리는 명령이 다시 만들므로 README를 두지 않습니다.
 
 ###### Documents
 
 | Path | Purpose |
 | --- | --- |
-| `analysis/` | 작업용 분석 출력 |
-| `audit/` | SBOM과 의존성 감사 출력 (README 없음) |
-| `dispatch/` | 일시적 거버넌스 디스패치 패킷 (README 없음) |
-| `dry-run/` | 아무것도 바꾸지 않는 리허설 출력 (README 없음) |
-| `intelligence/` | 저장소 인텔리전스 아티팩트 (README 없음) |
-| `previews/` | 릴리스 템플릿과 문서 사이트 미리보기 |
+| `release-template/` | `ws release-prep`이 만든 깨끗한 릴리스 템플릿 미리보기 |
+| `docs-site/` | `ws docs build`가 만든 문서 사이트 미리보기 |
 
 ##### Classification
 
-하위 구분은 위 Documents 표의 `analysis/`, `audit/`, `dispatch/`, `dry-run/`, `intelligence/`, `previews/` 리프입니다. 등록되지 않은 리프는 `python3 scripts/validation/workspace.py paths`가 거부합니다.
+하위 구분은 위 Documents 표의 `release-template/`과 `docs-site/` 미리보기입니다. 생성 디렉터리는 명령이 다시 만들므로 README를 두지 않습니다.
 
 #### Workflow
 
 ##### Create and Review
 
-산출물을 읽기 전에 생성 명령과 checkout HEAD를 확인합니다.
+미리보기를 검토하기 전에 생성 명령을 현재 HEAD에서 다시 실행합니다.
 
 ##### Change and Retirement
 
@@ -76,10 +72,10 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ##### Policy and Templates
 
-- [Transient Support Tree](../README.md)
-- [Documentation Protocol](../../docs/00.workspace/03.process/documentation-protocol.md)
-- [Data Handling](../../docs/00.workspace/04.quality/data-handling.md)
-- [Scripts and Utilities](../../scripts/README.md)
+- [Transient Support Tree](../../README.md)
+- [Documentation Protocol](../../../docs/00.workspace/03.process/documentation-protocol.md)
+- [Data Handling](../../../docs/00.workspace/04.quality/data-handling.md)
+- [Scripts and Utilities](../../../scripts/README.md)
 
 ## 적용과 확인
 

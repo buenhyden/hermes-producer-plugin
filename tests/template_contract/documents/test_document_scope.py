@@ -58,9 +58,9 @@ class DocumentScopeTests(unittest.TestCase):
             self.assertEqual(3, len(scope.paths))
 
     def test_ignored_preview_and_unrelated_tree_are_not_sources(self):
-        self.write(".gitignore", "_workspace/\n")
+        self.write(".gitignore", ".workspace/\n")
         self.write("docs/source.md", "# Source\n")
-        self.write("_workspace/preview/docs/problem.md", "[broken](missing.md)\n")
+        self.write(".workspace/preview/docs/problem.md", "[broken](missing.md)\n")
         self.write("tests/fixtures/unrelated.md", "[broken](missing.md)\n")
         with document_scope(self.root, None) as scope:
             self.assertEqual(frozenset({"docs/source.md"}), scope.sources)
@@ -84,9 +84,9 @@ class DocumentScopeTests(unittest.TestCase):
     def test_router_inventory_excludes_ignored_preview(self):
         from root_router_contracts import folder_router_paths
 
-        self.write(".gitignore", "_workspace/\n")
+        self.write(".gitignore", ".workspace/\n")
         self.write("docs/AGENTS.md", "# AGENTS.md\n")
-        self.write("_workspace/preview/docs/AGENTS.md", "# Copied router\n")
+        self.write(".workspace/preview/docs/AGENTS.md", "# Copied router\n")
         self.assertEqual(("docs/AGENTS.md",), folder_router_paths(self.root))
 
     def test_text_observation_is_shared_only_within_invocation(self):

@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import profiles
+from workspace_constants import WORKSPACE_PREFIX
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 from document_path_binding import _posix_glob_match  # noqa: E402
@@ -585,6 +586,7 @@ def _select_impact(
         ".codex",
         ".github",
         "examples",
+        WORKSPACE_PREFIX,
         # Read by the gitleaks pre-commit hook; a release candidate's base
         # (main) can predate it.
         ".gitleaksignore",

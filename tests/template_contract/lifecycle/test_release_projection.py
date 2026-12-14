@@ -288,7 +288,7 @@ class ReleaseProjectionPrimitiveBoundaryTests(unittest.TestCase):
             ):
                 preview = projection._generate_preview(source, "a" * 40)
             self.assertEqual(
-                source / "_workspace/repo-support/previews/release-template", preview
+                source / ".workspace/repo-support/previews/release-template", preview
             )
             args = command.call_args
             self.assertEqual("release-prep", args.args[3])

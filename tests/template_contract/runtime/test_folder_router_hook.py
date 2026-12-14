@@ -170,7 +170,7 @@ class FolderRouterHookTests(unittest.TestCase):
         path = str(self.root / "tests/README.md")
         payload = self.claude("old-cache", "Read", file_path=path)
         self.assertIn("Agent route for tests", self.context(self.run_hook(payload)))
-        cache = self.root / "_workspace/diagnostics/hooks/folder-routers"
+        cache = self.root / ".workspace/diagnostics/hooks/folder-routers"
         (state,) = cache.glob("*.json")
         for obsolete in (["tests/AGENTS.md"], {"tests/AGENTS.md": "invalid"}):
             with self.subTest(obsolete=obsolete):
@@ -256,7 +256,7 @@ class FolderRouterHookTests(unittest.TestCase):
         import hashlib
 
         name = hashlib.sha256(b"c3").hexdigest()[:32] + ".json"
-        (self.root / "_workspace/diagnostics/hooks/folder-routers" / name).mkdir(
+        (self.root / ".workspace/diagnostics/hooks/folder-routers" / name).mkdir(
             parents=True
         )
         result = self.run_hook({"session_id": "c3", "hook_event_name": "PostCompact"})

@@ -498,7 +498,7 @@ def snapshot(root: Path, task_name: str, assignment_file: Path) -> dict:
 
 def write_packet(root: Path, output: Path, packet: dict) -> None:
     output = output.absolute()
-    allowed = root / "_workspace/repo-support/dispatch"
+    allowed = root / ".workspace/repo-support/dispatch"
     if not output.is_relative_to(allowed) or ".." in output.parts:
         raise Incomplete("output must be a new ignored dispatch packet")
     relative = output.relative_to(root)

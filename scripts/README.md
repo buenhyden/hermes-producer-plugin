@@ -1,6 +1,6 @@
 ---
 title: "Scripts & Utilities"
-version: "3.2.19"
+version: "3.2.20"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
@@ -162,7 +162,7 @@ bash scripts/ws.sh format
 | `format`           | 선택적 포매터 도구가 있을 때 저장소를 변경하는 포맷/수정 훅을 실행합니다. |
 | `validate-derived` | 부트스트랩 이후의 엄격한 파생 프로젝트 활성화 검사를 실행합니다. |
 | `validate-distribution` | `main` 릴리스 템플릿 스켈레톤이 허용된 README 가이드만 포함하는지 검증합니다. |
-| `release-prep`     | `dev` 이력을 변경하지 않고 `_workspace/repo-support/previews/` 아래에 깨끗한 릴리스 템플릿 미리보기를 만들며, 복사된 provider 모델 선택을 파생 프로젝트 intake 상태로 전환합니다. |
+| `release-prep`     | `dev` 이력을 변경하지 않고 `.workspace/repo-support/previews/` 아래에 깨끗한 릴리스 템플릿 미리보기를 만들며, 복사된 provider 모델 선택을 파생 프로젝트 intake 상태로 전환합니다. |
 | `docs`             | 문서를 빌드하거나 서빙(serve)합니다.                                              |
 | `sbom`             | 최소 SBOM을 생성합니다.                                                          |
 | `intelligence`     | 저장소 인텔리전스 아티팩트를 생성합니다.                                          |
@@ -218,10 +218,10 @@ bash scripts/ws.sh format
 | active-ws     | `setup/lib/bootstrap-identity.sh`         | Basis: ws consumer. setup이 소유하는 아이덴티티 CLI를 위한 source 전용 부트스트랩 아이덴티티 검증 및 전환 어댑터입니다. 직접 실행은 거부됩니다. |
 | active-ws     | `setup/lib/bootstrap-rollback.sh`         | Basis: ws consumer. source 전용 부트스트랩 잠금, 트랜잭션 스냅숏, 롤백, 정리 라이프사이클을 담당합니다. 직접 실행은 거부됩니다. |
 | active-ws     | `setup/project-template-identity.py`      | Basis: ws consumer. 워크스페이스 아이덴티티 조회, 이름 검증, 원자적 전환을 위해 setup이 소유하는 공개 인자 파서입니다. |
-| active-ws     | `setup/prepare-release-template.sh`       | Basis: ws consumer. 분류된 `dev` 유지 보수 이력을 삭제하지 않고 Stage 98 Archive 콘텐츠를 릴리스 서페이스에서 제외하면서, `ws release-prep`으로 `_workspace/repo-support/previews/` 아래에 유효한 템플릿 아이덴티티를 갖춘 엄격한 릴리스 템플릿 미리보기를 빌드합니다. 복사된 provider 매니페스트와 네이티브 어댑터를 intake 상태로 투영하고, dev 평가 기록은 빼고 그 README만 남깁니다. 남는 경로 식별 문서는 소스 Task의 최초 발행 승인을 검증한 뒤, preview에서 실제 제외한 그 Task의 `initial_authorization`만 초기화합니다. |
+| active-ws     | `setup/prepare-release-template.sh`       | Basis: ws consumer. 분류된 `dev` 유지 보수 이력을 삭제하지 않고 Stage 98 Archive 콘텐츠를 릴리스 서페이스에서 제외하면서, `ws release-prep`으로 `.workspace/repo-support/previews/` 아래에 유효한 템플릿 아이덴티티를 갖춘 엄격한 릴리스 템플릿 미리보기를 빌드합니다. 복사된 provider 매니페스트와 네이티브 어댑터를 intake 상태로 투영하고, dev 평가 기록은 빼고 그 README만 남깁니다. 남는 경로 식별 문서는 소스 Task의 최초 발행 승인을 검증한 뒤, preview에서 실제 제외한 그 Task의 `initial_authorization`만 초기화합니다. |
 | active-ci     | `setup/render-release-pr-body.py`         | Basis: CI consumer. 저장소 템플릿과 명시적 릴리스 컨텍스트로부터 현재 릴리스 풀 리퀘스트 본문을 호출자가 선택한 임시 저장소 아래에 씁니다. |
 | active-ci     | `setup/versioned-release.py`              | Basis: ci consumer. 명시적 `release.yml` dispatch에서 고정된 main 커밋으로 버전별 `CHANGELOG.md`를 준비하고, 검토 후 병합된 동일 커밋의 릴리스 태그·아카이브·노트를 불변으로 발행합니다. |
-| active-ws     | `docs/build-docs.sh`                     | Basis: ws consumer; derived-project conditional value. `ws docs`로 저장소 서페이스 전반의 Registry 선택 Markdown과 범위가 한정된 추적 네이티브 문서, GitHub 구성을 빌드하거나 서빙합니다. 숨김 소스 포함 여부는 선택된 경로에서 도출하고, 명시적인 파생 `docs_dir`은 보존합니다. 보유된 Archive 본문은 사이트 소스가 아니며, Archive 루트는 카탈로그를 선언하는 Registry 프로파일에서 읽고, 카탈로그와 경로 처분은 선택된 상태로 유지됩니다. 구성이 없으면 N/A이고, 구성된 사이트에 MkDocs가 없으면 NOT_RUN(종료 코드 2, 차단)입니다. 기본 출력은 `_workspace/repo-support/previews/docs-site/`이며, 임시 소스는 종료 후 제거됩니다. 보유된 출력은 워크스페이스 QA와 공존합니다. 빌드된 사이트가 있어도 `ws validate`와 `pre-commit run --all-files`는 모두 0으로 종료합니다. |
+| active-ws     | `docs/build-docs.sh`                     | Basis: ws consumer; derived-project conditional value. `ws docs`로 저장소 서페이스 전반의 Registry 선택 Markdown과 범위가 한정된 추적 네이티브 문서, GitHub 구성을 빌드하거나 서빙합니다. 숨김 소스 포함 여부는 선택된 경로에서 도출하고, 명시적인 파생 `docs_dir`은 보존합니다. 보유된 Archive 본문은 사이트 소스가 아니며, Archive 루트는 카탈로그를 선언하는 Registry 프로파일에서 읽고, 카탈로그와 경로 처분은 선택된 상태로 유지됩니다. 구성이 없으면 N/A이고, 구성된 사이트에 MkDocs가 없으면 NOT_RUN(종료 코드 2, 차단)입니다. 기본 출력은 `.workspace/repo-support/previews/docs-site/`이며, 임시 소스는 종료 후 제거됩니다. 보유된 출력은 워크스페이스 QA와 공존합니다. 빌드된 사이트가 있어도 `ws validate`와 `pre-commit run --all-files`는 모두 0으로 종료합니다. |
 | active-direct | `harness/collect-context.sh`                | Basis: documented direct governance use. 운영자가 명시적으로 요청할 때 편집(redact)된 로컬 진단 번들을 수집하는 direct command(직접 명령)입니다. Incident Response Runbook이 로컬 조사용으로 이 명령을 지정하며, 호스팅된 실패 진단은 저장소 코드를 실행하지 않습니다. |
 | active-direct | `qa/redact-diagnostics.py`             | Basis: documented direct governance use. 명시적으로 전달된 진단 스트림을 폐쇄 실패(fail-closed) 방식으로 편집하는 direct helper(직접 헬퍼)입니다. 로컬 호출자는 편집된 출력만 게시합니다. |
 | active-direct | `qa/contract-shards.py`                | Basis: documented direct governance use. [Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md) Readiness Checks의 병렬 계약 사전 점검 direct command(직접 명령)입니다. `regression` 프로필 `contract-tests`와 같은 테스트 집합(`test_*.py`)을 서로 겹치지 않는 모듈 묶음으로 병렬 실행하고, `MUTATES_LIVE_TREE = True`를 선언한 모듈은 마지막에 단독으로 실행합니다. 묶음 실패·강제 종료, 가져오기 실패, 빈 발견, 발견 수와 실행 수의 불일치는 실패로 처리하며 아무것도 바꾸지 않습니다. 묶음은 한 인터프리터를 공유하지 않으므로 권위 있는 판정은 프로필의 leaf입니다. |
@@ -247,7 +247,7 @@ bash scripts/ws.sh format
 | active-ws | `lib/execution_resources.py` | Basis: ws consumer. validation-env.py와 parallel-dispatch.py가 공유하는 내부 모듈. 호스트 사용자 단위의 원자적 자원 예약, 시작 전 소유 의도와 gate, 필수 systemd CPU/메모리 한도, 유한 시간·소유 디스크 감시, 검증된 소유 자원 복구를 담당합니다. 별도 공개 실행기는 만들지 않습니다. |
 | active-ws | `lib/provider_workers.py` | Basis: ws consumer. parallel-dispatch.py의 provider 작업 단위가 쓰는 내부 모듈. 설치된 Claude Code `-p`와 Codex `exec`의 문서화된 옵션만으로 argv·stdin prompt·제한 도구/sandbox·session을 구성하고, 허용 목록 환경만 넘기며, 실행 직전 request_ref가 가리키는 canonical 현재 요청 record·branch·고정한 base commit과 HEAD의 freshness를 확인하고, event stream에서 결과·사용량·비용을 읽습니다. |
 | active-direct | `lib/memory_retrieval.py` | Basis: documented direct governance use. memory_store_support.py가 import하는 direct helper. 실제 Task 범위, 기준선·유효 기간·자격·출처 상태와 미해결 충돌에 따른 기본 조회·검색 제외, 재생성 가능한 검색 투영, 한글·혼합 문자 검색어, cursor와 응답 제한을 담당합니다. 출처 current/changed/unavailable/content_expired를 구분하며 기억 본문의 별도 정본을 만들지 않습니다. |
-| active-direct | `harness/folder-router-context.py`            | Basis: documented direct governance use and provider hook consumer. Codex `.codex/hooks.json`의 `PreToolUse`·`PostCompact` hook이 호출하는 direct command(직접 명령)로, 도구가 건드리는 경로의 가장 가까운 폴더 `AGENTS.md`를 같은 내용은 세션에서 중복을 억제하고 변경된 내용은 `additionalContext`로 다시 전달합니다. `PostCompact`에서는 그 세션의 전달 기록을 지웁니다. 도구를 막거나 추적 파일을 바꾸지 않고 전달 기록만 무시되는 `_workspace/diagnostics/hooks/folder-routers/`에 둡니다. |
+| active-direct | `harness/folder-router-context.py`            | Basis: documented direct governance use and provider hook consumer. Codex `.codex/hooks.json`의 `PreToolUse`·`PostCompact` hook이 호출하는 direct command(직접 명령)로, 도구가 건드리는 경로의 가장 가까운 폴더 `AGENTS.md`를 같은 내용은 세션에서 중복을 억제하고 변경된 내용은 `additionalContext`로 다시 전달합니다. `PostCompact`에서는 그 세션의 전달 기록을 지웁니다. 도구를 막거나 추적 파일을 바꾸지 않고 전달 기록만 무시되는 `.workspace/diagnostics/hooks/folder-routers/`에 둡니다. |
 | active-ws     | `qa/generate-sbom.sh`                  | Basis: ws consumer; derived-project conditional value. 매니페스트가 없으면 파생 프로젝트 아이덴티티를 담은 스택 중립적 부재 보고서를 생성하고, 의존성 매니페스트가 선언된 뒤에는 실제 SBOM 생성기를 요구합니다. |
 | active-ws     | `lib/document_contracts.py`                  | Basis: ws consumer. type, binding, registry, frontmatter, repository, flow, validation 모듈을 재노출하는 공개 문서 계약 서페이스입니다. |
 | active-ws     | `lib/document_contract_types.py`             | Basis: ws consumer. 공유되는 불변 문서, Registry, 라이프사이클, 진단 타입과 폐쇄된 계약 값입니다. |
@@ -356,7 +356,7 @@ bash scripts/ws.sh format
 | active-ws     | `validation/workspace_python_calls.py` | Basis: ws consumer. 파이썬 싱크 호출과 표현식 호출을 등록된 출력 경로에 대해 검증합니다. |
 | active-ws     | `validation/workspace_python_statements.py` | Basis: ws consumer. 파이썬 문장을 순회하며 등록된 출력 트리를 벗어나는 경로 쓰기를 보고합니다. |
 | active-ws     | `validation/workspace_paths.py` | Basis: ws consumer. 추적되는 참조, 선택된 워크스페이스 트리, Stage 00 거버넌스 토폴로지를 검증합니다. |
-| active-ws     | `validation/workspace_constants.py` | Basis: ws consumer. 워크스페이스 하위 명령들이 공유하는 워크스페이스 경로 요구 사항, 허용 접두사, 등록된 `_workspace/**` 리프, 시크릿 패턴을 보관합니다. |
+| active-ws     | `validation/workspace_constants.py` | Basis: ws consumer. 워크스페이스 하위 명령들이 공유하는 워크스페이스 경로 요구 사항, 허용 접두사, 등록된 `.workspace/**` 리프, 시크릿 패턴을 보관합니다. |
 | active-ws     | `validation/workspace_portability.py` | Basis: ws consumer. 파일시스템 간 체크아웃에 안전하지 않거나 까다로운 저장소 경로를 보고합니다. |
 | active-ws     | `validation/workspace_inventory.py` | Basis: ws consumer. 추적되는 모든 스크립트가 하나의 인벤토리 행, 하나의 보유 근거, 하나의 활성 소비자를 갖도록 강제합니다. |
 | active-ws     | `validation/workspace_version_drift.py` | Basis: ws consumer. 워크플로, 매니페스트, 컨테이너 파일 전반에 선언된 Node, Python, Docker 버전을 비교합니다. |

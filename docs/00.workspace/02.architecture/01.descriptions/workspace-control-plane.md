@@ -1,10 +1,10 @@
 ---
 title: "Workspace Control Plane"
-version: "1.0.1"
+version: "1.0.2"
 type: "governance/workspace-architecture"
 status: "active"
 owner: "System Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Control Plane
@@ -67,7 +67,7 @@ machine-specific paths, live-host measurements or Task progress.
 | Validation toolset | Hash lock in `scripts/setup/validation-env.lock`; workspace-owned `.workspace-env/venv` | Environment Readiness and the existing explicit environment manager |
 | Shared memory bodies and backup | Main-worktree `.workspace-memory/memory.sqlite3` and the memory CLI's owned files | Memory and Context; state remains outside product distribution |
 | Session archive and analysis | Main-worktree `.workspace-capture/` spool, capture database and `analysis.sqlite3` | Capture/analyzer consumers and the maintenance owner; no raw content is reproduced here |
-| Temporary candidate and diagnostic state | Invocation-owned temporary directories and ignored `_workspace/**` support | The creating operation; these paths are not durable authority |
+| Temporary candidate and diagnostic state | Invocation-owned temporary directories and ignored `.workspace/**` support | The creating operation; these paths are not durable authority |
 
 ##### Components and Flows
 

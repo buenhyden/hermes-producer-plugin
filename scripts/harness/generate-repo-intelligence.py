@@ -13,7 +13,7 @@ from pathlib import Path
 SOURCE_TREES = ("scripts", "tests")
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / "intelligence" / "repository"
+OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / "intelligence" / "repository"
 EXCLUDED_PREFIXES = (
     ".git/",
     ".history/",

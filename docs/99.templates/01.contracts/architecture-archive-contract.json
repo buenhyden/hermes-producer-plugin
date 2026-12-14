@@ -247,7 +247,7 @@
     "deprecated_statuses": ["deprecated", "superseded", "retired", "rejected", "sealed"],
     "required_keys": ["archived_at", "archive_reason"],
     "superseded_by_required_statuses": ["superseded"],
-    "rule": "Only a formally deprecated persistent document needing audit or security evidence is archived. A Stage 02 description or decision whose durable meaning was promoted, a completed Stage 03 package and one-off `.workspace/` output are not archived; they leave by Git history at P17. Archive metadata is written in the disposition change, before the body freezes."
+    "rule": "Only a formally deprecated persistent document needing audit or security evidence is archived. A Stage 02 description or decision whose durable meaning was promoted, a completed Stage 03 package and one-off `.workspace/**` output are not archived; they leave by Git history at P17. Archive metadata is written in the disposition change, before the body freezes."
   },
   "references": {
     "persistent_roots": ["docs/00.workspace/", "docs/05.operations/", ".agents/"],

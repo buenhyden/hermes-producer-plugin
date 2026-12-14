@@ -1,10 +1,10 @@
 ---
 title: "A04A shared memory 3-DB layout contract and collision guard"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-13"
+updated: "2026-12-14"
 layer: "specs"
 artifact_id: "SPEC-0051"
 initial_authorization: "SPEC-0051-TSK-0001"
@@ -59,7 +59,7 @@ Excludes deleting `_workspace/**` before final package consumption, executing P1
 
 ##### Inputs and Outputs
 
-`shared-memory-contract.json` (`2.0.0`) declares the 3 canonical DB paths under `.workspace-memory/`, `identity.json`, `temporary_root = ".workspace"`, `worktree_root = ".worktrees"`, 5 lowercase states, allowed transitions, 3 providers (`codex`, `claude`, `antigravity`), and single `generation` field. `memory_layout.py` resolves paths, validates transitions, rejects `TARGET_COLLISION` on mismatched existing DBs, and produces non-mutating generation rotation plans.
+`shared-memory-contract.json` (`2.0.0`) declares the 3 canonical DB paths under `.workspace-memory/`, `identity.json`, `temporary_root = ".workspace/**"`, `worktree_root = ".worktrees"`, 5 lowercase states, allowed transitions, 3 providers (`codex`, `claude`, `antigravity`), and single `generation` field. `memory_layout.py` resolves paths, validates transitions, rejects `TARGET_COLLISION` on mismatched existing DBs, and produces non-mutating generation rotation plans.
 
 ##### Failure Behavior
 

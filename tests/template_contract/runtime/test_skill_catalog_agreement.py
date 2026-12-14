@@ -68,7 +68,7 @@ class SkillCatalogAgreementTests(unittest.TestCase):
             flags=re.MULTILINE,
         )
         self.assertEqual(1, count, "the ops-sop row seed matched nothing")
-        with tempfile.TemporaryDirectory(dir=ROOT / "_workspace") as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT / ".workspace") as directory:
             seeded = Path(directory) / "README.md"
             seeded.write_text(rows, encoding="utf-8")
             findings = seeded_catalog_findings(seeded)
@@ -94,7 +94,7 @@ class SkillCatalogAgreementTests(unittest.TestCase):
             for line in CATALOG.read_text(encoding="utf-8").splitlines()
             if "[ops-sop](./ops-sop/)" not in line
         )
-        with tempfile.TemporaryDirectory(dir=ROOT / "_workspace") as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT / ".workspace") as directory:
             seeded = Path(directory) / "README.md"
             seeded.write_text(rows + "\n", encoding="utf-8")
             findings = seeded_catalog_findings(seeded)
@@ -102,7 +102,7 @@ class SkillCatalogAgreementTests(unittest.TestCase):
         self.assertIn("no catalog row", findings[0])
 
     def test_duplicate_catalog_entry_is_rejected(self) -> None:
-        with tempfile.TemporaryDirectory(dir=ROOT / "_workspace") as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT / ".workspace") as directory:
             seeded = Path(directory) / "README.md"
             catalog = CATALOG.read_text(encoding="utf-8")
             row = next(

@@ -1,10 +1,10 @@
 ---
 title: "AI Agent Standards"
-version: "6.0.1"
+version: "6.0.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # AI Agent Standards
@@ -66,7 +66,7 @@ classification, which belongs to
 | R6 | `.claude/**`, `.codex/**` and runtime role files | Link to the common owners instead of copying role or common policy bodies; common selection intent stays in Stage 00; runtime role files derive their identity and intent from `.agents/roles/*.md` (section 3) | `python3 scripts/validation/runtime.py contracts`, `python3 scripts/validation/runtime.py harness-contract` and `bash scripts/ws.sh validate` | Confirmation that runtime projections resolve to the canonical roles and Skills (Verification) |
 | R7 | Adding a Skill | Add a Skill only when it owns a reusable procedure not already covered by a retained Skill or policy (section 3) | manual review | none |
 | R8 | Hooks and executable integrations | Hooks stay provider-local while authorization and evidence boundaries remain common; MCP and other executable integrations are explicit approved opt-ins, and no tracked default server establishes common authority (section 3) | manual review | none |
-| R9 | Loading context and recording progress | Load only the authority needed for the current role and task; durable progress, approvals, decisions, and verification evidence belong in the active Spec Package or applicable Stage 05 record; `_workspace/**` and provider memory are transient and non-authoritative (section 4) | manual review | The active Spec Package or applicable Stage 05 record |
+| R9 | Loading context and recording progress | Load only the authority needed for the current role and task; durable progress, approvals, decisions, and verification evidence belong in the active Spec Package or applicable Stage 05 record; `.workspace/**` and provider memory are transient and non-authoritative (section 4) | manual review | The active Spec Package or applicable Stage 05 record |
 | R10 | Hosted workflow, repository-setting, human-approval, and deployment claims | Require evidence from those respective systems; local checks prove only the checkout behavior they executed (section 4) | manual review | Evidence from the respective systems |
 | R11 | Tracked content and reusable files | Use repository-relative links and lowercase kebab-case names for generated Markdown paths; do not place machine-specific absolute paths, credentials, private data, or local runtime state in reusable files; keep root and provider routers concise; new active paths must resolve through an existing registry or runtime contract, and Git history, not tracked compatibility copies, preserves retired bodies (section 5) | `python3 scripts/validation/runtime.py contracts`, `python3 scripts/validation/runtime.py harness-contract` and `bash scripts/ws.sh validate` | Confirmation that tracked links are portable (Verification) |
 | R12 | Consuming a shared contract | Consume one approved edition from one canonical owner; do not independently publish different meanings under the same contract ID and version; compare the existing portable kit and Stage 00/99 owners before choosing that source (section 6) | manual review | none |
@@ -168,7 +168,7 @@ must not be reintroduced into active authoring surfaces.
 
 Load only the authority needed for the current role and task. Durable progress,
 approvals, decisions, and verification evidence belong in the active Spec
-Package or applicable Stage 05 record. `_workspace/**` and provider memory are
+Package or applicable Stage 05 record. `.workspace/**` and provider memory are
 transient and non-authoritative.
 
 Local checks prove only the checkout behavior they executed. Hosted workflow,

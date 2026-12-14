@@ -1,10 +1,10 @@
 ---
 title: "Reconcile derived governance baseline (A01-RECONCILE)"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-14"
 layer: "specs"
 artifact_id: "SPEC-0045-TSK-0001"
 parent_ids: ["SPEC-0045-PLAN-0001"]
@@ -76,7 +76,7 @@ Governance Architect executes WU1 under the user's explicit 2026-12-13 instructi
 
 4. **`_workspace/**` Consumer Handoff Inventory for `A04A`:**
    - Observed tracked files referencing the legacy transient support tree on `886fef8`: **121 tracked files** across `.agents/` (9), `.github/` (3), `.gitignore`, `.graphifyignore`, `README.md`, `_workspace/**` READMEs (6), `docs/00.workspace/**` (9), `docs/99.templates/**` (2), `mkdocs.yml`, `scripts/**` (34), and `tests/template_contract/**` (55).
-   - Prepared `/.workspace/` ignore entry in `.gitignore` without deleting `_workspace/**` so the reference package `workspace-governance-precutover-6.1.0-20261211` remains readable until final stage consumption.
+   - Prepared `/.workspace/**` ignore entry in `.gitignore` without deleting `_workspace/**` so the reference package `workspace-governance-precutover-6.1.0-20261211` remains readable until final stage consumption.
 
 5. **Ordered Next-Stage Queue (Derived-Applicable Sequence):**
    - `A02-DOCUMENTS` (2/19) -> `A02A-SSOT-CONTRACT` (3/19) -> `T02-PORTABLE-RUNTIME` (5/19) -> `A03-NATIVE` (6/19) -> `A04-MEMORY-SESSIONS` (7/19) -> `A04A-MEMORY-LAYOUT` (8/19) -> `A05-PARALLEL-ROLES` (9/19) -> `A06-HOOKS` (10/19) -> `A07-SKILLS` (11/19) -> `A08-QUALITY-GIT` (12/19) -> `A09-RUNNERS-BOTS` (13/19) -> `A10-FORECAST-OBSERVABILITY` (15/19) -> `A12-PREPARE-CUTOVER` (17/19, derived-adapted) -> `A13-ACCEPT` (18/19) -> `P17-FINAL-CUTOVER` (19/19, derived cleanup without Git history reset).
@@ -110,7 +110,7 @@ EVD-0001 through EVD-0007 verify all changed files in `.worktrees/a01-reconcile`
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | accept | accepted | EVD-0001; EVD-0002; EVD-0003; EVD-0004 | Reconciliation baseline, preserved exclusions, 121-file `_workspace/**` inventory, next order, and `P17_READY = false` recorded | Governance Architect | Governance Architect | none |
-| AC-0002 | accept | accepted | EVD-0005; EVD-0007 | `/.workspace/` added to `.gitignore` without disturbing `_workspace/**`; path and Prettier checks passed | Governance Architect | Governance Architect | none |
+| AC-0002 | accept | accepted | EVD-0005; EVD-0007 | `/.workspace/**` added to `.gitignore` without disturbing `_workspace/**`; path and Prettier checks passed | Governance Architect | Governance Architect | none |
 | AC-0003 | accept | accepted | EVD-0006 | Selective readiness checks passed; hosted CI pending PR creation | Governance Architect | Governance Architect | none |
 
 ##### Remaining Conditions

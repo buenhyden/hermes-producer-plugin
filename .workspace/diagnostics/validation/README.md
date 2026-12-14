@@ -1,19 +1,19 @@
 ---
-title: "CI Diagnostics"
-version: "1.0.0"
+title: "Validation Diagnostics"
+version: "1.0.1"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template", "layer": "workspace"}
 ---
-# CI Diagnostics
+# Validation Diagnostics
 
 ## 문서 개요
 
 ### 목적과 독자
 
-문서: CI Diagnostics. 내용: [본문과 규칙](#본문과-규칙).
+문서: Validation Diagnostics. 내용: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
@@ -31,17 +31,17 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ##### Purpose and Readers
 
-검증 실행이 실패한 뒤 수집된 실패 진단 정보를 보관합니다. 이 README만 추적됩니다.
+로컬 검증 프로파일의 출력과 일시적 보정 루프(correction-loop) 상태를 보관합니다. 이 README만 추적됩니다.
 
 ##### Inputs and Outputs
 
-생산자: `scripts/harness/collect-context.sh`, `.github/workflows/ai-remediation.yml`. 소비자: 실패 원인을 조사하는 관리자와 에이전트. 원격 필수 체크 결과나 로컬 PASS 영수증을 대신하지 않습니다.
+생산자: `scripts/ws.sh validate`의 검증 프로파일, `scripts/harness/correction-loop.py`. 소비자: 같은 checkout에서 결과를 읽는 작업자와 보정 루프의 재개. 보정 루프 상태는 재개용 힌트일 뿐 Task 상태의 두 번째 작성자가 아닙니다.
 
 #### Contents
 
 ##### Current Items
 
-이 checkout의 `_workspace/diagnostics/ci/` 아래 파일로만 존재합니다. 하위 디렉터리를 두지 않습니다.
+이 checkout의 `.workspace/diagnostics/validation/` 아래 파일로만 존재합니다. 하위 디렉터리를 두지 않습니다.
 
 ###### Documents
 
@@ -51,13 +51,13 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ##### Classification
 
-이 리프에는 하위 디렉터리가 없으므로 하위 구분을 두지 않습니다. 산출물 파일은 정본이나 실행 증거가 아니며, 증거로 남길 결과만 아래 Change and Retirement의 절차로 옮깁니다.
+이 리프에는 하위 디렉터리가 없으므로 하위 구분을 두지 않습니다. 보정 루프 상태는 재개용 힌트이며 Task 상태의 두 번째 작성자가 아닙니다.
 
 #### Workflow
 
 ##### Create and Review
 
-진단이 가리키는 후보 SHA와 현재 HEAD가 같은지 확인한 뒤 사용합니다. 다르면 생산자 명령을 다시 실행합니다.
+보정 루프를 재개하기 전에 소유 Task와 현재 HEAD를 확인합니다. 실패 증거는 잘라내지 않고 원래 출력 그대로 둡니다.
 
 ##### Change and Retirement
 

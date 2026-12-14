@@ -4,7 +4,7 @@
   "status": "adopted",
   "scope": "one canonical workspace, all linked worktrees, codex/claude/antigravity",
   "canonical_root": ".workspace-memory",
-  "temporary_root": ".workspace",
+  "temporary_root": ".workspace/**",
   "worktree_root": ".worktrees",
   "stores": {
     "workspace-memory": {

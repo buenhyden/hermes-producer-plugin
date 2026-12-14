@@ -311,7 +311,7 @@ class ScopeTests(unittest.TestCase):
 
     def test_state_is_written_only_under_the_ignored_support_tree(self) -> None:
         self.assertTrue(
-            loop.STATE_ROOT.is_relative_to(ROOT / "_workspace"),
+            loop.STATE_ROOT.is_relative_to(ROOT / ".workspace"),
             "loop state must stay transient; the owning Task is the record",
         )
 

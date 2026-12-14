@@ -894,7 +894,7 @@ class BootstrapTransitionTests(unittest.TestCase):
             self._stub_validate_derived(root, 41)
             edited = [
                 path
-                for path in (root / ".claude/README.md", root / "_workspace/README.md")
+                for path in (root / ".claude/README.md", root / ".workspace/README.md")
                 if path.is_file()
             ]
             self.assertTrue(edited)

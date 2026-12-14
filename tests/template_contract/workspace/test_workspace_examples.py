@@ -233,7 +233,7 @@ class ExamplesSurfaceTests(unittest.TestCase):
                     "scripts/setup/prepare-release-template.sh",
                     "--dry-run",
                     "--output-dir",
-                    "_workspace/repo-support/previews/release-template",
+                    ".workspace/repo-support/previews/release-template",
                 ],
                 cwd=root,
             )
@@ -257,13 +257,13 @@ class ExamplesSurfaceTests(unittest.TestCase):
                     "bash",
                     "scripts/setup/prepare-release-template.sh",
                     "--output-dir",
-                    "_workspace/repo-support/previews/release-template",
+                    ".workspace/repo-support/previews/release-template",
                 ],
                 cwd=root,
             )
 
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-            preview = root / "_workspace/repo-support/previews/release-template"
+            preview = root / ".workspace/repo-support/previews/release-template"
             self.assertTrue(
                 (preview / included.relative_to(root)).is_file(),
                 result.stdout + result.stderr,
@@ -297,7 +297,7 @@ class ExamplesSurfaceTests(unittest.TestCase):
                 command.extend(
                     [
                         "--output-dir",
-                        "_workspace/repo-support/previews/release-template",
+                        ".workspace/repo-support/previews/release-template",
                     ]
                 )
 
@@ -310,7 +310,7 @@ class ExamplesSurfaceTests(unittest.TestCase):
                 self.assertNotIn("Release-template preview ready", output)
                 self.assertFalse(
                     (
-                        root / "_workspace/repo-support/previews/release-template"
+                        root / ".workspace/repo-support/previews/release-template"
                     ).exists()
                 )
 
@@ -342,7 +342,7 @@ class ExamplesSurfaceTests(unittest.TestCase):
                     "scripts/setup/prepare-release-template.sh",
                     "--dry-run",
                     "--output-dir",
-                    "_workspace/repo-support/previews/release-template",
+                    ".workspace/repo-support/previews/release-template",
                 ],
                 cwd=root,
             )

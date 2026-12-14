@@ -1,10 +1,10 @@
 ---
 title: "Template Document Lifecycle and Ownership"
-version: "11.1.0"
+version: "11.1.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Template Document Lifecycle and Ownership
@@ -68,12 +68,12 @@ document's lifecycle states and transitions, and the
 | R6 | Lifecycle state and disposition | They are separate contracts; the Documentation Protocol owns disposition meaning, movement, citation, and current-authority boundaries [Requirements] | none | none |
 | R7 | Retention | Every profile selects one registered retention mode; Git history owns provenance for a former Stage 98 body under ADR-0014 [Requirements] | none | none |
 | R8 | Historical-evidence citation and current-link repair | They follow the Documentation Protocol; no lifecycle state creates a redirect, compatibility copy, or current authority dependency by itself [Requirements] | current-link validation | compatibility copies and redirects are absent |
-| R9 | Maintenance surface, release projection and generated evidence | The maintenance surface retains its selected current Stage 90 evidence; the release-template projection keeps the registered empty routing structure; generated evidence remains transient under `_workspace/**` unless a registered profile and approved owner explicitly promote it [Requirements] | strict distribution checks | the release output retains only the skeleton admitted by the distribution validator |
+| R9 | Maintenance surface, release projection and generated evidence | The maintenance surface retains its selected current Stage 90 evidence; the release-template projection keeps the registered empty routing structure; generated evidence remains transient under `.workspace/**` unless a registered profile and approved owner explicitly promote it [Requirements] | strict distribution checks | the release output retains only the skeleton admitted by the distribution validator |
 | R10 | Runtime caches, diagnostics, previews, auth material, personal notes, and provider memory | They are never document authority [Requirements] | none | none |
 | R11 | Derived-project bootstrap | It creates only the smallest current seed required by intake; template-maintenance Stage 90 bodies are omitted from the release projection and are not copied into a derived project [Requirements] | strict distribution checks | none |
 | R12 | Completed Stage 03 packages | They stay only for a reason a Task records and leave only by explicitly authorized removal to Git history [Verification] | none | the Task-recorded reason |
 | R13 | A standing Incident or Postmortem | It may remain when law, audit, or operations policy defines a current retention need; the owning Operations policy must name that need; no exception creates a redirect or SHA-based recovery contract [Exceptions] | none | the owning Operations policy naming the need |
-| R14 | Stage 98 archive admission and reset | `docs/98.archive/` retains only formally `deprecated` persistent documents that need audit or security evidence, carrying `archived_at`, `archive_reason`, and `superseded_by` when superseded; promoted Stage 02 artifacts, completed Stage 03 packages, and one-off `.workspace/` outputs are removed at P17 rather than archived; archived bodies are read-only and never normative targets for active persistent documents; P17 resets `docs/98.archive/` to `README.md` [Requirements] | `scripts/lib/architecture_archive.py` | archive metadata and P17 reset state |
+| R14 | Stage 98 archive admission and reset | `docs/98.archive/` retains only formally `deprecated` persistent documents that need audit or security evidence, carrying `archived_at`, `archive_reason`, and `superseded_by` when superseded; promoted Stage 02 artifacts, completed Stage 03 packages, and one-off `.workspace/**` outputs are removed at P17 rather than archived; archived bodies are read-only and never normative targets for active persistent documents; P17 resets `docs/98.archive/` to `README.md` [Requirements] | `scripts/lib/architecture_archive.py` | archive metadata and P17 reset state |
 | R15 | Stage 90 reference reset | After P17, `docs/90.references/` retains only `README.md`, `01.research/README.md`, `02.audits/README.md`, `03.data/README.md`, and its folder routers; any durable findings are promoted to Stage 00 or Stage 05 before P17 removal [Requirements] | `scripts/lib/architecture_archive.py` | `architecture-archive-contract.json` reference disposition |
 
 The rule text below is canonical; this table is its index.
@@ -108,7 +108,7 @@ The rule text below is canonical; this table is its index.
    current authority dependency by itself.
 8. The maintenance surface retains its selected current Stage 90 evidence. The
    release-template projection keeps the registered empty routing structure. Generated evidence remains
-   transient under `_workspace/**` unless a registered profile and approved
+   transient under `.workspace/**` unless a registered profile and approved
    owner explicitly promote it.
 9. Runtime caches, diagnostics, previews, auth material, personal notes, and
    provider memory are never document authority. Hosted or live outcomes are
@@ -117,7 +117,7 @@ The rule text below is canonical; this table is its index.
     requiring audit or security evidence, with `archived_at`, `archive_reason`,
     and `superseded_by` (when superseded) recorded before freeze. Promoted
     `docs/02.architecture/` artifacts, completed `docs/03.specs/` packages, and
-    one-off `.workspace/` outputs are discarded at P17 rather than archived to
+    one-off `.workspace/**` outputs are discarded at P17 rather than archived to
     prevent ROT accumulation. Archived payloads are read-only and active
     persistent documents (`docs/00.workspace/`, `docs/05.operations/`,
     `.agents/`) must not cite concrete `docs/02.architecture/` or

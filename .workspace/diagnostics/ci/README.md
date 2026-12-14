@@ -1,19 +1,19 @@
 ---
-title: "Preview Outputs"
-version: "1.0.0"
+title: "CI Diagnostics"
+version: "1.0.1"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template", "layer": "workspace"}
 ---
-# Preview Outputs
+# CI Diagnostics
 
 ## 문서 개요
 
 ### 목적과 독자
 
-문서: Preview Outputs. 내용: [본문과 규칙](#본문과-규칙).
+문서: CI Diagnostics. 내용: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
@@ -31,34 +31,33 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ##### Purpose and Readers
 
-릴리스 템플릿 미리보기(`release-template/`)와 문서 사이트 미리보기(`docs-site/`)를 보관합니다. 이 README만 추적됩니다.
+검증 실행이 실패한 뒤 수집된 실패 진단 정보를 보관합니다. 이 README만 추적됩니다.
 
 ##### Inputs and Outputs
 
-생산자: `scripts/setup/prepare-release-template.sh`(`ws release-prep`), `.github/workflows/ci-global.yml`, `scripts/docs/build-docs.sh`(`ws docs build`). 미리보기는 검토용이며 배포 산출물이나 릴리스 승인이 아닙니다.
+생산자: `scripts/harness/collect-context.sh`, `.github/workflows/ai-remediation.yml`. 소비자: 실패 원인을 조사하는 관리자와 에이전트. 원격 필수 체크 결과나 로컬 PASS 영수증을 대신하지 않습니다.
 
 #### Contents
 
 ##### Current Items
 
-이 checkout의 `_workspace/repo-support/previews/` 아래 생성 디렉터리로 존재합니다. 생성 디렉터리는 명령이 다시 만들므로 README를 두지 않습니다.
+이 checkout의 `.workspace/diagnostics/ci/` 아래 파일로만 존재합니다. 하위 디렉터리를 두지 않습니다.
 
 ###### Documents
 
 | Path | Purpose |
 | --- | --- |
-| `release-template/` | `ws release-prep`이 만든 깨끗한 릴리스 템플릿 미리보기 |
-| `docs-site/` | `ws docs build`가 만든 문서 사이트 미리보기 |
+| (없음) | 이 위치는 하위 디렉터리를 두지 않고 산출물 파일만 보관합니다 |
 
 ##### Classification
 
-하위 구분은 위 Documents 표의 `release-template/`과 `docs-site/` 미리보기입니다. 생성 디렉터리는 명령이 다시 만들므로 README를 두지 않습니다.
+이 리프에는 하위 디렉터리가 없으므로 하위 구분을 두지 않습니다. 산출물 파일은 정본이나 실행 증거가 아니며, 증거로 남길 결과만 아래 Change and Retirement의 절차로 옮깁니다.
 
 #### Workflow
 
 ##### Create and Review
 
-미리보기를 검토하기 전에 생성 명령을 현재 HEAD에서 다시 실행합니다.
+진단이 가리키는 후보 SHA와 현재 HEAD가 같은지 확인한 뒤 사용합니다. 다르면 생산자 명령을 다시 실행합니다.
 
 ##### Change and Retirement
 
@@ -68,7 +67,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ##### Upstream and Downstream
 
-상위 트리는 Transient Support Tree이며, 산출물을 만드는 명령의 안내는 아래 Policy and Templates의 Scripts and Utilities가 맡습니다.
+상위 트리는 Transient Support Tree이며, 생산자와 소비자는 위 Inputs and Outputs가 정합니다.
 
 ##### Policy and Templates
 

@@ -65,20 +65,20 @@ uploads/
 # is not itself transient content. See documentation-protocol.md section 7. Every
 # file is ignored while directories stay visible, so Git can re-include the
 # indexes registered for `governance:readme-workspace` and nothing else.
-/_workspace/**
-!/_workspace/**/
-!/_workspace/README.md
-!/_workspace/diagnostics/README.md
-!/_workspace/diagnostics/ci/README.md
-!/_workspace/diagnostics/validation/README.md
-!/_workspace/repo-support/README.md
-!/_workspace/repo-support/analysis/README.md
-!/_workspace/repo-support/previews/README.md
+/.workspace/**
+!/.workspace/**/
+!/.workspace/README.md
+!/.workspace/diagnostics/README.md
+!/.workspace/diagnostics/ci/README.md
+!/.workspace/diagnostics/validation/README.md
+!/.workspace/repo-support/README.md
+!/.workspace/repo-support/analysis/README.md
+!/.workspace/repo-support/previews/README.md
 
 # A preview carries its own .gitignore. Do not descend into generated copies:
 # their nested exceptions must not expose copied workspace indexes to Git.
 # The registered README directly in previews/ remains tracked above.
-/_workspace/repo-support/previews/*/
+/.workspace/repo-support/previews/*/
 
 # Git worktrees
 .worktrees/
@@ -101,7 +101,6 @@ graphify-out/
 .agent-work/
 
 # Shared memory store and session capture runtime (never tracked or exported)
-/.workspace/
 /.workspace-memory/
 /.workspace-capture/
 /.workspace-env/

@@ -15,7 +15,7 @@ EXCLUDED_PARTS = {
     ".venv",
     "venv",
     "examples",
-    "_workspace",
+    ".workspace",
     "coverage",
     "dist",
     "build",

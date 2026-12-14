@@ -1,10 +1,10 @@
 ---
 title: "Environment Readiness"
-version: "4.3.5"
+version: "4.3.6"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-10"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Environment Readiness
@@ -42,7 +42,7 @@ follows the Stage 00 policy control in [Approval Boundaries](../04.quality/appro
 
 ##### Applies To
 
-Applies to local shells and tools, provider runtimes, repository scripts, project-declared package/runtime stacks, `_workspace/**` staging data, and personal configuration that must remain outside governed source.
+Applies to local shells and tools, provider runtimes, repository scripts, project-declared package/runtime stacks, `.workspace/**` staging data, and personal configuration that must remain outside governed source.
 
 ###### Exclusions
 
@@ -214,7 +214,7 @@ The following surfaces must not be copied into reusable template policy or commi
 - `.claude/settings.local.json`
 - User-level Codex credentials or OAuth stores such as `~/.codex/.credentials.json`
 - Unapproved provider hooks, MCP servers, and executable integrations
-- `_workspace/**`
+- `.workspace/**`
 - `.agent-work/**`
 - Repository files named with `temp_`, `_new`, `_old`, or `_backup`; delete
   scratch/comparison/backup artifacts before closure instead of committing or
