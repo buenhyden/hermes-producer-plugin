@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "patch_days": 7,
+  "minor_days": 7,
+  "major_days": 14,
+  "security_days": 0,
+  "trusted_default_days": 2,
+  "trusted_allowed_days": [1, 2, 3],
+  "trusted_entries": [],
+  "runner_boundary": {
+    "public_derived_runner": "github-hosted",
+    "private_derived_runner": "repo-dedicated-self-hosted",
+    "inherit_template_runner_labels": false,
+    "self_hosted_registered": false
+  },
+  "dependabot_semver_cooldown_supported": ["npm", "pip", "cargo"],
+  "dependabot_semver_cooldown_unsupported": ["github-actions", "docker", "docker-compose", "helm"]
+}
