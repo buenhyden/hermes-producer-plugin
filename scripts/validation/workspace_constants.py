@@ -135,7 +135,7 @@ PATH_REQUIREMENTS: dict[str, tuple[str, ...]] = {
     ".github/workflows/release-template-pr.yml": (
         ".workspace/repo-support/previews/release-template",
     ),
-    "docs/00.workspace/03.process/ci-cd-workflow.md": (
+    "docs/00.workspace/03.process/0001-ci-cd-workflow.md": (
         ".workspace/repo-support/previews/release-template",
     ),
     "docs/02.architecture/02.decisions/0002-provider-native-runtime-boundaries.md": (
@@ -181,7 +181,7 @@ PATH_ALLOWED_PREFIXES: dict[str, tuple[str, ...]] = {
     ),
     ".github/workflows/ai-remediation.yml": (".workspace/diagnostics/ci",),
     ".github/workflows/release-template-pr.yml": (".workspace/repo-support/previews",),
-    "docs/00.workspace/03.process/ci-cd-workflow.md": (
+    "docs/00.workspace/03.process/0001-ci-cd-workflow.md": (
         ".workspace/repo-support/previews",
     ),
     "docs/02.architecture/02.decisions/0002-provider-native-runtime-boundaries.md": (
@@ -191,7 +191,7 @@ PATH_ALLOWED_PREFIXES: dict[str, tuple[str, ...]] = {
         ".workspace/repo-support/previews",
     ),
     ".claude/README.md": (".workspace/diagnostics/hooks",),
-    "docs/00.workspace/03.process/documentation-protocol.md": (
+    "docs/00.workspace/03.process/0002-documentation-protocol.md": (
         ".workspace/repo-support/intelligence/repository",
     ),
     ".agents/governance/harness-library.md": (".workspace/diagnostics/hooks",),

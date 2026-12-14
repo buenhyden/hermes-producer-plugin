@@ -1,10 +1,11 @@
 ---
 title: "Documentation Protocol"
-version: "20.2.1"
+version: "20.2.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
 updated: "2026-12-14"
+artifact_id: "WS-PRC-0002"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Documentation Protocol
@@ -37,7 +38,7 @@ lives, how current content is retained, and how Stage 99 contracts are applied.
 ###### Authority
 
 Governance Architect owns this policy, as its front matter records. Amending it
-follows the Stage 00 policy control in [Approval Boundaries](../04.quality/approval-boundaries.md).
+follows the Stage 00 policy control in [Approval Boundaries](../04.quality/0001-approval-boundaries.md).
 
 ##### Applies To
 
@@ -159,7 +160,7 @@ a reviewed Stage 99 or Stage 00 change. Its approval history stays as the
 baseline. A directed common target form that is not yet adopted does not
 govern: each document role's current Registry profile governs until that
 role's migration lands, and the new edition's approval and adoption follow
-[AI Agent Standards](../01.project/standards.md) section 6.
+[AI Agent Standards](../01.project/0001-standards.md) section 6.
 
 Authored documents expose one classifier, `type`, as `family/kind`. The
 Registry may use `family:kind` internally only behind its tested bijection.
@@ -488,7 +489,7 @@ Use a patch for corrections and metadata alignment without a meaning change,
 a minor version for compatible additions, and a major version for incompatible
 responsibility or contract changes. Template revision history belongs to the
 Registry contract and Git, not the copied document's version field.
-[Versioning](versioning.md) owns the increment rules of every versioned
+[Versioning](0009-versioning.md) owns the increment rules of every versioned
 object, including NO_CHANGE and the 0.y.z range; this section applies them to a
 document's own revision.
 
@@ -750,7 +751,7 @@ comparison succeeds.
 The order is fixed, and a failed step stops the candidate there:
 
 1. Acceptance: every criterion of the package is accepted, or validly cancelled
-   with its reassignment, as the Complete event of [SDLC](sdlc.md#transition-events)
+   with its reassignment, as the Complete event of [SDLC](0006-sdlc.md#transition-events)
    requires. In this section the owning Task is the live Task that records the
    disposition, which may be the removing Task.
 2. Promotion check: each durable meaning the Plan maps is receipted in its
@@ -1007,7 +1008,7 @@ The rules above restate these limits where they apply:
 ##### Owner
 
 Governance Architect writes this policy, as its front matter records.
-[Approval Boundaries](../04.quality/approval-boundaries.md) requires approval before a Stage 00
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md) requires approval before a Stage 00
 policy changes authority, lifecycle, form, runtime route, permission, hook, or
 model selection. This policy records no separate reviewer.
 
@@ -1015,14 +1016,14 @@ model selection. This policy records no separate reviewer.
 
 The front matter `version` and `updated` fields identify this
 policy's current revision. An amendment updates its affected consumers under the same scope, as
-[Approval Boundaries](../04.quality/approval-boundaries.md) requires.
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md) requires.
 
 ###### Related Documents
 
 - [Agent Governance](../../../.agents/README.md)
-- [SDLC](sdlc.md)
-- [Approval Boundaries](../04.quality/approval-boundaries.md)
-- [Template Document Lifecycle](template-document-lifecycle.md)
+- [SDLC](0006-sdlc.md)
+- [Approval Boundaries](../04.quality/0001-approval-boundaries.md)
+- [Template Document Lifecycle](0008-template-document-lifecycle.md)
 - Project Architecture (`docs/02.architecture/README.md`)
 - [Memory and Context](../../../.agents/governance/memory-and-context.md)
 - Stage 99 Templates (`docs/99.templates/README.md`)

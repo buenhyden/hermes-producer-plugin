@@ -1,10 +1,10 @@
 ---
 title: "Workspace Architecture Descriptions"
-version: "1.0.1"
+version: "1.0.2"
 type: "common/readme"
 status: "active"
 owner: "System Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Architecture Descriptions
@@ -56,7 +56,7 @@ Template 유지보수 모드에 해당하는 흐름은 그 조건을 함께 표�
 
 | Path | Purpose |
 | --- | --- |
-| [workspace-control-plane.md](./workspace-control-plane.md) | 개발·검증·provider·공유 상태의 현재 구조 |
+| [workspace-control-plane.md](./0001-workspace-control-plane.md) | 개발·검증·provider·공유 상태의 현재 구조 |
 
 ##### Owners
 

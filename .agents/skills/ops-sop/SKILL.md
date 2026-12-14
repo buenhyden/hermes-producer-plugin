@@ -3,7 +3,7 @@ name: "ops-sop"
 description: "Turn repeatable operational work into a governed Stage 05 document without inventing a document form. Use this Skill when a procedure, runbook, guide, or first-response flow must be written, revised, or verified for stable service ownership."
 metadata:
   title: "Ops SOP"
-  version: "5.0.3"
+  version: "5.0.4"
   type: "governance/skill"
   status: "active"
   owner: "Ops Manager"
@@ -72,8 +72,8 @@ ownership.
 
 - Template Forms (`docs/99.templates/02.templates/README.md`)
 - Stage 05 Operations (`docs/05.operations/README.md`)
-- [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md)
-- [Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md)
+- [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
+- [Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md)
 - [Ops Manager](../../roles/ops-manager.md)
 - [SRE Ops](../../roles/sre-ops.md)
 
@@ -106,8 +106,8 @@ that motivated it and records the outcome in the owning Spec Task.
 ### Handoff
 
 Before handoff, apply
-[Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md) and
-[Postflight](../../../docs/00.workspace/04.quality/postflight.md) to applicable final-input evidence
+[Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md) and
+[Postflight](../../../docs/00.workspace/04.quality/0004-postflight.md) to applicable final-input evidence
 and the review its Review risk requires. Retain valid observations, refresh affected document
 and relationship checks, and select broader verification when impact cannot
 be bounded. Handoff alone does not request a new aggregate.

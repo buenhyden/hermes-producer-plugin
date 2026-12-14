@@ -1,6 +1,6 @@
 ---
 title: "Claude Runtime Surface"
-version: "2.2.1"
+version: "2.2.2"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -65,7 +65,7 @@ projected(투영) 됩니다. Skill은 명시적인 사용자 invocation을 요�
 | Path | Purpose |
 | --- | --- |
 | [role-projections.json](./role-projections.json) | 모델·effort·권한·Skill 설정과 선택 제한의 단일 네이티브 원본 |
-| [settings.json](./settings.json) | Claude-native 권한(파괴적 명령·secret 파일 거부, Git 전달 상시 위임과 그 제외 범위는 [Approval Boundaries](../docs/00.workspace/04.quality/approval-boundaries.md), 집행 한계는 [Provider Support](../.agents/governance/provider-support.md), bypass 모드 비활성화), lifecycle wiring, native auto memory 비활성화 |
+| [settings.json](./settings.json) | Claude-native 권한(파괴적 명령·secret 파일 거부, Git 전달 상시 위임과 그 제외 범위는 [Approval Boundaries](../docs/00.workspace/04.quality/0001-approval-boundaries.md), 집행 한계는 [Provider Support](../.agents/governance/provider-support.md), bypass 모드 비활성화), lifecycle wiring, native auto memory 비활성화 |
 | [hooks/](./hooks/) | 세션 시작과 Git 전달 가드. 별도 UserPromptSubmit intake와 기존 수집은 공용 scripts를 호출합니다. 사건과 관측 경계는 [Provider Support](../.agents/governance/provider-support.md)가 소유하며 폴더 router는 CLAUDE.md import로 전달합니다. |
 | [agents/](./agents/) | 정규 역할별 하나의 네이티브 어댑터 |
 | [skills/](./skills/) | 공통 Skill을 읽는 explicit-call entrypoint |
@@ -120,7 +120,7 @@ context·ready는 사용자 표시 증거가 아니며, 모델은 첫 변경 전
 보여 줍니다. 기존 Task·권한 검사는 유지하고 부분 모호성은 의존 범위만 보류합니다.
 현재 설정 발견·신뢰·event·표시·첫 변경은 각각 관측합니다. CLI 성공을 Desktop·SSH·Cloud에
 확대하지 않으며, 미지원·미관측 경로는 명시적 현재 요청 intake로 대체합니다.
-[Postflight](../docs/00.workspace/04.quality/postflight.md)에 따라 최종 입력과 영향을 받는
+[Postflight](../docs/00.workspace/04.quality/0004-postflight.md)에 따라 최종 입력과 영향을 받는
 검증을 확인하며, 인계만으로 aggregate를 추가 실행하지 않습니다.
 
 ##### Change and Retirement
@@ -132,7 +132,7 @@ class 모델·effort와 eligibility를 비우고 `intake`로 표시합니다. �
 
 ###### Restricted Native Review Invocation
 
-현재 [환경 계약](../docs/00.workspace/05.environment/environment-readiness.md#restricted-review-execution)과
+현재 [환경 계약](../docs/00.workspace/05.environment/0001-environment-readiness.md#restricted-review-execution)과
 설치된 CLI 도움말을 확인합니다. 지원되는 restricted 실행은 무관한 user/project/local
 설정을 제외하고 native file-tool의 작업 디렉터리를 제한하지만 shell, MCP,
 plugin이나 managed hook을 자동 격리하지 않습니다. 필요한 도구만 선택하고

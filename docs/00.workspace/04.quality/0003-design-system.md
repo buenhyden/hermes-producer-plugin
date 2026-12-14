@@ -1,10 +1,11 @@
 ---
 title: "Design System Governance"
-version: "3.0.1"
+version: "3.0.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
+artifact_id: "WS-QUA-0003"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Design System Governance
@@ -39,7 +40,7 @@ This rule defines the frontend/mobile/app design-system check for AI agents.
 
 Governance Architect owns this policy, as its front matter records. This policy
 cites no separate basis for amending it. Any Stage 00 policy change still
-falls under the first row of the [Approval Boundaries](approval-boundaries.md)
+falls under the first row of the [Approval Boundaries](0001-approval-boundaries.md)
 Surface or action table.
 
 ##### Applies To
@@ -151,7 +152,7 @@ exception and that the feature spec links, as Token Requirements states.
 
 ###### Verification
 
-Run `python3 scripts/validation/readiness.py design-initialization`, confirm each UI-bearing spec contains a topic-specific `Frontend Design Contract`, and retain visual, responsive, and accessibility evidence for changed components. Follow [Quality Standards](quality-standards.md) and [Postflight](postflight.md) for final-input evidence and any broader verification needed before handoff.
+Run `python3 scripts/validation/readiness.py design-initialization`, confirm each UI-bearing spec contains a topic-specific `Frontend Design Contract`, and retain visual, responsive, and accessibility evidence for changed components. Follow [Quality Standards](0005-quality-standards.md) and [Postflight](0004-postflight.md) for final-input evidence and any broader verification needed before handoff.
 
 ##### Limits
 
@@ -173,9 +174,9 @@ policy's current revision. This policy records no separate migration or adoption
 ###### Related Documents
 
 - `.agents/README.md`
-- [Documentation Protocol](../03.process/documentation-protocol.md)
-- [Quality Standards](quality-standards.md)
-- [SDLC Gates](../03.process/sdlc-gates.md)
+- [Documentation Protocol](../03.process/0002-documentation-protocol.md)
+- [Quality Standards](0005-quality-standards.md)
+- [SDLC Gates](../03.process/0007-sdlc-gates.md)
 
 ## 적용과 확인
 

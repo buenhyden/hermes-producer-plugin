@@ -17,22 +17,31 @@ from pathlib import Path
 
 WORKSPACE_POLICY_ROOT = "docs/00.workspace/"
 _CURRENT = {
-    "approval-boundaries": "04.quality",
-    "ci-cd-workflow": "03.process",
-    "documentation-protocol": "03.process",
-    "git-workflow": "03.process",
-    "github-repository-governance": "03.process",
-    "project-initialization-intake": "03.process",
-    "sdlc": "03.process",
-    "sdlc-gates": "03.process",
-    "template-document-lifecycle": "03.process",
-    "versioning": "03.process",
-    "data-handling": "04.quality",
-    "design-system": "04.quality",
-    "environment-readiness": "05.environment",
-    "postflight": "04.quality",
-    "quality-standards": "04.quality",
-    "standards": "01.project",
+    "approval-boundaries": ("04.quality", "0001-approval-boundaries.md"),
+    "ci-cd-workflow": ("03.process", "0001-ci-cd-workflow.md"),
+    "documentation-protocol": ("03.process", "0002-documentation-protocol.md"),
+    "git-workflow": ("03.process", "0003-git-workflow.md"),
+    "github-repository-governance": (
+        "03.process",
+        "0004-github-repository-governance.md",
+    ),
+    "project-initialization-intake": (
+        "03.process",
+        "0005-project-initialization-intake.md",
+    ),
+    "sdlc": ("03.process", "0006-sdlc.md"),
+    "sdlc-gates": ("03.process", "0007-sdlc-gates.md"),
+    "template-document-lifecycle": (
+        "03.process",
+        "0008-template-document-lifecycle.md",
+    ),
+    "versioning": ("03.process", "0009-versioning.md"),
+    "data-handling": ("04.quality", "0002-data-handling.md"),
+    "design-system": ("04.quality", "0003-design-system.md"),
+    "environment-readiness": ("05.environment", "0001-environment-readiness.md"),
+    "postflight": ("04.quality", "0004-postflight.md"),
+    "quality-standards": ("04.quality", "0005-quality-standards.md"),
+    "standards": ("01.project", "0001-standards.md"),
 }
 _FIRST = {
     name: "02.process"
@@ -51,15 +60,30 @@ _FIRST.update(
 )
 RELOCATED = {
     **{
-        f".agents/governance/{name}.md": f"{WORKSPACE_POLICY_ROOT}{folder}/{name}.md"
-        for name, folder in _CURRENT.items()
+        f".agents/governance/{name}.md": (f"{WORKSPACE_POLICY_ROOT}{folder}/{filename}")
+        for name, (folder, filename) in _CURRENT.items()
     },
     **{
         f"{WORKSPACE_POLICY_ROOT}{_FIRST[name]}/{name}.md": (
-            f"{WORKSPACE_POLICY_ROOT}{folder}/{name}.md"
+            f"{WORKSPACE_POLICY_ROOT}{folder}/{filename}"
         )
-        for name, folder in _CURRENT.items()
+        for name, (folder, filename) in _CURRENT.items()
     },
+    **{
+        f"{WORKSPACE_POLICY_ROOT}{folder}/{name}.md": (
+            f"{WORKSPACE_POLICY_ROOT}{folder}/{filename}"
+        )
+        for name, (folder, filename) in _CURRENT.items()
+    },
+    f"{WORKSPACE_POLICY_ROOT}01.project/glossary.md": (
+        f"{WORKSPACE_POLICY_ROOT}01.project/0002-glossary.md"
+    ),
+    f"{WORKSPACE_POLICY_ROOT}02.architecture/01.descriptions/workspace-control-plane.md": (
+        f"{WORKSPACE_POLICY_ROOT}02.architecture/01.descriptions/0001-workspace-control-plane.md"
+    ),
+    f"{WORKSPACE_POLICY_ROOT}06.maintenance/workspace-maintenance.md": (
+        f"{WORKSPACE_POLICY_ROOT}06.maintenance/0001-workspace-maintenance.md"
+    ),
 }
 # Classification folders numbered by the Q07 cutover, nested folders first.
 RENUMBERED_FOLDERS = (
@@ -213,6 +237,7 @@ def names_approval_authority(text: str) -> bool:
             APPROVAL_AUTHORITY,
             ".agents/governance/approval-boundaries.md",
             "docs/00.workspace/02.process/approval-boundaries.md",
+            "docs/00.workspace/04.quality/approval-boundaries.md",
         )
     )
 

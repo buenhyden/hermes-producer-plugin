@@ -1,10 +1,10 @@
 ---
 title: "Model Policy & Reasoning Effort"
-version: "5.0.0"
+version: "5.0.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Model Policy & Reasoning Effort
@@ -39,7 +39,7 @@ allowlists and exclusions belong to the selected provider's authored source.
 
 Governance Architect owns this policy, as its front matter records. Amending it
 is a Stage 00 policy change under
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md), which this policy cites.
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md), which this policy cites.
 
 ##### Applies To
 
@@ -156,14 +156,14 @@ session deadline, attempt allowance or verification-reserve approval.
 ##### Exceptions
 
 A compatibility or fallback exception requires prospective approval for its
-actual condition and scope under [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md).
+actual condition and scope under [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md).
 Without that approval the unavailable route remains unavailable. Cost or speed
 cannot waive review independence, required evidence or a security check.
 
 ###### Approval and Review
 
 Approval is prospective and follows
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md), as Exceptions
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md), as Exceptions
 states. This policy names no specific approver and records no separate review
 or withdrawal step.
 
@@ -177,7 +177,7 @@ Use `python3 scripts/harness/render-provider-projections.py --check` and
 `python3 scripts/validation/runtime.py contracts` for changed projection inputs.
 Confirm that each configured adapter matches its role's native class and
 permission source, and that intake output retains no upstream concrete choices.
-Apply [Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md) to retained and refreshed
+Apply [Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md) to retained and refreshed
 observations; static success does not establish account access or enforcement.
 Record support, access, invocation, effort/tools, fallback approval, failures
 and not-run checks separately in the owning Task.
@@ -197,8 +197,8 @@ executor is adopted by this policy (Access and fallback).
 ##### Owner
 
 Governance Architect writes this policy, as its front matter records. Under
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md), routine review follows
-[Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md) and a protected Stage 00 policy
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md), routine review follows
+[Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md) and a protected Stage 00 policy
 change needs human authorization before mutation. This policy names no other
 reviewer or approver.
 
@@ -213,10 +213,10 @@ recorded checks are those under Verification.
 
 - [Provider Support Matrix](./provider-support.md)
 - [Role Routing](./role-routing.md)
-- [Project Initialization Intake](../../docs/00.workspace/03.process/project-initialization-intake.md)
-- [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [Project Initialization Intake](../../docs/00.workspace/03.process/0005-project-initialization-intake.md)
+- [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [Budget and Context](./budget-and-context.md)
-- [Standards](../../docs/00.workspace/01.project/standards.md)
+- [Standards](../../docs/00.workspace/01.project/0001-standards.md)
 
 ## 적용과 확인
 

@@ -1,10 +1,11 @@
 ---
 title: "Postflight"
-version: "6.1.1"
+version: "6.1.2"
 type: "governance/control"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
+artifact_id: "WS-QUA-0004"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Postflight
@@ -37,7 +38,7 @@ Prevent a work unit from closing before its implementation, documentation, evide
 
 The Governance Architect owns this policy, as its front matter records.
 Amending it is a Stage 00 policy change under
-[Approval Boundaries](approval-boundaries.md), which this policy cites.
+[Approval Boundaries](0001-approval-boundaries.md), which this policy cites.
 
 ##### Applies To
 
@@ -83,10 +84,10 @@ Before closure, verify:
 
 - the diff matches the approved scope and role ownership;
 - required focused tests, validation, review, and security checks passed or have an explicit blocker;
-- routine semantic verification satisfies [Quality Standards](quality-standards.md)
+- routine semantic verification satisfies [Quality Standards](0005-quality-standards.md)
   through applicable automated checks and the review its Review risk requires;
 - requirements, decisions, Spec Package records, operations documents, and cross-links reflect the final state;
-- durable conclusions and still-valid invariants from superseded, one-off, legacy or duplicate surfaces are present in their current owner, and live consumers use that owner; any separate disposition follows [Documentation Protocol](../03.process/documentation-protocol.md);
+- durable conclusions and still-valid invariants from superseded, one-off, legacy or duplicate surfaces are present in their current owner, and live consumers use that owner; any separate disposition follows [Documentation Protocol](../03.process/0002-documentation-protocol.md);
 - tests and production scanners retired after necessity review have their retained owner or authorized discontinued-requirement disposition recorded under Quality Standards;
 - no temporary, generated, secret, deprecated, or compatibility-only file remains tracked, and the Task's own untracked temporary work is removed or kept only for failure recovery with its owner, resume point and deletion condition recorded;
 - residual risks, rollback, handoffs, and next owner are recorded;
@@ -117,7 +118,7 @@ and final artifact status in the owning Spec Task. The writer records the
 read-only reviewer's returned evidence under the Quality Standards contract;
 the reviewer does not edit the completion record or authorize protected actions.
 Name the executed command and relevant inputs under
-[Quality Standards](quality-standards.md). Retain completed leaf observations
+[Quality Standards](0005-quality-standards.md). Retain completed leaf observations
 whose relevant final inputs are demonstrably unchanged, and record refreshed
 affected checks separately. Include index, history and refs where consumed;
 unchanged source bytes alone cannot renew their earlier results. Later local
@@ -129,7 +130,7 @@ human approval or release status.
 
 Review the final diff, applicable leaf evidence and the semantic
 review its Review risk requires
-under [Git Workflow](../03.process/git-workflow.md) and Quality Standards. The integrator
+under [Git Workflow](../03.process/0003-git-workflow.md) and Quality Standards. The integrator
 owns that final-input assessment; a final handoff or Task receipt alone does
 not require a new aggregate. Retain valid observations, refresh checks affected
 by source, toolchain, index, history or ref changes, and select the broader
@@ -161,8 +162,8 @@ This policy records no separate migration or adoption step.
 ###### Related Documents
 
 - [Preflight](../../../.agents/governance/preflight.md)
-- [Approval boundaries](approval-boundaries.md)
-- [Documentation Protocol](../03.process/documentation-protocol.md)
+- [Approval boundaries](0001-approval-boundaries.md)
+- [Documentation Protocol](../03.process/0002-documentation-protocol.md)
 - [Memory and context](../../../.agents/governance/memory-and-context.md)
 
 ## 적용과 확인

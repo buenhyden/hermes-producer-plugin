@@ -217,7 +217,7 @@ class CommonDocumentTests(unittest.TestCase):
         metadata = canonical_metadata(
             HEADER + BODY,
             profile_id="governance:workspace-architecture",
-            path="docs/00.workspace/02.architecture/01.descriptions/workspace-control-plane.md",
+            path="docs/00.workspace/02.architecture/01.descriptions/0001-workspace-control-plane.md",
         )
         self.assertEqual("architecture-description", metadata["kind"])
         self.assertEqual("active", metadata["lifecycle"])
@@ -439,7 +439,7 @@ class CommonDocumentTests(unittest.TestCase):
                 root / "docs/99.templates/registry.json", repo_root=root
             )
             self.assertEqual([], errors)
-            relative = "docs/00.workspace/01.project/glossary.md"
+            relative = "docs/00.workspace/01.project/0002-glossary.md"
             profile = next(
                 row
                 for row in registry.profiles

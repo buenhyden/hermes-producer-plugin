@@ -3,7 +3,7 @@ name: "research-brief"
 description: "Run focused technical research before implementation and return an evidence-backed recommendation. Use this Skill when a library, pattern, API, or architectural option must be evaluated, or when prior art must be gathered before a technical decision."
 metadata:
   title: "Research Brief"
-  version: "6.0.3"
+  version: "6.0.4"
   type: "governance/skill"
   status: "active"
   owner: "Researcher"
@@ -103,8 +103,8 @@ Research without a decision to serve is out of scope.
 ### Handoff
 
 The receiving owner applies
-[Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md) and
-[Postflight](../../../docs/00.workspace/04.quality/postflight.md) to final-input evidence and
+[Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md) and
+[Postflight](../../../docs/00.workspace/04.quality/0004-postflight.md) to final-input evidence and
 the review its Review risk requires, including affected checks or broader verification when
 needed. Handoff alone does not request another aggregate.
 

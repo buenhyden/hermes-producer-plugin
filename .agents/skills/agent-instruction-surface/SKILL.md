@@ -3,7 +3,7 @@ name: "agent-instruction-surface"
 description: "Audit and change the common Stage 00 instruction authority and the two native provider adapter sets without creating another policy or inventory owner. Use this Skill when adding, removing, or renaming a canonical role or its native adapter, when adding or reviewing a governed Skill, or when auditing root routers, provider claims, hooks, MCP, or other executable integrations for authority drift."
 metadata:
   title: "Agent Instruction Surface"
-  version: "4.0.4"
+  version: "4.0.5"
   type: "governance/skill"
   status: "active"
   owner: "Governance Architect"
@@ -100,20 +100,20 @@ applicable resource/cancellation constraints before starting.
 1. `.agents/README.md` — which surface owns policy, roles, Skills, prompts and
    knowledge; the one-concern-one-owner rule; provider-native hooks; and the
    MCP opt-in
-2. `docs/00.workspace/01.project/standards.md`
+2. `docs/00.workspace/01.project/0001-standards.md`
 3. `.agents/governance/harness-library.md`
 4. `.agents/governance/role-routing.md`
-5. `docs/00.workspace/04.quality/approval-boundaries.md`
+5. `docs/00.workspace/04.quality/0001-approval-boundaries.md`
 6. `.agents/governance/provider-support.md`
-7. `docs/00.workspace/03.process/sdlc-gates.md` — the transitions the hard stops under Failure Handling
+7. `docs/00.workspace/03.process/0007-sdlc-gates.md` — the transitions the hard stops under Failure Handling
    forbid an adapter from weakening
 8. `AGENTS.md`, `CLAUDE.md` and the folder `AGENTS.md` routers (ADR-0015)
 
 #### Related Documents
 
-- [Standards](../../../docs/00.workspace/01.project/standards.md)
+- [Standards](../../../docs/00.workspace/01.project/0001-standards.md)
 - [Harness Governance](../../governance/harness-library.md)
-- [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [Role Routing](../../governance/role-routing.md)
 - [Provider Support](../../governance/provider-support.md)
 - [Governance Architect](../../roles/governance-architect.md)

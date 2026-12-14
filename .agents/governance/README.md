@@ -1,6 +1,6 @@
 ---
 title: "Governance Policies Index"
-version: "4.0.5"
+version: "4.0.6"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -86,7 +86,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 소유 파일을 다시 서술하는 대신 그 파일을 수정합니다. `bootstrap.md`는 세션
 진입 순서를, `preflight.md`는 실행 전 확인을, `harness-library.md`는
 provider-native 어댑터, 훅, 실행 통합(executable integration) 제약을
-소유합니다. 각 정책의 책임 계층은 [SDLC](../../docs/00.workspace/03.process/sdlc.md)의
+소유합니다. 각 정책의 책임 계층은 [SDLC](../../docs/00.workspace/03.process/0006-sdlc.md)의
 Responsibility Layers가 정합니다.
 
 #### Usage
@@ -102,7 +102,7 @@ Responsibility Layers가 정합니다.
 
 ###### Policy and Templates
 
-- [SDLC](../../docs/00.workspace/03.process/sdlc.md)
+- [SDLC](../../docs/00.workspace/03.process/0006-sdlc.md)
 - Document Registry (`docs/99.templates/registry.json`)
 
 ##### Checks
@@ -117,7 +117,7 @@ Responsibility Layers가 정합니다.
 
 ###### Transition and Exit
 
-이 색인 자체에는 상태 전이가 없습니다. 정책이 추가되거나 제거되면 Documents 표를 갱신하며, 보존과 처분은 [Template Document Lifecycle](../../docs/00.workspace/03.process/template-document-lifecycle.md)이 소유합니다.
+이 색인 자체에는 상태 전이가 없습니다. 정책이 추가되거나 제거되면 Documents 표를 갱신하며, 보존과 처분은 [Template Document Lifecycle](../../docs/00.workspace/03.process/0008-template-document-lifecycle.md)이 소유합니다.
 
 ## 적용과 확인
 

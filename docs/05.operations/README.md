@@ -1,10 +1,10 @@
 ---
 title: "Operations Hub"
-version: "4.0.1"
+version: "4.0.2"
 type: "common/readme"
 status: "active"
 owner: "Ops Manager"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # Operations Hub
@@ -88,8 +88,8 @@ Guide·Runbook과 이 README는 Ops Manager가, Policy와 Incident는 SRE Ops가
 
 - [Agent governance](../../.agents/README.md)
 - [Stage 99 Registry](../99.templates/registry.json)
-- [Git Workflow](../00.workspace/03.process/git-workflow.md)
-- [Approval Boundaries](../00.workspace/04.quality/approval-boundaries.md)
+- [Git Workflow](../00.workspace/03.process/0003-git-workflow.md)
+- [Approval Boundaries](../00.workspace/04.quality/0001-approval-boundaries.md)
 
 ##### Checks
 
@@ -97,7 +97,7 @@ Guide·Runbook과 이 README는 Ops Manager가, Policy와 Incident는 SRE Ops가
 
 새 작업에서는 먼저 트리거와 현재 승인 범위, 영향받은 입력, 담당자를 확인합니다. 학습과 초기 설정은 Guide, 사건 대응과 release·rollback은 해당 Runbook, 상시 의무는 Policy에서 읽습니다. 절차 실행의 기대 결과·실패 상태·다음 담당자를 소유 Task 또는 Incident 기록에 남깁니다. 문서 자체가 원격 변경, 게시, 시크릿 접근을 승인하지 않습니다.
 
-문서를 수정할 때는 해당 프로필의 등록 양식을 따르고 그 문서에 `python3 scripts/validation/documents.py contracts --mode paths --path <document-path>`를 적용합니다. 실제 변경 영향과 단계별 검사는 [Git Workflow](../00.workspace/03.process/git-workflow.md)가 정합니다. 로컬 검사, hosted 실행, 서버 설정, 사람의 승인은 각각 별도 증거입니다.
+문서를 수정할 때는 해당 프로필의 등록 양식을 따르고 그 문서에 `python3 scripts/validation/documents.py contracts --mode paths --path <document-path>`를 적용합니다. 실제 변경 영향과 단계별 검사는 [Git Workflow](../00.workspace/03.process/0003-git-workflow.md)가 정합니다. 로컬 검사, hosted 실행, 서버 설정, 사람의 승인은 각각 별도 증거입니다.
 
 Documents 표는 index generator(`scripts/docs/update-doc-readme-index.sh`)가 이 디렉터리의 직접 구성원으로 작성하며, 직접 구성원이 없으면 빈 상태를 나타내는 한 행만 남습니다. 각 Guide, Policy, Runbook은 각자의 status와 날짜를 가지며, 사건 기록은 [incidents](04.incidents/README.md)의 연도별 색인이 나열합니다.
 

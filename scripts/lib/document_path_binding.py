@@ -98,6 +98,18 @@ def _target_static_prefix(target: str) -> PurePosixPath:
     return PurePosixPath(target[: min(glob_positions)].rstrip("/"))
 
 
+def _ambig(
+    path_matches: list[DocumentProfile],
+    native_matches: list[DocumentProfile],
+) -> bool:
+    if len(path_matches) <= 1:
+        return False
+    if native_matches:
+        return True
+    types = {p.authored_type or f"{p.document_type}/{p.profile}" for p in path_matches}
+    return len(types) != len(path_matches)
+
+
 def _target_patterns_overlap(first: str, second: str) -> bool:
     if first == second:
         return True

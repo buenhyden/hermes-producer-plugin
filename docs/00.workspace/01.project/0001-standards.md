@@ -1,10 +1,11 @@
 ---
 title: "AI Agent Standards"
-version: "6.0.2"
+version: "6.0.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
 updated: "2026-12-14"
+artifact_id: "WS-PRJ-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # AI Agent Standards
@@ -38,7 +39,7 @@ portability rules used by every human and AI agent in this workspace.
 
 Governance Architect owns this policy, as its front matter records. Amending it
 is a Stage 00 policy change under
-[Approval Boundaries](../04.quality/approval-boundaries.md), which this policy cites.
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md), which this policy cites.
 
 ##### Applies To
 
@@ -50,7 +51,7 @@ roles and Skills, hooks, validators, and all governed SDLC artifacts.
 This policy does not own document profiles and forms, which belong to Stage 99,
 execution state, which belongs to the active Spec Package, or the approval
 classification, which belongs to
-[Approval Boundaries](../04.quality/approval-boundaries.md); section 1 records these owners.
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md); section 1 records these owners.
 
 #### Rules
 
@@ -91,7 +92,7 @@ When two current sources conflict, use the current instruction's explicit
 corrective scope to amend the owning source and its affected consumers. If
 authority or corrective scope is unresolved, stop only the affected mutation.
 The approval classification belongs to
-[Approval Boundaries](../04.quality/approval-boundaries.md). Historical text, generated
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md). Historical text, generated
 output, and provider memory never override current governed documents.
 
 Current requirements and confirmed user decisions outrank an existing
@@ -289,8 +290,8 @@ authorization transitions section 2 names.
 ##### Owner
 
 Governance Architect writes this policy, as its front matter records. Under
-[Approval Boundaries](../04.quality/approval-boundaries.md), routine review follows
-[Quality Standards](../04.quality/quality-standards.md) and a protected Stage 00 policy
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md), routine review follows
+[Quality Standards](../04.quality/0005-quality-standards.md) and a protected Stage 00 policy
 change needs human authorization before mutation. This policy names no other
 reviewer or approver.
 
@@ -304,10 +305,10 @@ recorded checks are those under Verification.
 ###### Related Documents
 
 - [Agent Governance](../../../.agents/README.md)
-- [SDLC](../03.process/sdlc.md)
-- [SDLC Gates](../03.process/sdlc-gates.md)
+- [SDLC](../03.process/0006-sdlc.md)
+- [SDLC Gates](../03.process/0007-sdlc-gates.md)
 - [Harness Governance](../../../.agents/governance/harness-library.md)
-- [Documentation Protocol](../03.process/documentation-protocol.md)
+- [Documentation Protocol](../03.process/0002-documentation-protocol.md)
 - [Memory and Context](../../../.agents/governance/memory-and-context.md)
 
 ## 적용과 확인

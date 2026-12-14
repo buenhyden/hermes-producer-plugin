@@ -1,6 +1,6 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.0.4"
+version: "3.0.5"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
@@ -94,8 +94,8 @@ CI 통과만으로 설치된 Hermes 버전이나 다른 Python 버전의 운영 
 
 ###### Start
 
-변경 작업은 [SDLC Gates](docs/00.workspace/03.process/sdlc-gates.md)와
-[Documentation Protocol](docs/00.workspace/03.process/documentation-protocol.md)을 먼저 읽습니다.
+변경 작업은 [SDLC Gates](docs/00.workspace/03.process/0007-sdlc-gates.md)와
+[Documentation Protocol](docs/00.workspace/03.process/0002-documentation-protocol.md)을 먼저 읽습니다.
 비사소한 변경은 `docs/03.specs/####-*/` Spec Package와 해당 Stage 99 form에서 시작합니다.
 작업 시작 전에 선택 검사와 필요한 도구를 확인합니다. 구현 변경의 최종 handoff에는
 공통 전체 검증을 실행합니다.
@@ -117,11 +117,11 @@ python -m unittest test_build_review_bundle test_verify_review_bundle test_verif
 포맷 수정은 `bash scripts/ws.sh format`으로 명시적으로 실행하고 diff를 검토합니다.
 전체 파일 hook 검사는 hook 자체나 설정을 변경했을 때 별도 입력으로 확인합니다.
 같은 입력의 전체 검증을 commit·push·merge마다 반복하지 않습니다. 단계별 소유자는
-[Git Workflow](docs/00.workspace/03.process/git-workflow.md)를 따릅니다.
+[Git Workflow](docs/00.workspace/03.process/0003-git-workflow.md)를 따릅니다.
 
 CI는 workspace identity와 대상 브랜치에 따라 유지보수 원본, 배포 skeleton,
 초기화된 파생 프로젝트를 구분합니다. 적용 경계는
-[CI/CD Workflow](docs/00.workspace/03.process/ci-cd-workflow.md)를 따릅니다.
+[CI/CD Workflow](docs/00.workspace/03.process/0001-ci-cd-workflow.md)를 따릅니다.
 기본 템플릿의 application stack 부재는 측정된 application coverage를 의미하지 않습니다.
 
 실제 secret은 환경 또는 secret store에서 관리하고 repository에는 placeholder 이름만 둡니다.
@@ -129,7 +129,7 @@ CI는 workspace identity와 대상 브랜치에 따라 유지보수 원본, 배�
 
 ###### Troubleshoot
 
-검증 결과가 실패하거나 경로·프로필을 판정할 수 없으면 변경 소유 Task에 실제 입력과 결과를 기록하고 해당 소유자에게 넘깁니다. 실패한 검사를 건너뛰거나 약화하지 않으며, 원인이 승인된 변경 범위 밖이면 [Approval Boundaries](docs/00.workspace/04.quality/approval-boundaries.md)에 따라 작업을 멈추고 새 승인을 받습니다. 적용되는 검사와 사용법은 [Workspace commands](./scripts/README.md)에서 확인합니다.
+검증 결과가 실패하거나 경로·프로필을 판정할 수 없으면 변경 소유 Task에 실제 입력과 결과를 기록하고 해당 소유자에게 넘깁니다. 실패한 검사를 건너뛰거나 약화하지 않으며, 원인이 승인된 변경 범위 밖이면 [Approval Boundaries](docs/00.workspace/04.quality/0001-approval-boundaries.md)에 따라 작업을 멈추고 새 승인을 받습니다. 적용되는 검사와 사용법은 [Workspace commands](./scripts/README.md)에서 확인합니다.
 
 #### Repository Map
 

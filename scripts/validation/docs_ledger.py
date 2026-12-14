@@ -28,7 +28,7 @@ except ImportError:  # package imports in contract tests
 
 REGISTRY = "docs/99.templates/registry.json"
 README = "docs/99.templates/README.md"
-PROTOCOL = "docs/00.workspace/03.process/documentation-protocol.md"
+PROTOCOL = "docs/00.workspace/03.process/0002-documentation-protocol.md"
 ROUTER_PROFILES = {"governance:agents-folder", "governance:claude-folder"}
 HEADING = "#### Adopted Contracts"
 EXTENSION_ID = "retention-move-frozen-body:"

@@ -1,10 +1,10 @@
 ---
 title: "Scoped Task Contract"
-version: "3.0.1"
+version: "3.0.2"
 type: "governance/prompt"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Scoped Task Contract
@@ -122,7 +122,7 @@ what might be relevant.
 #### Related Documents
 
 - [Prompt Contracts Index](./README.md)
-- [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [Governance Roles](../roles/README.md)
 - [Research Brief](../skills/research-brief/SKILL.md), which states its request through this contract
 - `scripts/harness/dispatch-subagent.sh`, whose draft instantiates these request fields without authorizing resume

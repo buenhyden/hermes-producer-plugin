@@ -1,6 +1,6 @@
 ---
 title: "Workspace Project Map"
-version: "2.0.2"
+version: "2.0.3"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -58,8 +58,8 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 
 | Path | Purpose |
 | --- | --- |
-| [standards.md](./standards.md) | AI Agent Standards |
-| [glossary.md](./glossary.md) | hermes-producer-plugin Workspace Glossary |
+| [standards.md](./0001-standards.md) | AI Agent Standards |
+| [glossary.md](./0002-glossary.md) | hermes-producer-plugin Workspace Glossary |
 
 ##### Owners
 

@@ -102,7 +102,9 @@ class HandoffTests(unittest.TestCase):
         role = self.root / ".agents/roles/platform-engineer.md"
         role.parent.mkdir(parents=True)
         role.write_text("# Platform Engineer\n", encoding="utf-8")
-        authority = self.root / "docs/00.workspace/04.quality/approval-boundaries.md"
+        authority = (
+            self.root / "docs/00.workspace/04.quality/0001-approval-boundaries.md"
+        )
         authority.parent.mkdir(parents=True)
         authority.write_text("# Fixture approval rules\n", encoding="utf-8")
         self.write_task()
@@ -206,7 +208,7 @@ class HandoffTests(unittest.TestCase):
             str(task.parent.parent / "spec.md"),
             str(task.parent.parent / "plan.md"),
             "docs/99.templates/registry.json",
-            "docs/00.workspace/04.quality/approval-boundaries.md",
+            "docs/00.workspace/04.quality/0001-approval-boundaries.md",
             f".agents/roles/{self.assignment['role']}.md",
         }
         scope = {

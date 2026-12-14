@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 CONFIG = ROOT / ".cz.toml"
 GITMESSAGE = ROOT / ".gitmessage"
-POLICY = ROOT / "docs/00.workspace/03.process/git-workflow.md"
+POLICY = ROOT / "docs/00.workspace/03.process/0003-git-workflow.md"
 PROMPT = ROOT / ".agents/prompts/commit-message.md"
 SKILL = ROOT / ".agents/skills/git-flow-pr-policy/SKILL.md"
 PRE_COMMIT = ROOT / ".pre-commit-config.yaml"

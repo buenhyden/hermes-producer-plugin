@@ -1,10 +1,10 @@
 ---
 title: "Preflight"
-version: "5.0.0"
+version: "5.0.1"
 type: "governance/control"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Preflight
@@ -37,7 +37,7 @@ Prevent execution before authority, ownership, scope, evidence, environment, and
 
 The Governance Architect owns this policy, as its front matter records.
 Amending it is a Stage 00 policy change under
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md), which this policy cites.
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md), which this policy cites.
 
 ##### Applies To
 
@@ -49,7 +49,7 @@ changes.
 
 This policy records no separate exclusion. Read-only discovery is covered
 under Exceptions, and the decision on a protected action follows
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md).
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md).
 
 #### Rules
 
@@ -104,7 +104,7 @@ no approver for it. It records no separate review or withdrawal step.
 Missing authority, ambiguous ownership or corrective scope, inaccessible
 required evidence, or an unapproved protected action stops the affected action.
 An explicitly authorized policy repair may resolve the conflict it was assigned;
-follow [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md) for the decision. Record
+follow [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md) for the decision. Record
 the blocker in the owning Spec Task and continue independent approved work.
 Do not rephrase commands or use wrappers to evade a refusal or budget limit.
 
@@ -142,9 +142,9 @@ This policy records no separate migration or adoption step.
 ###### Related Documents
 
 - [Role activation](./role-activation.md)
-- [Approval boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
-- [SDLC Gates](../../docs/00.workspace/03.process/sdlc-gates.md)
-- [Postflight](../../docs/00.workspace/04.quality/postflight.md)
+- [Approval boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
+- [SDLC Gates](../../docs/00.workspace/03.process/0007-sdlc-gates.md)
+- [Postflight](../../docs/00.workspace/04.quality/0004-postflight.md)
 
 ## 적용과 확인
 

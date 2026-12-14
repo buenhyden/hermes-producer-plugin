@@ -1,10 +1,10 @@
 ---
 title: "References Hub"
-version: "5.1.0"
+version: "5.1.1"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-13"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin reference evidence", "layer": "reference"}
 ---
 # References Hub
@@ -102,8 +102,8 @@ Audit는 기준과 관찰된 증거를 소유하고, Research는 질문과 근�
 아래 항목은 이 계층이 따르는 현행 규범과 Registry 위치이며, 이 목록 자체는 권한을 부여하지 않습니다.
 
 - [Agent Governance](../../.agents/README.md)
-- [Documentation Protocol](../00.workspace/03.process/documentation-protocol.md)
-- [Git Workflow](../00.workspace/03.process/git-workflow.md)
+- [Documentation Protocol](../00.workspace/03.process/0002-documentation-protocol.md)
+- [Git Workflow](../00.workspace/03.process/0003-git-workflow.md)
 - [Stage 99 Registry](../99.templates/registry.json)
 
 ##### Checks

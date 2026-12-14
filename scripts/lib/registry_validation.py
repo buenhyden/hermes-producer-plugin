@@ -731,12 +731,16 @@ def _validate_registry(
                 profile.exception_class == "native-format",
                 other.exception_class == "native-format",
             }
+            same_authored_type = (
+                profile.authored_type or f"{profile.document_type}/{profile.profile}"
+            ) == (other.authored_type or f"{other.document_type}/{other.profile}")
             overlapping_targets = sorted(
                 {
                     (target, other_target)
                     for target in profile.targets
                     for other_target in other.targets
                     if _target_patterns_overlap(target, other_target)
+                    and (native_classes != {False} or same_authored_type)
                     and (
                         target == other_target
                         or not all(

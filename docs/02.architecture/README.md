@@ -1,10 +1,10 @@
 ---
 title: "Architecture Hub"
-version: "4.0.4"
+version: "4.0.5"
 type: "common/readme"
 status: "active"
 owner: "System Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Architecture Hub
@@ -84,7 +84,7 @@ superseded된 ADR 본문은 active decision log에 남지 않으며, 그 이동�
 
 공용 메모리 같은 현재 결정과 대체된 결정의 관계는 위 Documents 표의 결정 컬렉션에서 찾고, Architecture Description의 Requirement Disposition이 현재 요구사항별 owner를 연결합니다.
 
-- [문서 작성 절차](../00.workspace/03.process/documentation-protocol.md)
+- [문서 작성 절차](../00.workspace/03.process/0002-documentation-protocol.md)
 - [문서 양식 안내](../99.templates/README.md)
 
 ##### Checks

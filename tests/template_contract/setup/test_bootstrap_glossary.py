@@ -22,7 +22,7 @@ from tests.template_contract.support.workspace_support import (
 
 SOURCE_TREES = ("scripts/setup/lib", "scripts/validation", "scripts/lib")
 COMMON = ".agents/knowledge/glossary.md"
-LOCAL = "docs/00.workspace/01.project/glossary.md"
+LOCAL = "docs/00.workspace/01.project/0002-glossary.md"
 
 
 class BootstrapGlossaryTests(unittest.TestCase):
@@ -271,7 +271,7 @@ class BootstrapGlossaryTests(unittest.TestCase):
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
             self.assertEqual("derived", identity.load_identity(root).workspace_mode)
             retained = (
-                root / "docs/00.workspace/05.environment/environment-readiness.md"
+                root / "docs/00.workspace/05.environment/0001-environment-readiness.md"
             ).read_text()
             scope = json.loads(re.search(r"(?m)^scope: (.+)$", retained).group(1))
             self.assertEqual({"subject": project_name, "layer": "workspace"}, scope)

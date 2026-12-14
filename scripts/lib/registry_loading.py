@@ -62,7 +62,7 @@ def load_registry(
             "REG_INVALID_TRANSITION",
             path=str(path),
             actual=problem,
-            expected="the SDLC Transition Events table in docs/00.workspace/03.process/sdlc.md",
+            expected="the SDLC Transition Events table in docs/00.workspace/03.process/0006-sdlc.md",
             message=f"Transition event does not follow the SDLC table: {problem}.",
             profile=profile,
         )

@@ -1,10 +1,10 @@
 ---
 title: "Project Test Surface"
-version: "1.0.1"
+version: "1.0.2"
 type: "common/readme"
 status: "active"
 owner: "QA Inspector"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Project Test Surface
@@ -108,10 +108,10 @@ python3 -m unittest discover \
 
 ###### Authority Boundary
 
-[Quality Standards](../docs/00.workspace/04.quality/quality-standards.md)가
+[Quality Standards](../docs/00.workspace/04.quality/0005-quality-standards.md)가
 커버리지 임계값, 필요한 테스트 유형, 건너뛰었거나 사용할 수 없는 검사는 통과가 아니라는
 규칙을 소유합니다.
-[Project Initialization Intake](../docs/00.workspace/03.process/project-initialization-intake.md)가
+[Project Initialization Intake](../docs/00.workspace/03.process/0005-project-initialization-intake.md)가
 그 요건들이 언제부터 적용되는지를 소유합니다.
 
 커버리지 강제는 활성 스택 매니페스트가 있어야 조건부로 적용됩니다. 파생 프로젝트가
@@ -130,9 +130,9 @@ python3 -m unittest discover \
 
 ##### Policy and Templates
 
-- [Quality Standards](../docs/00.workspace/04.quality/quality-standards.md)
-- [Project Initialization Intake](../docs/00.workspace/03.process/project-initialization-intake.md)
-- [CI/CD Workflow](../docs/00.workspace/03.process/ci-cd-workflow.md)
+- [Quality Standards](../docs/00.workspace/04.quality/0005-quality-standards.md)
+- [Project Initialization Intake](../docs/00.workspace/03.process/0005-project-initialization-intake.md)
+- [CI/CD Workflow](../docs/00.workspace/03.process/0001-ci-cd-workflow.md)
 - [Scripts and Utilities](../scripts/README.md)
 
 ## 적용과 확인

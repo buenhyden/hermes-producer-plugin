@@ -3,7 +3,7 @@ name: "governance-audit"
 description: "Audit governance, documentation, scripts, templates, fixtures, and runtime surfaces against current authority and produce an actionable disposition. Use this Skill when a surface may hold a duplicate, obsolete, unowned, or conflicting artifact, when a deletion needs its consumers proven absent before it is safe, or when ownership of a rule or a path has become ambiguous."
 metadata:
   title: "Governance Audit"
-  version: "5.0.3"
+  version: "5.0.4"
   type: "governance/skill"
   status: "active"
   owner: "Governance Architect"
@@ -98,7 +98,7 @@ does not perform the removal that step 3 returns to its single current owner.
 #### Related Documents
 
 - [Agent Governance Hub](../../README.md)
-- [Documentation Lifecycle](../../../docs/00.workspace/03.process/template-document-lifecycle.md)
+- [Documentation Lifecycle](../../../docs/00.workspace/03.process/0008-template-document-lifecycle.md)
 - [Role Activation](../../governance/role-activation.md)
 - [Spec-Driven SDLC](../spec-driven-sdlc/SKILL.md)
 - [Rule Conformance Audit](../rule-conformance-audit/SKILL.md)

@@ -3,7 +3,7 @@ name: "rule-conformance-audit"
 description: "Measure a declared rule against the repository's own corpus and history to find a rule that is declared, believed, and not actually enforced. Use this Skill when a check reports green but the rule it names may never have run, when a policy statement has no observed enforcement, when a limit or prohibition needs its real violation count before it is trusted, or when deciding whether an existing check's reach matches the rule it claims to cover."
 metadata:
   title: "Rule Conformance Audit"
-  version: "3.0.3"
+  version: "3.0.4"
   type: "governance/skill"
   status: "active"
   owner: "QA Inspector"
@@ -103,7 +103,7 @@ measured here and is recorded as unmeasurable rather than as satisfied.
   configuration, or command output.
 - The audit is read-only. It changes no tracked file. A repair that follows is
   a scoped mutation under
-  [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md).
+  [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md).
 - The check that claims to enforce the rule is read from its own source, not
   from a description of it. Name the population, revision and any applicable
   actual resource/cancellation conditions.
@@ -115,7 +115,7 @@ measured here and is recorded as unmeasurable rather than as satisfied.
 
 - [Outcome Vocabulary](./references/outcome-vocabulary.md)
 
-- [Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md)
+- [Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md)
 - [Formatting and Linting Ownership](../../governance/formatting-and-linting.md)
 - [Budget and Context](../../governance/budget-and-context.md)
 - [CI Quality Check](../ci-quality-check/SKILL.md)

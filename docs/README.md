@@ -1,10 +1,10 @@
 ---
 title: "Documentation Hub Index"
-version: "3.0.1"
+version: "3.0.2"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Documentation Hub Index
@@ -110,7 +110,7 @@ docs/
 현행 규범은 Common Agent Governance와 Documentation Protocol이, 공통 양식의 목록과 해석은 Template Catalog가 소유합니다.
 
 - [Common Agent Governance](../.agents/README.md)
-- [Documentation Protocol](00.workspace/03.process/documentation-protocol.md)
+- [Documentation Protocol](00.workspace/03.process/0002-documentation-protocol.md)
 - [Template Catalog](./99.templates/README.md)
 
 ##### Checks
@@ -124,7 +124,7 @@ profile과 template으로 생성합니다. `01.requirements → 02.architecture 
 대체하지 않습니다.
 
 README index 갱신 범위와 문서 언어는
-[Documentation Protocol](00.workspace/03.process/documentation-protocol.md)이 정합니다.
+[Documentation Protocol](00.workspace/03.process/0002-documentation-protocol.md)이 정합니다.
 변경 뒤에는 `bash scripts/ws.sh validate`로 metadata, section, cross-link,
 lifecycle 검사를 확인합니다.
 

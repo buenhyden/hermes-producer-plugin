@@ -1,10 +1,11 @@
 ---
 title: "SDLC Gates"
-version: "9.0.1"
+version: "9.0.2"
 type: "governance/control"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
+artifact_id: "WS-PRC-0007"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # SDLC Gates
@@ -37,7 +38,7 @@ Define only the transitions that move work along the canonical SDLC spine.
 
 The Governance Architect owns this policy, as its front matter records.
 Amending it is a Stage 00 policy change under
-[Approval Boundaries](../04.quality/approval-boundaries.md), which this policy cites.
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md), which this policy cites.
 
 ##### Applies To
 
@@ -82,7 +83,7 @@ architecture are not being changed.
 
 The canonical SDLC transition names and related terms are:
 
-- `Scope Gate` / `Authorization Gate` / `Integration Gate`: the three transitions in the table above, named by the [SDLC stages](sdlc.md#sdlc-stages) they connect; the document Stage that records each stage is a separate axis;
+- `Scope Gate` / `Authorization Gate` / `Integration Gate`: the three transitions in the table above, named by the [SDLC stages](0006-sdlc.md#sdlc-stages) they connect; the document Stage that records each stage is a separate axis;
 - `approval requirement`: a human decision before a protected action;
 - `entry criteria` / `exit criteria`: conditions for a work unit;
 - `check`: one executable verification;
@@ -90,7 +91,7 @@ The canonical SDLC transition names and related terms are:
 - `workflow job` / `workflow step`: CI units;
 - `threshold`: a numeric acceptance boundary;
 - `approval`: a human decision authorizing one protected action or lifecycle
-  path for a named scope, under [Approval Boundaries](../04.quality/approval-boundaries.md);
+  path for a named scope, under [Approval Boundaries](../04.quality/0001-approval-boundaries.md);
 - `execution`: Task-owned work state; only the Task records it;
 - `verification`: an executed check that produces a result; it never moves a
   state by itself, and a review disposition is recorded beside it;
@@ -113,9 +114,9 @@ The entries from `approval` onward, except `closure`, take their meaning from
 each operating rule. `closure` is defined by the table above.
 
 These states never stand in for one another. The
-[SDLC status axes](sdlc.md#status-axes) and the "Is not" column of the
-[SDLC stages](sdlc.md#sdlc-stages) state each distinction once, and
-[GitHub Repository Governance](github-repository-governance.md#2-ownership-and-metadata)
+[SDLC status axes](0006-sdlc.md#status-axes) and the "Is not" column of the
+[SDLC stages](0006-sdlc.md#sdlc-stages) state each distinction once, and
+[GitHub Repository Governance](0004-github-repository-governance.md#2-ownership-and-metadata)
 owns the rule that an Issue or board state never supplies acceptance. What this
 policy owns is that no check result, hosted check success, merge or tag, at any
 commit, push, pull-request or merge event, completes one of the three
@@ -129,13 +130,13 @@ confirm the actual approval authority and the meaning of the evidence.
 ##### Exceptions
 
 An exception may defer a named check only when
-[Approval Boundaries](../04.quality/approval-boundaries.md) allows it and records an owner,
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md) allows it and records an owner,
 compensating control, expiry, and return condition. It cannot approve missing
 requirements, expose a secret, or bypass a protected branch.
 
 ###### Approval and Review
 
-[Approval Boundaries](../04.quality/approval-boundaries.md) decides whether a named
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md) decides whether a named
 check may be deferred, as Exceptions states. This policy names
 no separate approver and records no separate review or withdrawal step.
 
@@ -156,7 +157,7 @@ authority remains limited to the three entries in the Control table. A
 validator or aggregate may report transition evidence, but it must not create
 another lifecycle transition from an executable check, profile, workflow job,
 or threshold. Invocation contexts, changed-profile selection and full-profile
-fallback follow [Quality Standards](../04.quality/quality-standards.md). A package execution
+fallback follow [Quality Standards](../04.quality/0005-quality-standards.md). A package execution
 query does not supply a reusable PASS verdict for another validation invocation.
 
 ###### Evidence
@@ -171,7 +172,7 @@ owner. Tables, hashes and passing checks establish no human consent.
 
 Resolve documents through the Stage 99 Registry and verify applicable current
 links and status transitions. Before integration or final handoff, apply
-[Quality Standards](../04.quality/quality-standards.md) and [Postflight](../04.quality/postflight.md)
+[Quality Standards](../04.quality/0005-quality-standards.md) and [Postflight](../04.quality/0004-postflight.md)
 to final-input evidence and the review its Review risk requires; refresh affected checks and
 select broader verification when impact cannot be established.
 
@@ -201,8 +202,8 @@ The front matter `version` and `updated` fields identify the current revision.
 
 ###### Related Documents
 
-- [SDLC](sdlc.md)
-- [Approval Boundaries](../04.quality/approval-boundaries.md)
+- [SDLC](0006-sdlc.md)
+- [Approval Boundaries](../04.quality/0001-approval-boundaries.md)
 - Spec Packages (`docs/03.specs/README.md`)
 - Document Registry (`docs/99.templates/registry.json`)
 

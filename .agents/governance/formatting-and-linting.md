@@ -1,10 +1,10 @@
 ---
 title: "Formatting and Linting Ownership"
-version: "3.0.0"
+version: "3.0.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Formatting and Linting Ownership
@@ -39,7 +39,7 @@ recognized.
 
 Governance Architect owns this policy, as its front matter records. This policy
 cites no separate basis for amending it. Any Stage 00 policy change still
-falls under the first row of the [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+falls under the first row of the [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 Surface or action table.
 
 ##### Applies To
@@ -84,7 +84,7 @@ bytes and staged configuration. Formatting/fixing is an explicitly invoked
 writer, followed by review, restaging and checks of changed inputs. Hooks do
 not silently correct the candidate. Canonical worktree and server checks consume the same
 tool contracts for their selected corpus in read-only mode.
-[Git Workflow](../../docs/00.workspace/03.process/git-workflow.md) owns when PR, build, deployment and publication
+[Git Workflow](../../docs/00.workspace/03.process/0003-git-workflow.md) owns when PR, build, deployment and publication
 checks run; the profile registry owns their applicable leaves. Server checks
 provide a final defense on their actual candidate and report violations without
 rewriting it. Ordinary-document PRs retain common style and document-content
@@ -125,7 +125,7 @@ configuration cannot stand in for final-index evidence. General current
 Markdown uses document profiles, relations, links and status; authority,
 implementation or unknown scope expands within the commit stage. It consumes no
 prior local verdict. Its exact input scope is reported by the selected plan. Evidence
-validity follows [Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md). A formatter's
+validity follows [Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md). A formatter's
 changed bytes invalidate earlier evidence; rerun the affected checks against
 the resulting tree before claiming completion.
 
@@ -193,7 +193,7 @@ point's own declaration.
 ###### 4. Refusing a tool is not adopting it
 
 A configuration file that only excludes is a refusal, not an activation, and the
-intake boundary in [Environment Readiness](../../docs/00.workspace/05.environment/environment-readiness.md) does not
+intake boundary in [Environment Readiness](../../docs/00.workspace/05.environment/0001-environment-readiness.md) does not
 treat it as adding a linter, formatter, or stack manifest. A refusal declares no
 rule, enables no check, and installs no dependency; removing it would let an
 external tool rewrite files this repository never claimed. An activation is the
@@ -219,7 +219,7 @@ from that declaration, or a check binds it to the declaration.
 A check that did not run is recorded as skipped, unavailable, or not-applicable,
 never as a pass. A selected required tool that is unavailable or has the wrong
 required version fails its check; a declared installation recipe supplies no
-execution evidence. Where [Environment Readiness](../../docs/00.workspace/05.environment/environment-readiness.md)
+execution evidence. Where [Environment Readiness](../../docs/00.workspace/05.environment/0001-environment-readiness.md)
 allows a missing optional tool to downgrade a check, the run names what it did
 not execute; the downgrade governs the exit status, not the report.
 
@@ -272,10 +272,10 @@ policy's current revision. This policy records no separate migration or adoption
 
 ###### Related Documents
 
-- [Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md)
-- [Environment Readiness](../../docs/00.workspace/05.environment/environment-readiness.md)
-- [CI/CD Workflow](../../docs/00.workspace/03.process/ci-cd-workflow.md)
-- [Standards](../../docs/00.workspace/01.project/standards.md)
+- [Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md)
+- [Environment Readiness](../../docs/00.workspace/05.environment/0001-environment-readiness.md)
+- [CI/CD Workflow](../../docs/00.workspace/03.process/0001-ci-cd-workflow.md)
+- [Standards](../../docs/00.workspace/01.project/0001-standards.md)
 - [CI Quality Check](../skills/ci-quality-check/SKILL.md)
 
 ## 적용과 확인

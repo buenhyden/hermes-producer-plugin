@@ -1,6 +1,6 @@
 ---
 title: "Agent Handoff Contract"
-version: "7.1.1"
+version: "7.1.2"
 type: "governance/prompt"
 status: "active"
 owner: "Governance Architect"
@@ -80,7 +80,7 @@ The private output root is `.workspace/repo-support/dispatch/native-brief/`.
 Each hashed provider/workspace/session binding owns only its current request
 and empty lock file; existing release projection excludes these transient files.
 
-Follow [SDLC intake](../../docs/00.workspace/03.process/sdlc.md#contract)
+Follow [SDLC intake](../../docs/00.workspace/03.process/0006-sdlc.md#contract)
 for request understanding and authority. A supported `UserPromptSubmit` hook
 calls `scripts/harness/native-request-brief.py hook --provider <provider>`.
 It binds the delivered prompt digest and provider/workspace/session/turn into
@@ -201,9 +201,9 @@ not establish Task assignment, baseline or permission to resume.
 #### References
 
 Read the current Task and its authority paths, the receiving role,
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md),
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md),
 [Memory and Context](../governance/memory-and-context.md) and
-[Data Handling](../../docs/00.workspace/04.quality/data-handling.md). Treat the sender's summary and
+[Data Handling](../../docs/00.workspace/04.quality/0002-data-handling.md). Treat the sender's summary and
 attestations as claims to verify. No provider memory or private conversation
 store supplies missing fields.
 
@@ -232,7 +232,7 @@ store supplies missing fields.
 - [Prompt Contracts Index](./README.md)
 - [Memory and Context](../governance/memory-and-context.md)
 - [Spec-Driven SDLC](../skills/spec-driven-sdlc/SKILL.md)
-- [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [Provider Support Matrix](../governance/provider-support.md)
 - [Scoped Task Contract](./scoped-task.md)
 

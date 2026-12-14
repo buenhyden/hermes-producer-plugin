@@ -8,7 +8,7 @@
       "scope": "workspace",
       "status": "active",
       "normative_owner": {
-        "path": "docs/00.workspace/03.process/documentation-protocol.md",
+        "path": "docs/00.workspace/03.process/0002-documentation-protocol.md",
         "format": "markdown"
       },
       "value_owner": {
@@ -46,7 +46,7 @@
       "scope": "workspace",
       "status": "active",
       "normative_owner": {
-        "path": "docs/00.workspace/03.process/documentation-protocol.md",
+        "path": "docs/00.workspace/03.process/0002-documentation-protocol.md",
         "format": "markdown"
       },
       "value_owner": {
@@ -72,7 +72,7 @@
       "scope": "workspace",
       "status": "active",
       "normative_owner": {
-        "path": "docs/00.workspace/03.process/template-document-lifecycle.md",
+        "path": "docs/00.workspace/03.process/0008-template-document-lifecycle.md",
         "format": "markdown"
       },
       "consumers": [
@@ -93,7 +93,7 @@
       "scope": "workspace",
       "status": "active",
       "normative_owner": {
-        "path": "docs/00.workspace/03.process/git-workflow.md",
+        "path": "docs/00.workspace/03.process/0003-git-workflow.md",
         "format": "markdown"
       },
       "consumers": [
@@ -110,7 +110,7 @@
       "scope": "workspace",
       "status": "active",
       "normative_owner": {
-        "path": "docs/00.workspace/04.quality/quality-standards.md",
+        "path": "docs/00.workspace/04.quality/0005-quality-standards.md",
         "format": "markdown"
       },
       "consumers": [
@@ -165,7 +165,7 @@
       "scope": "workspace",
       "status": "active",
       "normative_owner": {
-        "path": "docs/00.workspace/01.project/glossary.md",
+        "path": "docs/00.workspace/01.project/0002-glossary.md",
         "format": "markdown"
       },
       "consumers": [

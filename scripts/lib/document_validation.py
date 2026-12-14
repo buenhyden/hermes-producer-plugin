@@ -16,7 +16,7 @@ except ImportError:  # pragma: no cover - direct scripts/lib import mode
 
 try:
     from .document_contract_types import *
-    from .document_path_binding import _normalized_repo_path, _posix_glob_match
+    from .document_path_binding import _ambig, _normalized_repo_path, _posix_glob_match
     from .frontmatter_parsing import parse_profile_frontmatter
     from .registry_loading import resolve_profile
     from .repository_contracts import *
@@ -28,7 +28,7 @@ try:
     from .document_index_validation import canonical_documents_table, documents_section
 except ImportError:  # pragma: no cover - direct scripts/lib import mode
     from document_contract_types import *
-    from document_path_binding import _normalized_repo_path, _posix_glob_match
+    from document_path_binding import _ambig, _normalized_repo_path, _posix_glob_match
     from frontmatter_parsing import parse_profile_frontmatter
     from registry_loading import resolve_profile
     from repository_contracts import *
@@ -251,7 +251,7 @@ def _validate_document_result(
                 )
             ]
         )
-    if len(path_matches) > 1:
+    if _ambig(path_matches, native_matches):
         return _result(
             [
                 _native_diagnostic(

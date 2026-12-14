@@ -18,7 +18,7 @@ Work outside this folder routes to its own folder router or the root router.
 
 - Owner: [QA Inspector](../.agents/roles/qa-inspector.md)
 - Procedure: [CI Quality Check](../.agents/skills/ci-quality-check/SKILL.md) and
-  [Quality Standards](../docs/00.workspace/04.quality/quality-standards.md)
+  [Quality Standards](../docs/00.workspace/04.quality/0005-quality-standards.md)
 - Claude: [agent](../.claude/agents/qa-inspector.md) and
   [Skill](../.claude/skills/ci-quality-check/SKILL.md)
 - Codex: [agent](../.codex/agents/qa-inspector.toml)
@@ -50,13 +50,13 @@ Put a test beside its area as `tests/template_contract/<area>/test_*.py`.
 The Hard Stops and Handoffs of [QA
 Inspector](../.agents/roles/qa-inspector.md#hard-stops) state when work in this
 folder stops and where it escalates; [Approval
-Boundaries](../docs/00.workspace/04.quality/approval-boundaries.md) states when a
+Boundaries](../docs/00.workspace/04.quality/0001-approval-boundaries.md) states when a
 protected operation stops for new authorization;
-[Postflight](../docs/00.workspace/04.quality/postflight.md) states what blocks completion.
+[Postflight](../docs/00.workspace/04.quality/0004-postflight.md) states what blocks completion.
 
 ### Secrets and External Effects
 
-[Approval Boundaries](../docs/00.workspace/04.quality/approval-boundaries.md) names the
+[Approval Boundaries](../docs/00.workspace/04.quality/0001-approval-boundaries.md) names the
 protected actions and the approval each needs.
 
 ## Verification
@@ -69,7 +69,7 @@ protected actions and the approval each needs.
 ### Reporting
 
 Record results, checks not run and acceptance in the owning Spec Task under
-[Postflight](../docs/00.workspace/04.quality/postflight.md).
+[Postflight](../docs/00.workspace/04.quality/0004-postflight.md).
 
 #### Handoff
 

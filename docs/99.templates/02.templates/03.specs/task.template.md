@@ -47,7 +47,7 @@ lifecycle: "draft"
 
 | Input | Required state | Source |
 | --- | --- | --- |
-| Change kind | {{CHANGE_KIND}} | [Quality Standards](../../../00.workspace/04.quality/quality-standards.md) |
+| Change kind | {{CHANGE_KIND}} | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
 | Plan authority and execution scope | Actual approved parent, authorization and identified input | Parent Plan and authenticated instruction |
 
 <!-- Single Tasks require frontmatter status; multi-item Tasks remove it. If an initial non-default status was actually authorized, use initial_authorization and H4 Lifecycle Authorizations with Artifact | Path | Approving instruction | Authority | Evidence. A cross-runtime handoff puts the closed handoff_assignment JSON here. A cancelled Task/item retains the closed cancellation object with reason, authorization_ref and criteria_disposition. These receipts route evidence; none authenticates consent. -->

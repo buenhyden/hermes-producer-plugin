@@ -1,10 +1,10 @@
 ---
 title: "Requirements Hub"
-version: "5.0.1"
+version: "5.0.2"
 type: "common/readme"
 status: "active"
 owner: "Product Manager"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Requirements Hub
@@ -35,7 +35,7 @@ Stage 01은 솔루션과 무관한 제품 요구사항과 관찰 가능한 인�
 
 ###### Inputs and Outputs
 
-이 디렉터리는 `####-slug.md` 형식의 flat Requirement Package 파일을 관리합니다. 문서 경계와 PRD·SRS·Interface Requirement 관점은 [Documentation Protocol](../00.workspace/03.process/documentation-protocol.md)을 따릅니다.
+이 디렉터리는 `####-slug.md` 형식의 flat Requirement Package 파일을 관리합니다. 문서 경계와 PRD·SRS·Interface Requirement 관점은 [Documentation Protocol](../00.workspace/03.process/0002-documentation-protocol.md)을 따릅니다.
 
 ##### Excluded Responsibilities
 

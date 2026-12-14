@@ -1,6 +1,6 @@
 ---
 title: "Harness Governance"
-version: "6.1.1"
+version: "6.1.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -38,7 +38,7 @@ provider-aware, and subordinate to current Stage 00 authority.
 
 Governance Architect owns this policy, as its front matter records. Amending it
 is a Stage 00 policy change under
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md), which this policy cites.
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md), which this policy cites.
 
 ##### Applies To
 
@@ -150,7 +150,7 @@ The rule text below is canonical; this table is its index.
     in the second case record the authorization the loop needed and stop,
     rather than rephrasing the action into something that avoids asking.
     Classify the next state-changing action against
-    [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md) before each iteration, not
+    [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md) before each iteration, not
     once at the start.
 
     Reaching any of these limits is a recorded outcome, never a lifecycle
@@ -203,7 +203,7 @@ bodies into adapters.
 
 Activation requires intake and approval, as Exceptions states, and
 Requirements item 10 routes enabling a dependency, model, MCP server, hook,
-permission, or external integration through [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md).
+permission, or external integration through [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md).
 This policy names no specific approver and records no separate review or
 withdrawal step.
 
@@ -215,8 +215,8 @@ withdrawal step.
 
 Verify affected runtime contracts, provider-native hooks, Skill quality and
 retired-surface behavior. Final-input evidence and any broader profile selection
-follow [Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md) and
-[Git Workflow](../../docs/00.workspace/03.process/git-workflow.md); handoff alone adds no aggregate invocation. Inspect the
+follow [Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md) and
+[Git Workflow](../../docs/00.workspace/03.process/0003-git-workflow.md); handoff alone adds no aggregate invocation. Inspect the
 final tracked and untracked tree to confirm the single common root and no retired namespace,
 generated output, or provider-local credential became authority.
 
@@ -237,8 +237,8 @@ authority and source selection).
 ##### Owner
 
 Governance Architect writes this policy, as its front matter records. Under
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md), routine review follows
-[Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md) and a protected Stage 00 policy
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md), routine review follows
+[Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md) and a protected Stage 00 policy
 change needs human authorization before mutation. This policy names no other
 reviewer or approver.
 
@@ -251,11 +251,11 @@ recorded checks are those under Verification.
 
 ###### Related Documents
 
-- [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [Role Routing](./role-routing.md)
 - [Memory and Context](./memory-and-context.md)
 - [Provider Support](./provider-support.md)
-- [Environment Readiness](../../docs/00.workspace/05.environment/environment-readiness.md)
+- [Environment Readiness](../../docs/00.workspace/05.environment/0001-environment-readiness.md)
 - [Scripts Inventory](../../scripts/README.md)
 
 ## 적용과 확인

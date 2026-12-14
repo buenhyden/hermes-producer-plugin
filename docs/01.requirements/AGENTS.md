@@ -19,7 +19,7 @@ Work outside this folder routes to its own folder router or the root router.
 
 - Owner: [Product Manager](../../.agents/roles/product-manager.md)
 - Procedure: [Spec-Driven SDLC](../../.agents/skills/spec-driven-sdlc/SKILL.md)
-  and [Documentation Protocol](../00.workspace/03.process/documentation-protocol.md)
+  and [Documentation Protocol](../00.workspace/03.process/0002-documentation-protocol.md)
 - Form: `sdlc:requirement` in the [Registry](../99.templates/registry.json)
 - Claude: [agent](../../.claude/agents/product-manager.md) and
   [Skill](../../.claude/skills/spec-driven-sdlc/SKILL.md)
@@ -53,14 +53,14 @@ Work outside this folder routes to its own folder router or the root router.
 The Hard Stops and Handoffs of [Product
 Manager](../../.agents/roles/product-manager.md#hard-stops) state when work in
 this folder stops and where it escalates; [Approval
-Boundaries](../00.workspace/04.quality/approval-boundaries.md) states when a
+Boundaries](../00.workspace/04.quality/0001-approval-boundaries.md) states when a
 protected operation stops for new authorization;
-[Postflight](../00.workspace/04.quality/postflight.md) states what blocks
+[Postflight](../00.workspace/04.quality/0004-postflight.md) states what blocks
 completion.
 
 ### Secrets and External Effects
 
-[Approval Boundaries](../00.workspace/04.quality/approval-boundaries.md) names
+[Approval Boundaries](../00.workspace/04.quality/0001-approval-boundaries.md) names
 the protected actions and the approval each needs.
 
 ## Verification
@@ -74,7 +74,7 @@ the protected actions and the approval each needs.
 ### Reporting
 
 Record results, checks not run and acceptance in the owning Spec Task under
-[Postflight](../00.workspace/04.quality/postflight.md).
+[Postflight](../00.workspace/04.quality/0004-postflight.md).
 
 #### Handoff
 

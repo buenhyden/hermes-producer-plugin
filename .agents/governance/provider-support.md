@@ -1,6 +1,6 @@
 ---
 title: "Provider Support Matrix"
-version: "8.3.1"
+version: "8.3.2"
 type: "governance/provider"
 status: "active"
 owner: "Governance Architect"
@@ -217,7 +217,7 @@ no multiple-provider review is added to ordinary changes or CI events.
   secret files (the gitignored `.env` files and `secrets/`, key files, SSH,
   cloud and CLI credentials; the tracked `.env.example` stays readable),
   allows the Git delivery actions on the user's list in
-  [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md) (commit, push, PR create,
+  [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md) (commit, push, PR create,
   view, checks, list, status, diff, review and merge, tag, release, workflow,
   run and `versioned-release.py`), asks before remote changes, hard reset,
   clean and repository edit as it did before the delegation, and denies only
@@ -229,7 +229,7 @@ no multiple-provider review is added to ordinary changes or CI events.
   the file commands Claude Code recognizes in Bash and redirection targets,
   not a script that opens files itself; Bash rules match command text, so a
   reworded command is not caught; only the sandbox enforces at the OS level.
-  For the two exclusions [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+  For the two exclusions [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
   R10 names, `.claude/hooks/git-delivery-guard.py`, a PreToolUse hook on Bash, enforces
   only those two limits. It strips comments, continuation lines and heredoc
   bodies, splits each command into simple commands, drops redirects, looks
@@ -280,7 +280,7 @@ no multiple-provider review is added to ordinary changes or CI events.
   SessionStart hook. Static checks do not prove native refusal or Codex parity.
   An approved document describing a command does not execute it or change a
   deny setting. Classify the actual operation under
-  [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md); preserve native sandbox and
+  [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md); preserve native sandbox and
   deny decisions without command variants or wrapper evasion.
 - Native hook evidence includes the installed version, event, effective trust
   and the follow-up tool result. A process exit or hook response marked

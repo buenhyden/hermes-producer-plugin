@@ -1,6 +1,6 @@
 ---
 title: "Transient Support Tree"
-version: "1.1.1"
+version: "1.1.2"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -106,9 +106,9 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 
 ###### Authority Boundary
 
-[Documentation Protocol](../docs/00.workspace/03.process/documentation-protocol.md)
+[Documentation Protocol](../docs/00.workspace/03.process/0002-documentation-protocol.md)
 규칙 6이 이 트리가 무엇이고 무엇이 되어서는 안 되는지를 명시합니다.
-[Data Handling](../docs/00.workspace/04.quality/data-handling.md)이 진단 접근, 편집(redaction),
+[Data Handling](../docs/00.workspace/04.quality/0002-data-handling.md)이 진단 접근, 편집(redaction),
 검토, 삭제를 소유합니다.
 
 여기 있는 내용은 컨텍스트 우선순위의 가장 낮은 계층에 위치합니다. 소유 권한이 있는
@@ -128,8 +128,8 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 
 ##### Policy and Templates
 
-- [Documentation Protocol](../docs/00.workspace/03.process/documentation-protocol.md)
-- [Data Handling](../docs/00.workspace/04.quality/data-handling.md)
+- [Documentation Protocol](../docs/00.workspace/03.process/0002-documentation-protocol.md)
+- [Data Handling](../docs/00.workspace/04.quality/0002-data-handling.md)
 - [Memory and Context](../.agents/governance/memory-and-context.md)
 - [Scripts and Utilities](../scripts/README.md)
 

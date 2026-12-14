@@ -71,7 +71,7 @@ leaves nothing blank without stating why.
 - \`AGENTS.md\`
 - \`.agents/governance/bootstrap.md\`
 - \`.agents/governance/role-activation.md\`
-- \`docs/00.workspace/04.quality/approval-boundaries.md\`
+- \`docs/00.workspace/04.quality/0001-approval-boundaries.md\`
 - \`.agents/prompts/scoped-task.md\`
 - Owning Spec Task and the target stage README
 

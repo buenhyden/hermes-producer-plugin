@@ -28,7 +28,7 @@ from semver_rules import valid_document_version  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 GLOSSARY = ".agents/knowledge/glossary.md"
-LOCAL_GLOSSARY = "docs/00.workspace/01.project/glossary.md"
+LOCAL_GLOSSARY = "docs/00.workspace/01.project/0002-glossary.md"
 REGISTRY = "docs/99.templates/registry.json"
 CONTRACT = "repository-vocabulary"
 # The adopted edition's committed snapshot; its digest is the adoption record's

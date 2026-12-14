@@ -236,7 +236,7 @@ class RootRouterContractTests(unittest.TestCase):
                 path = root / router
                 path.write_text(
                     path.read_text(encoding="utf-8").replace(
-                        "docs/00.workspace/04.quality/postflight.md",
+                        "docs/00.workspace/04.quality/0004-postflight.md",
                         ".agents/governance/unknown.md",
                     ),
                     encoding="utf-8",

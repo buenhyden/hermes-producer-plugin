@@ -3,7 +3,7 @@ name: "risk-report"
 description: "Assess and record the risk a change carries so that its owner, treatment, and monitoring signal are explicit. Use this Skill when a governance, architecture, or release decision needs scored risk with mitigation and monitoring rather than an informal caution."
 metadata:
   title: "Risk Report"
-  version: "4.0.5"
+  version: "4.0.6"
   type: "governance/skill"
   status: "active"
   owner: "Risk Manager"
@@ -61,14 +61,14 @@ a recommendation.
 - The owning Spec Package exists and will hold the durable risk, treatment, and
   monitoring record. `.workspace/**` may hold transient working artifacts only.
 - Approval and destructive-action boundaries are read from
-  [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md); this Skill
+  [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md); this Skill
   scores risk and never waives an approval.
 
 #### Related Documents
 
-- [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md)
-- [Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md)
-- [SDLC Gates](../../../docs/00.workspace/03.process/sdlc-gates.md)
+- [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
+- [Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md)
+- [SDLC Gates](../../../docs/00.workspace/03.process/0007-sdlc-gates.md)
 - [Spec-Driven SDLC](../spec-driven-sdlc/SKILL.md)
 - [Risk Manager](../../roles/risk-manager.md)
 

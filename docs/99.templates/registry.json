@@ -1,6 +1,6 @@
 {
   "schema_version": "11.0.0",
-  "policy_authority": "docs/00.workspace/03.process/documentation-protocol.md",
+  "policy_authority": "docs/00.workspace/03.process/0002-documentation-protocol.md",
   "human_contract": "docs/99.templates/README.md",
   "family_contracts": {
     "archive": "docs/99.templates/README.md",
@@ -608,7 +608,7 @@
           "Spec evidence"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/ci-cd-workflow.md"
+          "docs/00.workspace/03.process/0001-ci-cd-workflow.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -1047,8 +1047,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -1417,8 +1417,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -1811,8 +1811,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -2196,8 +2196,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -2581,8 +2581,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -2966,8 +2966,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -3365,8 +3365,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -3824,8 +3824,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -4255,8 +4255,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -4687,8 +4687,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -4761,22 +4761,22 @@
       "targets": [
         ".agents/governance/bootstrap.md",
         ".agents/governance/budget-and-context.md",
-        "docs/00.workspace/03.process/ci-cd-workflow.md",
-        "docs/00.workspace/04.quality/design-system.md",
-        "docs/00.workspace/03.process/documentation-protocol.md",
-        "docs/00.workspace/05.environment/environment-readiness.md",
+        "docs/00.workspace/03.process/0001-ci-cd-workflow.md",
+        "docs/00.workspace/04.quality/0003-design-system.md",
+        "docs/00.workspace/03.process/0002-documentation-protocol.md",
+        "docs/00.workspace/05.environment/0001-environment-readiness.md",
         ".agents/governance/formatting-and-linting.md",
-        "docs/00.workspace/03.process/git-workflow.md",
-        "docs/00.workspace/03.process/github-repository-governance.md",
+        "docs/00.workspace/03.process/0003-git-workflow.md",
+        "docs/00.workspace/03.process/0004-github-repository-governance.md",
         ".agents/governance/harness-library.md",
         ".agents/governance/memory-and-context.md",
         ".agents/governance/model-policy.md",
-        "docs/00.workspace/03.process/project-initialization-intake.md",
-        "docs/00.workspace/04.quality/quality-standards.md",
+        "docs/00.workspace/03.process/0005-project-initialization-intake.md",
+        "docs/00.workspace/04.quality/0005-quality-standards.md",
         ".agents/governance/role-activation.md",
-        "docs/00.workspace/01.project/standards.md",
-        "docs/00.workspace/03.process/template-document-lifecycle.md",
-        "docs/00.workspace/03.process/versioning.md"
+        "docs/00.workspace/01.project/0001-standards.md",
+        "docs/00.workspace/03.process/0008-template-document-lifecycle.md",
+        "docs/00.workspace/03.process/0009-versioning.md"
       ],
       "required_keys": [
         "title",
@@ -4787,6 +4787,7 @@
         "updated"
       ],
       "optional_keys": [
+        "artifact_id",
         "scope"
       ],
       "forbidden_keys": [],
@@ -5160,9 +5161,9 @@
           "Test conveniences that weaken the rule"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md",
-          "docs/00.workspace/04.quality/approval-boundaries.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md",
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -5262,7 +5263,7 @@
         "prefixes": {}
       },
       "targets": [
-        "docs/00.workspace/03.process/sdlc.md"
+        "docs/00.workspace/03.process/0006-sdlc.md"
       ],
       "required_keys": [
         "title",
@@ -5273,6 +5274,7 @@
         "updated"
       ],
       "optional_keys": [
+        "artifact_id",
         "scope"
       ],
       "forbidden_keys": [],
@@ -5645,9 +5647,9 @@
           "Test conveniences that weaken the rule"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md",
-          "docs/00.workspace/04.quality/approval-boundaries.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md",
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -5832,8 +5834,8 @@
           "Model selection"
         ],
         "policy_refs": [
-          "docs/00.workspace/04.quality/approval-boundaries.md",
-          "docs/00.workspace/03.process/documentation-protocol.md"
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md",
+          "docs/00.workspace/03.process/0002-documentation-protocol.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -6102,7 +6104,7 @@
         "policy_refs": [
           ".agents/governance/role-activation.md",
           ".agents/governance/role-routing.md",
-          "docs/00.workspace/04.quality/approval-boundaries.md"
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -6311,12 +6313,12 @@
         "prefixes": {}
       },
       "targets": [
-        "docs/00.workspace/04.quality/approval-boundaries.md",
-        "docs/00.workspace/04.quality/data-handling.md",
-        "docs/00.workspace/04.quality/postflight.md",
+        "docs/00.workspace/04.quality/0001-approval-boundaries.md",
+        "docs/00.workspace/04.quality/0002-data-handling.md",
+        "docs/00.workspace/04.quality/0004-postflight.md",
         ".agents/governance/preflight.md",
         ".agents/governance/role-routing.md",
-        "docs/00.workspace/03.process/sdlc-gates.md"
+        "docs/00.workspace/03.process/0007-sdlc-gates.md"
       ],
       "required_keys": [
         "title",
@@ -6327,6 +6329,7 @@
         "updated"
       ],
       "optional_keys": [
+        "artifact_id",
         "scope"
       ],
       "forbidden_keys": [],
@@ -6700,9 +6703,9 @@
           "Test conveniences that weaken the rule"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md",
-          "docs/00.workspace/04.quality/approval-boundaries.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md",
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -7189,8 +7192,8 @@
         ],
         "policy_refs": [
           ".agents/governance/harness-library.md",
-          "docs/00.workspace/04.quality/approval-boundaries.md",
-          "docs/00.workspace/03.process/documentation-protocol.md"
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md",
+          "docs/00.workspace/03.process/0002-documentation-protocol.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -7342,7 +7345,7 @@
         ],
         "policy_refs": [
           ".agents/governance/harness-library.md",
-          "docs/00.workspace/03.process/documentation-protocol.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -8119,7 +8122,7 @@
         ],
         "policy_refs": [
           ".agents/governance/bootstrap.md",
-          "docs/00.workspace/04.quality/approval-boundaries.md",
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md",
           ".agents/governance/provider-support.md"
         ],
         "vocabulary_refs": [
@@ -8530,7 +8533,7 @@
         ],
         "policy_refs": [
           ".agents/governance/bootstrap.md",
-          "docs/00.workspace/04.quality/approval-boundaries.md",
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md",
           ".agents/governance/provider-support.md"
         ],
         "vocabulary_refs": [
@@ -9125,8 +9128,8 @@
           "Implementation detail"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/sdlc.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0006-sdlc.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -9633,8 +9636,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -10210,8 +10213,8 @@
           "Past execution logs as current structure"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/sdlc.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0006-sdlc.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -10720,8 +10723,8 @@
           "Task status"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/sdlc.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0006-sdlc.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -11281,9 +11284,9 @@
           "Execution evidence"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/sdlc.md",
-          "docs/00.workspace/04.quality/approval-boundaries.md",
-          "docs/00.workspace/03.process/documentation-protocol.md"
+          "docs/00.workspace/03.process/0006-sdlc.md",
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md",
+          "docs/00.workspace/03.process/0002-documentation-protocol.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -12133,9 +12136,9 @@
           "Execution evidence"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/sdlc.md",
-          "docs/00.workspace/04.quality/approval-boundaries.md",
-          "docs/00.workspace/03.process/documentation-protocol.md"
+          "docs/00.workspace/03.process/0006-sdlc.md",
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md",
+          "docs/00.workspace/03.process/0002-documentation-protocol.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -13050,9 +13053,9 @@
           "Policy text"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/sdlc.md",
-          "docs/00.workspace/04.quality/approval-boundaries.md",
-          "docs/00.workspace/04.quality/postflight.md"
+          "docs/00.workspace/03.process/0006-sdlc.md",
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md",
+          "docs/00.workspace/04.quality/0004-postflight.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -13632,8 +13635,8 @@
           "Acceptance"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/sdlc.md",
-          "docs/00.workspace/01.project/standards.md"
+          "docs/00.workspace/03.process/0006-sdlc.md",
+          "docs/00.workspace/01.project/0001-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -13775,8 +13778,8 @@
           "Acceptance"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/sdlc.md",
-          "docs/00.workspace/01.project/standards.md"
+          "docs/00.workspace/03.process/0006-sdlc.md",
+          "docs/00.workspace/01.project/0001-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -13920,8 +13923,8 @@
           "Acceptance"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/sdlc.md",
-          "docs/00.workspace/01.project/standards.md"
+          "docs/00.workspace/03.process/0006-sdlc.md",
+          "docs/00.workspace/01.project/0001-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -14283,8 +14286,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -14668,8 +14671,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -15173,8 +15176,8 @@
           "Secret values"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -15764,8 +15767,8 @@
           "Test conveniences that weaken the rule"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -16349,8 +16352,8 @@
           "Secret values"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -16782,8 +16785,8 @@
           "Edits to historical logs"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -17263,8 +17266,8 @@
           "Marking unexecuted actions complete"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -17651,8 +17654,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -17846,8 +17849,8 @@
           "Remediation authority"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/04.quality/quality-standards.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/04.quality/0005-quality-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -18205,8 +18208,8 @@
           "Decision authority"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/01.project/standards.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/01.project/0001-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -18564,8 +18567,8 @@
           "Live data"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/04.quality/data-handling.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/04.quality/0002-data-handling.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -18915,8 +18918,8 @@
           "Policy change"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/04.quality/quality-standards.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/04.quality/0005-quality-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -19341,8 +19344,8 @@
           "Requirement text"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/01.project/standards.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/01.project/0001-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -19830,8 +19833,8 @@
           "Requirement text"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/04.quality/data-handling.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/04.quality/0002-data-handling.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -20432,8 +20435,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -20597,8 +20600,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -20901,8 +20904,8 @@
           "Restored content"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/template-document-lifecycle.md",
-          "docs/00.workspace/03.process/documentation-protocol.md"
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md",
+          "docs/00.workspace/03.process/0002-documentation-protocol.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -21058,8 +21061,8 @@
           "Migration scripts"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/sdlc.md",
-          "docs/00.workspace/01.project/standards.md"
+          "docs/00.workspace/03.process/0006-sdlc.md",
+          "docs/00.workspace/01.project/0001-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -21632,8 +21635,8 @@
           "Provider syntax"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/01.project/standards.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/01.project/0001-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -21885,7 +21888,7 @@
         "prefixes": {}
       },
       "targets": [
-        "docs/00.workspace/01.project/glossary.md"
+        "docs/00.workspace/01.project/0002-glossary.md"
       ],
       "required_keys": [
         "title",
@@ -21896,11 +21899,11 @@
         "updated"
       ],
       "optional_keys": [
+        "artifact_id",
         "initial_authorization",
         "scope"
       ],
       "forbidden_keys": [
-        "artifact_id",
         "layer",
         "parent_ids"
       ],
@@ -21978,12 +21981,12 @@
           "Task execution or acceptance state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/01.project/standards.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/01.project/0001-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md",
-          "docs/00.workspace/01.project/glossary.md"
+          "docs/00.workspace/01.project/0002-glossary.md"
         ],
         "applicability": "The single registered workspace glossary owner path.",
         "headings": [
@@ -22208,7 +22211,7 @@
         "prefixes": {}
       },
       "targets": [
-        "docs/00.workspace/02.architecture/01.descriptions/workspace-control-plane.md"
+        "docs/00.workspace/02.architecture/01.descriptions/0001-workspace-control-plane.md"
       ],
       "required_keys": [
         "title",
@@ -22219,11 +22222,11 @@
         "updated"
       ],
       "optional_keys": [
+        "artifact_id",
         "initial_authorization",
         "scope"
       ],
       "forbidden_keys": [
-        "artifact_id",
         "layer",
         "parent_ids"
       ],
@@ -22301,8 +22304,8 @@
           "Task execution or acceptance state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/01.project/standards.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/01.project/0001-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -22669,7 +22672,7 @@
         "prefixes": {}
       },
       "targets": [
-        "docs/00.workspace/06.maintenance/workspace-maintenance.md"
+        "docs/00.workspace/06.maintenance/0001-workspace-maintenance.md"
       ],
       "required_keys": [
         "title",
@@ -22680,11 +22683,11 @@
         "updated"
       ],
       "optional_keys": [
+        "artifact_id",
         "initial_authorization",
         "scope"
       ],
       "forbidden_keys": [
-        "artifact_id",
         "layer",
         "parent_ids"
       ],
@@ -22762,8 +22765,8 @@
           "Task execution or acceptance state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/01.project/standards.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/01.project/0001-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -23027,8 +23030,8 @@
           "Task execution or acceptance state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -23246,8 +23249,8 @@
           "Task execution or acceptance state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -23486,8 +23489,8 @@
           "Task execution or acceptance state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -23704,8 +23707,8 @@
           "Task execution or acceptance state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -23923,8 +23926,8 @@
           "Task execution or acceptance state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -24151,7 +24154,7 @@
         ],
         "policy_refs": [
           ".agents/governance/bootstrap.md",
-          "docs/00.workspace/03.process/documentation-protocol.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -24404,7 +24407,7 @@
         ],
         "policy_refs": [
           ".agents/governance/bootstrap.md",
-          "docs/00.workspace/04.quality/approval-boundaries.md"
+          "docs/00.workspace/04.quality/0001-approval-boundaries.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -24981,8 +24984,8 @@
           "Manually kept Task state"
         ],
         "policy_refs": [
-          "docs/00.workspace/03.process/documentation-protocol.md",
-          "docs/00.workspace/03.process/template-document-lifecycle.md"
+          "docs/00.workspace/03.process/0002-documentation-protocol.md",
+          "docs/00.workspace/03.process/0008-template-document-lifecycle.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -25124,7 +25127,7 @@
         ],
         "policy_refs": [
           ".agents/roles/agent-evaluator.md",
-          "docs/00.workspace/01.project/standards.md"
+          "docs/00.workspace/01.project/0001-standards.md"
         ],
         "vocabulary_refs": [
           ".agents/knowledge/glossary.md"
@@ -25335,7 +25338,7 @@
       "content_digest": "sha256:12d8962c96c769cd3bbc12bcc2e9d29b31d4e60e9a48190c2d1ad6934030e873",
       "approval_ref": "User decision 2026-11-12: follow v14.7 strictly (SPEC-0070-TSK-0001 FU70-13)",
       "scope": [
-        "docs/00.workspace/03.process/git-workflow.md"
+        "docs/00.workspace/03.process/0003-git-workflow.md"
       ],
       "exceptions": [
         "Approved, not adopted: Git Workflow states the three stage axes, and W06 binds each matrix cell to its hooks and workflows before the edition is adopted"
@@ -25444,7 +25447,7 @@
       "approved_at": "2026-12-13",
       "state": "adopted",
       "source_revision": "docs/99.templates/01.contracts/governance-ownership.schema.json: declarative ownership 1.0.1 schema enforcing workspace-relative path boundaries across source, consumer, projection, and generator fields.",
-      "content_digest": "sha256:e0fe4a75ff542b52e7f97551e8bbe9755726bb179b6cf061dc00a4dbbeb3d213",
+      "content_digest": "sha256:b8249a4930ea9a967f2f4cc1374eda663408ec75330595200820fd41f32f84d7",
       "approval_ref": "User instruction of 2026-12-13 adopting A02A-SSOT-CONTRACT governance ownership 1.0.1 in hermes-producer-plugin (SPEC-0047-TSK-0001).",
       "scope": [
         "docs/99.templates/01.contracts/governance-ownership.schema.json",
@@ -25470,7 +25473,7 @@
       "approved_at": "2026-12-13",
       "state": "adopted",
       "source_revision": "docs/99.templates/01.contracts/architecture-archive-contract.json: the A02B architecture, template-kind and archive contract authored under SPEC-0044.",
-      "content_digest": "sha256:9f87d59e7f92b36a0c72cd9470ec154f41e76d586c9da90865c2d449835c9247",
+      "content_digest": "sha256:33722cfe98ddc8095267d0bf454b5b5e5eda7d391211d95a6da19a0052b79964",
       "approval_ref": "User instruction of 2026-12-13 approving A02B implementation with the existing flat grammar and existing template paths (SPEC-0044-TSK-0001).",
       "scope": [
         "docs/99.templates/01.contracts/architecture-archive-contract.json",
@@ -25525,7 +25528,7 @@
       "ADR": 30,
       "REQ": 2,
       "RUN": 1,
-      "SPEC": 62
+      "SPEC": 63
     },
     "numbering_generations": [
       {

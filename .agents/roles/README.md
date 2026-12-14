@@ -1,6 +1,6 @@
 ---
 title: "Governance Roles"
-version: "4.0.1"
+version: "4.0.2"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -99,7 +99,7 @@ provider-native projections(공급자 네이티브 프로젝션)는 정규 파�
 
 - [Role activation](../governance/role-activation.md)
 - [Role routing](../governance/role-routing.md)
-- [Approval boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [Approval boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [Provider support matrix](../governance/provider-support.md)
 
 ##### Checks

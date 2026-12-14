@@ -1,10 +1,11 @@
 ---
 title: "Workspace Control Plane"
-version: "1.1.0"
+version: "1.1.1"
 type: "governance/workspace-architecture"
 status: "active"
 owner: "System Architect"
 updated: "2026-12-14"
+artifact_id: "WS-AD-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Control Plane
@@ -47,7 +48,7 @@ descriptions remain product-owned rather than becoming runtime policy here.
 
 Maintainers, architects, QA and agents use this model to find the owner of a
 development or operating concern. [Common vocabulary](../../../../.agents/knowledge/glossary.md)
-defines reusable terms; the [workspace glossary](../../01.project/glossary.md)
+defines reusable terms; the [workspace glossary](../../01.project/0002-glossary.md)
 owns local dev/main/derived meanings. This document adds neither policy authority nor
 a second Requirement Disposition table. It contains no private state values,
 machine-specific paths, live-host measurements or Task progress.
@@ -105,8 +106,8 @@ Global identity and relationship context remains available while expensive body
 checks use changed/inbound dependencies. Global contract changes broaden their
 actual consumer corpus. A missing base or unmapped new surface remains an error;
 it is not an empty successful plan. The product description owns these public
-validation contracts, while [Git Workflow](../../03.process/git-workflow.md)
-and [CI/CD Workflow](../../03.process/ci-cd-workflow.md) own their operating rules.
+validation contracts, while [Git Workflow](../../03.process/0003-git-workflow.md)
+and [CI/CD Workflow](../../03.process/0001-ci-cd-workflow.md) own their operating rules.
 
 ##### Memory and Session Binding
 
@@ -117,7 +118,7 @@ The analyzer reads the archive and maintains its own cursors, lease and candidat
 state. A proposal reaches memory or Task scope only through its existing review
 path. None of those stores owns approval or acceptance.
 
-[Workspace Maintenance](../../06.maintenance/workspace-maintenance.md) owns the
+[Workspace Maintenance](../../06.maintenance/0001-workspace-maintenance.md) owns the
 current schedule, bounded provider-call binding and cleanup procedure. The
 policy owner retains the operating semantics. Status or inspection commands
 can initialize metadata; their names alone do not establish a non-mutating
@@ -160,11 +161,11 @@ private archives or changing a provider's credentials.
 
 ##### Canonical Owners
 
-- [SDLC responsibility map](../../03.process/sdlc.md)
-- [Environment Readiness](../../05.environment/environment-readiness.md)
+- [SDLC responsibility map](../../03.process/0006-sdlc.md)
+- [Environment Readiness](../../05.environment/0001-environment-readiness.md)
 - [Memory and Context](../../../../.agents/governance/memory-and-context.md)
 - [Provider Support](../../../../.agents/governance/provider-support.md)
-- [Workspace Maintenance](../../06.maintenance/workspace-maintenance.md)
+- [Workspace Maintenance](../../06.maintenance/0001-workspace-maintenance.md)
 - [Product architecture and decision navigation](../../../02.architecture/README.md)
 - [Document forms navigation](../../../99.templates/README.md)
 

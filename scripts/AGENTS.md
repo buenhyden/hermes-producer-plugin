@@ -19,7 +19,7 @@ Work outside this folder routes to its own folder router or the root router.
 
 - Owner: [Platform Engineer](../.agents/roles/platform-engineer.md)
 - Procedure: [CI Quality Check](../.agents/skills/ci-quality-check/SKILL.md),
-  [Quality Standards](../docs/00.workspace/04.quality/quality-standards.md) and
+  [Quality Standards](../docs/00.workspace/04.quality/0005-quality-standards.md) and
   [Harness Library](../.agents/governance/harness-library.md)
 - Claude: [agent](../.claude/agents/platform-engineer.md) and
   [Skill](../.claude/skills/ci-quality-check/SKILL.md)
@@ -54,13 +54,13 @@ Work outside this folder routes to its own folder router or the root router.
 The Hard Stops and Handoffs of [Platform
 Engineer](../.agents/roles/platform-engineer.md#hard-stops) state when work in
 this folder stops and where it escalates; [Approval
-Boundaries](../docs/00.workspace/04.quality/approval-boundaries.md) states when a
+Boundaries](../docs/00.workspace/04.quality/0001-approval-boundaries.md) states when a
 protected operation stops for new authorization;
-[Postflight](../docs/00.workspace/04.quality/postflight.md) states what blocks completion.
+[Postflight](../docs/00.workspace/04.quality/0004-postflight.md) states what blocks completion.
 
 ### Secrets and External Effects
 
-[Approval Boundaries](../docs/00.workspace/04.quality/approval-boundaries.md) names the
+[Approval Boundaries](../docs/00.workspace/04.quality/0001-approval-boundaries.md) names the
 protected actions and the approval each needs.
 
 ## Verification
@@ -76,7 +76,7 @@ protected actions and the approval each needs.
 ### Reporting
 
 Record results, checks not run and acceptance in the owning Spec Task under
-[Postflight](../docs/00.workspace/04.quality/postflight.md).
+[Postflight](../docs/00.workspace/04.quality/0004-postflight.md).
 
 #### Handoff
 

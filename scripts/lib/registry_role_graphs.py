@@ -220,7 +220,7 @@ CONTRACT_SOURCES = {
     (
         "WORKSPACE-GOVERNANCE-OWNERSHIP",
         "1.0.1",
-    ): "sha256:e0fe4a75ff542b52e7f97551e8bbe9755726bb179b6cf061dc00a4dbbeb3d213",
+    ): "sha256:b8249a4930ea9a967f2f4cc1374eda663408ec75330595200820fd41f32f84d7",
     (
         "TemplateDefinition",
         "18.0.0",
@@ -250,7 +250,7 @@ CONTRACT_SOURCES = {
     (
         "ARCHITECTURE-ARCHIVE-CONTRACT",
         "1.0.0",
-    ): "sha256:9f87d59e7f92b36a0c72cd9470ec154f41e76d586c9da90865c2d449835c9247",
+    ): "sha256:33722cfe98ddc8095267d0bf454b5b5e5eda7d391211d95a6da19a0052b79964",
 }
 ADOPTION_STATES = {"draft", "approved", "adopted"}
 

@@ -127,9 +127,9 @@ Run [Plan](../plan.md) WU1 for AC-0990-01 and AC-0990-02 in a test fixture.
 
 | Artifact | Path | Approving instruction | Authority | Evidence |
 | --- | --- | --- | --- | --- |
-| SPEC-0990 | draft->approved | User on 2026-11-14: fixture | docs/00.workspace/04.quality/approval-boundaries.md | docs/03.specs/0990-synthetic-generation-nine/01.tasks/tsk-0001-synthetic.md |
-| SPEC-0990-PLAN-0001 | draft->approved | User on 2026-11-14: fixture | docs/00.workspace/04.quality/approval-boundaries.md | docs/03.specs/0990-synthetic-generation-nine/01.tasks/tsk-0001-synthetic.md |
-| SPEC-0990-TSK-0001 | draft->ready->in-progress->completed | User on 2026-11-14: fixture | docs/00.workspace/04.quality/approval-boundaries.md | docs/03.specs/0990-synthetic-generation-nine/01.tasks/tsk-0001-synthetic.md |
+| SPEC-0990 | draft->approved | User on 2026-11-14: fixture | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0990-synthetic-generation-nine/01.tasks/tsk-0001-synthetic.md |
+| SPEC-0990-PLAN-0001 | draft->approved | User on 2026-11-14: fixture | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0990-synthetic-generation-nine/01.tasks/tsk-0001-synthetic.md |
+| SPEC-0990-TSK-0001 | draft->ready->in-progress->completed | User on 2026-11-14: fixture | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0990-synthetic-generation-nine/01.tasks/tsk-0001-synthetic.md |
 
 ## Execution Log
 

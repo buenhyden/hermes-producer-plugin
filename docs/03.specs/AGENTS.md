@@ -22,8 +22,8 @@ Work outside this folder routes to its own folder router or the root router.
 - Owners: [Governance Architect](../../.agents/roles/governance-architect.md)
   for this index; the role named in each Task for its work
 - Procedure: [Spec-Driven SDLC](../../.agents/skills/spec-driven-sdlc/SKILL.md),
-  [SDLC](../00.workspace/03.process/sdlc.md) and
-  [Approval Boundaries](../00.workspace/04.quality/approval-boundaries.md)
+  [SDLC](../00.workspace/03.process/0006-sdlc.md) and
+  [Approval Boundaries](../00.workspace/04.quality/0001-approval-boundaries.md)
 - Forms: `sdlc:spec`, `sdlc:plan` and `sdlc:task` in the
   [Registry](../99.templates/registry.json)
 - Claude: [Skill](../../.claude/skills/spec-driven-sdlc/SKILL.md) and
@@ -47,9 +47,9 @@ Take a new `SPEC-####` above the Registry issued high-water and raise it.
 The Hard Stops and Handoffs of the role named in each Task, and of [Governance
 Architect](../../.agents/roles/governance-architect.md#hard-stops) for this
 index, state when work stops and where it escalates; [Approval
-Boundaries](../00.workspace/04.quality/approval-boundaries.md) states when a
+Boundaries](../00.workspace/04.quality/0001-approval-boundaries.md) states when a
 protected operation stops for new authorization;
-[Postflight](../00.workspace/04.quality/postflight.md) states what blocks
+[Postflight](../00.workspace/04.quality/0004-postflight.md) states what blocks
 completion.
 
 ### Secrets and External Effects

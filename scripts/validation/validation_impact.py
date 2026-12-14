@@ -56,8 +56,8 @@ DOCUMENT_MEMBERS = (
 # impact. Other authority, executable, registry and unknown changes stay broad.
 MAPPED_POLICY_DOCUMENTS = frozenset(
     {
-        "docs/00.workspace/03.process/git-workflow.md",
-        "docs/00.workspace/05.environment/environment-readiness.md",
+        "docs/00.workspace/03.process/0003-git-workflow.md",
+        "docs/00.workspace/05.environment/0001-environment-readiness.md",
     }
 )
 # Commit and PR validation answer corpus and static-contract questions. The

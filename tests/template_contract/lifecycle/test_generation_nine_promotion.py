@@ -10,7 +10,7 @@ from tests.template_contract.support import generation_nine_fixture as f
 
 import plan_promotion  # noqa: E402
 
-TARGET = "`docs/00.workspace/03.process/sdlc.md`"
+TARGET = "`docs/00.workspace/03.process/0006-sdlc.md`"
 
 
 def plan(rows: str) -> str:
@@ -104,7 +104,7 @@ class GenerationNinePromotionTests(unittest.TestCase):
 
     def test_receipt_target_mismatch_is_rejected(self) -> None:
         row = receipt_row(
-            self.final, target="`docs/00.workspace/03.process/sdlc-gates.md`"
+            self.final, target="`docs/00.workspace/03.process/0007-sdlc-gates.md`"
         )
         self.assertIn(
             "receipt PRM-0097-01 target differs from the Plan row",
@@ -213,7 +213,7 @@ class GenerationNinePromotionTests(unittest.TestCase):
             "| Consumer Updated | Verification Result | Accepted By | Residual |\n"
             "| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
             + receipt_row(
-                self.final, target="`docs/00.workspace/03.process/sdlc-gates.md`"
+                self.final, target="`docs/00.workspace/03.process/0007-sdlc-gates.md`"
             ),
         )
         (package / "01.tasks/tsk-0001-synthetic.md").write_text(task, encoding="utf-8")

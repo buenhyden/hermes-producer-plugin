@@ -39,7 +39,7 @@ REGISTRY_ROUTE = "docs/99.templates/registry.json"
 GOVERNED_SKILL_INVENTORY_OWNERS = {
     "job": ".github/workflows/**",
     "workflow": ".github/workflows/**",
-    "setting": "docs/00.workspace/03.process/github-repository-governance.md",
+    "setting": "docs/00.workspace/03.process/0004-github-repository-governance.md",
     "agent": ".claude/agents/** and .codex/agents/**",
     "adapter": ".claude/agents/** and .codex/agents/**",
     "role": ".agents/roles/**",

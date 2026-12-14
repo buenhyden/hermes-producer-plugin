@@ -1,6 +1,6 @@
 ---
 title: "Governed Skills Catalog"
-version: "3.0.1"
+version: "3.0.2"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -89,14 +89,14 @@ Skill은 SDLC Gate가 아닙니다.
 ###### Policy and Templates
 
 - [Harness Governance](../governance/harness-library.md)
-- [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - Stage 99 Registry (`docs/99.templates/registry.json`)
 
 ##### Checks
 
 ###### Create and Review
 
-[Harness Governance](../governance/harness-library.md), [Provider Support](../governance/provider-support.md), [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)이 Skill 실행 경계를 소유합니다.
+[Harness Governance](../governance/harness-library.md), [Provider Support](../governance/provider-support.md), [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)이 Skill 실행 경계를 소유합니다.
 
 카탈로그의 trigger에 맞는 절차를 읽어 선택합니다. 각 절차의 입력·결과·실패 계약을 적용하되
 호출자의 역할이나 승인 범위를 넓히지 않습니다. 검증은 현재 목적과 실제 입력으로
@@ -104,7 +104,7 @@ Skill은 SDLC Gate가 아닙니다.
 
 ###### Transition and Exit
 
-이 카탈로그 자체에는 상태 전이가 없습니다. Skill의 추가·활성화·교체는 [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)의 승인을 거치며, 구성원이 바뀌면 Documents 표를 갱신합니다.
+이 카탈로그 자체에는 상태 전이가 없습니다. Skill의 추가·활성화·교체는 [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)의 승인을 거치며, 구성원이 바뀌면 Documents 표를 갱신합니다.
 
 ## 적용과 확인
 

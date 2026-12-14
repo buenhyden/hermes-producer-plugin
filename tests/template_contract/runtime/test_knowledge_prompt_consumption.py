@@ -34,7 +34,7 @@ CONSUMERS: dict[str, tuple[str, ...]] = {
     ".agents/knowledge/README.md": (".agents/governance/bootstrap.md",),
     ".agents/knowledge/project-map.md": (".agents/knowledge/README.md",),
     ".agents/knowledge/glossary.md": (".agents/knowledge/README.md",),
-    "docs/00.workspace/01.project/glossary.md": (
+    "docs/00.workspace/01.project/0002-glossary.md": (
         "docs/00.workspace/01.project/README.md",
     ),
     ".agents/prompts/README.md": (".agents/governance/bootstrap.md",),

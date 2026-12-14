@@ -84,7 +84,7 @@ def _table_cells(line: str) -> list[str] | None:
 
 def validate_policy_markdown_tables() -> list[str]:
     errors: list[str] = []
-    paths = [ROOT / "docs/00.workspace/03.process/documentation-protocol.md"]
+    paths = [ROOT / "docs/00.workspace/03.process/0002-documentation-protocol.md"]
     for path in paths:
         if not path.exists():
             continue
@@ -123,7 +123,7 @@ def validate_policy_markdown_tables() -> list[str]:
 
 def validate_stage00_metadata_policy() -> list[str]:
     errors: list[str] = []
-    protocol = ROOT / "docs/00.workspace/03.process/documentation-protocol.md"
+    protocol = ROOT / "docs/00.workspace/03.process/0002-documentation-protocol.md"
     protocol_text = protocol.read_text(encoding="utf-8", errors="ignore")
     if STAGE00_METADATA_EXEMPTION_MARKER not in protocol_text:
         errors.append(

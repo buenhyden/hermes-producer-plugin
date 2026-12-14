@@ -1,6 +1,6 @@
 ---
 title: "Scripts & Utilities"
-version: "3.2.21"
+version: "3.2.22"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
@@ -125,7 +125,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 - 최종 인계(handoff)는 현재 변경에 적용되는 워크스페이스 계약과 고유한 보안 검사, 실행한 로컬 훅의 실제 결과를 보고합니다. 구현 수용에서 완료한 `regression`을 같은 입력으로 다시 실행하지 않으며, 미실행 또는 `N/A`를 통과로 기록하지 않습니다.
 - `ws dispatch`는 브랜치를 만들거나, Task 파일을 스캐폴딩하거나, 머신 특정 링크를 내보내서는 안 됩니다.
 - 생성된 인텔리전스와 SBOM 부재-보고(absence-report) 아티팩트는 초기화된 메타데이터나 저장소 컨텍스트에서 프로젝트 아이덴티티를 도출해야 합니다. 개인 경로나 재사용 가능한 체크아웃 이름을 생성된 증거에 하드코딩하지 않습니다.
-- `ws setup`으로 도구를 설치하거나 런타임 환경을 만들지 않습니다. 대신 `docs/00.workspace/05.environment/environment-readiness.md`에서 핵심, 선택된 프로파일 검증, 명시적 워크플로, 선택적, 조건부 전제 조건 클래스를 보고합니다.
+- `ws setup`으로 도구를 설치하거나 런타임 환경을 만들지 않습니다. 대신 `docs/00.workspace/05.environment/0001-environment-readiness.md`에서 핵심, 선택된 프로파일 검증, 명시적 워크플로, 선택적, 조건부 전제 조건 클래스를 보고합니다.
 - Node.js/Express.js, Python/Django/FastAPI, React/Next.js, React Native, Flutter, 데이터 분석 파이썬, 테스트/QA, GitHub Actions 도구는 인테이크가 활성화할 때까지 조건부 스택 프로파일로 취급합니다.
 - 스택별 스크립트는 조건부로 유지하거나 examples로 옮깁니다.
 - 현재 소유자, 직접 명령, 검증기 커버리지가 없는 한 호환성 래퍼를 활성 `scripts/`에 유지하지 않습니다.
@@ -224,7 +224,7 @@ bash scripts/ws.sh format
 | active-ws     | `docs/build-docs.sh`                     | Basis: ws consumer; derived-project conditional value. `ws docs`로 저장소 서페이스 전반의 Registry 선택 Markdown과 범위가 한정된 추적 네이티브 문서, GitHub 구성을 빌드하거나 서빙합니다. 숨김 소스 포함 여부는 선택된 경로에서 도출하고, 명시적인 파생 `docs_dir`은 보존합니다. 보유된 Archive 본문은 사이트 소스가 아니며, Archive 루트는 카탈로그를 선언하는 Registry 프로파일에서 읽고, 카탈로그와 경로 처분은 선택된 상태로 유지됩니다. 구성이 없으면 N/A이고, 구성된 사이트에 MkDocs가 없으면 NOT_RUN(종료 코드 2, 차단)입니다. 기본 출력은 `.workspace/repo-support/previews/docs-site/`이며, 임시 소스는 종료 후 제거됩니다. 보유된 출력은 워크스페이스 QA와 공존합니다. 빌드된 사이트가 있어도 `ws validate`와 `pre-commit run --all-files`는 모두 0으로 종료합니다. |
 | active-direct | `harness/collect-context.sh`                | Basis: documented direct governance use. 운영자가 명시적으로 요청할 때 편집(redact)된 로컬 진단 번들을 수집하는 direct command(직접 명령)입니다. Incident Response Runbook이 로컬 조사용으로 이 명령을 지정하며, 호스팅된 실패 진단은 저장소 코드를 실행하지 않습니다. |
 | active-direct | `qa/redact-diagnostics.py`             | Basis: documented direct governance use. 명시적으로 전달된 진단 스트림을 폐쇄 실패(fail-closed) 방식으로 편집하는 direct helper(직접 헬퍼)입니다. 로컬 호출자는 편집된 출력만 게시합니다. |
-| active-direct | `qa/contract-shards.py`                | Basis: documented direct governance use. [Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md) Readiness Checks의 병렬 계약 사전 점검 direct command(직접 명령)입니다. `regression` 프로필 `contract-tests`와 같은 테스트 집합(`test_*.py`)을 서로 겹치지 않는 모듈 묶음으로 병렬 실행하고, `MUTATES_LIVE_TREE = True`를 선언한 모듈은 마지막에 단독으로 실행합니다. 묶음 실패·강제 종료, 가져오기 실패, 빈 발견, 발견 수와 실행 수의 불일치는 실패로 처리하며 아무것도 바꾸지 않습니다. 묶음은 한 인터프리터를 공유하지 않으므로 권위 있는 판정은 프로필의 leaf입니다. |
+| active-direct | `qa/contract-shards.py`                | Basis: documented direct governance use. [Environment Readiness](../docs/00.workspace/05.environment/0001-environment-readiness.md) Readiness Checks의 병렬 계약 사전 점검 direct command(직접 명령)입니다. `regression` 프로필 `contract-tests`와 같은 테스트 집합(`test_*.py`)을 서로 겹치지 않는 모듈 묶음으로 병렬 실행하고, `MUTATES_LIVE_TREE = True`를 선언한 모듈은 마지막에 단독으로 실행합니다. 묶음 실패·강제 종료, 가져오기 실패, 빈 발견, 발견 수와 실행 수의 불일치는 실패로 처리하며 아무것도 바꾸지 않습니다. 묶음은 한 인터프리터를 공유하지 않으므로 권위 있는 판정은 프로필의 leaf입니다. |
 | active-ws     | `lib/diagnostic_secrets.py`             | Basis: ws consumer. 워크스페이스 검증과 로컬 진단 편집이 공유하는 정규 자격 증명 패턴 레지스트리입니다. |
 | active-ci     | `lib/release_pr_body.py`                | Basis: CI consumer. 파일을 쓰거나 호스팅 결과를 주장하지 않고, 현재 템플릿과 불변의 명시적 컨텍스트로부터 현재 릴리스 풀 리퀘스트 내용을 순수하게 렌더링합니다. |
 | active-ws     | `lib/detect_secrets_policy.py`          | Basis: ws consumer. 워크스페이스 계약 검증과 보안 소유자가 공유하는 단일 detect-secrets 버전, 플러그인, 필터, 베이스라인 인자, 제외 규칙 권위입니다. |
@@ -323,7 +323,7 @@ bash scripts/ws.sh format
 | active-ci     | `lib/commit_contract.py`                       | Basis: ci consumer. Commitizen 설정의 단일 문법, 생성된 Git 예외, breaking footer를 릴리스 소비자에 전달합니다. |
 | active-ws     | `qa/format-code-style.sh`              | Basis: ws consumer. 읽기 전용 `ws validate` 밖에서, `ws format`을 통해 저장소를 변경하는 포맷/수정 훅을 실행합니다. |
 | active-ws     | `setup/setup-environment.sh`              | Basis: ws consumer; derived-project conditional value. `ws setup`으로 도구를 설치하거나 파일을 쓰지 않고, 핵심 거버넌스 런타임, 선택된 프로파일 검증 런타임, 명시적 워크플로, 리뷰/게시, docs/lint, 보안, 스택 조건부 전제 조건 상태와 `.env` 키 커버리지를 보고합니다. |
-| active-ws     | `setup/validation-env.py`                 | Basis: ws consumer. `ws env`가 호출하는 [Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md)의 검증 환경 명령입니다. Linux와 Windows에서 해시 고정 Python 도구의 설치·갱신·삭제를 지원합니다. |
+| active-ws     | `setup/validation-env.py`                 | Basis: ws consumer. `ws env`가 호출하는 [Environment Readiness](../docs/00.workspace/05.environment/0001-environment-readiness.md)의 검증 환경 명령입니다. Linux와 Windows에서 해시 고정 Python 도구의 설치·갱신·삭제를 지원합니다. |
 | active-ws | `setup/windows_toolset_lifecycle.py` | Basis: ws consumer through Windows toolset dispatch. 소유권·ACL·잠금을 확인하고 Windows 도구 갱신과 삭제를 복구 가능한 트랜잭션으로 처리합니다. |
 | active-ws     | `setup/windows_validation_env.py` | Basis: ws consumer. Windows에서 보호된 ACL과 잠금을 확인한 뒤 해시 잠금된 Python 도구를 최초 설치하며, 검증 실행 중 경로와 잠금을 유지합니다. |
 | active-ws     | `validation/readiness.py`              | Basis: ws consumer and documented direct governance use. 모듈들이 제공하는 준비도 검사를 세 개의 명시적 명령 뒤에 조합하고, DESIGN.md 초기화를 소유합니다. |
@@ -513,9 +513,9 @@ release 프로파일은 준비된 스켈레톤 위에서 현행 표면 리프들
 
 ###### Authority Boundary
 
-[Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md)가
+[Environment Readiness](../docs/00.workspace/05.environment/0001-environment-readiness.md)가
 전제 조건 클래스와 도구 누락이 무엇을 의미하는지를 소유합니다.
-[Quality Standards](../docs/00.workspace/04.quality/quality-standards.md)가
+[Quality Standards](../docs/00.workspace/04.quality/0005-quality-standards.md)가
 무엇이 통과인지를 소유합니다. [Formatting and Linting Ownership](../.agents/governance/formatting-and-linting.md)가
 어떤 도구가 어떤 파일 유형을 담당하는지를 소유합니다. 이 서페이스는 그 규칙들을
 반영할 뿐 어느 것도 결정하지 않습니다.
@@ -542,8 +542,8 @@ release 프로파일은 준비된 스켈레톤 위에서 현행 표면 리프들
 
 ##### Policy and Templates
 
-- [Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md)
-- [Documentation Protocol](../docs/00.workspace/03.process/documentation-protocol.md)
+- [Environment Readiness](../docs/00.workspace/05.environment/0001-environment-readiness.md)
+- [Documentation Protocol](../docs/00.workspace/03.process/0002-documentation-protocol.md)
 
 ## 적용과 확인
 

@@ -64,8 +64,10 @@ class ChangedProfileSelectionTests(unittest.TestCase):
             registry = root / "docs/99.templates/registry.json"
             registry.parent.mkdir(parents=True)
             shutil.copyfile(ROOT / "docs/99.templates/registry.json", registry)
-            policy = "docs/00.workspace/03.process/git-workflow.md"
-            environment = "docs/00.workspace/05.environment/environment-readiness.md"
+            policy = "docs/00.workspace/03.process/0003-git-workflow.md"
+            environment = (
+                "docs/00.workspace/05.environment/0001-environment-readiness.md"
+            )
             spec = "docs/03.specs/0999-fixture/spec.md"
             write(root, policy, "initial policy\n")
             write(root, environment, "initial environment\n")
@@ -121,7 +123,7 @@ class ChangedProfileSelectionTests(unittest.TestCase):
                 self.assertTrue(
                     impact.select_impact("HEAD", root=root, stage="pr").fallback
                 )
-            unknown = "docs/00.workspace/04.quality/approval-boundaries.md"
+            unknown = "docs/00.workspace/04.quality/0001-approval-boundaries.md"
             write(root, unknown, "unmapped policy\n")
             git(root, "add", unknown)
             with patch.object(

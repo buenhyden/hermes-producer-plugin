@@ -1,10 +1,11 @@
 ---
 title: "GitHub Repository Governance"
-version: "5.1.0"
+version: "5.1.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
 updated: "2026-12-14"
+artifact_id: "WS-PRC-0004"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # GitHub Repository Governance
@@ -38,7 +39,7 @@ claiming that GitHub enforces them.
 
 Governance Architect owns this policy, as its front matter records. Amending it
 is a Stage 00 policy change under
-[Approval Boundaries](../04.quality/approval-boundaries.md), which this policy cites.
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md), which this policy cites.
 
 ##### Applies To
 
@@ -50,7 +51,7 @@ GitHub-specific automation.
 
 This policy does not restate the branch roles, pull-request route, human
 approval requirement, or merge and synchronization rules that
-[Git Workflow](git-workflow.md) owns, and it holds no time-bound repository
+[Git Workflow](0003-git-workflow.md) owns, and it holds no time-bound repository
 observation; sections 1 and 6 record both boundaries.
 
 #### Rules
@@ -87,7 +88,7 @@ The rule text below is canonical; this table is its index.
 
 ###### 1. Branch and review intent
 
-[Git Workflow](git-workflow.md) owns branch roles, the pull-request route,
+[Git Workflow](0003-git-workflow.md) owns branch roles, the pull-request route,
 the human approval requirement, and the merge and synchronization rules. They
 are not restated here, so a change to them has one place to be made. This file
 records which GitHub controls the repository intends to rely on, and what
@@ -100,7 +101,7 @@ captured for the relevant repository and time.
 
 When a repository plan offers no server-side branch or tag protection, no
 policy claims a server refusal; the local pre-push hook and the written rules
-in [Git Workflow](git-workflow.md) section 4 apply, and Infra DevOps adopts
+in [Git Workflow](0003-git-workflow.md) section 4 apply, and Infra DevOps adopts
 server protection or records the compensating control when the plan allows it.
 Time-bound API snapshots belong in the owning Spec Task rather than this durable
 policy (section 6). Public derived repositories run CI on GitHub-hosted runners;
@@ -139,7 +140,7 @@ scope or HTTP errors remain unknown.
 
 Common agent governance lives in Stage 00 and `.agents/**`, and provider-native
 adapters live in `.claude/**`, `.codex/**`, and Antigravity's `.agents/` native
-projection boundary ([Documentation Protocol](documentation-protocol.md), R82).
+projection boundary ([Documentation Protocol](0002-documentation-protocol.md), R82).
 GitHub-native agent instruction copies are
 prohibited unless a future approved architecture explicitly changes this
 boundary.
@@ -154,7 +155,7 @@ current workflow declaration and its change evidence; do not copy a dated pin
 example from policy or replace an immutable pin with a mutable tag.
 
 Self-hosted PR jobs use the untrusted-code isolation boundary defined by
-[CI/CD Workflow](ci-cd-workflow.md). Runner labels or read-only tokens alone
+[CI/CD Workflow](0001-ci-cd-workflow.md). Runner labels or read-only tokens alone
 provide no proof of ephemeral isolation; retain configuration and execution
 evidence before claiming that boundary is enforced.
 
@@ -237,8 +238,8 @@ hosted availability (2. Ownership and metadata).
 ##### Owner
 
 Governance Architect writes this policy, as its front matter records. Under
-[Approval Boundaries](../04.quality/approval-boundaries.md), routine review follows
-[Quality Standards](../04.quality/quality-standards.md) and a protected Stage 00 policy
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md), routine review follows
+[Quality Standards](../04.quality/0005-quality-standards.md) and a protected Stage 00 policy
 change needs human authorization before mutation. This policy names no other
 reviewer or approver.
 
@@ -251,10 +252,10 @@ recorded checks are those under Verification.
 
 ###### Related Documents
 
-- [Git Workflow](git-workflow.md)
-- [CI/CD Workflow](ci-cd-workflow.md)
-- [Approval Boundaries](../04.quality/approval-boundaries.md)
-- [Quality Standards](../04.quality/quality-standards.md)
+- [Git Workflow](0003-git-workflow.md)
+- [CI/CD Workflow](0001-ci-cd-workflow.md)
+- [Approval Boundaries](../04.quality/0001-approval-boundaries.md)
+- [Quality Standards](../04.quality/0005-quality-standards.md)
 - Operations procedures (`docs/05.operations/README.md`)
 - [GitHub Repository Surface](../../../.github/repository-surface.md)
 

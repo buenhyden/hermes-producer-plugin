@@ -1,10 +1,10 @@
 ---
 title: "Application Test Surface"
-version: "1.0.1"
+version: "1.0.2"
 type: "common/readme"
 status: "active"
 owner: "QA Inspector"
-updated: "2026-12-10"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Application Test Surface
@@ -81,9 +81,9 @@ Producer 제품 시험은 [Windows 시험 실행기](producer/run_windows_bundle
 
 ###### Authority Boundary
 
-[Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md)가
+[Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md)가
 필요한 테스트 유형, 커버리지 기대치, 통과 의미론을 소유합니다.
-[Project Initialization Intake](../../docs/00.workspace/03.process/project-initialization-intake.md)가
+[Project Initialization Intake](../../docs/00.workspace/03.process/0005-project-initialization-intake.md)가
 파생 스택이 언제 이 요건들을 활성화하는지를 소유합니다. 이 색인은 프레임워크를
 선택하지도, 애플리케이션 동작을 선언하지도 않습니다.
 
@@ -100,8 +100,8 @@ Producer 제품 시험은 [Windows 시험 실행기](producer/run_windows_bundle
 ##### Policy and Templates
 
 - [Project Test Surface](../README.md)
-- [Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md)
-- [Project Initialization Intake](../../docs/00.workspace/03.process/project-initialization-intake.md)
+- [Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md)
+- [Project Initialization Intake](../../docs/00.workspace/03.process/0005-project-initialization-intake.md)
 - [Scripts and Utilities](../../scripts/README.md)
 
 ## 적용과 확인

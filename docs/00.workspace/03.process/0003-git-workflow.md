@@ -1,10 +1,11 @@
 ---
 title: "Git Workflow Governance"
-version: "8.0.3"
+version: "8.0.4"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-10"
+updated: "2026-12-14"
+artifact_id: "WS-PRC-0003"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Git Workflow Governance
@@ -37,7 +38,7 @@ branch ledgers or copied commit provenance.
 ###### Authority
 
 Governance Architect owns this policy, as its front matter records. Amending it
-follows the Stage 00 policy control in [Approval Boundaries](../04.quality/approval-boundaries.md).
+follows the Stage 00 policy control in [Approval Boundaries](../04.quality/0001-approval-boundaries.md).
 
 ##### Applies To
 
@@ -128,7 +129,7 @@ The rule text below is canonical; this table is its index.
   generated merge entries. Commitizen bump metadata is disabled; the existing
   versioned-release prepare/publish path remains the sole version producer.
   A commit type is an input to the version decision, never the decision itself;
-  [Versioning](versioning.md) judges the actual contract difference.
+  [Versioning](0009-versioning.md) judges the actual contract difference.
 - Validate the actual local message and proposed squash title at their existing
   stages. Do not rewrite historical messages or add a historical-range gate to
   an ordinary change solely to impose the new authored grammar.
@@ -153,12 +154,12 @@ Spec progress.
   `main` as applicable.
 - Record the owning Spec file, change summary, actual validation evidence,
   risks, and rollback.
-- Semantic verification follows [Quality Standards](../04.quality/quality-standards.md).
+- Semantic verification follows [Quality Standards](../04.quality/0005-quality-standards.md).
   Its review, matched to the Task's Review risk, satisfies that review obligation with
   the applicable checks; it is not the human authorization to merge.
 - At least one authorized human integration authorization is required before
   merge. It is either a per-PR instruction or the standing delegation recorded
-  in [Approval Boundaries](../04.quality/approval-boundaries.md) while it is in force.
+  in [Approval Boundaries](../04.quality/0001-approval-boundaries.md) while it is in force.
   Record which one applied, separately from the semantic-review verdict. An
   agent's approving review is neither that authorization nor the independent
   verdict on work it authored, and self-approval through any account is
@@ -217,7 +218,7 @@ Spec progress.
   force-push, or delete remote history (W04 package:
   `Git 이력 재작성, force-push, 원격 과거 기록 삭제 … 수행하지 않는다`), and do not bypass hooks
   with `--no-verify`, `SKIP` or a `core.hooksPath` override. The user excluded
-  only the two actions [Approval Boundaries](../04.quality/approval-boundaries.md) R10
+  only the two actions [Approval Boundaries](../04.quality/0001-approval-boundaries.md) R10
   names from the delegation, and those are what the guard and settings
   enforce.
 - A remote branch may be deleted only after its tip is contained in `dev` or
@@ -246,7 +247,7 @@ unless the user explicitly requests that workflow.
 
 Verification has one owner at each stage. The table allocates different
 questions to their necessary inputs and trust boundaries; it does not reuse an
-unproven PASS from another run. [Quality Standards](../04.quality/quality-standards.md)
+unproven PASS from another run. [Quality Standards](../04.quality/0005-quality-standards.md)
 owns applicability, current-input evidence and the document-only scope. The
 canonical profile registry owns exact leaf membership.
 
@@ -313,7 +314,7 @@ those inputs even when source bytes are unchanged; refresh those checks rather
 than relabeling their earlier result. Unknown impact retains the broader
 applicable scope. Generated release bytes and the
 materialized release tree are different inputs from the authoring tree and
-require their own verification. [CI/CD Workflow](ci-cd-workflow.md) owns
+require their own verification. [CI/CD Workflow](0001-ci-cd-workflow.md) owns
 hosted trust boundaries and the single SemVer tag/Release producer.
 
 A failed or unavailable required check remains incomplete unless the governing
@@ -352,7 +353,7 @@ aggregate executions without inventing a new run for retained evidence.
 ##### Limits
 
 The guard and settings enforce only the two exclusions
-[Approval Boundaries](../04.quality/approval-boundaries.md) R10 names; history rewriting, force-push,
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md) R10 names; history rewriting, force-push,
 remote-history deletion and hook bypass are agent conduct, not enforced by the
 guard (section 4). Merging over a failed, pending, cancelled or unavailable
 Pull request row check, a merge conflict or a changes-requested review is an
@@ -370,7 +371,7 @@ consent nor source QA (Generated release transition proof).
 ##### Owner
 
 Governance Architect writes this policy, as its front matter records.
-[Approval Boundaries](../04.quality/approval-boundaries.md) requires approval before a Stage 00
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md) requires approval before a Stage 00
 policy changes authority, lifecycle, form, runtime route, permission, hook, or
 model selection. This policy records no separate reviewer.
 
@@ -378,14 +379,14 @@ model selection. This policy records no separate reviewer.
 
 The front matter `version` and `updated` fields identify this
 policy's current revision. An amendment updates its affected consumers under the same scope, as
-[Approval Boundaries](../04.quality/approval-boundaries.md) requires.
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md) requires.
 
 ###### Related Documents
 
 - [Agent Governance](../../../.agents/README.md)
-- [Approval Boundaries](../04.quality/approval-boundaries.md)
-- [CI/CD Workflow](ci-cd-workflow.md)
-- [Quality Standards](../04.quality/quality-standards.md)
+- [Approval Boundaries](../04.quality/0001-approval-boundaries.md)
+- [CI/CD Workflow](0001-ci-cd-workflow.md)
+- [Quality Standards](../04.quality/0005-quality-standards.md)
 - Operations procedures (`docs/05.operations/README.md`)
 
 ## 적용과 확인

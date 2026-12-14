@@ -1,10 +1,10 @@
 ---
 title: "Workspace Environment Policies"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Environment Policies
@@ -58,7 +58,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 
 | Path | Purpose |
 | --- | --- |
-| [environment-readiness.md](./environment-readiness.md) | Environment Readiness |
+| [environment-readiness.md](./0001-environment-readiness.md) | Environment Readiness |
 
 ##### Owners
 

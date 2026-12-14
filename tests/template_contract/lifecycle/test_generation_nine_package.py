@@ -229,10 +229,10 @@ class GenerationNinePackageTests(unittest.TestCase):
             .replace(
                 "\n\n## Execution Log",
                 "\n| SPEC-0990 | draft->approved | User authorizes the fixture Spec scope in this revision | "
-                "docs/00.workspace/04.quality/approval-boundaries.md | "
+                "docs/00.workspace/04.quality/0001-approval-boundaries.md | "
                 f"{TASK} |\n"
                 "| SPEC-0990-PLAN-0001 | in-review->approved | User authorizes the revised fixture Plan scope | "
-                "docs/00.workspace/04.quality/approval-boundaries.md | "
+                "docs/00.workspace/04.quality/0001-approval-boundaries.md | "
                 f"{TASK} |\n\n## Execution Log",
                 1,
             )
@@ -283,7 +283,7 @@ class GenerationNinePackageTests(unittest.TestCase):
             .replace(
                 "\n\n## Execution Log",
                 "\n| SPEC-0990 | draft->approved | User authorizes the fixture Spec scope in this revision | "
-                f"docs/00.workspace/04.quality/approval-boundaries.md | {TASK} |\n\n## Execution Log",
+                f"docs/00.workspace/04.quality/0001-approval-boundaries.md | {TASK} |\n\n## Execution Log",
                 1,
             )
         )

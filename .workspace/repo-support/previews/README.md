@@ -1,6 +1,6 @@
 ---
 title: "Preview Outputs"
-version: "1.0.2"
+version: "1.0.3"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -73,8 +73,8 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ##### Policy and Templates
 
 - [Transient Support Tree](../../README.md)
-- [Documentation Protocol](../../../docs/00.workspace/03.process/documentation-protocol.md)
-- [Data Handling](../../../docs/00.workspace/04.quality/data-handling.md)
+- [Documentation Protocol](../../../docs/00.workspace/03.process/0002-documentation-protocol.md)
+- [Data Handling](../../../docs/00.workspace/04.quality/0002-data-handling.md)
 - [Scripts and Utilities](../../../scripts/README.md)
 
 ## 적용과 확인

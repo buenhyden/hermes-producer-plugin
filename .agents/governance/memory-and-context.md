@@ -1,6 +1,6 @@
 ---
 title: "Memory and Context"
-version: "7.2.3"
+version: "7.2.4"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -38,7 +38,7 @@ authority, or a parallel progress system.
 
 Governance Architect owns this policy, as its front matter records. This file
 cites no separate basis for amending it. Any Stage 00 policy change still
-falls under the first row of the [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+falls under the first row of the [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 Surface or action table.
 
 ##### Applies To
@@ -51,7 +51,7 @@ and Stage 90 evidence.
 
 This policy holds no Task state: Requirements item 3 keeps current scope,
 status, blockers, approvals, and verification evidence in the owning Task under
-[Documentation Protocol](../../docs/00.workspace/03.process/documentation-protocol.md).
+[Documentation Protocol](../../docs/00.workspace/03.process/0002-documentation-protocol.md).
 
 #### Rules
 
@@ -90,7 +90,7 @@ The rule text below is canonical; this table is its index.
 2. Provider memory, the shared memory store, local coordination, generated
    summaries, and `.workspace/**` are suggestion-only and non-authoritative.
 3. Current scope, status, blockers, approvals, and verification evidence live
-   in the owning Task under [Documentation Protocol](../../docs/00.workspace/03.process/documentation-protocol.md).
+   in the owning Task under [Documentation Protocol](../../docs/00.workspace/03.process/0002-documentation-protocol.md).
    Stage 00 stores no progress instance.
 4. Keep a reusable fact at its existing implementation or policy owner. Only a
    reviewed fact with no such owner and a named current consumer may live in
@@ -119,7 +119,7 @@ The rule text below is canonical; this table is its index.
    corrected, reviewed and promoted, or superseded.
 6. Secrets, credentials, private keys, unredacted sensitive logs, and personal
    data without an approved purpose must not be persisted.
-   [Data Handling](../../docs/00.workspace/04.quality/data-handling.md) owns
+   [Data Handling](../../docs/00.workspace/04.quality/0002-data-handling.md) owns
    what counts as protected data and how it is handled; this item applies it to
    memory and adds no second data rule.
 7. Copying normative text into memory does not promote it and must not create a
@@ -503,8 +503,8 @@ recorded checks are those under Verification.
 ###### Related Documents
 
 - [Budget and Context Control](./budget-and-context.md)
-- [Documentation Protocol](../../docs/00.workspace/03.process/documentation-protocol.md)
-- [Data Handling](../../docs/00.workspace/04.quality/data-handling.md)
+- [Documentation Protocol](../../docs/00.workspace/03.process/0002-documentation-protocol.md)
+- [Data Handling](../../docs/00.workspace/04.quality/0002-data-handling.md)
 - Spec Packages (`docs/03.specs/README.md`)
 - Stage 90 References (`docs/90.references/README.md`)
 

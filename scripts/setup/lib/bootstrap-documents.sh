@@ -139,9 +139,9 @@ rebind_workspace_scopes() {
 }
 
 initialize_local_glossary() {
-  local glossary="$REPO_ROOT/docs/00.workspace/01.project/glossary.md"
+  local glossary="$REPO_ROOT/docs/00.workspace/01.project/0002-glossary.md"
   if [[ "$DRY_RUN" == "true" ]]; then
-    echo "  [DRY] docs/00.workspace/01.project/glossary.md: bind $PROJECT_NAME as a derived workspace"
+    echo "  [DRY] docs/00.workspace/01.project/0002-glossary.md: bind $PROJECT_NAME as a derived workspace"
     return 0
   fi
   python3 -B - "$REPO_ROOT" "$PROJECT_NAME" <<'PY' | bootstrap_write_stream "$glossary"
@@ -156,7 +156,7 @@ from common_document import is_enveloped, profile_binding, role_view, wrap_docum
 
 registry = json.loads((root / "docs/99.templates/registry.json").read_text())
 profile = next(row for row in registry["profiles"] if row["id"] == "governance:workspace-glossary")
-relative = "docs/00.workspace/01.project/glossary.md"
+relative = "docs/00.workspace/01.project/0002-glossary.md"
 form = (root / profile["template"]).read_text(encoding="utf-8")
 common_form = is_enveloped(form)
 logical_form = role_view(form)
