@@ -1,10 +1,10 @@
 ---
 title: "Spec Packages"
-version: "8.0.18"
+version: "8.0.19"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Spec Packages
@@ -68,6 +68,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0051-a04a-memory-layout](./0051-a04a-memory-layout/) | A04A 공유 메모리 3DB 배치 계약(2.0.0) 및 충돌 방지 Spec 패키지 |
 | [0052-a05-parallel-roles](./0052-a05-parallel-roles/) | A05 네이티브 병렬 WBS·쓰기 lease·세대 경계 Spec 패키지 |
 | [0053-a06-hooks](./0053-a06-hooks/) | A06 Antigravity hook 어댑터 및 3개 공급자 후크 역량 등록부 Spec 패키지 |
+| [0054-a07-skills](./0054-a07-skills/) | A07 3개 공급자 스킬 발견 계약·외부 키 차단·트리거 경계 Spec 패키지 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

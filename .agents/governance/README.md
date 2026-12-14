@@ -1,10 +1,10 @@
 ---
 title: "Governance Policies Index"
-version: "4.0.3"
+version: "4.0.4"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Governance Policies Index
@@ -75,6 +75,7 @@ scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 | [role-activation.md](./role-activation.md) | Role Activation |
 | [role-routing.md](./role-routing.md) | Role Routing |
 | [shared-memory-contract.json](./shared-memory-contract.json) | 공유 메모리 3DB·세대 배치 계약(2.0.0) |
+| [skill-discovery-contract.json](./skill-discovery-contract.json) | 3개 공급자 스킬 발견·경계 계약(1.0.0) |
 
 ##### Owners
 
