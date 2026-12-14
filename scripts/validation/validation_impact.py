@@ -585,6 +585,7 @@ def _select_impact(
         ".codex",
         ".github",
         "examples",
+        ".workspace",
         # Read by the gitleaks pre-commit hook; a release candidate's base
         # (main) can predate it.
         ".gitleaksignore",
