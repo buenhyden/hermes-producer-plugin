@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.16"
+version: "8.0.17"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -66,6 +66,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0049-a03-native](./0049-a03-native/) | A03 Antigravity 공급자 매트릭스 및 Task 질문 예산(2.0.0) Spec 패키지 |
 | [0050-a04-memory-sessions](./0050-a04-memory-sessions/) | A04 공유 메모리 상태 펜싱·목적 검사·TTL·Antigravity 이벤트 Spec 패키지 |
 | [0051-a04a-memory-layout](./0051-a04a-memory-layout/) | A04A 공유 메모리 3DB 배치 계약(2.0.0) 및 충돌 방지 Spec 패키지 |
+| [0052-a05-parallel-roles](./0052-a05-parallel-roles/) | A05 네이티브 병렬 WBS·쓰기 lease·세대 경계 Spec 패키지 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 
