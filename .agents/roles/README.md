@@ -1,11 +1,11 @@
 ---
 title: "Governance Roles"
-version: "4.0.0"
+version: "4.0.1"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-14"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Governance Roles
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 
 ### 책임과 적용 범위
 
-소유자: Governance Architect. 대상: Project-Template agent execution. 책임 계층: `agent`.
+소유자: Governance Architect. 대상: hermes-producer-plugin agent execution. 책임 계층: `agent`.
 
 ## 내용 계약
 

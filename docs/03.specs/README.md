@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.26"
+version: "8.0.27"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -76,6 +76,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0059-a13-accept](./0059-a13-accept/) | A13 파생 워크스페이스 거버넌스 통합 인수 및 P17 준비 판정 Spec 패키지 |
 | [0060-migrate-dot-workspace](./0060-migrate-dot-workspace/) | Q12 `_workspace`→`.workspace/**` 전면 전환 Spec 패키지 |
 | [0061-refresh-stage00-docs](./0061-refresh-stage00-docs/) | Stage 00(`docs/00.workspace`) 문서 최신화·충돌 해소·유지보수 템플릿 완결 Spec 패키지 |
+| [0062-refresh-readmes](./0062-refresh-readmes/) | 루트 `README.md` 및 전체 폴더 `README.md` 파생 정체성·3개 공급자 정합화 Spec 패키지 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

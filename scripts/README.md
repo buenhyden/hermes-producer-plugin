@@ -1,11 +1,11 @@
 ---
 title: "Scripts & Utilities"
-version: "3.2.20"
+version: "3.2.21"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
 updated: "2026-12-14"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Scripts & Utilities
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ### 책임과 적용 범위
 
-소유자: Docs Governance. 대상: Project-Template. 책임 계층: `workspace`.
+소유자: Docs Governance. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
 
 ## 내용 계약
 

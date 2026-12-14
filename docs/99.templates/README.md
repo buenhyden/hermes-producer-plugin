@@ -1,11 +1,11 @@
 ---
 title: "Template Catalog"
-version: "7.2.1"
+version: "7.2.2"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-13"
-scope: {"subject": "Project-Template document templates", "layer": "template"}
+updated: "2026-12-14"
+scope: {"subject": "hermes-producer-plugin document templates", "layer": "template"}
 ---
 # Template Catalog
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template document templates", "layer": "template"}
 
 ### 책임과 적용 범위
 
-소유자: Docs Governance. 대상: Project-Template document templates. 책임 계층: `template`.
+소유자: Docs Governance. 대상: hermes-producer-plugin document templates. 책임 계층: `template`.
 
 ## 내용 계약
 
