@@ -26,11 +26,12 @@ else:  # Direct source-tree unit tests, not the installed plugin entry point.
     import webhook_transport
 
 if os.name == "nt":  # Windows runs only the installed (packaged) plugin.
-    from . import acl_policy, home, report_file
+    from . import acl_policy, home, report_file, run_layout
 
-    # HERMES_HOME, else %LOCALAPPDATA%\hermes (see home.py).
-    HERMES_HOME = home.hermes_home()
+    _LOADED_PROFILE_HOME = home.windows_context_home()
+    HERMES_HOME = _LOADED_PROFILE_HOME or home.hermes_home()
 else:
+    _LOADED_PROFILE_HOME = None
     HERMES_HOME = Path.home() / ".hermes"
 # Windows editors may prepend a BOM; POSIX keeps the locale default it always used.
 _TEXT_ENCODING = "utf-8-sig" if os.name == "nt" else None
@@ -293,8 +294,24 @@ def _allowed_url(url: str) -> bool:
     return True
 
 
+def _profile_home_agrees() -> bool:
+    if os.name != "nt":
+        return True
+    try:
+        active = home.windows_context_home()
+    except (TypeError, ValueError):
+        return False
+    if _LOADED_PROFILE_HOME is not None:
+        return active == _LOADED_PROFILE_HOME
+    # Standalone production behavior is unchanged. A module loaded without
+    # scope cannot begin doing profile-bound work under an unrelated home.
+    return active is None or active == HERMES_HOME
+
+
 def handle_submit_report(args: dict[str, Any], **kwargs) -> str:
     """Hermes tool entry point: the registry accepts only a str result."""
+    if not _profile_home_agrees():
+        return json.dumps({"ok": False, "error": "submission_unavailable"})
     seen: dict[str, int] = {}
     try:
         result = _submit(args, seen)
@@ -638,8 +655,7 @@ def _write_metrics(text: str) -> None:
             stream.write(text.encode("utf-8"))
             stream.flush()
             # Readable by node-exporter like hyhome_backup*.prom; no secret, no ID.
-            if os.name != "nt":
-                os.fchmod(stream.fileno(), 0o644)
+            os.fchmod(stream.fileno(), 0o644)
             os.fsync(stream.fileno())
         os.replace(temporary, METRICS_DIR / METRICS_FILE)
         # Windows cannot fsync a directory; there the replace is the commit.
@@ -673,6 +689,11 @@ def _source_fetcher(deadline):
         from . import source_transport
     else:
         import source_transport
+    if os.name == "nt":
+        # An active runtime scope must agree with the profile that imported this
+        # tool. A process-global HERMES_HOME does not carry that scope to children.
+        return lambda url: source_transport.fetch(
+            url, timeout=deadline - time.monotonic(), owner_home=HERMES_HOME)
     return lambda url: source_transport.fetch(url, timeout=deadline - time.monotonic())
 
 
@@ -695,6 +716,8 @@ def _cron():
 
 def handle_collect_source(args: dict[str, Any], **kwargs) -> str:
     """Collect one actual response, then expose a run-bound receipt and text."""
+    if not _profile_home_agrees():
+        return json.dumps({"ok": False, "error": "source_unavailable"})
     try:
         run, scheduled = _cron()
         if not isinstance(args, dict) or set(args) != {"item_id", "source_url"}:
@@ -787,6 +810,10 @@ def _report_roots() -> set[str]:
     Hermes points TMPDIR of every agent shell at ``HERMES_HOME/cache/scratch``,
     while this process's ``tempfile`` default may already be fixed at /tmp.
     """
+    if _LOADED_PROFILE_HOME is not None:
+        # The routed module and the agent's report setup must agree. Process-
+        # global temp variables can still point at the launcher or a sibling.
+        return {str(run_layout.report_temp_root(_LOADED_PROFILE_HOME))}
     roots = {tempfile.gettempdir(), str(HERMES_HOME / "cache" / "scratch")}
     tmpdir = os.environ.get("TMPDIR", "")
     if os.name == "nt":
@@ -814,6 +841,7 @@ def _read_report(report_path: Any) -> bytes:
                 report_path,
                 _report_roots(),
                 max_bytes=GATEWAY_MAX_SOURCE_CHARACTERS * 4,
+                require_private_root=_LOADED_PROFILE_HOME is not None,
             )
         except report_file.Refused as error:
             raise _ReportRefused(str(error)) from None

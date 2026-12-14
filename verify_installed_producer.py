@@ -50,7 +50,7 @@ def main():
         json.dumps(
             {
                 "status": "locked_files_match",
-                "members": 19,
+                "members": 20,
                 "loaded_process": "not_checked",
             }
         )
