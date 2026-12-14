@@ -1,6 +1,6 @@
 ---
 title: "Governance Policies Index"
-version: "4.0.2"
+version: "4.0.3"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -66,6 +66,7 @@ scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 | [example-admissions.json](./example-admissions.json) | example-admissions.json |
 | [formatting-and-linting.md](./formatting-and-linting.md) | Formatting and Linting Ownership |
 | [harness-library.md](./harness-library.md) | Harness Governance |
+| [hook-capability-registry.json](./hook-capability-registry.json) | 3개 공급자 및 Git 후크 역량 등록부 |
 | [interaction-policy.json](./interaction-policy.json) | Task 단위 질문 예산 정책(schema 2.0.0) |
 | [memory-and-context.md](./memory-and-context.md) | Memory and Context |
 | [model-policy.md](./model-policy.md) | Model Policy & Reasoning Effort |

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "providers": {
+    "claude": {
+      "surface_config": ".claude/settings.json",
+      "blocking_guard_events": ["PreToolUse"],
+      "capture_events": [
+        "SessionStart",
+        "UserPromptSubmit",
+        "Stop",
+        "StopFailure",
+        "PostToolUseFailure",
+        "SubagentStop",
+        "PreCompact",
+        "SessionEnd"
+      ],
+      "timeout_seconds": 10,
+      "observed_live": false
+    },
+    "codex": {
+      "surface_config": ".codex/hooks.json",
+      "blocking_guard_events": ["PreToolUse"],
+      "capture_events": [
+        "SessionStart",
+        "UserPromptSubmit",
+        "Stop",
+        "SubagentStop",
+        "PreCompact",
+        "PostCompact",
+        "SessionEnd"
+      ],
+      "timeout_seconds": 10,
+      "observed_live": false
+    },
+    "antigravity": {
+      "adapter": "scripts/harness/antigravity-hook-adapter.py",
+      "blocking_guard_events": ["PreToolUse"],
+      "capture_events": ["SessionStart", "PreInvocation", "PostInvocation", "PostToolUse", "Stop"],
+      "timeout_seconds": 10,
+      "forbids_permission_escalation_keys": ["auto_approve", "permissionOverrides"],
+      "observed_live": false
+    }
+  },
+  "git_hooks": {
+    "pre_commit": "staged-selective-validation",
+    "pre_push": "protected-branch-and-sync-boundary"
+  }
+}
