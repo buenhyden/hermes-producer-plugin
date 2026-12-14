@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.20"
+version: "8.0.21"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -70,6 +70,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0053-a06-hooks](./0053-a06-hooks/) | A06 Antigravity hook 어댑터 및 3개 공급자 후크 역량 등록부 Spec 패키지 |
 | [0054-a07-skills](./0054-a07-skills/) | A07 3개 공급자 스킬 발견 계약·외부 키 차단·트리거 경계 Spec 패키지 |
 | [0055-a08-quality-git](./0055-a08-quality-git/) | A08 선택 품질 게이트·초기 루트·항상 종료 집계 Spec 패키지 |
+| [0056-a09-runners-bots](./0056-a09-runners-bots/) | A09 실행기 격리·의존성 대기 기간·봇 신뢰 경계 Spec 패키지 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 
