@@ -1,10 +1,10 @@
 ---
 title: "Workspace Maintenance"
-version: "2.3.1"
+version: "2.4.0"
 type: "governance/workspace-maintenance"
 status: "active"
 owner: "Ops Manager"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Maintenance
@@ -58,6 +58,21 @@ its actual target, result and remaining conditions.
   memory and input packages still required by later prompts.
 
 #### Procedure
+
+##### Assets and Retention
+
+Managed runtime assets live under `.workspace-env/` (pinned validation toolset),
+main-worktree `.workspace-memory/` (`identity.json`, `memory.sqlite3`,
+`capture.sqlite3`, and `analysis.sqlite3` under
+`.agents/governance/shared-memory-contract.json` `2.0.0`), and transient
+`.workspace/**` outputs. Retention caps stay owned by
+[Memory and Context](../../../.agents/governance/memory-and-context.md)
+(selected event text <= 16 KiB, content <= 30 days, metadata <= 90 days,
+body store <= 256 MiB, redacted summary <= 4 KiB, candidates <= 90 days after
+creation or <= 30 days after decision). Never delete `.workspace-memory/` or
+`.worktrees/` via wildcard cleanup (`scripts/lib/cutover_readiness.py`).
+
+##### Inspection and Analysis Procedure
 
 1. Inspect local readiness with `bash scripts/ws.sh setup` and, when the owned
    validation environment is relevant, `bash scripts/ws.sh env doctor`.
@@ -132,6 +147,8 @@ its actual target, result and remaining conditions.
    removing that exact binding requires its existing scoped authorization.
    Confirm the preview's root-bound unit and selected `ExecStart` script path.
 
+##### Recovery and Rollback
+
 6. For an approved shared-memory schema cutover, first keep the compatible
    selected source available at its previewed `ExecStart` path throughout the
    timer handoff. Infra DevOps records the selected unit's enabled and active
@@ -204,6 +221,19 @@ its actual target, result and remaining conditions.
    Rebaselining or hiding a record from default reads is not physical erasure.
    A broader cleanup remains with its named owner and approved exact targets.
 
+##### Stop Conditions
+
+Stop immediately and escalate to Platform Engineer or Infra DevOps without
+manual deletion or forced retry when any of the following occur:
+
+- `ENV_FOREIGN` or `ENV_BUSY` during toolset installation, update, or cleanup.
+- Active writer or unquiesced timer/service detected before a schema cutover or
+  memory backup/erasure (`STATE_DISALLOWED` or `WRITE_FENCED`).
+- Integrity verification fails on a live store or fixed pre-migration backup.
+- A missed persistent timer slot would trigger an unplanned paid model run.
+- Any cleanup target resolves through a symlink, outside the owned path, or
+  into `.workspace-memory/` or `.worktrees/`.
+
 #### Validation
 
 Check this document against its registered form with
@@ -233,8 +263,10 @@ changes implemented behavior.
 - [Script inventory](../../../scripts/README.md): current command owners.
 - [Validation environment](../../../scripts/setup/validation-env.py),
   [capture](../../../scripts/harness/session-capture.py),
-  [analysis](../../../scripts/harness/session-analysis.py) and
-  [analysis support](../../../scripts/lib/session_analysis_support.py): actual
+  [analysis](../../../scripts/harness/session-analysis.py),
+  [analysis support](../../../scripts/lib/session_analysis_support.py),
+  [provider observability](../../../scripts/lib/provider_observability.py) and
+  [cutover readiness](../../../scripts/lib/cutover_readiness.py): actual
   operational consumers.
 - [Product Architecture hub](../../02.architecture/README.md): available
   architecture and ownership decisions.

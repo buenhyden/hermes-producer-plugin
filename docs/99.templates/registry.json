@@ -25470,7 +25470,7 @@
       "approved_at": "2026-12-13",
       "state": "adopted",
       "source_revision": "docs/99.templates/01.contracts/architecture-archive-contract.json: the A02B architecture, template-kind and archive contract authored under SPEC-0044.",
-      "content_digest": "sha256:9888cd12d8dc2a2ad8caadd4bff58c934fd1f85317b545dc69207065c3e2ebfc",
+      "content_digest": "sha256:9f87d59e7f92b36a0c72cd9470ec154f41e76d586c9da90865c2d449835c9247",
       "approval_ref": "User instruction of 2026-12-13 approving A02B implementation with the existing flat grammar and existing template paths (SPEC-0044-TSK-0001).",
       "scope": [
         "docs/99.templates/01.contracts/architecture-archive-contract.json",
@@ -25525,7 +25525,7 @@
       "ADR": 30,
       "REQ": 2,
       "RUN": 1,
-      "SPEC": 60
+      "SPEC": 61
     },
     "numbering_generations": [
       {

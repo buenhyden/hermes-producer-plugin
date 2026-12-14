@@ -1,6 +1,6 @@
 ---
 title: "Workspace Control Plane"
-version: "1.0.2"
+version: "1.1.0"
 type: "governance/workspace-architecture"
 status: "active"
 owner: "System Architect"
@@ -62,11 +62,10 @@ machine-specific paths, live-host measurements or Task progress.
 | Current workspace architecture | This binding model under workspace architecture | System Architect; product contracts stay in Stage 02 |
 | Current workspace maintenance | Workspace maintenance guidance and operating bindings | Ops Manager; the linked policy owner retains each rule |
 | Common agent execution and enforcement policies | `.agents/governance/`, roles, Skills and reusable prompt contracts | Canonical A/I owners; providers route here rather than copying meaning |
-| Native provider metadata | Independent Claude and Codex source manifests, settings and generated adapters | Provider Support and native source owners; configured output is not runtime observation |
+| Native provider metadata | Independent Claude, Codex, and Antigravity source manifests, settings, hook capability registry (`.agents/governance/hook-capability-registry.json`), skill discovery contract (`.agents/governance/skill-discovery-contract.json`), and generated adapters | Provider Support and native source owners; configured output is not runtime observation (`observed_live: false` for Antigravity host) |
 | Current product and execution records | Requirement, product architecture, Spec Tasks and operations documents | Their assigned stage roles; the owning Task alone records execution evidence |
 | Validation toolset | Hash lock in `scripts/setup/validation-env.lock`; workspace-owned `.workspace-env/venv` | Environment Readiness and the existing explicit environment manager |
-| Shared memory bodies and backup | Main-worktree `.workspace-memory/memory.sqlite3` and the memory CLI's owned files | Memory and Context; state remains outside product distribution |
-| Session archive and analysis | Main-worktree `.workspace-capture/` spool, capture database and `analysis.sqlite3` | Capture/analyzer consumers and the maintenance owner; no raw content is reproduced here |
+| Shared memory, capture, and analysis stores | Canonical 3-DB main-worktree `.workspace-memory/` (`identity.json`, `memory.sqlite3`, `capture.sqlite3`, `analysis.sqlite3`) governed by `.agents/governance/shared-memory-contract.json` (`2.0.0`); legacy `.workspace-capture/` is migration source only | Memory and Context, `scripts/lib/memory_layout.py`, and the maintenance owner; no raw content is reproduced here and state remains outside product distribution |
 | Temporary candidate and diagnostic state | Invocation-owned temporary directories and ignored `.workspace/**` support | The creating operation; these paths are not durable authority |
 
 ##### Components and Flows
@@ -127,11 +126,11 @@ scope, retention behavior, account or model path.
 
 ##### Provider and CI Binding
 
-Claude's native settings and Codex's native hooks carry their own event routes.
-Both resolve common owners, but they have independent trust, discovery and
+Claude's native settings, Codex's native hooks, and Antigravity's native hook adapter (`scripts/harness/antigravity-hook-adapter.py`) with direct `.agents/skills/` discovery carry their own event routes.
+All three resolve common owners, but they have independent trust, discovery and
 permission behavior. [Provider Support](../../../../.agents/governance/provider-support.md)
 distinguishes configured adoption from actual observation; this view claims no
-new native round trip or permission enforcement.
+new native round trip or permission enforcement (`observed_live: false` for live Antigravity host execution).
 
 In Template maintenance mode, the maintained dev PR workflow targets the
 disposable PR runner class, and its metadata consumers have their own trusted

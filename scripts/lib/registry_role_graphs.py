@@ -250,7 +250,7 @@ CONTRACT_SOURCES = {
     (
         "ARCHITECTURE-ARCHIVE-CONTRACT",
         "1.0.0",
-    ): "sha256:9888cd12d8dc2a2ad8caadd4bff58c934fd1f85317b545dc69207065c3e2ebfc",
+    ): "sha256:9f87d59e7f92b36a0c72cd9470ec154f41e76d586c9da90865c2d449835c9247",
 }
 ADOPTION_STATES = {"draft", "approved", "adopted"}
 
