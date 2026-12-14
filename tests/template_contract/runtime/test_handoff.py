@@ -59,7 +59,7 @@ class HandoffTests(unittest.TestCase):
             "state": "active",
         }
         self.request_path.write_text(json.dumps(self.request), encoding="utf-8")
-        self.packet = self.root / "_workspace/repo-support/dispatch/handoff.json"
+        self.packet = self.root / ".workspace/repo-support/dispatch/handoff.json"
         self.assignment = {
             "goal": "Fix README",
             "non_goals": ["No remote writes"],
@@ -605,7 +605,7 @@ class HandoffTests(unittest.TestCase):
         )
         self.assertEqual(0, result.returncode, result.stderr)
         packets = list(
-            (self.root / "_workspace/repo-support/dispatch").rglob("handoff.json")
+            (self.root / ".workspace/repo-support/dispatch").rglob("handoff.json")
         )
         self.assertEqual(1, len(packets))
         self.assertEqual(

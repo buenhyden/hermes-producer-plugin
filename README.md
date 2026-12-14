@@ -1,10 +1,10 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.0.2"
+version: "3.0.3"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # hermes-producer-plugin
@@ -76,7 +76,7 @@ ingest 및 내구적 영수증 확인을 담당하는 Producer 후보를 보유�
 - `.claude/`, `.codex/` provider-native adapter와 `scripts/` validation automation
 - `bash scripts/ws.sh validate`로 연결되는 local/CI 품질 검증
 
-사용자 전역 설정과 credential은 저장소의 관리 범위 밖입니다. `_workspace/**`는 분석과 dry-run 같은
+사용자 전역 설정과 credential은 저장소의 관리 범위 밖입니다. `.workspace/**`는 분석과 dry-run 같은
 repo-support 임시 산출물을 격리하며 log, token, auth file, shell history 저장소가 아닙니다.
 
 #### Getting Started
@@ -156,7 +156,7 @@ CI는 workspace identity와 대상 브랜치에 따라 유지보수 원본, 배�
 | `scripts/` | bootstrap, validation, security, maintenance automation |
 | `tests/` | 템플릿 contract test와 파생 애플리케이션 test의 경계 |
 | `.agents/evaluations/` | 템플릿과 파생 프로젝트의 평가 자료; 정책 권한 없음 |
-| `_workspace/README.md` | 분석과 dry-run 같은 repo-support 임시 산출물을 위한 격리된 작업 공간 |
+| `.workspace/README.md` | 분석과 dry-run 같은 repo-support 임시 산출물을 위한 격리된 작업 공간 |
 
 ###### Canonical Entry Points
 

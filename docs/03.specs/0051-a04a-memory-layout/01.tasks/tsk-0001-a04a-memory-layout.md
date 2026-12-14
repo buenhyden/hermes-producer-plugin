@@ -1,10 +1,10 @@
 ---
 title: "Implement A04A-MEMORY-LAYOUT 3-DB contract and resolver"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
-updated: "2026-12-13"
+updated: "2026-12-14"
 layer: "specs"
 artifact_id: "SPEC-0051-TSK-0001"
 parent_ids: ["SPEC-0051-PLAN-0001"]
@@ -60,7 +60,7 @@ Platform Engineer executes WU1 under the user's explicit 2026-12-13 instruction 
 
 ##### Work Performed
 
-1. Created `.agents/governance/shared-memory-contract.json` (`2.0.0`) declaring the canonical 3-DB `.workspace-memory/` layout (`memory.sqlite3`, `capture.sqlite3`, `analysis.sqlite3`, `identity.json`), `temporary_root = ".workspace"`, `worktree_root = ".worktrees"`, 5 lowercase states, allowed transitions, 3 providers (`codex`, `claude`, `antigravity`), and single `generation` field.
+1. Created `.agents/governance/shared-memory-contract.json` (`2.0.0`) declaring the canonical 3-DB `.workspace-memory/` layout (`memory.sqlite3`, `capture.sqlite3`, `analysis.sqlite3`, `identity.json`), `temporary_root = ".workspace/**"`, `worktree_root = ".worktrees"`, 5 lowercase states, allowed transitions, 3 providers (`codex`, `claude`, `antigravity`), and single `generation` field.
 2. Implemented `scripts/lib/memory_layout.py` providing `resolve_layout`, `validate_state_transition`, `check_target_collision` (`TARGET_COLLISION`), and `plan_generation_rotation`.
 3. Bound `SHARED-MEMORY-LAYOUT` (`active`) in `governance-ownership.json`, updated `.agents/governance/README.md` (`4.0.2`) and `scripts/README.md` (`3.2.12`), and added `tests/template_contract/runtime/test_memory_layout.py`.
 

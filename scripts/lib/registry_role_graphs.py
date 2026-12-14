@@ -232,7 +232,7 @@ CONTRACT_SOURCES = {
     (
         "repository-vocabulary",
         "4.0.0",
-    ): "sha256:12e80a01dd5f64e0d783bdb4ff6b60c1f80bd4deb9335674e355e2179d5e60a4",
+    ): "sha256:acb0164d6ea4c1f61370217872307a776a29ee53c78fad2efa61feef85fd009e",
     (
         "TemplateDefinition",
         "16.0.0",
@@ -250,7 +250,7 @@ CONTRACT_SOURCES = {
     (
         "ARCHITECTURE-ARCHIVE-CONTRACT",
         "1.0.0",
-    ): "sha256:141ef03a14eab62dcc060b838797f0295df2143dce352335627948abb15f6e65",
+    ): "sha256:9888cd12d8dc2a2ad8caadd4bff58c934fd1f85317b545dc69207065c3e2ebfc",
 }
 ADOPTION_STATES = {"draft", "approved", "adopted"}
 

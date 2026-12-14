@@ -28,8 +28,8 @@ jobs:
           RUN_URL: ${{ github.event.workflow_run.html_url }}
         run: |
           set -euo pipefail
-          mkdir -p _workspace/diagnostics/ci
-          metadata_file="_workspace/diagnostics/ci/failed-run-metadata.txt"
+          mkdir -p .workspace/diagnostics/ci
+          metadata_file=".workspace/diagnostics/ci/failed-run-metadata.txt"
           {
             printf 'run_id=%s\n' "${RUN_ID}"
             printf 'event=%s\n' "${EVENT}"
@@ -49,6 +49,6 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ci-failure-diagnostics
-          path: _workspace/diagnostics/ci/
+          path: .workspace/diagnostics/ci/
           if-no-files-found: error
           retention-days: 7

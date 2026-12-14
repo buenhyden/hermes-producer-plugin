@@ -29,7 +29,7 @@ if [[ "$MODE" == "--task" ]]; then
   SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
   python3 "$SCRIPT_DIR/validate-handoff.py" create \
     --task "$4" --assignment "$6" --brief "$8" --request "${10}" \
-    --output "_workspace/repo-support/dispatch/${DATE}-${SLUG}/handoff.json"
+    --output ".workspace/repo-support/dispatch/${DATE}-${SLUG}/handoff.json"
   exit $?
 fi
 
@@ -38,7 +38,7 @@ if [[ -n "$MODE" && "$MODE" != "--dry-run" ]]; then
   exit 2
 fi
 
-PACKET_DIR="_workspace/repo-support/dispatch/${DATE}-${SLUG}"
+PACKET_DIR=".workspace/repo-support/dispatch/${DATE}-${SLUG}"
 PACKET_FILE="${PACKET_DIR}/dispatch.md"
 
 render_packet() {

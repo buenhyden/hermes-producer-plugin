@@ -1,19 +1,19 @@
 ---
-title: "Validation Diagnostics"
-version: "1.0.0"
+title: "Analysis Outputs"
+version: "1.0.1"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template", "layer": "workspace"}
 ---
-# Validation Diagnostics
+# Analysis Outputs
 
 ## 문서 개요
 
 ### 목적과 독자
 
-문서: Validation Diagnostics. 내용: [본문과 규칙](#본문과-규칙).
+문서: Analysis Outputs. 내용: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
@@ -31,33 +31,35 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ##### Purpose and Readers
 
-로컬 검증 프로파일의 출력과 일시적 보정 루프(correction-loop) 상태를 보관합니다. 이 README만 추적됩니다.
+작업 중 수행한 임시 분석 결과를 보관합니다. 이 README만 추적됩니다.
 
 ##### Inputs and Outputs
 
-생산자: `scripts/ws.sh validate`의 검증 프로파일, `scripts/harness/correction-loop.py`. 소비자: 같은 checkout에서 결과를 읽는 작업자와 보정 루프의 재개. 보정 루프 상태는 재개용 힌트일 뿐 Task 상태의 두 번째 작성자가 아닙니다.
+생산자: 등록된 리프에 쓰는 ad hoc 분석 명령. 분석 결과는 조사 입력이며 소스 검사를 대체하거나 결정 근거로 그대로 승격되지 않습니다.
 
 #### Contents
 
 ##### Current Items
 
-이 checkout의 `_workspace/diagnostics/validation/` 아래 파일로만 존재합니다. 하위 디렉터리를 두지 않습니다.
+이 checkout의 `.workspace/repo-support/analysis/` 아래 파일이나 입력 묶음의 하위 디렉터리로 존재합니다. 묶음은 같은 등록 리프 안에 있으며 새로운 지원 리프나 정본을 만들지 않습니다.
 
 ###### Documents
 
 | Path | Purpose |
 | --- | --- |
-| (없음) | 이 위치는 하위 디렉터리를 두지 않고 산출물 파일만 보관합니다 |
+| (고정 멤버 없음) | 분석 파일과 보존된 입력 묶음의 이름·판본·담당자는 소유 Task에서 확인합니다 |
 
 ##### Classification
 
-이 리프에는 하위 디렉터리가 없으므로 하위 구분을 두지 않습니다. 보정 루프 상태는 재개용 힌트이며 Task 상태의 두 번째 작성자가 아닙니다.
+이 리프에는 고정 멤버가 없으며, 분석 파일과 입력 묶음은 같은 등록 리프 안에 둡니다. 묶음은 새 지원 리프나 정본을 만들지 않습니다.
 
 #### Workflow
 
 ##### Create and Review
 
-보정 루프를 재개하기 전에 소유 Task와 현재 HEAD를 확인합니다. 실패 증거는 잘라내지 않고 원래 출력 그대로 둡니다.
+분석을 다시 사용할 때 입력 판본(SHA)과 명령을 확인하고, 바뀌었으면 다시 실행합니다.
+
+소유 Task의 검토·인계와 필요한 정제 증거의 승격이 끝날 때까지 해당 입력과 결과를 보존합니다. 이후 재사용 필요와 보존 조건을 소유자가 판단하며, 사용자 제공 원본의 삭제·덮어쓰기는 해당 자료에 대한 별도 실행 권한 없이 수행하지 않습니다. 기간 경과나 Task 완료만으로 자동 삭제하지 않습니다.
 
 ##### Change and Retirement
 
@@ -67,7 +69,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ##### Upstream and Downstream
 
-상위 트리는 Transient Support Tree이며, 생산자와 소비자는 위 Inputs and Outputs가 정합니다.
+상위 트리는 Transient Support Tree이며, 산출물을 만드는 명령의 안내는 아래 Policy and Templates의 Scripts and Utilities가 맡습니다.
 
 ##### Policy and Templates
 

@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || (cd "$SCRIPT_DIR/../.." && pwd))"
 # shellcheck source=../lib/stack-discovery.sh
 source "$REPO_ROOT/scripts/lib/stack-discovery.sh"
-OUTPUT_DIR="$REPO_ROOT/_workspace/repo-support/audit"
+OUTPUT_DIR="$REPO_ROOT/.workspace/repo-support/audit"
 mkdir -p "$OUTPUT_DIR"
 
 project_name() {

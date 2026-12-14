@@ -22,7 +22,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     def test_python_output_contract_allows_canonical_owner_child_sinks(self) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         with tempfile.TemporaryDirectory() as directory:
@@ -44,7 +44,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     def test_python_output_contract_rejects_non_owner_write_sinks(self) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -80,7 +80,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         with tempfile.TemporaryDirectory() as directory:
@@ -107,7 +107,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -212,7 +212,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -315,7 +315,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -351,7 +351,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -392,7 +392,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -426,7 +426,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -464,7 +464,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         filter_source = 'if (OUT_DIR := Path("tracked-output")) and False'
@@ -501,7 +501,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -543,7 +543,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -589,7 +589,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -632,7 +632,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     def test_python_output_contract_preserves_nested_local_bindings(self) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -668,7 +668,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -711,7 +711,7 @@ class PythonScopeBindingTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {

@@ -1,10 +1,10 @@
 ---
 title: "Harness Governance"
-version: "6.1.0"
+version: "6.1.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-24"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Harness Governance
@@ -69,7 +69,7 @@ Skill source rule states.
 | R9 | Authoring a fixture | Fixtures contain minimum scenario input only and do not own provider inventory, canonical paths, role counts, workflow topology, tool versions, or policy; validators derive those facts from current owners [Requirements] | validators | none |
 | R10 | Runtime conformance | `scripts/validation/runtime.py` owns runtime, adapter, hook, retired-surface, and Skill conformance; aggregate validation invokes that owner [Requirements] | `scripts/validation/runtime.py`; aggregate validation | verification of affected runtime contracts |
 | R11 | Unsupported native behavior | Provider capability parity is not required; unsupported native behavior is recorded as a gap and is never simulated by an unverified compatibility surface [Requirements] | none | the recorded gap |
-| R12 | Runtime output, dispatch packets, logs, and generated intelligence | They remain under ignored `_workspace/**` paths and never become governed authority; the run that creates one removes it on success or cancel, and one kept to recover a failure names its owner, resume point and deletion condition in the owning Task [Requirements] | none | inspection of the final tree confirms no generated output became authority |
+| R12 | Runtime output, dispatch packets, logs, and generated intelligence | They remain under ignored `.workspace/**` paths and never become governed authority; the run that creates one removes it on success or cancel, and one kept to recover a failure names its owner, resume point and deletion condition in the owning Task [Requirements] | none | inspection of the final tree confirms no generated output became authority |
 | R13 | Enabling a dependency, model, MCP server, hook, permission, or external integration | It follows Approval Boundaries; MCP is an explicit approved opt-in and the repository tracks no default server [Requirements] | manual review | none |
 | R14 | Running a correction loop | A correction loop states its actual stopping conditions; no default work deadline or correction-count allowance limits authorized progress; one iteration is a single observe-change-observe cycle against a named check, and work that does not run the check again is not an iteration of this loop [Requirements] | `scripts/harness/correction-loop.py` (only for the observations it executes) | none |
 | R15 | Each correction in a loop | Each correction needs a new hypothesis and an observable change; an explicit caller-requested cap must name its actual resource purpose and is not a repository-wide work allowance or a requirement to reauthorize independently approved work [Requirements] | `scripts/harness/correction-loop.py` (optional explicit cap) | none |
@@ -123,7 +123,7 @@ The rule text below is canonical; this table is its index.
    recorded as a gap and is never simulated by an unverified compatibility
    surface.
 9. Runtime output, dispatch packets, logs, and generated intelligence remain
-   under ignored `_workspace/**` paths and never become governed authority.
+   under ignored `.workspace/**` paths and never become governed authority.
    The run that creates one removes it on success or cancel; one kept to
    recover a failure names its owner, resume point and deletion condition in
    the owning Task.

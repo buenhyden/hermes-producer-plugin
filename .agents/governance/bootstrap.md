@@ -1,10 +1,10 @@
 ---
 title: "Agent Bootstrap Governance"
-version: "6.0.0"
+version: "6.0.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Agent Bootstrap Governance
@@ -63,7 +63,7 @@ applies.
 | R6 | Work arrives from another runtime or session, or is delegated onward | The applicable prompt contract states the fields that request or handoff must carry (Requirements, step 4). | none | none |
 | R7 | Governed documents and forms | Resolve them through the Stage 99 Registry (Requirements, step 5). | Verification confirmation of the selected Registry profile (Mechanisms) | none |
 | R8 | Before executing a procedure | Select an applicable procedure from the Skill catalog and read its linked `SKILL.md` before executing it; this mandatory policy-reading route is independent of provider-native Skill discovery and explicit invocation (Requirements, step 5). | none | none |
-| R9 | `_workspace/**` and provider context | Use them only as transient support; synchronize durable scope, blockers, approvals, and evidence to the owning Spec Task (Requirements, step 6). | none | The owning Spec Task (Requirements, step 6). |
+| R9 | `.workspace/**` and provider context | Use them only as transient support; synchronize durable scope, blockers, approvals, and evidence to the owning Spec Task (Requirements, step 6). | none | The owning Spec Task (Requirements, step 6). |
 | R10 | While working | Follow Git Workflow for authoring regression and the smallest focused checks (Requirements, step 7). | none | none |
 | R11 | Final input and handoff | The integrator applies Postflight to final-input evidence and the review its Review risk requires; handoff alone does not require a new aggregate (Requirements, step 7). | integrator; Verification confirmation of applicable final-input evidence (Mechanisms) | Applicable final-input evidence, including retained observations and actual refreshed checks (Verification). |
 | R12 | Derived-project initialization | Complete project intake and environment classification before authoring downstream records or enabling optional tools (Requirements). | none | none |
@@ -92,7 +92,7 @@ The rule text below is canonical; this table is its index.
    an applicable procedure from the [Skill catalog](../skills/README.md) and
    read its linked `SKILL.md` before executing it. This mandatory policy-reading route
    is independent of provider-native Skill discovery and explicit invocation.
-6. Use `_workspace/**` and provider context only as transient support; synchronize
+6. Use `.workspace/**` and provider context only as transient support; synchronize
    durable scope, blockers, approvals, and evidence to the owning Spec Task.
 7. Follow [Git Workflow](../../docs/00.workspace/03.process/git-workflow.md) for authoring regression and the
    smallest focused checks while working. The integrator applies

@@ -3,11 +3,11 @@ name: "risk-report"
 description: "Assess and record the risk a change carries so that its owner, treatment, and monitoring signal are explicit. Use this Skill when a governance, architecture, or release decision needs scored risk with mitigation and monitoring rather than an informal caution."
 metadata:
   title: "Risk Report"
-  version: "4.0.4"
+  version: "4.0.5"
   type: "governance/skill"
   status: "active"
   owner: "Risk Manager"
-  updated: "2026-11-19"
+  updated: "2026-12-14"
 ---
 
 # Risk Report
@@ -59,7 +59,7 @@ a recommendation.
 - A defined change set exists with its revision, affected systems, accountable
   risk owner and applicable actual resource/cancellation conditions identifiable.
 - The owning Spec Package exists and will hold the durable risk, treatment, and
-  monitoring record. `_workspace/**` may hold transient working artifacts only.
+  monitoring record. `.workspace/**` may hold transient working artifacts only.
 - Approval and destructive-action boundaries are read from
   [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md); this Skill
   scores risk and never waives an approval.

@@ -1,10 +1,10 @@
 ---
 title: "Autonomous SDLC Workflow"
-version: "14.1.2"
+version: "14.1.3"
 type: "governance/workflow"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Autonomous SDLC Workflow
@@ -57,7 +57,7 @@ and do not add approval merely because work touches them.
 
 Stage 00 has no tracked methodology or progress record. Current execution state
 belongs to the owning Tasks under `docs/03.specs/*/`; transient agent and tool
-state under `_workspace/**` is never SDLC authority. A coherent completed
+state under `.workspace/**` is never SDLC authority. A coherent completed
 package remains reviewable in Stage 03 until a separately authorized removal
 deletes it; Git history keeps it.
 
@@ -68,7 +68,7 @@ deletes it; Git history keeps it.
 | Rule ID | Condition | Requirement | Enforcement | Evidence |
 | --- | --- | --- | --- | --- |
 | R1 | Work touches Stage 00, 90, 98 or 99 | Support planes are not SDLC Gates and do not add approval merely because work touches them (Exclusions). | none | none |
-| R2 | Recording current execution state | Stage 00 has no tracked methodology or progress record; current execution state belongs to the owning Tasks under `docs/03.specs/*/`; transient agent and tool state under `_workspace/**` is never SDLC authority (Exclusions). | none | The owning Tasks under `docs/03.specs/*/` (Exclusions). |
+| R2 | Recording current execution state | Stage 00 has no tracked methodology or progress record; current execution state belongs to the owning Tasks under `docs/03.specs/*/`; transient agent and tool state under `.workspace/**` is never SDLC authority (Exclusions). | none | The owning Tasks under `docs/03.specs/*/` (Exclusions). |
 | R3 | A coherent completed package | It remains reviewable in Stage 03 until a separately authorized removal deletes it; Git history keeps it (Exclusions). | none | Git history (Exclusions). |
 | R4 | Any SDLC work | Follow the canonical flow `Requirement → Architecture ↔ Spec → Plan → Task → Implementation & Verification → Acceptance → Promotion → Retirement/Removal`; a Spec that would move a design boundary returns to the architecture owner; Operations runs beside this flow and records only what the implemented scope triggers; existing source, design, work and verification references connect the same bounded guarantee without duplicate research or document-count conditions (Contract). | manual review | none |
 | R5 | Intake | Intake identifies purpose, stakeholders, constraints, data, security, and stack facts without inventing unknowns; before an affected mutation, show the current request's understood goal, scope, preservation/change, assumptions, questions and selected checks; prior valid authority persists and only work dependent on material ambiguity waits (Contract). | Agent Handoff's common intake and native provider adapters; actual message observation is separate | The owning Task's scoped evidence |

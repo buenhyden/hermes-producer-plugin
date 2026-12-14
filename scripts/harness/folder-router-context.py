@@ -9,7 +9,7 @@ folder's AGENTS.md as
 tracked file, and exits 0 on any input it does not understand. With a
 `session_id` it delivers each router on first use and again when its content
 changes. The cache is under the ignored
-`_workspace/diagnostics/hooks/folder-routers/`. Only routers Git tracks and
+`.workspace/diagnostics/hooks/folder-routers/`. Only routers Git tracks and
 that resolve inside the repository are delivered, so a dependency or ignored
 folder cannot inject text. A `PostCompact` event clears that session's cache
 because compaction summarizes earlier hook context.
@@ -29,7 +29,7 @@ from pathlib import Path
 SOURCE_TREES = ()
 
 ROOT = Path(__file__).resolve().parents[2]
-STATE_DIR = ROOT / "_workspace/diagnostics/hooks/folder-routers"
+STATE_DIR = ROOT / ".workspace/diagnostics/hooks/folder-routers"
 PATCH_HEADER = re.compile(
     r"^\*\*\* (?:Add|Update|Delete) File: (.+)$|^\*\*\* Move to: (.+)$", re.M
 )

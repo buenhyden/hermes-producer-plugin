@@ -22,7 +22,7 @@ from detect_secrets_policy import (  # noqa: E402
 )
 from stack_discovery import active_stack_manifests, active_stack_roots  # noqa: E402
 
-WORKSPACE_PREFIX = "_workspace"
+WORKSPACE_PREFIX = ".workspace"
 REGISTERED_SUPPORT = {
     "analysis",
     "audit",
@@ -38,7 +38,7 @@ REGISTERED_DIAGNOSTICS = {"ci", "hooks", "validation"}
 # itself transient content.
 REGISTERED_BRANCH_ROOTS = {"repo-support", "diagnostics"}
 WORKSPACE_INDEX_NAME = "README.md"
-GENERIC_BOUNDARIES = {"_workspace/*", "_workspace/**", "_workspace/**/"}
+GENERIC_BOUNDARIES = {".workspace/*", ".workspace/**", ".workspace/**/"}
 # The tree's README indexes are tracked documents, not command output, so no
 # producer owns them and no ownership contract can be demanded of a file that
 # names them. These are the targets of the `governance:readme-workspace`
@@ -68,11 +68,13 @@ STAGE00_ALLOWED_ENTRIES = frozenset(
     }
 )
 WORKSPACE_TOKEN_RE = re.compile(
-    r"(?<![A-Za-z0-9_])_workspace"
+    r"(?<![A-Za-z0-9_\\])\.workspace"
     r"(?:/[A-Za-z0-9_.$*{}<>?()\-/]+)*/?"
-    r"(?![A-Za-z0-9_])"
+    r"(?![A-Za-z0-9_-])"
 )
-WORKSPACE_START_RE = re.compile(rf"(?<![A-Za-z0-9_]){re.escape(WORKSPACE_PREFIX)}")
+WORKSPACE_START_RE = re.compile(
+    rf"(?<![A-Za-z0-9_\\]){re.escape(WORKSPACE_PREFIX)}(?![A-Za-z0-9_-])"
+)
 PATH_LITERAL_QUOTES = frozenset({"'", '"', "`"})
 SHELL_SUFFIXES = frozenset({".bash", ".sh", ".zsh"})
 COMPLETE_LITERAL_SUFFIXES = SHELL_SUFFIXES | {".yaml", ".yml"}
@@ -115,116 +117,116 @@ DIAGNOSTIC_NAME_RE = re.compile(
 )
 
 PATH_REQUIREMENTS: dict[str, tuple[str, ...]] = {
-    "scripts/docs/build-docs.sh": ("_workspace/repo-support/previews/docs-site",),
-    "mkdocs.yml": ("_workspace/repo-support/previews/docs-site",),
-    "scripts/harness/collect-context.sh": ("_workspace/diagnostics/ci",),
-    "scripts/qa/generate-sbom.sh": ("_workspace/repo-support/audit",),
-    "scripts/harness/dispatch-subagent.sh": ("_workspace/repo-support/dispatch",),
-    "scripts/harness/validate-handoff.py": ("_workspace/repo-support/dispatch",),
-    "scripts/harness/parallel-dispatch.py": ("_workspace/repo-support/dispatch",),
+    "scripts/docs/build-docs.sh": (".workspace/repo-support/previews/docs-site",),
+    "mkdocs.yml": (".workspace/repo-support/previews/docs-site",),
+    "scripts/harness/collect-context.sh": (".workspace/diagnostics/ci",),
+    "scripts/qa/generate-sbom.sh": (".workspace/repo-support/audit",),
+    "scripts/harness/dispatch-subagent.sh": (".workspace/repo-support/dispatch",),
+    "scripts/harness/validate-handoff.py": (".workspace/repo-support/dispatch",),
+    "scripts/harness/parallel-dispatch.py": (".workspace/repo-support/dispatch",),
     "scripts/harness/render-provider-projections.py": (
-        "_workspace/repo-support/previews",
+        ".workspace/repo-support/previews",
     ),
-    "scripts/setup/prepare-release-template.sh": ("_workspace/repo-support/previews",),
+    "scripts/setup/prepare-release-template.sh": (".workspace/repo-support/previews",),
     "scripts/lib/release_projection.py": (
-        "_workspace/repo-support/previews/release-template",
+        ".workspace/repo-support/previews/release-template",
     ),
-    ".github/workflows/ai-remediation.yml": ("_workspace/diagnostics/ci",),
+    ".github/workflows/ai-remediation.yml": (".workspace/diagnostics/ci",),
     ".github/workflows/release-template-pr.yml": (
-        "_workspace/repo-support/previews/release-template",
+        ".workspace/repo-support/previews/release-template",
     ),
     "docs/00.workspace/03.process/ci-cd-workflow.md": (
-        "_workspace/repo-support/previews/release-template",
+        ".workspace/repo-support/previews/release-template",
     ),
     "docs/02.architecture/02.decisions/0002-provider-native-runtime-boundaries.md": (
-        "_workspace/repo-support/dispatch/",
+        ".workspace/repo-support/dispatch/",
     ),
     "docs/05.operations/03.runbooks/0002-release-procedure.md": (
-        "_workspace/repo-support/previews/release-template",
+        ".workspace/repo-support/previews/release-template",
     ),
 }
 
 PATH_ALLOWED_PREFIXES: dict[str, tuple[str, ...]] = {
     "scripts/harness/folder-router-context.py": (
-        "_workspace/diagnostics/hooks/folder-routers",
+        ".workspace/diagnostics/hooks/folder-routers",
     ),
     ".agents/governance/provider-support.md": (
-        "_workspace/diagnostics/hooks/folder-routers",
+        ".workspace/diagnostics/hooks/folder-routers",
     ),
     "docs/02.architecture/02.decisions/0017-hook-delivered-folder-routers.md": (
-        "_workspace/diagnostics/hooks/folder-routers",
+        ".workspace/diagnostics/hooks/folder-routers",
     ),
-    "scripts/docs/build-docs.sh": ("_workspace/repo-support/previews/docs-site",),
-    "mkdocs.yml": ("_workspace/repo-support/previews/docs-site",),
-    "scripts/harness/collect-context.sh": ("_workspace/diagnostics/ci",),
+    "scripts/docs/build-docs.sh": (".workspace/repo-support/previews/docs-site",),
+    "mkdocs.yml": (".workspace/repo-support/previews/docs-site",),
+    "scripts/harness/collect-context.sh": (".workspace/diagnostics/ci",),
     "scripts/harness/generate-repo-intelligence.py": (
-        "_workspace/repo-support/intelligence/repository",
+        ".workspace/repo-support/intelligence/repository",
     ),
-    "scripts/qa/generate-sbom.sh": ("_workspace/repo-support/audit",),
-    "scripts/harness/dispatch-subagent.sh": ("_workspace/repo-support/dispatch",),
-    "scripts/harness/validate-handoff.py": ("_workspace/repo-support/dispatch",),
+    "scripts/qa/generate-sbom.sh": (".workspace/repo-support/audit",),
+    "scripts/harness/dispatch-subagent.sh": (".workspace/repo-support/dispatch",),
+    "scripts/harness/validate-handoff.py": (".workspace/repo-support/dispatch",),
     "scripts/harness/native-request-brief.py": (
-        "_workspace/repo-support/dispatch/native-brief",
+        ".workspace/repo-support/dispatch/native-brief",
     ),
-    "scripts/harness/parallel-dispatch.py": ("_workspace/repo-support/dispatch",),
+    "scripts/harness/parallel-dispatch.py": (".workspace/repo-support/dispatch",),
     "scripts/harness/render-provider-projections.py": (
-        "_workspace/repo-support/previews",
+        ".workspace/repo-support/previews",
     ),
     "scripts/harness/correction-loop.py": (
-        "_workspace/diagnostics/validation/correction-loop",
+        ".workspace/diagnostics/validation/correction-loop",
     ),
-    "scripts/setup/prepare-release-template.sh": ("_workspace/repo-support/previews",),
+    "scripts/setup/prepare-release-template.sh": (".workspace/repo-support/previews",),
     "scripts/lib/release_projection.py": (
-        "_workspace/repo-support/previews/release-template",
+        ".workspace/repo-support/previews/release-template",
     ),
-    ".github/workflows/ai-remediation.yml": ("_workspace/diagnostics/ci",),
-    ".github/workflows/release-template-pr.yml": ("_workspace/repo-support/previews",),
+    ".github/workflows/ai-remediation.yml": (".workspace/diagnostics/ci",),
+    ".github/workflows/release-template-pr.yml": (".workspace/repo-support/previews",),
     "docs/00.workspace/03.process/ci-cd-workflow.md": (
-        "_workspace/repo-support/previews",
+        ".workspace/repo-support/previews",
     ),
     "docs/02.architecture/02.decisions/0002-provider-native-runtime-boundaries.md": (
-        "_workspace/repo-support/dispatch",
+        ".workspace/repo-support/dispatch",
     ),
     "docs/05.operations/03.runbooks/0002-release-procedure.md": (
-        "_workspace/repo-support/previews",
+        ".workspace/repo-support/previews",
     ),
-    ".claude/README.md": ("_workspace/diagnostics/hooks",),
+    ".claude/README.md": (".workspace/diagnostics/hooks",),
     "docs/00.workspace/03.process/documentation-protocol.md": (
-        "_workspace/repo-support/intelligence/repository",
+        ".workspace/repo-support/intelligence/repository",
     ),
-    ".agents/governance/harness-library.md": ("_workspace/diagnostics/hooks",),
+    ".agents/governance/harness-library.md": (".workspace/diagnostics/hooks",),
     ".agents/skills/governance-audit/SKILL.md": (
-        "_workspace/repo-support/analysis/governance-audit",
-        "_workspace/repo-support/previews",
+        ".workspace/repo-support/analysis/governance-audit",
+        ".workspace/repo-support/previews",
     ),
-    ".agents/skills/ops-sop/SKILL.md": ("_workspace/repo-support/analysis/ops-sop",),
+    ".agents/skills/ops-sop/SKILL.md": (".workspace/repo-support/analysis/ops-sop",),
     ".agents/skills/research-brief/SKILL.md": (
-        "_workspace/repo-support/analysis/research-brief",
+        ".workspace/repo-support/analysis/research-brief",
     ),
     ".agents/skills/risk-report/SKILL.md": (
-        "_workspace/repo-support/analysis/risk-report",
+        ".workspace/repo-support/analysis/risk-report",
     ),
     "docs/05.operations/02.policies/0001-github-actions-scanner-suppression.md": (
-        "_workspace/diagnostics/ci",
+        ".workspace/diagnostics/ci",
     ),
     "scripts/README.md": (
-        "_workspace/repo-support/previews",
-        "_workspace/repo-support/dispatch",
-        "_workspace/diagnostics/hooks/folder-routers",
+        ".workspace/repo-support/previews",
+        ".workspace/repo-support/dispatch",
+        ".workspace/diagnostics/hooks/folder-routers",
     ),
-    ".agents/prompts/agent-handoff.md": ("_workspace/repo-support/dispatch",),
+    ".agents/prompts/agent-handoff.md": (".workspace/repo-support/dispatch",),
     "scripts/validation/workflow_roles.py": (
-        "_workspace/diagnostics/ci",
-        "_workspace/repo-support/intelligence/repository",
-        "_workspace/repo-support/previews",
+        ".workspace/diagnostics/ci",
+        ".workspace/repo-support/intelligence/repository",
+        ".workspace/repo-support/previews",
     ),
-    "scripts/validation/workflow_shape.py": ("_workspace/diagnostics/ci",),
-    "scripts/ws.sh": ("_workspace/repo-support/previews",),
+    "scripts/validation/workflow_shape.py": (".workspace/diagnostics/ci",),
+    "scripts/ws.sh": (".workspace/repo-support/previews",),
 }
 PYTHON_OUTPUT_CONTRACTS: dict[str, tuple[str, str, tuple[str, ...]]] = {
     "scripts/harness/generate-repo-intelligence.py": (
         "OUT_DIR",
         "REPO_ROOT",
-        ("_workspace", "repo-support", "intelligence", "repository"),
+        (".workspace", "repo-support", "intelligence", "repository"),
     ),
 }

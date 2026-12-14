@@ -74,7 +74,7 @@ class GovernedSkillRegistryMappingTests(unittest.TestCase):
     def test_a_restated_mapping_is_reported(self) -> None:
         """Guard against a check that reports nothing whatever it is given."""
 
-        seeded = ROOT / "_workspace/seeded-registry-mapping-SKILL.md"
+        seeded = ROOT / ".workspace/seeded-registry-mapping-SKILL.md"
         seeded.parent.mkdir(parents=True, exist_ok=True)
         seeded.write_text(
             "# Seeded\n\n"
@@ -94,7 +94,7 @@ class GovernedSkillRegistryMappingTests(unittest.TestCase):
     def test_naming_a_profile_without_a_path_is_allowed(self) -> None:
         """Routing is the repair, so routing must not be reported as the defect."""
 
-        seeded = ROOT / "_workspace/seeded-registry-route-SKILL.md"
+        seeded = ROOT / ".workspace/seeded-registry-route-SKILL.md"
         seeded.parent.mkdir(parents=True, exist_ok=True)
         seeded.write_text(
             "# Seeded\n\n"

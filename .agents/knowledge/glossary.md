@@ -1,10 +1,10 @@
 ---
 title: "Repository Vocabulary"
-version: "6.0.0"
+version: "6.0.1"
 type: "governance/knowledge"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Repository Vocabulary
@@ -119,7 +119,7 @@ wording never establishes enforcement; the named policy owns its mechanism.
 | LOCAL-NOT-RUN | Not run | 미실행 | A check that was not executed. It is not a pass, and it names its owner and resume condition. | A pass; Unverified (TERM-UNVERIFIED) | [Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md) | 4.0.0 |
 | LOCAL-REVIEW-RISK | Review risk | 리뷰 위험 등급 | The `low`, `medium` or `high` class a Task declares in its Ownership table; it sets the review its completion needs, and a Task without one counts as `high`. | Change kind; a Task's status | [Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md#4-review-quality) | 4.0.0 |
 | LOCAL-DERIVED-PROJECT | Derived project | 파생 프로젝트 | A repository initialized from a repository template and personalized by bootstrap. Its stack is declared at intake, not assumed from the template. | This template repository | [Project Initialization Intake](../../docs/00.workspace/03.process/project-initialization-intake.md) | 4.0.0 |
-| LOCAL-TRANSIENT-SUPPORT | Transient support | 임시 보조 자료 | Ignored `_workspace/**` output. Useful, never authority, and never evidence that an outcome was recorded. | Task evidence | [Memory and Context](../governance/memory-and-context.md) | 4.0.0 |
+| LOCAL-TRANSIENT-SUPPORT | Transient support | 임시 보조 자료 | Ignored `.workspace/**` output. Useful, never authority, and never evidence that an outcome was recorded. | Task evidence | [Memory and Context](../governance/memory-and-context.md) | 4.0.0 |
 | LOCAL-PROJECT-MAINTAINERS | Project Maintainers | 프로젝트 관리자 | The human owners accountable for the adopting repository, named as owner where content needs human authority. Accountable content ownership is distinct from its default writer. | A canonical role; a reviewer of every change | [Documentation Protocol](../../docs/00.workspace/03.process/documentation-protocol.md) | 4.0.0 |
 | TERM-WORKSPACE | Workspace | 작업환경 | One checked-out working copy and the environment and resources assigned to its work. It is distinct from the repository and from another working copy. | Repository; another worktree | [Policy owner](../../docs/00.workspace/05.environment/environment-readiness.md) | 4.0.0 |
 | TERM-REPOSITORY | Repository | 저장소 | The version-controlled project and its Git object and reference history. Multiple workspaces can use one repository, while an independent clone has its own local history and state. | Workspace; independent clone binding | [Policy owner](../../docs/00.workspace/03.process/git-workflow.md) | 4.0.0 |

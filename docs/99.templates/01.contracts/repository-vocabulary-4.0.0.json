@@ -534,7 +534,7 @@
       "term_id": "LOCAL-TRANSIENT-SUPPORT",
       "term": "Transient support",
       "korean": "임시 보조 자료",
-      "definition": "Ignored `_workspace/**` output. Useful, never authority, and never evidence that an outcome was recorded.",
+      "definition": "Ignored `.workspace/**` output. Useful, never authority, and never evidence that an outcome was recorded.",
       "not_to_confuse": "Task evidence",
       "contract_version": "4.0.0"
     },

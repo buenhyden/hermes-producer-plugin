@@ -197,7 +197,7 @@ def build():
     output = Path(config.get("site_dir", "site"))
     if not output.is_absolute():
         output = root / output
-    preview = root / "_workspace/repo-support/previews/docs-site"
+    preview = root / ".workspace/repo-support/previews/docs-site"
     if not output.is_relative_to(preview):
         raise ValueError("Documentation output must remain within the registered docs-site preview subtree")
     regular(output)

@@ -1,10 +1,10 @@
 ---
 title: "Documentation Protocol"
-version: "20.2.0"
+version: "20.2.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Documentation Protocol
@@ -133,7 +133,7 @@ follow section 5.
 | R71 | New documents reviewed, approved or executed before their first Git commit | Only for the explicitly registered profiles and destinations, an owning Task records the target identity, valid lifecycle path, actual prospective approving instruction, applicable authority and observed evidence, referenced through the Registry's conditional authorization field; a new accepted ADR additionally has an adoption reference from current authority; a new completed package meets all ordinary completion checks; this is no permission to invent intermediate commits or skip states; a bare terminal status, version, actor name or empty evidence does not qualify; no actual unit action inherits authorization from this mechanism (section 6). | the provider/human boundary authenticates approval; local checks verify declared scope and structure (section 6) | The owning Task's record (section 6). |
 | R72 | Lifecycle migrations | The Registry owns them; a later schema change adds a document-contract generation only through a decision that states how current documents move to it; removed readers, adoption markers and migration records remain in Git history (section 6). | none | none |
 | R73 | Spec execution state and reusable facts | Execution approvals, blockers, methodology decisions, progress and verification evidence belong in the owning Task; Stage 00 must not carry work-in-progress state; Memory and Context admits one current common-knowledge record only when no existing implementation or policy owner holds that fact; correction, expiry, source change and erasure invalidate dependent summaries before they can be used again (section 7). | none | none |
-| R74 | `_workspace/**`, `.agent-work/**`, and provider-native memory | They are transient and non-authoritative, except the registered `governance:readme-workspace` README indexes, which are tracked, governed and carry no output; everything beside them is ignored and the repository enforces that; generated previews, diagnostics, dispatch packets, and audit output cannot become final policy or replace source inspection; never place credentials, private keys, auth stores, shell history, unredacted logs, or unapproved personal data there (section 7). | repository ignore entries, including the `.agent-work/**` entry (section 7) | none |
+| R74 | `.workspace/**`, `.agent-work/**`, and provider-native memory | They are transient and non-authoritative, except the registered `governance:readme-workspace` README indexes, which are tracked, governed and carry no output; everything beside them is ignored and the repository enforces that; generated previews, diagnostics, dispatch packets, and audit output cannot become final policy or replace source inspection; never place credentials, private keys, auth stores, shell history, unredacted logs, or unapproved personal data there (section 7). | repository ignore entries, including the `.agent-work/**` entry (section 7) | none |
 | R75 | Conflicting context | A lower tier that conflicts with a higher tier in the stated precedence (owning current authority > reviewed Stage 90 evidence > reviewed project fact > task-local context > transient runtime context) must be corrected, superseded, or explicitly dispositioned before it is used (section 7). | none | none |
 | R76 | Creation, destructive normalization, status promotion, and retirement | Read-only discovery does not authorize mutation; these require the approval declared by `approval-boundaries.md`, the applicable Scope Gate, Authorization Gate, or Integration Gate, and the owning Spec scope; approval is prospective and cannot retroactively legitimize an earlier protected action (section 8). | Scope Gate, Authorization Gate, or Integration Gate (section 8) | none |
 | R77 | New output paths and families | Do not create ad hoc final-output buckets, compatibility routes, or parallel document families; if a new path class is genuinely needed, amend the Registry, form, validator, and owning policy in the same approved Spec (section 8). | none | none |
@@ -887,7 +887,7 @@ source evidence may live in Stage 90; this does not duplicate the current fact,
 copy policy or import provider memory. Correction, expiry, source change and
 erasure invalidate dependent summaries before they can be used again.
 
-`_workspace/**`, `/.workspace/**`, `.agent-work/**`, and provider-native memory are transient and
+`.workspace/**`, `/.workspace/**`, `.agent-work/**`, and provider-native memory are transient and
 non-authoritative. The exceptions are the README indexes registered as
 targets of the `governance:readme-workspace` profile: the root index and the
 indexes of `diagnostics/`, `diagnostics/ci/`, `diagnostics/validation/`,

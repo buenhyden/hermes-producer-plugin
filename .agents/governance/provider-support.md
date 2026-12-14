@@ -1,10 +1,10 @@
 ---
 title: "Provider Support Matrix"
-version: "8.3.0"
+version: "8.3.1"
 type: "governance/provider"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template provider support", "layer": "provider"}
 ---
 # Provider Support Matrix
@@ -166,7 +166,7 @@ no multiple-provider review is added to ordinary changes or CI events.
   `bash` and `sh` command strings and uses the reported working directory.
   The hook performs no shell expansion or permission decision. It keeps
   its delivery record under ignored
-  `_workspace/diagnostics/hooks/folder-routers/`; a `PostCompact` entry clears
+  `.workspace/diagnostics/hooks/folder-routers/`; a `PostCompact` entry clears
   that record so routers arrive again after compaction (ADR-0017). Codex runs
   these hooks only in a trusted project after the operator trusts them with
   `/hooks`; otherwise the root `AGENTS.md` closest-folder rule is its only

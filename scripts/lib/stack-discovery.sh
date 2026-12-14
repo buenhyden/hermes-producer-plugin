@@ -17,7 +17,7 @@ stack_discovery_find_repo_files_named() {
     -path "$repo_root/venv" -prune -o \
     -path "$repo_root/docs/99.templates" -prune -o \
     -path "$repo_root/examples" -prune -o \
-    -path "$repo_root/_workspace" -prune -o \
+    -path "$repo_root/.workspace" -prune -o \
     -path "$repo_root/coverage" -prune -o \
     -path "$repo_root/dist" -prune -o \
     -path "$repo_root/build" -prune -o \
@@ -40,7 +40,7 @@ stack_discovery_find_dependency_manifests() {
     -path "$repo_root/venv" -prune -o \
     -path "$repo_root/docs/99.templates" -prune -o \
     -path "$repo_root/examples" -prune -o \
-    -path "$repo_root/_workspace" -prune -o \
+    -path "$repo_root/.workspace" -prune -o \
     -path "$repo_root/coverage" -prune -o \
     -path "$repo_root/dist" -prune -o \
     -path "$repo_root/build" -prune -o \
@@ -59,7 +59,7 @@ stack_discovery_find_stack_manifests() {
     -path "$repo_root/venv" -prune -o \
     -path "$repo_root/docs/99.templates" -prune -o \
     -path "$repo_root/examples" -prune -o \
-    -path "$repo_root/_workspace" -prune -o \
+    -path "$repo_root/.workspace" -prune -o \
     -path "$repo_root/coverage" -prune -o \
     -path "$repo_root/dist" -prune -o \
     -path "$repo_root/build" -prune -o \
@@ -78,7 +78,7 @@ stack_discovery_find_dockerfiles() {
     -path "$repo_root/venv" -prune -o \
     -path "$repo_root/docs/99.templates" -prune -o \
     -path "$repo_root/examples" -prune -o \
-    -path "$repo_root/_workspace" -prune -o \
+    -path "$repo_root/.workspace" -prune -o \
     -path "$repo_root/coverage" -prune -o \
     -path "$repo_root/dist" -prune -o \
     -path "$repo_root/build" -prune -o \

@@ -17,7 +17,7 @@ from scripts.lib import request_brief
 
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = ROOT / "scripts/harness/native-request-brief.py"
-PRIVATE = Path("_workspace/repo-support/dispatch/native-brief")
+PRIVATE = Path(".workspace/repo-support/dispatch/native-brief")
 SOURCE_TREES = ()
 
 

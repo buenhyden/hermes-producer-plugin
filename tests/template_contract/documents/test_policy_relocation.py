@@ -22,7 +22,7 @@ import policy_paths  # noqa: E402
 # Records written before ADR-0037 or the Q07 cutover keep the former paths;
 # everything else is current and must name the new location.
 HISTORICAL = re.compile(
-    r"^(?:_workspace/workspace_governance_[^/]+/"
+    r"^(?:.workspace/workspace_governance_[^/]+/"
     r"|CHANGELOG\.md$"
     r"|docs/98\.archive/"
     r"|docs/99\.templates/01\.contracts/"

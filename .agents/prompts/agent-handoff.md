@@ -1,10 +1,10 @@
 ---
 title: "Agent Handoff Contract"
-version: "7.1.0"
+version: "7.1.1"
 type: "governance/prompt"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Agent Handoff Contract
@@ -76,7 +76,7 @@ Do not change an old result to `HEAD` to make an otherwise stale packet pass.
 
 ##### Native Request Intake
 
-The private output root is `_workspace/repo-support/dispatch/native-brief/`.
+The private output root is `.workspace/repo-support/dispatch/native-brief/`.
 Each hashed provider/workspace/session binding owns only its current request
 and empty lock file; existing release projection excludes these transient files.
 
@@ -139,7 +139,7 @@ file. The receiving caller obtains current identity and withdrawal state
 independently from the sender's description and from memory.
 
 ```bash
-python3 scripts/harness/validate-handoff.py prepare-brief --task <task-path> --assignment <assignment-json> --request <current-request-json> --risk <risk> --output _workspace/repo-support/dispatch/<brief>.json
+python3 scripts/harness/validate-handoff.py prepare-brief --task <task-path> --assignment <assignment-json> --request <current-request-json> --risk <risk> --output .workspace/repo-support/dispatch/<brief>.json
 ```
 
 The command projects a `discovered` BriefRecord from the Task with no approval
@@ -151,7 +151,7 @@ affected scope has no unresolved question. Keep the private record ignored.
 The sender creates a new packet with the reviewed brief and current request:
 
 ```bash
-python3 scripts/harness/validate-handoff.py create --task <task-path> --assignment <assignment-json> --brief <brief-json> --request <current-request-json> --output _workspace/repo-support/dispatch/<packet>.json
+python3 scripts/harness/validate-handoff.py create --task <task-path> --assignment <assignment-json> --brief <brief-json> --request <current-request-json> --output .workspace/repo-support/dispatch/<packet>.json
 ```
 
 Use the same inputs in `bash scripts/ws.sh dispatch <type> <slug> --task <task-path>

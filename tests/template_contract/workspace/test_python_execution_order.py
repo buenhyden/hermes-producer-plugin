@@ -20,7 +20,7 @@ class PythonExecutionOrderTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -64,7 +64,7 @@ class PythonExecutionOrderTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         with tempfile.TemporaryDirectory() as directory:
@@ -91,7 +91,7 @@ class PythonExecutionOrderTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         bad_function = (
@@ -132,7 +132,7 @@ class PythonExecutionOrderTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -448,7 +448,7 @@ class PythonExecutionOrderTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -496,7 +496,7 @@ class PythonExecutionOrderTests(WorkspacePathTestCase):
     def test_python_output_contract_allows_non_sink_read_operations(self) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {

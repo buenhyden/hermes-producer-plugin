@@ -49,7 +49,7 @@ import provider_workers as workers
 from execution_resources import DEFAULT_BUDGET, Budget, Lease, _usage, binding
 from execution_resources import pool_path, recover
 
-DEFAULT_STATE = "_workspace/repo-support/dispatch/parallel"
+DEFAULT_STATE = ".workspace/repo-support/dispatch/parallel"
 EXIT_CANCELLED = 130
 FAILED = {"failed", "rejected", "stale", "blocked", "cancelled"}
 # A unit ID names a worktree directory, so it may not leave the run directory.

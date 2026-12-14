@@ -14,13 +14,13 @@ sys.path.insert(0, str(ROOT / "scripts/validation"))
 import workspace_paths as path_references
 
 GUIDES = (
-    "_workspace/README.md",
-    "_workspace/diagnostics/README.md",
-    "_workspace/diagnostics/ci/README.md",
-    "_workspace/diagnostics/validation/README.md",
-    "_workspace/repo-support/README.md",
-    "_workspace/repo-support/analysis/README.md",
-    "_workspace/repo-support/previews/README.md",
+    ".workspace/README.md",
+    ".workspace/diagnostics/README.md",
+    ".workspace/diagnostics/ci/README.md",
+    ".workspace/diagnostics/validation/README.md",
+    ".workspace/repo-support/README.md",
+    ".workspace/repo-support/analysis/README.md",
+    ".workspace/repo-support/previews/README.md",
 )
 
 
@@ -57,7 +57,7 @@ class PreviewIgnoreTests(unittest.TestCase):
                 ).returncode,
             )
 
-            preview = root / "_workspace/repo-support/previews/release-fixture"
+            preview = root / ".workspace/repo-support/previews/release-fixture"
             preview.mkdir(parents=True)
             shutil.copyfile(ROOT / ".gitignore", preview / ".gitignore")
             for relative in GUIDES:
@@ -79,7 +79,7 @@ class PreviewIgnoreTests(unittest.TestCase):
             for relative in (*GUIDES, "generated.txt", ".gitignore"):
                 with self.subTest(preview_payload=relative):
                     path = (
-                        f"_workspace/repo-support/previews/release-fixture/{relative}"
+                        f".workspace/repo-support/previews/release-fixture/{relative}"
                     )
                     self.assertEqual(
                         0,
@@ -107,13 +107,13 @@ class PreviewIgnoreClassifierTests(unittest.TestCase):
         self.assertEqual(
             [],
             self.validate_fixture(
-                ".gitignore", "/_workspace/repo-support/previews/*/\n"
+                ".gitignore", "/.workspace/repo-support/previews/*/\n"
             ),
         )
 
     def test_unregistered_gitignore_glob_still_fails_topology(self) -> None:
         errors = self.validate_fixture(
-            ".gitignore", "/_workspace/repo-support/unknown/*/\n"
+            ".gitignore", "/.workspace/repo-support/unknown/*/\n"
         )
         self.assertTrue(any("[TRACKED_TOPOLOGY]" in error for error in errors), errors)
 
@@ -121,11 +121,11 @@ class PreviewIgnoreClassifierTests(unittest.TestCase):
         for relative, content in (
             (
                 "scripts/producer.py",
-                'OUTPUT = "_workspace/repo-support/previews/*/"\n',
+                'OUTPUT = ".workspace/repo-support/previews/*/"\n',
             ),
             (
                 "docs/current.md",
-                "Write to `_workspace/repo-support/previews/*/`.\n",
+                "Write to `.workspace/repo-support/previews/*/`.\n",
             ),
         ):
             with self.subTest(relative=relative):

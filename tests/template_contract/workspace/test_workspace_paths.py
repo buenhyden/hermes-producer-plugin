@@ -76,7 +76,7 @@ class ProducerPathTests(WorkspacePathTestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.initialize_fixture_repository(root)
-            package = root / "_workspace/arbitrary-input"
+            package = root / ".workspace/arbitrary-input"
             package.mkdir(parents=True)
             (package / "manifest.json").write_text(
                 json.dumps({"package": "Synthetic input", "version": "8.2.7"}),
@@ -100,7 +100,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             (package / "escape").symlink_to(outside)
             os.mkfifo(package / "pipe")
 
-            result = self.run_validator(root, workspace_root=root / "_workspace")
+            result = self.run_validator(root, workspace_root=root / ".workspace")
 
             output = result.stdout + result.stderr
             self.assertNotEqual(0, result.returncode)
@@ -108,11 +108,11 @@ class ProducerPathTests(WorkspacePathTestCase):
             self.assertNotIn(access_key, output)
             for name, (_, diagnostic) in artifacts.items():
                 self.assertIn(
-                    f"[{diagnostic}] _workspace/arbitrary-input/{name}", output
+                    f"[{diagnostic}] .workspace/arbitrary-input/{name}", output
                 )
             for name in ("escape", "pipe"):
                 self.assertIn(
-                    f"[UNSAFE_ENTRY] _workspace/arbitrary-input/{name}", output
+                    f"[UNSAFE_ENTRY] .workspace/arbitrary-input/{name}", output
                 )
 
     def test_index_paths_match_registry_profile_targets(self) -> None:
@@ -129,7 +129,7 @@ class ProducerPathTests(WorkspacePathTestCase):
         )
 
     def test_task_evidence_exemption_requires_typed_well_formed_table(self) -> None:
-        preview = "_workspace/repo-support/previews/release-template"
+        preview = ".workspace/repo-support/previews/release-template"
         header = (
             '---\ntitle: "Evidence fixture"\nversion: "0.1.0"\n'
             'type: "sdlc/task"\nstatus: "completed"\nowner: "qa-inspector"\n'
@@ -221,7 +221,7 @@ class ProducerPathTests(WorkspacePathTestCase):
     def test_task_evidence_records_registered_preview_without_claiming_ownership(
         self,
     ) -> None:
-        preview = "_workspace/repo-support/previews/release-template"
+        preview = ".workspace/repo-support/previews/release-template"
         task_path = "docs/03.specs/0005-current-workspace/01.tasks/tsk-0001-evidence.md"
         task_header = (
             '---\ntitle: "Evidence fixture"\nversion: "0.1.0"\n'
@@ -242,7 +242,7 @@ class ProducerPathTests(WorkspacePathTestCase):
                 "unregistered Task path",
                 task_path,
                 task_header
-                + evidence.replace(preview, "_workspace/legacy/release-template"),
+                + evidence.replace(preview, ".workspace/legacy/release-template"),
                 "[TRACKED_TOPOLOGY]",
             ),
             (
@@ -314,7 +314,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             skill = root / ".agents/skills/governance-audit/SKILL.md"
             skill.parent.mkdir(parents=True)
             skill.write_text(
-                "Write `_workspace/repo-support/audit/governance.md`.\n",
+                "Write `.workspace/repo-support/audit/governance.md`.\n",
                 encoding="utf-8",
             )
             result = self.run_validator(root)
@@ -326,21 +326,21 @@ class ProducerPathTests(WorkspacePathTestCase):
             "inert-string": (
                 "PATH_ALLOWED_PREFIXES = {\n"
                 "    'scripts/producer.sh': "
-                "'\"' '_workspace' '\" / \"repo-support\" / \"audit\"',\n"
+                "'\"' '.workspace' '\" / \"repo-support\" / \"audit\"',\n"
                 "}\n"
             ),
-            "plain-generic-boundary": 'GENERIC_BOUNDARIES = {"_workspace"}\n',
+            "plain-generic-boundary": 'GENERIC_BOUNDARIES = {".workspace"}\n',
             "wrong-registry-assignment": (
                 "PATH_ALLOWED_PREFIXES = {\n"
                 "    'scripts/producer.sh': "
-                "(('marker', '_workspace', 'repo-support', 'audit'),),\n"
+                "(('marker', '.workspace', 'repo-support', 'audit'),),\n"
                 "}\n"
             ),
             "malformed-output-contract": (
                 "PYTHON_OUTPUT_CONTRACTS = {\n"
                 "    'scripts/producer.py': "
                 "(('OUT_DIR', 'REPO_ROOT', "
-                "('_workspace', 'repo-support', 'audit')),),\n"
+                "('.workspace', 'repo-support', 'audit')),),\n"
                 "}\n"
             ),
         }
@@ -369,7 +369,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             test_literal = root / "tests/template_contract/workspace/test_literal.py"
             test_literal.parent.mkdir(parents=True)
             test_literal.write_text(
-                'EXAMPLE = "_workspace/legacy/test-only.txt"\n',
+                'EXAMPLE = ".workspace/legacy/test-only.txt"\n',
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -383,7 +383,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             production_literal = root / "scripts/validation/literal.py"
             production_literal.parent.mkdir(parents=True)
             production_literal.write_text(
-                'EXAMPLE = "_workspace/legacy/test-only.txt"\n',
+                'EXAMPLE = ".workspace/legacy/test-only.txt"\n',
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -427,24 +427,24 @@ class ProducerPathTests(WorkspacePathTestCase):
             root = Path(directory)
             (root / "README.md").write_text("fixture\n", encoding="utf-8")
             self.initialize_fixture_repository(root)
-            analysis = root / "_workspace/repo-support/analysis/schema"
+            analysis = root / ".workspace/repo-support/analysis/schema"
             analysis.mkdir(parents=True)
             (analysis / "contract.yaml").write_text(
                 "properties:\n  token: string\n", encoding="utf-8"
             )
 
-            benign = self.run_validator(root, workspace_root=root / "_workspace")
+            benign = self.run_validator(root, workspace_root=root / ".workspace")
 
             self.assertEqual(0, benign.returncode, benign.stdout + benign.stderr)
             access_key = "AKIA" + "A" * 16
             key_file = analysis / "probe.txt"
             key_file.write_text(f"identifier {access_key}\n", encoding="utf-8")
 
-            rejected = self.run_validator(root, workspace_root=root / "_workspace")
+            rejected = self.run_validator(root, workspace_root=root / ".workspace")
 
             self.assertNotEqual(0, rejected.returncode)
             output = rejected.stdout + rejected.stderr
-            self.assertIn("_workspace/repo-support/analysis/schema/probe.txt", output)
+            self.assertIn(".workspace/repo-support/analysis/schema/probe.txt", output)
             self.assertNotIn(access_key, output)
 
     def test_an_uninspected_file_is_refused_without_being_called_a_secret(
@@ -461,14 +461,14 @@ class ProducerPathTests(WorkspacePathTestCase):
             root = Path(directory)
             (root / "README.md").write_text("fixture\n", encoding="utf-8")
             self.initialize_fixture_repository(root)
-            previews = root / "_workspace/repo-support/previews/site"
+            previews = root / ".workspace/repo-support/previews/site"
             previews.mkdir(parents=True)
             oversized = previews / "index.json"
             oversized.write_text(
                 "a" * (path_references.MAX_INSPECTABLE_BYTES + 1), encoding="utf-8"
             )
 
-            result = self.run_validator(root, workspace_root=root / "_workspace")
+            result = self.run_validator(root, workspace_root=root / ".workspace")
 
             output = result.stdout + result.stderr
             self.assertNotEqual(0, result.returncode, output)
@@ -481,7 +481,7 @@ class ProducerPathTests(WorkspacePathTestCase):
                 f"identifier {access_key}\n", encoding="utf-8"
             )
 
-            still_detects = self.run_validator(root, workspace_root=root / "_workspace")
+            still_detects = self.run_validator(root, workspace_root=root / ".workspace")
 
             detected = still_detects.stdout + still_detects.stderr
             self.assertNotEqual(0, still_detects.returncode)
@@ -501,23 +501,23 @@ class ProducerPathTests(WorkspacePathTestCase):
             (root / "sample.sh").write_text(sample, encoding="utf-8")
             (root / ".env.example").write_text("EXAMPLE=\n", encoding="utf-8")
             self.initialize_fixture_repository(root)
-            preview = root / "_workspace/repo-support/previews/release-template"
+            preview = root / ".workspace/repo-support/previews/release-template"
             preview.mkdir(parents=True)
             (preview / "sample.sh").write_text(sample, encoding="utf-8")
             (preview / ".env.example").write_text("EXAMPLE=\n", encoding="utf-8")
 
-            identical = self.run_validator(root, workspace_root=root / "_workspace")
+            identical = self.run_validator(root, workspace_root=root / ".workspace")
             self.assertEqual(
                 0, identical.returncode, identical.stdout + identical.stderr
             )
 
             (preview / "sample.sh").write_text(sample + "# edited\n", encoding="utf-8")
-            edited = self.run_validator(root, workspace_root=root / "_workspace")
+            edited = self.run_validator(root, workspace_root=root / ".workspace")
             self.assertIn("[SECRET_CONTENT]", edited.stdout + edited.stderr)
 
             (preview / "sample.sh").unlink()
             (preview / "other.sh").write_text(sample, encoding="utf-8")
-            untracked = self.run_validator(root, workspace_root=root / "_workspace")
+            untracked = self.run_validator(root, workspace_root=root / ".workspace")
             self.assertIn("[SECRET_CONTENT]", untracked.stdout + untracked.stderr)
 
     def test_a_preview_copy_is_compared_with_the_working_tree(self) -> None:
@@ -534,12 +534,12 @@ class ProducerPathTests(WorkspacePathTestCase):
             (root / "large.txt").write_text(large, encoding="utf-8")
             self.initialize_fixture_repository(root)
             (root / "sample.sh").write_text("echo clean\n", encoding="utf-8")
-            preview = root / "_workspace/repo-support/previews/release-template"
+            preview = root / ".workspace/repo-support/previews/release-template"
             preview.mkdir(parents=True)
             (preview / "sample.sh").write_text(staged, encoding="utf-8")
             (preview / "large.txt").write_text(large, encoding="utf-8")
 
-            result = self.run_validator(root, workspace_root=root / "_workspace")
+            result = self.run_validator(root, workspace_root=root / ".workspace")
 
             output = result.stdout + result.stderr
             self.assertIn("[SECRET_CONTENT]", output)
@@ -550,11 +550,11 @@ class ProducerPathTests(WorkspacePathTestCase):
             root = Path(directory)
             (root / "README.md").write_text("fixture\n", encoding="utf-8")
             self.initialize_fixture_repository(root)
-            artifact = root / "_workspace/repo-support/analysis/docs/authoring-notes.md"
+            artifact = root / ".workspace/repo-support/analysis/docs/authoring-notes.md"
             artifact.parent.mkdir(parents=True)
             artifact.write_text("No credentials are stored here.\n", encoding="utf-8")
 
-            result = self.run_validator(root, workspace_root=root / "_workspace")
+            result = self.run_validator(root, workspace_root=root / ".workspace")
 
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
 
@@ -566,8 +566,8 @@ class ProducerPathTests(WorkspacePathTestCase):
             producer = root / "scripts/harness/generate-repo-intelligence.py"
             producer.parent.mkdir(parents=True)
             producer.write_text(
-                'OUTPUT = ROOT / "_workspace" / "repo-support" / "audit"  '
-                '# "_workspace" / "repo-support" / "intelligence" / '
+                'OUTPUT = ROOT / ".workspace" / "repo-support" / "audit"  '
+                '# ".workspace" / "repo-support" / "intelligence" / '
                 '"repository"\n',
                 encoding="utf-8",
             )
@@ -587,7 +587,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             skill.parent.mkdir(parents=True)
             skill.write_text(
                 "Generate the current governance report in "
-                "`_workspace/repo-support/audit/governance.md`.\n",
+                "`.workspace/repo-support/audit/governance.md`.\n",
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -602,10 +602,10 @@ class ProducerPathTests(WorkspacePathTestCase):
     ) -> None:
         cases = {
             "scripts/qa/generate-sbom.sh": (
-                'OUTPUT_DIR="_workspace/repo-support/audit/../../../tracked-output"\n'
+                'OUTPUT_DIR=".workspace/repo-support/audit/../../../tracked-output"\n'
             ),
             ".github/workflows/ai-remediation.yml": (
-                "output: _workspace/diagnostics/ci/../../../tracked-output\n"
+                "output: .workspace/diagnostics/ci/../../../tracked-output\n"
             ),
         }
         for relative, content in cases.items():
@@ -635,7 +635,7 @@ class ProducerPathTests(WorkspacePathTestCase):
                 path = root / relative
                 path.parent.mkdir(parents=True)
                 path.write_text(
-                    f'OUTPUT_DIR="_workspace/repo-support/audit/{segment}"\n',
+                    f'OUTPUT_DIR=".workspace/repo-support/audit/{segment}"\n',
                     encoding="utf-8",
                 )
                 self.initialize_fixture_repository(root)
@@ -653,7 +653,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             policy = root / "docs/policy.md"
             policy.parent.mkdir(parents=True)
             policy.write_text(
-                "Current legacy mode: write `_workspace/legacy/current.txt`.\n",
+                "Current legacy mode: write `.workspace/legacy/current.txt`.\n",
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -669,7 +669,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             skill = root / "docs/SKILL.md"
             skill.parent.mkdir(parents=True)
             skill.write_text(
-                "Copy existing files directly to `_workspace/`.\n",
+                "Copy existing files directly to `.workspace/`.\n",
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -685,7 +685,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             skill = root / "docs/SKILL.md"
             skill.parent.mkdir(parents=True)
             skill.write_text(
-                "Generate the current report in `_workspace/`.\n",
+                "Generate the current report in `.workspace/`.\n",
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -696,7 +696,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             self.assertIn("docs/SKILL.md", result.stdout + result.stderr)
 
     def test_split_python_owner_rejects_inert_expected_markers(self) -> None:
-        expected = '"_workspace" / "repo-support" / "intelligence" / "repository"'
+        expected = '".workspace" / "repo-support" / "intelligence" / "repository"'
         inert_sources = {
             "normal-string": f"MARKER = '{expected}'\n",
             "module-docstring": f'"""Expected: {expected}."""\n',
@@ -712,7 +712,7 @@ class ProducerPathTests(WorkspacePathTestCase):
                 producer.parent.mkdir(parents=True)
                 producer.write_text(
                     inert_source
-                    + 'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / "audit"\n',
+                    + 'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / "audit"\n',
                     encoding="utf-8",
                 )
                 self.initialize_fixture_repository(root)
@@ -739,7 +739,7 @@ class ProducerPathTests(WorkspacePathTestCase):
                 document = root / relative
                 document.parent.mkdir(parents=True)
                 document.write_text(
-                    "Current command: write `_workspace/legacy/current.txt`.\n",
+                    "Current command: write `.workspace/legacy/current.txt`.\n",
                     encoding="utf-8",
                 )
                 self.initialize_fixture_repository(root)
@@ -757,7 +757,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             plan = root / "docs/03.specs/0005-current-workspace/plan.md"
             plan.parent.mkdir(parents=True)
             plan.write_text(
-                "Current command: write `_workspace/legacy/current.txt`.\n",
+                "Current command: write `.workspace/legacy/current.txt`.\n",
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -774,7 +774,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             root = Path(directory)
             (root / "README.md").write_text("fixture\n", encoding="utf-8")
             self.initialize_fixture_repository(root)
-            workspace = root / "_workspace"
+            workspace = root / ".workspace"
             misplaced = (
                 "diagnostics/ci/sbom.json",
                 "repo-support/audit/hook-errors.txt",
@@ -791,7 +791,7 @@ class ProducerPathTests(WorkspacePathTestCase):
             output = result.stdout + result.stderr
             for relative in misplaced:
                 self.assertIn(
-                    f"_workspace/{relative}",
+                    f".workspace/{relative}",
                     output,
                 )
 
@@ -802,7 +802,7 @@ class ProducerPathTests(WorkspacePathTestCase):
                 "scripts/setup/prepare-release-template.sh",
                 "--dry-run",
                 "--output-dir",
-                "_workspace/repo-support/analysis/release-template",
+                ".workspace/repo-support/analysis/release-template",
             ],
             cwd=ROOT,
         )
@@ -820,14 +820,14 @@ class ProducerPathTests(WorkspacePathTestCase):
                     "scripts/setup/prepare-release-template.sh",
                     "--dry-run",
                     "--output-dir",
-                    "_workspace/repo-support/previews/release-template",
+                    ".workspace/repo-support/previews/release-template",
                 ],
                 cwd=root,
             )
 
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
             self.assertFalse(
-                (root / "_workspace/repo-support/previews/release-template").exists()
+                (root / ".workspace/repo-support/previews/release-template").exists()
             )
 
     def test_support_producers_write_only_to_registered_scoped_paths(self) -> None:
@@ -844,12 +844,12 @@ class ProducerPathTests(WorkspacePathTestCase):
             )
             self.assertEqual(0, dispatch.returncode, dispatch.stdout + dispatch.stderr)
             packets = list(
-                (root / "_workspace/repo-support/dispatch").glob(
+                (root / ".workspace/repo-support/dispatch").glob(
                     "*-fixture/dispatch.md"
                 )
             )
             self.assertEqual(1, len(packets))
-            legacy_dispatch = root / "_workspace/dispatch"
+            legacy_dispatch = root / ".workspace/dispatch"
             self.assertFalse(legacy_dispatch.exists())
 
     def test_intelligence_and_sbom_producers_use_registered_support_leaves(
@@ -877,31 +877,31 @@ class ProducerPathTests(WorkspacePathTestCase):
             self.assertEqual(
                 0, intelligence.returncode, intelligence.stdout + intelligence.stderr
             )
-            intelligence_root = root / "_workspace/repo-support/intelligence/repository"
+            intelligence_root = root / ".workspace/repo-support/intelligence/repository"
             self.assertEqual(
                 {"architecture.mmd", "repo_map.json", "summary.md"},
                 {path.name for path in intelligence_root.iterdir()},
             )
             self.assertEqual(0, sbom.returncode, sbom.stdout + sbom.stderr)
             self.assertTrue(
-                (root / "_workspace/repo-support/audit/sbom.json").is_file()
+                (root / ".workspace/repo-support/audit/sbom.json").is_file()
             )
-            legacy_intelligence = root / "_workspace/intelligence"
+            legacy_intelligence = root / ".workspace/intelligence"
             self.assertFalse(legacy_intelligence.exists())
-            self.assertFalse((root / "_workspace/audit").exists())
+            self.assertFalse((root / ".workspace/audit").exists())
 
     def test_bootstrap_dry_run_is_console_only(self) -> None:
         # The tree carries its tracked README indexes, so a fresh fixture is
-        # not empty of `_workspace`. What a dry run must not do is add anything
+        # not empty of `.workspace`. What a dry run must not do is add anything
         # beside those indexes, which is what both assertions now read.
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "fixture"
             copy_release_workspace(root)
-            workspace = root / "_workspace"
+            workspace = root / ".workspace"
 
             def files() -> set[str]:
                 return {
-                    f"_workspace/{path.relative_to(workspace).as_posix()}"
+                    f".workspace/{path.relative_to(workspace).as_posix()}"
                     for path in workspace.rglob("*")
                     if path.is_file()
                 }
@@ -942,7 +942,7 @@ class ProviderNativeAdrWorkspacePathAuthorityTests(unittest.TestCase):
         self,
     ) -> None:
         current = "docs/02.architecture/02.decisions/0002-provider-native-runtime-boundaries.md"
-        expected = ("_workspace/repo-support/dispatch/",)
+        expected = (".workspace/repo-support/dispatch/",)
 
         self.assertEqual(expected, workspace_constants.PATH_REQUIREMENTS[current])
         self.assertEqual(
@@ -954,10 +954,10 @@ class ProviderNativeAdrWorkspacePathAuthorityTests(unittest.TestCase):
         self,
     ) -> None:
         relative = "docs/02.architecture/02.decisions/0002-provider-native-runtime-boundaries.md"
-        workspace_prefix = "_" + "workspace"
+        workspace_prefix = "." + "workspace"
         cases = {
             "registered": (
-                "Dispatch uses `_workspace/repo-support/dispatch/`.\n",
+                "Dispatch uses `.workspace/repo-support/dispatch/`.\n",
                 False,
             ),
             "broad": (

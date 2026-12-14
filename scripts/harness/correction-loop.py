@@ -33,7 +33,7 @@ from pathlib import Path
 SOURCE_TREES = ("scripts", "tests")
 
 ROOT = Path(__file__).resolve().parents[2]
-STATE_ROOT = ROOT / "_workspace/diagnostics/validation/correction-loop"
+STATE_ROOT = ROOT / ".workspace/diagnostics/validation/correction-loop"
 MAX_STATE_BYTES = 1024 * 1024
 STATE_HEADROOM = 4096
 

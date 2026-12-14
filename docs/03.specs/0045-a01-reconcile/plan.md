@@ -1,10 +1,10 @@
 ---
 title: "A01 derived workspace governance reconciliation plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-14"
 layer: "specs"
 artifact_id: "SPEC-0045-PLAN-0001"
 parent_ids: ["SPEC-0045"]
@@ -36,7 +36,7 @@ Work runs in `.worktrees/a01-reconcile` on branch `docs/a01-reconcile` from `mai
 
 ##### Outcome
 
-Establish the A01-RECONCILE baseline for `hermes-producer-plugin` (`main`), prepare the `/.workspace/` ignore boundary in `.gitignore`, record the 121-file `_workspace/**` consumer handoff inventory for `A04A`, and keep `P17_READY = false`.
+Establish the A01-RECONCILE baseline for `hermes-producer-plugin` (`main`), prepare the `/.workspace/**` ignore boundary in `.gitignore`, record the 121-file `_workspace/**` consumer handoff inventory for `A04A`, and keep `P17_READY = false`.
 
 ##### Constraints
 
@@ -44,7 +44,7 @@ Do not commit directly to `main`, do not delete `_workspace/**` while the refere
 
 ###### Risks and Mitigations
 
-Adding `/.workspace/` to `.gitignore` could interact with workspace-path rules if misconfigured. Mitigate by running `workspace-paths` and `doc-readiness` selectively before committing.
+Adding `/.workspace/**` to `.gitignore` could interact with workspace-path rules if misconfigured. Mitigate by running `workspace-paths` and `doc-readiness` selectively before committing.
 
 ###### Escalation
 
@@ -64,7 +64,7 @@ PR #7 (`SPEC-0044`, `886fef8`) merged into `main` and `.worktrees/a02b-architect
 
 | Work Unit | Outcome | Depends On | Owner | Write Scope | Acceptance | Checks |
 | --- | --- | --- | --- | --- | --- | --- |
-| WU1 | Author `SPEC-0045` reconciliation baseline, bump `docs/03.specs/README.md` (`8.0.10`) and `registry.json` (`SPEC = 45`), add `/.workspace/` to `.gitignore`, and verify selectively | none | Governance Architect | `docs/03.specs/0045-a01-reconcile/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json`, `.gitignore` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
+| WU1 | Author `SPEC-0045` reconciliation baseline, bump `docs/03.specs/README.md` (`8.0.10`) and `registry.json` (`SPEC = 45`), add `/.workspace/**` to `.gitignore`, and verify selectively | none | Governance Architect | `docs/03.specs/0045-a01-reconcile/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json`, `.gitignore` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
 
 ##### Work Units
 

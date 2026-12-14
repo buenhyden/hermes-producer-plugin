@@ -30,7 +30,7 @@ SECRET_SCAN_EXCLUDE_DIR_ARGS=(
   --exclude-dir="coverage"
   --exclude-dir="dist"
   --exclude-dir="node_modules"
-  --exclude-dir="_workspace"
+  --exclude-dir=".workspace"
   --exclude-dir=".agent-work"
 )
 

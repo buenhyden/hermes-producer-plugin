@@ -17,9 +17,9 @@ CHANGELOG_REF=""
 
 usage() {
   cat <<'USAGE'
-Usage: bash scripts/ws.sh release-prep [--dry-run] --output-dir _workspace/repo-support/previews/release-template [--changelog-ref MAIN_COMMIT]
+Usage: bash scripts/ws.sh release-prep [--dry-run] --output-dir .workspace/repo-support/previews/release-template [--changelog-ref MAIN_COMMIT]
 
-Creates a release-template preview under _workspace/repo-support/previews/ by copying tracked files,
+Creates a release-template preview under .workspace/repo-support/previews/ by copying tracked files,
 removing dev-only project-content documents from the preview, refreshing README
 indexes in the preview, and running strict template distribution validation.
 
@@ -62,7 +62,7 @@ if [[ -z "$OUTPUT_DIR" ]]; then
   exit 1
 fi
 
-PREVIEW_PATH="$REPO_ROOT/_workspace/repo-support/previews"
+PREVIEW_PATH="$REPO_ROOT/.workspace/repo-support/previews"
 
 reject_symlinked_preview_ancestors() {
   python3 - "$REPO_ROOT" "$OUTPUT_DIR" "$PREVIEW_PATH" <<'PY'

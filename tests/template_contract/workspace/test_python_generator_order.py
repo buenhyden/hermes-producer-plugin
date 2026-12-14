@@ -290,7 +290,7 @@ class PythonGeneratorOrderTests(WorkspacePathTestCase):
     def test_python_output_contract_tracks_unpack_target_store_order(self) -> None:
         exact_runtime_source = (
             "from pathlib import Path\n"
-            "OUT_DIR = Path('_workspace/repo-support/analysis')\n"
+            "OUT_DIR = Path('.workspace/repo-support/analysis')\n"
             "HOLDER = {}\n"
             "OUT_DIR, HOLDER[OUT_DIR.write_text('{}')] = (\n"
             "    value for value in [Path('tracked-output'), 1]\n"
@@ -409,7 +409,7 @@ class PythonGeneratorOrderTests(WorkspacePathTestCase):
         exact_runtime_source = (
             "from pathlib import Path\n"
             "REPO_ROOT = Path('.')\n"
-            "OUT_DIR = REPO_ROOT / '_workspace' / 'repo-support' / "
+            "OUT_DIR = REPO_ROOT / '.workspace' / 'repo-support' / "
             "'intelligence' / 'repository'\n"
             "CANONICAL = OUT_DIR\n"
             "HOLDER = {}\n"

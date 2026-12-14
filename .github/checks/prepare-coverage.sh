@@ -21,7 +21,7 @@ coverage_candidates() {
     -path "$REPO_ROOT/venv" -prune -o \
     -path "$REPO_ROOT/docs/99.templates" -prune -o \
     -path "$REPO_ROOT/examples" -prune -o \
-    -path "$REPO_ROOT/_workspace" -prune -o \
+    -path "$REPO_ROOT/.workspace" -prune -o \
     -path "$REPO_ROOT/dist" -prune -o \
     -path "$REPO_ROOT/build" -prune -o \
     \( -path "*/coverage/coverage.xml" -o -path "*/coverage/lcov.info" \) \

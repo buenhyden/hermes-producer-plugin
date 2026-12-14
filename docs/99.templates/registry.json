@@ -24616,13 +24616,13 @@
         "prefixes": {}
       },
       "targets": [
-        "_workspace/README.md",
-        "_workspace/diagnostics/README.md",
-        "_workspace/diagnostics/ci/README.md",
-        "_workspace/diagnostics/validation/README.md",
-        "_workspace/repo-support/README.md",
-        "_workspace/repo-support/analysis/README.md",
-        "_workspace/repo-support/previews/README.md"
+        ".workspace/README.md",
+        ".workspace/diagnostics/README.md",
+        ".workspace/diagnostics/ci/README.md",
+        ".workspace/diagnostics/validation/README.md",
+        ".workspace/repo-support/README.md",
+        ".workspace/repo-support/analysis/README.md",
+        ".workspace/repo-support/previews/README.md"
       ],
       "required_keys": [
         "title",
@@ -25289,7 +25289,7 @@
       "approved_at": "2026-11-20",
       "state": "adopted",
       "source_revision": "docs/99.templates/01.contracts/repository-vocabulary-4.0.0.json, the P03 common-language edition under ADR-0029; the previous immutable 3.0.1 snapshot is retained.",
-      "content_digest": "sha256:12e80a01dd5f64e0d783bdb4ff6b60c1f80bd4deb9335674e355e2179d5e60a4",
+      "content_digest": "sha256:acb0164d6ea4c1f61370217872307a776a29ee53c78fad2efa61feef85fd009e",
       "approval_ref": "Current user P03-OWNERSHIP instruction adopts D03 common/local ownership under SPEC-0118-TSK-0002 and ADR-0029.",
       "scope": [
         ".agents/knowledge/glossary.md"
@@ -25470,7 +25470,7 @@
       "approved_at": "2026-12-13",
       "state": "adopted",
       "source_revision": "docs/99.templates/01.contracts/architecture-archive-contract.json: the A02B architecture, template-kind and archive contract authored under SPEC-0044.",
-      "content_digest": "sha256:141ef03a14eab62dcc060b838797f0295df2143dce352335627948abb15f6e65",
+      "content_digest": "sha256:9888cd12d8dc2a2ad8caadd4bff58c934fd1f85317b545dc69207065c3e2ebfc",
       "approval_ref": "User instruction of 2026-12-13 approving A02B implementation with the existing flat grammar and existing template paths (SPEC-0044-TSK-0001).",
       "scope": [
         "docs/99.templates/01.contracts/architecture-archive-contract.json",
@@ -25525,7 +25525,7 @@
       "ADR": 30,
       "REQ": 2,
       "RUN": 1,
-      "SPEC": 59
+      "SPEC": 60
     },
     "numbering_generations": [
       {

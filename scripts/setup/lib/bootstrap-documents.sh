@@ -107,7 +107,7 @@ done < <(find "$REPO_ROOT" -type f \
   -not -path "*/dist/*" \
   -not -path "*/build/*" \
   -not -path "*/.venv/*" \
-  -not -path "*/_workspace/*" \
+  -not -path "*/.workspace/*" \
   -not -path "*/graphify-out/*" \
   -not -path "*/.agent-work/*" \
   -not -path "*/.claude/*" \

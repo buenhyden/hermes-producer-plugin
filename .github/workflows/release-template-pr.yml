@@ -106,7 +106,7 @@ jobs:
           echo "Building strict release-template preview for generated release PR."
           main_oid="$(git rev-parse --verify 'refs/remotes/origin/main^{commit}')"
           PYTHONDONTWRITEBYTECODE=1 bash scripts/ws.sh release-prep \
-            --output-dir _workspace/repo-support/previews/release-template \
+            --output-dir .workspace/repo-support/previews/release-template \
             --changelog-ref "$main_oid"
 
       - name: Checkout target branch
@@ -163,7 +163,7 @@ jobs:
           esac
 
           cd release
-          PREVIEW_SOURCE="_workspace/repo-support/previews/release-template"
+          PREVIEW_SOURCE=".workspace/repo-support/previews/release-template"
           PR_BODY_PATH="${RUNNER_TEMP}/release-template-pr-body.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

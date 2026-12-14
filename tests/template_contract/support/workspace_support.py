@@ -573,7 +573,7 @@ def _release_fixture_snapshot() -> Path:
     atexit.register(shutil.rmtree, source, True)
     atexit.register(shutil.rmtree, snapshot, True)
     shutil.copytree(_fixture_snapshot(), source, symlinks=True, dirs_exist_ok=True)
-    preview = "_workspace/repo-support/previews/release-template"
+    preview = ".workspace/repo-support/previews/release-template"
     prepared = run(
         ["bash", "scripts/setup/prepare-release-template.sh", "--output-dir", preview],
         cwd=source,
@@ -610,7 +610,7 @@ def tree_fingerprint(root: Path) -> str:
     digest = hashlib.sha256()
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root)
-        if relative.parts[0] in {".git", "_workspace"}:
+        if relative.parts[0] in {".git", ".workspace"}:
             continue
         digest.update(relative.as_posix().encode())
         mode = stat.S_IMODE(path.lstat().st_mode)
@@ -731,7 +731,7 @@ class WorkspacePathTestCase(unittest.TestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         with tempfile.TemporaryDirectory() as directory:

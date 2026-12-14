@@ -382,7 +382,7 @@ class ProviderNeutralBoundaryTests(unittest.TestCase):
 
         preview = (
             Path(self.temporary.name)
-            / "_workspace/repo-support/previews/release-template"
+            / ".workspace/repo-support/previews/release-template"
         )
         copy_workspace(preview)
         shutil.rmtree(preview / ".git")
@@ -414,7 +414,7 @@ class ProviderNeutralBoundaryTests(unittest.TestCase):
     def test_intake_derivation_writes_prettier_layout(self) -> None:
         preview = (
             Path(self.temporary.name)
-            / "_workspace/repo-support/previews/release-template"
+            / ".workspace/repo-support/previews/release-template"
         )
         copy_workspace(preview)
         shutil.rmtree(preview / ".git")

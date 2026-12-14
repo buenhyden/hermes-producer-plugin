@@ -37,7 +37,7 @@ except ImportError:  # direct scripts/lib import mode
 
 _OID = re.compile(r"[0-9a-f]{40}\Z")
 _REGISTRY = "docs/99.templates/registry.json"
-_PREVIEW = "_workspace/repo-support/previews/release-template"
+_PREVIEW = ".workspace/repo-support/previews/release-template"
 
 
 @dataclass(frozen=True)

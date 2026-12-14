@@ -1,10 +1,10 @@
 ---
 title: "Memory and Context"
-version: "7.2.2"
+version: "7.2.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-24"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Memory and Context
@@ -44,7 +44,7 @@ Surface or action table.
 ##### Applies To
 
 Applies to provider-native memory, the shared memory store, the session
-capture archive, conversation context, `_workspace/**`, local diagnostics, handoff summaries, project facts,
+capture archive, conversation context, `.workspace/**`, local diagnostics, handoff summaries, project facts,
 and Stage 90 evidence.
 
 ###### Exclusions
@@ -60,7 +60,7 @@ status, blockers, approvals, and verification evidence in the owning Task under
 | Rule ID | Condition | Requirement | Enforcement | Evidence |
 | --- | --- | --- | --- | --- |
 | R1 | Sources of authority conflict in ranking | Authority precedence is current governed authority, current reviewed Stage 90 evidence, reviewed project fact, task-local context, then transient provider context (Requirements item 1) | manual review | none |
-| R2 | Provider memory, the shared memory store, local coordination, generated summaries, and `_workspace/**` | Are suggestion-only and non-authoritative (Requirements item 2) | manual review | none |
+| R2 | Provider memory, the shared memory store, local coordination, generated summaries, and `.workspace/**` | Are suggestion-only and non-authoritative (Requirements item 2) | manual review | none |
 | R3 | Current scope, status, blockers, approvals, and verification evidence | Live in the owning Task under Documentation Protocol; Stage 00 stores no progress instance (Requirements item 3) | Verification confirms Stage 00 contains no Task state | The owning Task |
 | R4 | A reusable fact | Keep it at its existing implementation or policy owner; only a reviewed fact with no such owner and a named current consumer may live in common knowledge, within an existing registered knowledge document's Entries; promotion requires the listed provenance, dates, expiry, invalidation, review, sensitivity, consumer, and correction and erasure routes; only the named owner may promote, correct or erase the fact; correction, erasure or source change also invalidates dependent summaries and indexes; an expired, unreviewed, source-changed or externally invalidated fact is excluded from current use until its owner re-verifies it, and its record is kept; refreshing a date alone is not verification; only erasure removes content (Requirements item 4) | The handoff checker for selected facts; owner review | The fact's promotion record |
 | R5 | A selected fact exposes a `current_fact` record | It uses only the closed record keys; source and consumer name actual repository files; dates use ISO dates; no record is created without an actual selected fact; the record is data, never policy, Task state, a raw conversation, provider memory or credentials (Requirements item 4) | The handoff checker | The `current_fact` record |
@@ -88,7 +88,7 @@ The rule text below is canonical; this table is its index.
    90 evidence, reviewed project fact, task-local context, then transient
    provider context.
 2. Provider memory, the shared memory store, local coordination, generated
-   summaries, and `_workspace/**` are suggestion-only and non-authoritative.
+   summaries, and `.workspace/**` are suggestion-only and non-authoritative.
 3. Current scope, status, blockers, approvals, and verification evidence live
    in the owning Task under [Documentation Protocol](../../docs/00.workspace/03.process/documentation-protocol.md).
    Stage 00 stores no progress instance.

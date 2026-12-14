@@ -626,7 +626,7 @@ def derive_intake(root: Path) -> None:
     """Remove source-workspace model choices in a release preview only."""
 
     root = Path(root).resolve()
-    preview_parts = Path("_workspace/repo-support/previews").parts
+    preview_parts = Path(".workspace/repo-support/previews").parts
     if (
         not any(
             root.parts[index : index + len(preview_parts)] == preview_parts
@@ -678,7 +678,7 @@ def main(argv: list[str] | None = None) -> int:
         description="Render or check provider-native role and skill adapters.",
         epilog=(
             "--derive-intake writes only inside "
-            "_workspace/repo-support/previews/** after release-prep "
+            ".workspace/repo-support/previews/** after release-prep "
             "copies the tracked template."
         ),
     )

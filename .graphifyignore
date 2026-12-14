@@ -6,7 +6,7 @@
 # retired as a governance route, and this line keeps a local run of that tool out
 # of the graph rather than recording the retired route.
 
-_workspace/
+.workspace/
 .agent/
 .claude/
 .codex/

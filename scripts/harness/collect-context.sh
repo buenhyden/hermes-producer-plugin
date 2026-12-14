@@ -8,7 +8,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REDACTOR="$SCRIPT_DIR/../qa/redact-diagnostics.py"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-DIAG_DIR="_workspace/diagnostics/ci/$TIMESTAMP"
+DIAG_DIR=".workspace/diagnostics/ci/$TIMESTAMP"
 mkdir -p "$DIAG_DIR"
 REDACTION_TEMPS=()
 

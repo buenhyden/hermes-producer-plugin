@@ -34,34 +34,34 @@ class ShellTokenTests(WorkspacePathTestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             fixtures = {
-                ".gitignore": "_workspace/\n",
-                ".graphifyignore": "_workspace/\n",
+                ".gitignore": ".workspace/\n",
+                ".graphifyignore": ".workspace/\n",
                 "scripts/find.sh": (
                     'find "$ROOT" \\\n'
-                    '  -path "$ROOT/_workspace" -prune -o \\\n'
+                    '  -path "$ROOT/.workspace" -prune -o \\\n'
                     "  -type f -print\n"
                 ),
-                "scripts/scan.sh": 'grep -r token . --exclude-dir="_workspace"\n',
+                "scripts/scan.sh": 'grep -r token . --exclude-dir=".workspace"\n',
                 "scripts/case.sh": (
-                    'case "$1" in\n  .git | _workspace | dist) return 0 ;;\nesac\n'
+                    'case "$1" in\n  .git | .workspace | dist) return 0 ;;\nesac\n'
                 ),
                 "scripts/validation/workspace_constants.py": (
-                    'WORKSPACE_PREFIX = "_workspace"\n'
-                    'GENERIC_BOUNDARIES = {"_workspace/*", "_workspace/**"}\n'
-                    'WORKSPACE_TOKEN_RE = re.compile(r"_workspace(?:/[^/]+)*")\n'
+                    'WORKSPACE_PREFIX = ".workspace"\n'
+                    'GENERIC_BOUNDARIES = {".workspace/*", ".workspace/**"}\n'
+                    'WORKSPACE_TOKEN_RE = re.compile(r".workspace(?:/[^/]+)*")\n'
                     "PATH_ALLOWED_PREFIXES = {\n"
-                    '    "scripts/producer.sh": ("_workspace/repo-support/audit",),\n'
+                    '    "scripts/producer.sh": (".workspace/repo-support/audit",),\n'
                     "}\n"
                     "PYTHON_OUTPUT_CONTRACTS = {\n"
                     '    "scripts/producer.py": (\n'
                     '        "OUT_DIR",\n'
                     '        "REPO_ROOT",\n'
-                    '        ("_workspace", "repo-support", "audit"),\n'
+                    '        (".workspace", "repo-support", "audit"),\n'
                     "    ),\n"
                     "}\n"
                 ),
                 "scripts/lib/stack_discovery.py": (
-                    'EXCLUDED_PARTS = {"_workspace", "dist"}\n'
+                    'EXCLUDED_PARTS = {".workspace", "dist"}\n'
                 ),
             }
             for relative, content in fixtures.items():
@@ -82,8 +82,8 @@ class ShellTokenTests(WorkspacePathTestCase):
             script = root / "scripts/scan.sh"
             script.parent.mkdir(parents=True)
             script.write_text(
-                'grep -r token . --exclude-dir="_workspace" '
-                'BAD="_workspace/legacy/output.txt"\n',
+                'grep -r token . --exclude-dir=".workspace" '
+                'BAD=".workspace/legacy/output.txt"\n',
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -101,7 +101,7 @@ class ShellTokenTests(WorkspacePathTestCase):
             script = root / "scripts/scan.sh"
             script.parent.mkdir(parents=True)
             script.write_text(
-                'grep -r token . --exclude-dir="_workspace" BAD="_workspace"\n',
+                'grep -r token . --exclude-dir=".workspace" BAD=".workspace"\n',
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -120,7 +120,7 @@ class ShellTokenTests(WorkspacePathTestCase):
             script = root / "scripts/scan.sh"
             script.parent.mkdir(parents=True)
             script.write_text(
-                'BAD="_workspace" # --exclude-dir="_workspace"\n',
+                'BAD=".workspace" # --exclude-dir=".workspace"\n',
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -152,7 +152,7 @@ class ShellTokenTests(WorkspacePathTestCase):
             script = root / "scripts/scan.sh"
             script.parent.mkdir(parents=True)
             script.write_text(
-                'BAD="_workspace"; printf x | _workspace | cat\n',
+                'BAD=".workspace"; printf x | .workspace | cat\n',
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -171,15 +171,15 @@ class ShellTokenTests(WorkspacePathTestCase):
     def test_case_allowance_stops_at_first_heredoc_boundary(self) -> None:
         fixtures = {
             "case-before-boundary": (
-                'case "$1" in _workspace) : ;; esac\ncat <<EOF\nEOF\n',
+                'case "$1" in .workspace) : ;; esac\ncat <<EOF\nEOF\n',
                 0,
             ),
             "same-line-after-boundary": (
-                'cat <<EOF; case "$1" in _workspace) : ;; esac\nEOF\n',
+                'cat <<EOF; case "$1" in .workspace) : ;; esac\nEOF\n',
                 1,
             ),
             "after-terminator": (
-                'cat <<EOF\npayload\nEOF\ncase "$1" in _workspace) : ;; esac\n',
+                'cat <<EOF\npayload\nEOF\ncase "$1" in .workspace) : ;; esac\n',
                 1,
             ),
         }
@@ -207,7 +207,7 @@ class ShellTokenTests(WorkspacePathTestCase):
         for name, prefix in fixtures.items():
             with self.subTest(name=name):
                 result = self.run_shell_fixture(
-                    prefix + 'case "$1" in _workspace) : ;; esac\n'
+                    prefix + 'case "$1" in .workspace) : ;; esac\n'
                 )
                 output = result.stdout + result.stderr
                 self.assertNotEqual(0, result.returncode)
@@ -218,7 +218,7 @@ class ShellTokenTests(WorkspacePathTestCase):
                 )
 
     def test_heredoc_workspace_tokens_remain_ordinary_errors(self) -> None:
-        result = self.run_shell_fixture("cat <<_workspace\n_workspace\n")
+        result = self.run_shell_fixture("cat <<.workspace\n.workspace\n")
         output = result.stdout + result.stderr
 
         self.assertNotEqual(0, result.returncode)
@@ -232,7 +232,7 @@ class ShellTokenTests(WorkspacePathTestCase):
             script = root / "scripts/case.sh"
             script.parent.mkdir(parents=True)
             script.write_text(
-                'case "$1" in _workspace) : ;; esac; BAD="_workspace"\n',
+                'case "$1" in .workspace) : ;; esac; BAD=".workspace"\n',
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -249,7 +249,7 @@ class ShellTokenTests(WorkspacePathTestCase):
             owner = root / "scripts/validation/workspace_constants.py"
             owner.parent.mkdir(parents=True)
             owner.write_text(
-                'WORKSPACE_PREFIX = "_workspace"; BAD = "_workspace"\n',
+                'WORKSPACE_PREFIX = ".workspace"; BAD = ".workspace"\n',
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -264,18 +264,18 @@ class ShellTokenTests(WorkspacePathTestCase):
         self,
     ) -> None:
         fixtures = {
-            ".gitignore": "_workspace/legacy/\n",
+            ".gitignore": ".workspace/legacy/\n",
             "scripts/find.sh": (
-                'find "$ROOT" -path "$ROOT/_workspace/legacy" -prune -o '
+                'find "$ROOT" -path "$ROOT/.workspace/legacy" -prune -o '
                 "-type f -print\n"
             ),
-            "scripts/scan.sh": ('grep -r token . --exclude-dir="_workspace-cache"\n'),
-            "scripts/case.sh": ('case "$1" in _workspace/legacy) return 0 ;; esac\n'),
+            "scripts/scan.sh": ('grep -r token . --exclude-dir=".workspace/cache"\n'),
+            "scripts/case.sh": ('case "$1" in .workspace/legacy) return 0 ;; esac\n'),
             "scripts/validation/workspace_constants.py": (
                 "PATH_ALLOWED_PREFIXES = {\n"
-                '    "scripts/producer.sh": ("_workspace/repo-support/unknown",),\n'
+                '    "scripts/producer.sh": (".workspace/repo-support/unknown",),\n'
                 "}\n"
-                'WORKSPACE_TOKEN_RE = re.compile(r"_workspace/legacy")\n'
+                'WORKSPACE_TOKEN_RE = re.compile(r".workspace/legacy")\n'
             ),
         }
         for relative, content in fixtures.items():
@@ -316,7 +316,7 @@ class ShellTokenTests(WorkspacePathTestCase):
                 path = root / relative
                 path.parent.mkdir(parents=True)
                 path.write_text(
-                    f'OUTPUT_DIR="_workspace/repo-support/audit{suffix}"\n',
+                    f'OUTPUT_DIR=".workspace/repo-support/audit{suffix}"\n',
                     encoding="utf-8",
                 )
                 self.initialize_fixture_repository(root)
@@ -329,9 +329,9 @@ class ShellTokenTests(WorkspacePathTestCase):
     def test_quoted_shell_paths_reject_prefixed_literal_suffixes(self) -> None:
         relative = "scripts/qa/generate-sbom.sh"
         cases = (
-            'OUTPUT_DIR="./_workspace/repo-support/audit:evil/out"\n',
-            'OUTPUT_DIR="$REPO_ROOT/_workspace/repo-support/audit:evil/out"\n',
-            'cp "$REPO_ROOT/_workspace/repo-support/audit:evil/out" target\n',
+            'OUTPUT_DIR="./.workspace/repo-support/audit:evil/out"\n',
+            'OUTPUT_DIR="$REPO_ROOT/.workspace/repo-support/audit:evil/out"\n',
+            'cp "$REPO_ROOT/.workspace/repo-support/audit:evil/out" target\n',
         )
         for content in cases:
             with (
@@ -366,7 +366,7 @@ class ShellTokenTests(WorkspacePathTestCase):
                 path = root / relative
                 path.parent.mkdir(parents=True)
                 path.write_text(
-                    f'OUTPUT_DIR="{prefix}_workspace/repo-support/audit"\n',
+                    f'OUTPUT_DIR="{prefix}.workspace/repo-support/audit"\n',
                     encoding="utf-8",
                 )
                 self.initialize_fixture_repository(root)
@@ -381,9 +381,9 @@ class ShellTokenTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/qa/generate-sbom.sh"
         cases = {
-            "variable-prefix": '$TMP"/_workspace/repo-support/audit"\n',
-            "absolute-prefix": '/tmp/"_workspace/repo-support/audit"\n',
-            "split-traversal": ('"$REPO_ROOT/.."/_workspace/repo-support/audit\n'),
+            "variable-prefix": '$TMP"/.workspace/repo-support/audit"\n',
+            "absolute-prefix": '/tmp/".workspace/repo-support/audit"\n',
+            "split-traversal": ('"$REPO_ROOT/.."/.workspace/repo-support/audit\n'),
         }
         for case_name, value in cases.items():
             with (
@@ -408,7 +408,7 @@ class ShellTokenTests(WorkspacePathTestCase):
             path = root / relative
             path.parent.mkdir(parents=True)
             path.write_text(
-                'OUTPUT_DIR=$REPO_ROOT"/_workspace/repo-support/audit"\n',
+                'OUTPUT_DIR=$REPO_ROOT"/.workspace/repo-support/audit"\n',
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -421,16 +421,16 @@ class ShellTokenTests(WorkspacePathTestCase):
         relative = "scripts/qa/generate-sbom.sh"
         cases = {
             "unquoted-variable": (
-                "OUTPUT_DIR=$TMP/\\\n_workspace/repo-support/audit\n"
+                "OUTPUT_DIR=$TMP/\\\n.workspace/repo-support/audit\n"
             ),
             "unquoted-absolute": (
-                "OUTPUT_DIR=/tmp/\\\n" + "_workspace/repo-" + "support/audit\n"
+                "OUTPUT_DIR=/tmp/\\\n" + ".workspace/repo-" + "support/audit\n"
             ),
             "double-quoted-traversal": (
-                'OUTPUT_DIR="$REPO_ROOT/../\\\n_workspace/repo-support/audit"\n'
+                'OUTPUT_DIR="$REPO_ROOT/../\\\n.workspace/repo-support/audit"\n'
             ),
             "single-quoted-no-continuation": (
-                "OUTPUT_DIR='$REPO_ROOT/\\\n_workspace/repo-support/audit'\n"
+                "OUTPUT_DIR='$REPO_ROOT/\\\n.workspace/repo-support/audit'\n"
             ),
         }
         for case_name, content in cases.items():
@@ -456,7 +456,7 @@ class ShellTokenTests(WorkspacePathTestCase):
             path = root / relative
             path.parent.mkdir(parents=True)
             path.write_text(
-                "OUTPUT_DIR=$REPO_ROOT/\\\n_workspace/repo-support/audit\n",
+                "OUTPUT_DIR=$REPO_ROOT/\\\n.workspace/repo-support/audit\n",
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -468,10 +468,10 @@ class ShellTokenTests(WorkspacePathTestCase):
     def test_open_shell_quotes_reject_multiline_non_owner_literals(self) -> None:
         relative = "scripts/qa/generate-sbom.sh"
         cases = {
-            "double-quoted": ('OUTPUT_DIR="$TMP/\n_workspace/repo-support/audit"\n'),
-            "single-quoted": ("OUTPUT_DIR='/tmp/\n_workspace/repo-support/audit'\n"),
+            "double-quoted": ('OUTPUT_DIR="$TMP/\n.workspace/repo-support/audit"\n'),
+            "single-quoted": ("OUTPUT_DIR='/tmp/\n.workspace/repo-support/audit'\n"),
             "backtick-dynamic": (
-                "OUTPUT_DIR=`printf '/tmp/\n_workspace/repo-support/audit'`\n"
+                "OUTPUT_DIR=`printf '/tmp/\n.workspace/repo-support/audit'`\n"
             ),
         }
         for case_name, content in cases.items():
@@ -497,7 +497,7 @@ class ShellTokenTests(WorkspacePathTestCase):
             path = root / relative
             path.parent.mkdir(parents=True)
             path.write_text(
-                'PREFIX="$REPO_ROOT/"\nOUTPUT_DIR="_workspace/repo-support/audit"\n',
+                'PREFIX="$REPO_ROOT/"\nOUTPUT_DIR=".workspace/repo-support/audit"\n',
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -510,16 +510,16 @@ class ShellTokenTests(WorkspacePathTestCase):
         cases = (
             (
                 "scripts/qa/generate-sbom.sh",
-                'OUTPUT_DIR="$REPO_ROOT/_workspace/repo-support/audit"\n',
+                'OUTPUT_DIR="$REPO_ROOT/.workspace/repo-support/audit"\n',
             ),
             (
                 "scripts/setup/lib/bootstrap-documents.sh",
-                'PATTERN="*/_workspace/*"\n',
+                'PATTERN="*/.workspace/*"\n',
             ),
             (
                 ".github/workflows/release-template-pr.yml",
                 'verification: "bash scripts/ws.sh release-prep --output-dir '
-                '_workspace/repo-support/previews/release-template"\n',
+                '.workspace/repo-support/previews/release-template"\n',
             ),
         )
         for relative, content in cases:
@@ -544,8 +544,8 @@ class ShellTokenTests(WorkspacePathTestCase):
             path = root / relative
             path.parent.mkdir(parents=True)
             path.write_text(
-                'OUTPUT_DIR="_workspace/repo-support/audit"\n'
-                "# Keep `_workspace/repo-support/audit`, then publish.\n",
+                'OUTPUT_DIR=".workspace/repo-support/audit"\n'
+                "# Keep `.workspace/repo-support/audit`, then publish.\n",
                 encoding="utf-8",
             )
             self.initialize_fixture_repository(root)
@@ -559,7 +559,7 @@ class ShellTokenTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {
@@ -686,7 +686,7 @@ class ShellTokenTests(WorkspacePathTestCase):
     ) -> None:
         relative = "scripts/harness/generate-repo-intelligence.py"
         owner_line = (
-            'OUT_DIR = REPO_ROOT / "_workspace" / "repo-support" / '
+            'OUT_DIR = REPO_ROOT / ".workspace" / "repo-support" / '
             '"intelligence" / "repository"'
         )
         cases = {

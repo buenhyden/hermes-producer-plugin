@@ -104,8 +104,8 @@ AI_METADATA_ENV = {
 
 AI_COLLECTOR_COMMANDS = (
     "set -euo pipefail",
-    "mkdir -p _workspace/diagnostics/ci",
-    'metadata_file="_workspace/diagnostics/ci/failed-run-metadata.txt"',
+    "mkdir -p .workspace/diagnostics/ci",
+    'metadata_file=".workspace/diagnostics/ci/failed-run-metadata.txt"',
     "{",
     "printf 'run_id=%s\\n' \"${RUN_ID}\"",
     "printf 'event=%s\\n' \"${EVENT}\"",
@@ -131,7 +131,7 @@ AI_DIAGNOSTIC_UPLOAD_ACTION = (
 
 AI_DIAGNOSTIC_UPLOAD_WITH = {
     "name": "ci-failure-diagnostics",
-    "path": "_workspace/diagnostics/ci/",
+    "path": ".workspace/diagnostics/ci/",
     "if-no-files-found": "error",
     "retention-days": 7,
 }

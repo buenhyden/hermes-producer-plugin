@@ -72,7 +72,7 @@ def resolve_layout(
     return CanonicalLayout(
         canonical_root=root,
         memory_root=root / str(contract["canonical_root"]),
-        temporary_root=root / str(contract["temporary_root"]),
+        temporary_root=root / str(contract["temporary_root"]).rstrip("/*"),
         worktree_root=root / str(contract["worktree_root"]),
         identity_file=root / str(contract["identity"]["file"]),
         memory_db=root / str(stores["workspace-memory"]["path"]),

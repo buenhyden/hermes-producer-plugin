@@ -19,7 +19,7 @@ from request_brief import _current_request, native_request
 
 SOURCE_TREES = ()
 MAX_INPUT = 1 << 20
-PRIVATE = Path("_workspace/repo-support/dispatch/native-brief")
+PRIVATE = Path(".workspace/repo-support/dispatch/native-brief")
 PROCEDURE = ".agents/prompts/agent-handoff.md"
 
 
