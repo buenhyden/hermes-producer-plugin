@@ -1,6 +1,6 @@
 ---
 title: "Environment Readiness"
-version: "4.3.6"
+version: "4.4.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -85,8 +85,15 @@ The base template provides these reusable assets:
   providers, and governed Skills under `.agents/**`.
 - Provider runtime surfaces: `.codex/README.md` and `.codex/agents/*.toml`
   for Codex/GPT; `.claude/settings.json`, `.claude/agents/*.md`, and
-  `.claude/hooks/**` for Claude. [Provider Support](../../../.agents/governance/provider-support.md)
-  owns repository adoption and its runtime evidence boundary. Local overrides,
+  `.claude/hooks/**` for Claude; and `.agents/skills/` direct canonical reuse
+  with `scripts/harness/antigravity-hook-adapter.py` and
+  `.agents/governance/hook-capability-registry.json` (`observed_live: false`)
+  for Antigravity. [Provider Support](../../../.agents/governance/provider-support.md)
+  owns repository adoption and its runtime evidence boundary. OS-neutral runtime
+  locking/path helpers (`scripts/lib/workspace_platform.py`) and 3-OS declarative
+  scheduler rendering (`scripts/lib/platform_scheduler.py`, `auto_registered: false`)
+  keep Linux, macOS, and Windows boundaries explicit without assuming unobserved
+  host capabilities. Local overrides,
   logs, auth state, and unapproved executable integrations are excluded from
   reusable runtime surfaces.
 - Canonical document templates under `docs/99.templates/**`.
@@ -167,7 +174,7 @@ unneeded surfaces through supported settings and report precisely what remains.
 The owning Task binds observations to the actual executable/version, selected
 configuration and surface, source and account availability, resource/cancellation
 controls and output. Reuse equivalent success once. Native capability evidence
-is not a per-commit paid check or a mandate for every change to use two providers.
+is not a per-commit paid check or a mandate for every change to use multiple providers.
 Record enforced, failed, unobserved or unsupported separately from source-write
 outcome and semantic verdict. Missing construction may defer only that actual
 observation to its named environment owner; a known unsafe boundary stays a

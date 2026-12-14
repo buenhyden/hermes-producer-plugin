@@ -288,17 +288,7 @@
       "docs/00.workspace/05.environment/environment-readiness.md",
       "docs/00.workspace/06.maintenance/workspace-maintenance.md"
     ],
-    "missing_sections": [
-      {
-        "path": "docs/00.workspace/06.maintenance/workspace-maintenance.md",
-        "missing": [
-          "Assets and Retention",
-          "Inspection and Analysis Procedure",
-          "Recovery and Rollback",
-          "Stop Conditions"
-        ]
-      }
-    ],
+    "missing_sections": [],
     "references": [
       {
         "source": "docs/05.operations/03.runbooks/0001-producer-release-and-rollback.md",

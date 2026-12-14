@@ -1,10 +1,10 @@
 ---
 title: "GitHub Repository Governance"
-version: "5.0.1"
+version: "5.1.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # GitHub Repository Governance
@@ -81,6 +81,7 @@ observation; sections 1 and 6 record both boundaries.
 | R20 | Time-bound observations, account scopes, run results, and setting snapshots | They belong in the owning Spec Task, audit, incident, release, or operations record; active policy contains durable rules only [6. Current-state evidence] | none | the owning record |
 | R21 | Before integration | Confirm that review and hosted check evidence refer to the same head commit [Verification] | manual review | review and hosted check evidence for the same head commit |
 | R22 | A GitHub control exception | It requires the approving human, exact repository and ref or setting, reason, compensating control, expiry, rollback, and reconciliation path; urgency does not authorize self-approval, unreviewed protected-branch changes, secret exposure, or destructive history mutation [Exceptions] | manual review | the exception record |
+| R23 | Dependency update cooldowns and bot PR trust | Enforce `.github/dependency-policy.json` (`1.0.0`: patch/minor 7d, major 14d, verified security advisory 0d immediate review without auto-merge, explicit unexpired trusted allowlist 1–3d default 2d) through `scripts/lib/dependency_cooldown.py`; reject untrusted release timestamps, mutated digests reusing old release times, and actor-string-only bot trust [5. Security features and required checks] | `scripts/lib/dependency_cooldown.py`; manual review | Cooldown evaluation and required PR checks |
 
 The rule text below is canonical; this table is its index.
 
@@ -97,14 +98,15 @@ protection, required checks, review dismissal, code-owner enforcement, or
 environment protection. Current server claims require settings or API evidence
 captured for the relevant repository and time.
 
-On 2026-11-14 the branch protection API for `main` and `dev`
-(`repos/<owner>/<repo>/branches/<branch>/protection` and the branch rules
-endpoint) returned "Upgrade to GitHub Pro or make this repository public to
-enable this feature" (HTTP 403): this private repository's plan offers no
-server-side branch or tag protection. Until that changes, no policy claims a
-server refusal; the local pre-push hook and the written rules in
-[Git Workflow](git-workflow.md) section 4 apply. Infra DevOps adopts the
-protection, or records the compensating control, when the plan allows it.
+When a repository plan offers no server-side branch or tag protection, no
+policy claims a server refusal; the local pre-push hook and the written rules
+in [Git Workflow](git-workflow.md) section 4 apply, and Infra DevOps adopts
+server protection or records the compensating control when the plan allows it.
+Time-bound API snapshots belong in the owning Spec Task rather than this durable
+policy (section 6). Public derived repositories run CI on GitHub-hosted runners;
+private derived repositories use repository-dedicated self-hosted runners and
+never inherit Template runner labels or tokens (`self_hosted_registered: false`
+until registered and observed).
 
 ###### 2. Ownership and metadata
 
@@ -135,8 +137,10 @@ identity does not establish hosted availability. Project configuration, fields,
 App permissions and sync behavior require separate actual readback; unavailable
 scope or HTTP errors remain unknown.
 
-Common agent governance lives in Stage 00 and provider-native adapters live in
-`.claude/**` and `.codex/**`. GitHub-native agent instruction copies are
+Common agent governance lives in Stage 00 and `.agents/**`, and provider-native
+adapters live in `.claude/**`, `.codex/**`, and Antigravity's `.agents/` native
+projection boundary ([Documentation Protocol](documentation-protocol.md), R82).
+GitHub-native agent instruction copies are
 prohibited unless a future approved architecture explicitly changes this
 boundary.
 
@@ -179,6 +183,14 @@ current hosted check identities and be reverified after a workflow rename.
 A successful local or hosted check does not prove that GitHub requires it.
 Conversely, a settings capture does not prove the check passed for a change.
 
+Dependency updates follow `.github/dependency-policy.json` (`1.0.0`, evaluated
+by `scripts/lib/dependency_cooldown.py`): general patch/minor updates wait 7 days,
+major updates wait at least 14 days, verified security advisories qualify for
+0-day immediate review (never auto-merge), and explicit unexpired trusted entries
+wait 1–3 days (default 2 days). Untrusted release timestamps (such as OCI
+`image.created` annotations or PR creation time), mutated artifact digests on the
+same tag, and bot-actor-only trust bypasses are rejected.
+
 ###### 6. Current-state evidence
 
 Time-bound observations, account scopes, run results, and repository-setting
@@ -213,8 +225,8 @@ same head commit before integration.
 
 Repository files express intended controls; they do not prove branch
 protection, required checks, review dismissal, code-owner enforcement, or
-environment protection, and this private repository's plan offers no
-server-side branch or tag protection (1. Branch and review intent). A
+environment protection, and plans without server-side branch or tag protection
+rely on local hooks and written workflow rules (1. Branch and review intent). A
 successful local or hosted check does not prove that GitHub requires it, and a
 settings capture does not prove the check passed for a change (5. Security
 features and required checks). Local revision identity does not establish

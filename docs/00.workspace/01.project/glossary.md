@@ -1,10 +1,10 @@
 ---
 title: "hermes-producer-plugin Workspace Glossary"
-version: "2.0.1"
+version: "2.0.2"
 type: "governance/workspace-glossary"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # hermes-producer-plugin Workspace Glossary
@@ -41,6 +41,8 @@ Applies to hermes-producer-plugin and its [identity manifest](../../../.project-
 | --- | --- | --- | --- | --- | --- | --- |
 | LOCAL-WORKSPACE-NAME | Workspace identity name | 작업환경 식별 이름 | Scope: this derived workspace. The identity manifest binds project_name to hermes-producer-plugin. | A common product definition; a branch name | [Project Initialization Intake](../03.process/project-initialization-intake.md) | None |
 | LOCAL-ACTIVE-MODE | Active workspace binding mode | 현재 작업환경 바인딩 모드 | Scope: this workspace's identity manifest. `workspace_mode=derived` records personalization after bootstrap and intake. | Derived project (LOCAL-DERIVED-PROJECT); an adopted application stack | [Project Initialization Intake](../03.process/project-initialization-intake.md) | None |
+| LOCAL-TRANSIENT-ROOT | Transient workspace root | 임시 작업공간 루트 | Scope: this workspace's ignored `.workspace/**` tree (with tracked README indexes) for transient diagnostics, previews, and dispatch packets. | Shared memory store (`.workspace-memory/`); durable Stage 00–99 documents | [Documentation Protocol](../03.process/documentation-protocol.md) | None |
+| LOCAL-SHARED-MEMORY-ROOT | Shared memory store root | 공용 메모리 저장소 루트 | Scope: main-worktree `.workspace-memory/` holding `identity.json`, `memory.sqlite3`, `capture.sqlite3`, and `analysis.sqlite3` under `.agents/governance/shared-memory-contract.json` (`2.0.0`). | Transient `.workspace/**` output; Git-tracked governance policy | [Workspace Control Plane](../02.architecture/01.descriptions/workspace-control-plane.md) | None |
 
 #### Maintenance
 
