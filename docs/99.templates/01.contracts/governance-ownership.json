@@ -224,12 +224,22 @@
       "rule_id": "PROVIDER-ANTIGRAVITY",
       "owner_role": "Governance Architect",
       "scope": "provider",
-      "status": "planned",
+      "status": "active",
       "normative_owner": {
         "path": ".agents/governance/provider-support.md",
         "format": "markdown"
       },
-      "consumers": [],
+      "value_owner": {
+        "path": ".agents/governance/hook-capability-registry.json",
+        "format": "json",
+        "pointer": "/providers/antigravity"
+      },
+      "consumers": [
+        {
+          "path": "scripts/harness/antigravity-hook-adapter.py",
+          "format": "native"
+        }
+      ],
       "projections": []
     }
   ]

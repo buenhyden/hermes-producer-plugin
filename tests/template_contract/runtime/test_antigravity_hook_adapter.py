@@ -1,0 +1,119 @@
+"""Tests for A06-HOOKS Antigravity native hook adapter and capability registry."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+import memory_state_guard as guard  # noqa: E402
+
+_SPEC = importlib.util.spec_from_file_location(
+    "antigravity_hook_adapter",
+    ROOT / "scripts" / "harness" / "antigravity-hook-adapter.py",
+)
+adapter = importlib.util.module_from_spec(_SPEC)
+assert _SPEC and _SPEC.loader
+_SPEC.loader.exec_module(adapter)
+
+
+class AntigravityHookAdapterTests(unittest.TestCase):
+    def _payload(self, root: Path, event: str, command: str = "git status") -> bytes:
+        return json.dumps(
+            {
+                "hookEventName": event,
+                "conversationId": "conv-1",
+                "workspacePaths": [str(root)],
+                "cwd": str(root),
+                "toolCall": {
+                    "id": "tc-1",
+                    "name": "run_command",
+                    "args": {"CommandLine": command},
+                },
+            }
+        ).encode("utf-8")
+
+    def test_pretool_allows_safe_command_and_denies_force_push_and_admin_merge(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            ok = adapter.handle_hook_bytes(
+                self._payload(root, "PreToolUse", "git status"),
+                canonical_workspace_root=root,
+            )
+            self.assertEqual({"decision": "allow"}, ok)
+            self.assertNotIn("auto_approve", ok)
+            self.assertNotIn("permissionOverrides", ok)
+
+            for bad_cmd in ("git push --force origin main", "gh pr merge 5 --admin"):
+                with self.subTest(bad_cmd=bad_cmd):
+                    res = adapter.handle_hook_bytes(
+                        self._payload(root, "PreToolUse", bad_cmd),
+                        canonical_workspace_root=root,
+                    )
+                    self.assertEqual("deny", res["decision"])
+
+    def test_denies_malformed_json_duplicate_keys_and_stale_generation(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            bad_json = adapter.handle_hook_bytes(
+                b"{not-json", canonical_workspace_root=root
+            )
+            self.assertEqual("deny", bad_json["decision"])
+
+            dup_keys = adapter.handle_hook_bytes(
+                b'{"hookEventName":"PreToolUse","hookEventName":"Stop"}',
+                canonical_workspace_root=root,
+            )
+            self.assertEqual("deny", dup_keys["decision"])
+
+            ident = guard.StoreIdentity("hermes", 2, "active", "workspace-memory")
+            stale = adapter.handle_hook_bytes(
+                self._payload(root, "PreToolUse", "git status"),
+                canonical_workspace_root=root,
+                store_identity=ident,
+                writer_generation=1,
+            )
+            self.assertEqual("deny", stale["decision"])
+            self.assertIn("GENERATION_MISMATCH", str(stale["reason"]))
+
+    def test_posttool_returns_empty_json_and_stop_returns_stop(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            self.assertEqual(
+                {},
+                adapter.handle_hook_bytes(
+                    self._payload(root, "PostToolUse"), canonical_workspace_root=root
+                ),
+            )
+            self.assertEqual(
+                {"decision": "stop"},
+                adapter.handle_hook_bytes(
+                    self._payload(root, "Stop"), canonical_workspace_root=root
+                ),
+            )
+
+    def test_cli_outputs_pure_json_on_stdout(self) -> None:
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts" / "harness" / "antigravity-hook-adapter.py"),
+            ],
+            input=self._payload(ROOT, "PreToolUse", "git status"),
+            capture_output=True,
+            cwd=ROOT,
+            check=False,
+        )
+        self.assertEqual(0, proc.returncode)
+        self.assertEqual({"decision": "allow"}, json.loads(proc.stdout.decode("utf-8")))
+
+
+if __name__ == "__main__":
+    unittest.main()
