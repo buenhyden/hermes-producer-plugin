@@ -1,11 +1,11 @@
 ---
 title: "Transient Support Tree"
-version: "1.1.0"
+version: "1.1.1"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template", "layer": "workspace"}
+updated: "2026-12-14"
+scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Transient Support Tree
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template", "layer": "workspace"}
 
 ### 책임과 적용 범위
 
-소유자: Governance Architect. 대상: Project-Template. 책임 계층: `workspace`.
+소유자: Governance Architect. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
 
 ## 내용 계약
 

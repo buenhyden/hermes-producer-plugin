@@ -1,6 +1,6 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.0.3"
+version: "3.0.4"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
@@ -73,7 +73,7 @@ ingest 및 내구적 영수증 확인을 담당하는 Producer 후보를 보유�
 - `docs/90.references/`의 stable-ID 비권위 참고 자료와 연구 증거
 - `docs/98.archive/`의 disposition catalog와 `superseded/`에 보관된 대체된 결정 본문; 그 밖의 이전 본문은 Git 이력으로 복구
 - `docs/99.templates/`의 문서 contract, governance, reusable forms
-- `.claude/`, `.codex/` provider-native adapter와 `scripts/` validation automation
+- `.claude/`, `.codex/` provider-native adapter, Antigravity `.agents/skills/` 정본 재사용·훅 어댑터(`scripts/harness/antigravity-hook-adapter.py`, `observed_live: false`), `scripts/` validation automation
 - `bash scripts/ws.sh validate`로 연결되는 local/CI 품질 검증
 
 사용자 전역 설정과 credential은 저장소의 관리 범위 밖입니다. `.workspace/**`는 분석과 dry-run 같은
@@ -143,9 +143,10 @@ CI는 workspace identity와 대상 브랜치에 따라 유지보수 원본, 배�
 | --- | --- |
 | `AGENTS.md`, `CLAUDE.md` | 지원 provider의 얇은 runtime adapter |
 | 폴더별 `AGENTS.md` | 역할이 있는 폴더에서 README.md(사람용) 옆에 두는 AI 에이전트용 라우트 |
-| `.claude/`, `.codex/` | Claude와 Codex의 provider-native runtime configuration |
-| `.github/` | repository metadata, pull request 양식, CI workflow |
-| `.agents/` | governance, roles, skills, provider routes를 소유하는 공통 governance 권위 |
+| `.claude/`, `.codex/` | Claude·Codex의 provider-native runtime configuration |
+| `.github/` | repository metadata, pull request 양식, CI workflow, 의존성 대기 기간 정책(`.github/dependency-policy.json`) |
+| `.agents/` | governance, roles, skills(Codex·Antigravity 정본 탐색), provider routes를 소유하는 공통 governance 권위 |
+| `docs/00.workspace/` | 사람과 에이전트가 함께 지키는 워크스페이스(W) 정책·제어 평면·환경·유지보수 정본 |
 | `docs/01.requirements/` | 숫자 경로의 단일 Requirement Package |
 | `docs/02.architecture/` | 현재 architecture description과 지속적인 decision record |
 | `docs/03.specs/` | Spec Package와 그 안의 Spec, Plan, Task, 선택적 native contract 및 검증 증거 |

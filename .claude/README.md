@@ -1,11 +1,11 @@
 ---
 title: "Claude Runtime Surface"
-version: "2.2.0"
+version: "2.2.1"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template provider support", "layer": "provider"}
+updated: "2026-12-14"
+scope: {"subject": "hermes-producer-plugin provider support", "layer": "provider"}
 ---
 # Claude Runtime Surface
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template provider support", "layer": "provider"}
 
 ### 책임과 적용 범위
 
-소유자: Governance Architect. 대상: Project-Template provider support. 책임 계층: `provider`.
+소유자: Governance Architect. 대상: hermes-producer-plugin provider support. 책임 계층: `provider`.
 
 ## 내용 계약
 

@@ -1,11 +1,11 @@
 ---
 title: "Agent Governance Hub"
-version: "5.0.0"
+version: "5.0.1"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-14"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Agent Governance Hub
 
@@ -17,7 +17,7 @@ scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 
 ### 책임과 적용 범위
 
-소유자: Governance Architect. 대상: Project-Template agent execution. 책임 계층: `agent`.
+소유자: Governance Architect. 대상: hermes-producer-plugin agent execution. 책임 계층: `agent`.
 
 ## 내용 계약
 
@@ -34,8 +34,8 @@ scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 저장소가 소유하는 `.agents/` 디렉터리는 거버넌스 대상 AI 에이전트 작업을 위한
 provider-neutral(공급자 중립) 제어 평면입니다. Stage 00은 사람과 에이전트가
 함께 지키는 워크스페이스 정책 평면 `docs/00.workspace/`(W)와 이 에이전트
-표면(A·I)으로 이루어집니다. 오직 `.agents/skills/`만 Codex 네이티브 탐색(discovery) 시맨틱스를
-가집니다. 정책과 역할(role)은 자동 디렉터리 import가 아니라 명시적인 루트
+표면(A·I)으로 이루어집니다. `.agents/skills/`는 Codex와 Antigravity가 정본을 직접 탐색(discovery)하는
+공유 경로입니다(Antigravity 라이브 호스트 실행은 `observed_live: false`). 정책과 역할(role)은 자동 디렉터리 import가 아니라 명시적인 루트
 지시문(root instructions)을 통해 로드됩니다.
 
 ###### Audience
@@ -48,7 +48,7 @@ provider-neutral(공급자 중립) 제어 평면입니다. Stage 00은 사람과
 이 표면은 에이전트 실행·강제 정책, 정규 역할, 공급자 경계, 거버넌스 대상
 Skill, 소유자 안내와 허용된 검토 사실, 재사용 가능한 위임 계약을 소유합니다.
 공통 업무 정책과 승인 경계는 [Workspace Policies](../docs/00.workspace/README.md)가
-소유합니다. Claude와 Codex는 네이티브 어댑터만 보유하며, 활성 범위, 태스크
+소유합니다. Claude·Codex·Antigravity는 네이티브 어댑터와 경계만 보유하며, 활성 범위, 태스크
 상태, 승인, 실행 증거는 현재의 단일 Spec Package에 속합니다.
 
 ##### Excluded Responsibilities
