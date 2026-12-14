@@ -442,7 +442,7 @@ def snapshot(root: Path, task_name: str, assignment_file: Path) -> dict:
         str(package / "spec.md"),
         str(package / "plan.md"),
         REGISTRY,
-        "docs/00.workspace/04.quality/approval-boundaries.md",
+        "docs/00.workspace/04.quality/0001-approval-boundaries.md",
     )
     authority = {
         name: file_hash(safe_path(root, name, "authority input"))

@@ -77,7 +77,7 @@ def fenced_only_h3(text: str) -> str:
 def postflight_link_in_intake(text: str) -> str:
     """Root only: move the postflight link out of Verification."""
 
-    link = "[postflight](docs/00.workspace/04.quality/postflight.md)"
+    link = "[postflight](docs/00.workspace/04.quality/0004-postflight.md)"
     return text.replace(link, "postflight", 1).replace(
         "### Intake\n\n", f"### Intake\n\nSee {link}.\n\n", 1
     )

@@ -1,10 +1,10 @@
 ---
 title: "Workspace Process Policies"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Process Policies
@@ -58,15 +58,15 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 
 | Path | Purpose |
 | --- | --- |
-| [ci-cd-workflow.md](./ci-cd-workflow.md) | CI/CD Workflow Governance |
-| [documentation-protocol.md](./documentation-protocol.md) | Documentation Protocol |
-| [git-workflow.md](./git-workflow.md) | Git Workflow Governance |
-| [github-repository-governance.md](./github-repository-governance.md) | GitHub Repository Governance |
-| [project-initialization-intake.md](./project-initialization-intake.md) | Project Initialization Intake |
-| [sdlc-gates.md](./sdlc-gates.md) | SDLC Gates |
-| [sdlc.md](./sdlc.md) | Autonomous SDLC Workflow |
-| [template-document-lifecycle.md](./template-document-lifecycle.md) | Template Document Lifecycle and Ownership |
-| [versioning.md](./versioning.md) | Versioning |
+| [ci-cd-workflow.md](./0001-ci-cd-workflow.md) | CI/CD Workflow Governance |
+| [documentation-protocol.md](./0002-documentation-protocol.md) | Documentation Protocol |
+| [git-workflow.md](./0003-git-workflow.md) | Git Workflow Governance |
+| [github-repository-governance.md](./0004-github-repository-governance.md) | GitHub Repository Governance |
+| [project-initialization-intake.md](./0005-project-initialization-intake.md) | Project Initialization Intake |
+| [sdlc-gates.md](./0007-sdlc-gates.md) | SDLC Gates |
+| [sdlc.md](./0006-sdlc.md) | Autonomous SDLC Workflow |
+| [template-document-lifecycle.md](./0008-template-document-lifecycle.md) | Template Document Lifecycle and Ownership |
+| [versioning.md](./0009-versioning.md) | Versioning |
 
 ##### Owners
 

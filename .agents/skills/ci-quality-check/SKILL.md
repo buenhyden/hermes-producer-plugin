@@ -3,7 +3,7 @@ name: "ci-quality-check"
 description: "Diagnose workspace quality failures and specify the owning check change without creating a second workflow or hook inventory. Use when a CI failure must be traced to its contract or a proposed check needs reproducible evidence; executable changes go to Platform Engineer and workflow changes to Infra DevOps."
 metadata:
   title: "CI Quality Check"
-  version: "6.0.3"
+  version: "6.0.4"
   type: "governance/skill"
   status: "active"
   owner: "QA Inspector"
@@ -46,7 +46,7 @@ to Infra DevOps, and independent regression tests to QA Inspector.
 5. Preserve the template's language neutrality. A stack check is not applicable
    only when current stack discovery proves the stack absent; missing required
    tooling on an active stack is incomplete, not a successful skip.
-6. Read [Git Workflow](../../../docs/00.workspace/03.process/git-workflow.md) for the current phase's
+6. Read [Git Workflow](../../../docs/00.workspace/03.process/0003-git-workflow.md) for the current phase's
    required route and compare it with the actual hook in `.pre-commit-config.yaml`.
    Resolve selected checks from the current profile registry, then execute the
    applicable route. The commit hook currently uses
@@ -77,10 +77,10 @@ to Infra DevOps, and independent regression tests to QA Inspector.
 #### Inputs
 
 - Each claim carried out of this Skill names the file it was read from.
-  [CI/CD Workflow](../../../docs/00.workspace/03.process/ci-cd-workflow.md) owns the delivery rules,
-  [GitHub Repository Governance](../../../docs/00.workspace/03.process/github-repository-governance.md)
+  [CI/CD Workflow](../../../docs/00.workspace/03.process/0001-ci-cd-workflow.md) owns the delivery rules,
+  [GitHub Repository Governance](../../../docs/00.workspace/03.process/0004-github-repository-governance.md)
   owns what may block a merge, and
-  [Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md) owns the
+  [Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md) owns the
   thresholds. A claim with no file behind it is an opinion.
 - The present workflow, hook, and check inventory is read from its own sources:
   `.github/workflows/**`, `.github/checks/**`, `.pre-commit-config.yaml`, and
@@ -89,14 +89,14 @@ to Infra DevOps, and independent regression tests to QA Inspector.
 - The input names the failed job/member, revision, command/output and available
   resource and cancellation conditions. No work deadline, reserve or mandatory
   attempt budget applies. A change to a check is a separately owned mutation under
-  [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md).
+  [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md).
 
 #### Related Documents
 
-- [CI/CD Workflow](../../../docs/00.workspace/03.process/ci-cd-workflow.md)
-- [GitHub Repository Governance](../../../docs/00.workspace/03.process/github-repository-governance.md)
-- [Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md)
-- [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [CI/CD Workflow](../../../docs/00.workspace/03.process/0001-ci-cd-workflow.md)
+- [GitHub Repository Governance](../../../docs/00.workspace/03.process/0004-github-repository-governance.md)
+- [Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md)
+- [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [QA Inspector](../../roles/qa-inspector.md)
 - [Platform Engineer](../../roles/platform-engineer.md)
 - [Infra DevOps](../../roles/infra-devops.md)
@@ -176,7 +176,7 @@ actually registered rather than merely written:
 | Is the new script registered and within its size limit? | `python3 scripts/validation/workspace.py script-inventory` |
 | Do the profile and workflow declarations still agree? | `python3 scripts/validation/runtime.py contracts` |
 
-Follow [Git Workflow](../../../docs/00.workspace/03.process/git-workflow.md) for phase ownership.
+Follow [Git Workflow](../../../docs/00.workspace/03.process/0003-git-workflow.md) for phase ownership.
 Read the phase's current command, the actual hook entry where applicable, and
 the profile registry's current membership before executing it; a remembered
 profile name does not establish the required phase scope.

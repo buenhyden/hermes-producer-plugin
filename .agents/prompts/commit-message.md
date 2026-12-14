@@ -1,10 +1,10 @@
 ---
 title: "Commit Message Draft Contract"
-version: "2.0.0"
+version: "2.0.1"
 type: "governance/prompt"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Commit Message Draft Contract
@@ -75,7 +75,7 @@ no Git command that writes.
 #### References
 
 The one-commit-one-change rule is owned by the
-[Git workflow rule](../../docs/00.workspace/03.process/git-workflow.md). Allowed types, executable
+[Git workflow rule](../../docs/00.workspace/03.process/0003-git-workflow.md). Allowed types, executable
 grammar and summary shape are owned by `.cz.toml` and checked
 by Commitizen; this contract only guides the drafting step.
 Commit attribution is repository configuration and is not restated here.
@@ -96,10 +96,10 @@ Commit attribution is repository configuration and is not restated here.
 #### Related Documents
 
 - [Prompt Contracts Index](./README.md)
-- [Git Workflow Governance](../../docs/00.workspace/03.process/git-workflow.md)
+- [Git Workflow Governance](../../docs/00.workspace/03.process/0003-git-workflow.md)
 - [Git Commit](../roles/git-commit.md)
 - [Git Flow and PR Policy](../skills/git-flow-pr-policy/SKILL.md)
-- [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 
 ## 적용과 확인
 

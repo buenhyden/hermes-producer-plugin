@@ -1,10 +1,10 @@
 ---
 title: "Role Routing"
-version: "5.0.0"
+version: "5.0.1"
 type: "governance/control"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Role Routing
@@ -38,7 +38,7 @@ copying role policy or relying on a second inventory fixture.
 
 The Governance Architect owns this policy, as its front matter records.
 This file cites no amendment basis of its own. Any Stage 00 policy change still
-falls under the first row of the [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+falls under the first row of the [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 Surface or action table.
 
 ##### Applies To

@@ -1,6 +1,6 @@
 ---
 title: "Project Map"
-version: "2.0.1"
+version: "2.0.2"
 type: "governance/knowledge"
 status: "active"
 owner: "Governance Architect"
@@ -52,12 +52,12 @@ application stack for a project derived from it.
 
 | Question | Owner | Route |
 | --- | --- | --- |
-| What may I do without asking? | [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md) | Read before the next state-changing action |
+| What may I do without asking? | [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md) | Read before the next state-changing action |
 | What must I read to start? | [Bootstrap](../governance/bootstrap.md) | Read at session entry and on role change |
 | Which role am I? | [Roles](../roles/README.md) | Select one primary role |
-| How does work move? | [SDLC](../../docs/00.workspace/03.process/sdlc.md) and [SDLC Gates](../../docs/00.workspace/03.process/sdlc-gates.md) | Three transitions, no fourth |
-| Which layer owns this rule, and what record does my change need? | [SDLC](../../docs/00.workspace/03.process/sdlc.md) Responsibility Layers and Proportional Records | One layer per policy; a typo fix needs no Spec Package |
-| What does a version value mean, and when does it change? | [Versioning](../../docs/00.workspace/03.process/versioning.md) | One field, rule and producer per versioned object |
+| How does work move? | [SDLC](../../docs/00.workspace/03.process/0006-sdlc.md) and [SDLC Gates](../../docs/00.workspace/03.process/0007-sdlc-gates.md) | Three transitions, no fourth |
+| Which layer owns this rule, and what record does my change need? | [SDLC](../../docs/00.workspace/03.process/0006-sdlc.md) Responsibility Layers and Proportional Records | One layer per policy; a typo fix needs no Spec Package |
+| What does a version value mean, and when does it change? | [Versioning](../../docs/00.workspace/03.process/0009-versioning.md) | One field, rule and producer per versioned object |
 | What shape must this document have? | Stage 99 Registry (`docs/99.templates/registry.json`) | Resolve the profile, copy its template |
 | How do I run this procedure? | [Skills](../skills/README.md) | Read the selected `SKILL.md` before executing |
 | What is the current work? | Spec Packages (`docs/03.specs/README.md`) | The owning Tasks; query their package through `documents.py execution` |

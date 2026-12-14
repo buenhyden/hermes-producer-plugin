@@ -1,10 +1,10 @@
 ---
 title: "Security Engineer"
-version: "4.0.0"
+version: "4.0.1"
 type: "governance/role"
 status: "active"
 owner: "Project Maintainers"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Security Engineer
@@ -43,7 +43,7 @@ Own threat modeling, security requirements, trust boundaries, vulnerability disp
 
 #### Allowed Changes
 
-- `docs/00.workspace/04.quality/data-handling.md`, as its accountable policy owner.
+- `docs/00.workspace/04.quality/0002-data-handling.md`, as its accountable policy owner.
 - Security-owned files in the governing `docs/03.specs/*/` package.
 
 #### Prohibited Changes

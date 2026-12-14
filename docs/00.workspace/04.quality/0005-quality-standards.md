@@ -1,10 +1,11 @@
 ---
 title: "Agent Quality and Safety Standards"
-version: "8.1.2"
+version: "8.1.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-10"
+updated: "2026-12-14"
+artifact_id: "WS-QUA-0005"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Agent Quality and Safety Standards
@@ -38,7 +39,7 @@ expectations for human- and agent-produced work.
 
 Governance Architect owns this policy, as its front matter records. Amending it
 is a Stage 00 policy change under
-[Approval Boundaries](approval-boundaries.md), which this policy cites.
+[Approval Boundaries](0001-approval-boundaries.md), which this policy cites.
 
 ##### Applies To
 
@@ -49,8 +50,8 @@ decisions.
 ###### Exclusions
 
 This policy does not redefine the human authorization points that
-[SDLC Gates](../03.process/sdlc-gates.md) owns, does not decide when checks run, which the
-[Git Workflow](../03.process/git-workflow.md) stage allocation owns, and does not own the
+[SDLC Gates](../03.process/0007-sdlc-gates.md) owns, does not decide when checks run, which the
+[Git Workflow](../03.process/0003-git-workflow.md) stage allocation owns, and does not own the
 exact tables, values and states that Stage 99 owns; section 5 and the current
 role-document evidence rule record these boundaries.
 
@@ -174,7 +175,7 @@ exclude its affected contract checks. Common style checks include read-only
 formatting and linting for the selected document inputs; they do not activate
 application tests or coverage. Staged formatting/lint and delivery security
 retain their separately assigned scope in
-[Git Workflow](../03.process/git-workflow.md).
+[Git Workflow](../03.process/0003-git-workflow.md).
 
 ###### 2. Testing and coverage
 
@@ -337,7 +338,7 @@ that decision to its authorized owner.
 Semantic verification and protected-action authorization are distinct. A
 review verdict, including `approve`, grants no human approval for Requirements,
 Spec authorization, Git merge, deployment or any other action reserved by
-[Approval Boundaries](approval-boundaries.md). Existing user authorization
+[Approval Boundaries](0001-approval-boundaries.md). Existing user authorization
 remains valid for its actual scope; this review process creates no additional
 approval request. Hosted enforcement still requires its own evidence.
 
@@ -347,14 +348,14 @@ Three words are used for three different things. A **check** is an observation
 that reports a result and changes no state. A **profile** is a named set of
 checks run together. The third term names the human authorization points
 `SCOPE_GATE`, `AUTHORIZATION_GATE`, and `INTEGRATION_GATE`, which
-[SDLC Gates](../03.process/sdlc-gates.md) owns and this document does not redefine.
+[SDLC Gates](../03.process/0007-sdlc-gates.md) owns and this document does not redefine.
 
 A check produces evidence for verification and, where required, an authorized
 person's decision at one of those authorization points; it never reaches one
 itself. Adding a check therefore adds no authorization
 point, and a passing profile authorizes no lifecycle transition. Every other
 document routes to these two definitions, and to
-[SDLC Gates](../03.process/sdlc-gates.md) for the authorization points, rather than
+[SDLC Gates](../03.process/0007-sdlc-gates.md) for the authorization points, rather than
 restating any of the three.
 
 Verification checks conformance to a specified rule or contract. Validation
@@ -462,7 +463,7 @@ the review its Review risk requires, not a newly executed aggregate solely becau
 handed off or a Task receipt changed. Retain valid leaf evidence, refresh the
 affected checks, and use the complete applicable scope when impact cannot be
 bounded. The explicit `regression` profile owns implementation regression
-separately; [Git Workflow](../03.process/git-workflow.md) owns its authoring obligation and
+separately; [Git Workflow](../03.process/0003-git-workflow.md) owns its authoring obligation and
 conservative fallback. Prerequisites derive from selected leaves, so a document
 check does not require the whole regression toolchain. Generated release trees,
 committed publication candidates and hosted observations retain their distinct
@@ -585,7 +586,7 @@ is not machine-enforced; review confirms the stated reason (section 5, R49).
 
 Governance Architect writes this policy, as its front matter records. Routine
 review follows section 4 of this policy, and under
-[Approval Boundaries](approval-boundaries.md) a protected Stage 00 policy
+[Approval Boundaries](0001-approval-boundaries.md) a protected Stage 00 policy
 change needs human authorization before mutation. This policy names no other
 reviewer or approver.
 
@@ -599,11 +600,11 @@ recorded checks are those under Verification.
 ###### Related Documents
 
 - [Preflight](../../../.agents/governance/preflight.md)
-- [Postflight](postflight.md)
-- [Approval Boundaries](approval-boundaries.md)
-- [CI/CD Workflow](../03.process/ci-cd-workflow.md)
+- [Postflight](0004-postflight.md)
+- [Approval Boundaries](0001-approval-boundaries.md)
+- [CI/CD Workflow](../03.process/0001-ci-cd-workflow.md)
 - [Formatting and Linting Ownership](../../../.agents/governance/formatting-and-linting.md)
-- [SDLC Gates](../03.process/sdlc-gates.md)
+- [SDLC Gates](../03.process/0007-sdlc-gates.md)
 
 ## 적용과 확인
 

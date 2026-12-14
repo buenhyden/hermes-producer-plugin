@@ -1,10 +1,11 @@
 ---
 title: "Workspace Maintenance"
-version: "2.4.0"
+version: "2.4.1"
 type: "governance/workspace-maintenance"
 status: "active"
 owner: "Ops Manager"
 updated: "2026-12-14"
+artifact_id: "WS-MNT-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Maintenance
@@ -33,7 +34,7 @@ This procedure operates the workspace governance toolset: its validation
 environment and temporary runs, shared memory, session capture and scheduled
 analysis. In the Template maintenance workspace these support template
 development. A derived workspace uses its own declared toolset and adopted
-runtime bindings. The [workspace control-plane view](../02.architecture/01.descriptions/workspace-control-plane.md)
+runtime bindings. The [workspace control-plane view](../02.architecture/01.descriptions/0001-workspace-control-plane.md)
 owns the structural relationships; the [product architecture hub](../../02.architecture/README.md)
 routes to delivered interfaces and decisions available in that workspace.
 
@@ -48,12 +49,12 @@ its actual target, result and remaining conditions.
 - Work from the intended Git worktree and identify its owning Task and common
   directory before a mutating operation. Linked worktrees share the main
   worktree's state; an independent clone does not acquire that state.
-- Use the existing approval scope under [Approval Boundaries](../04.quality/approval-boundaries.md).
+- Use the existing approval scope under [Approval Boundaries](../04.quality/0001-approval-boundaries.md).
   A command preview or passing diagnostic supplies no new authorization.
-- Classify required tools with [Environment Readiness](../05.environment/environment-readiness.md).
+- Classify required tools with [Environment Readiness](../05.environment/0001-environment-readiness.md).
   An absent optional application stack does not authorize installing one.
 - Access memory/capture metadata only within the approved data scope in
-  [Data Handling](../04.quality/data-handling.md). Keep source text and private
+  [Data Handling](../04.quality/0002-data-handling.md). Keep source text and private
   runtime files out of the maintenance receipt. Preserve active work, valid
   memory and input packages still required by later prompts.
 
@@ -237,7 +238,7 @@ manual deletion or forced retry when any of the following occur:
 #### Validation
 
 Check this document against its registered form with
-`python3 scripts/validation/documents.py contracts --mode paths --path docs/00.workspace/06.maintenance/workspace-maintenance.md`.
+`python3 scripts/validation/documents.py contracts --mode paths --path docs/00.workspace/06.maintenance/0001-workspace-maintenance.md`.
 Check its links and the affected owner/index consumers through the current
 changed route. No new validation wrapper is needed.
 
@@ -255,11 +256,11 @@ changes implemented behavior.
 
 #### References
 
-- [Environment Readiness](../05.environment/environment-readiness.md): toolset,
+- [Environment Readiness](../05.environment/0001-environment-readiness.md): toolset,
   isolation and preparation authority.
 - [Memory and Context](../../../.agents/governance/memory-and-context.md): shared
   memory, capture, analysis and approval meaning.
-- [Data Handling](../04.quality/data-handling.md): protected-data boundary.
+- [Data Handling](../04.quality/0002-data-handling.md): protected-data boundary.
 - [Script inventory](../../../scripts/README.md): current command owners.
 - [Validation environment](../../../scripts/setup/validation-env.py),
   [capture](../../../scripts/harness/session-capture.py),

@@ -35,7 +35,7 @@ class ApprovalInjectionTests(unittest.TestCase):
             "Artifact": "SPEC-0001",
             "Path": "draft->approved",
             "Approving instruction": "User on 2026-11-14: approve the seeded Spec",
-            "Authority": "docs/00.workspace/04.quality/approval-boundaries.md",
+            "Authority": "docs/00.workspace/04.quality/0001-approval-boundaries.md",
             "Evidence": TASK,
         }
         table = "\n".join(
@@ -113,7 +113,7 @@ class ApprovalInjectionTests(unittest.TestCase):
         self.assertIsNone(self.path_receipt(".agents/knowledge/glossary.md"))
 
     def test_path_identity_rejects_another_artifact_receipt(self) -> None:
-        for identity in ("SPEC-0001", "docs/00.workspace/01.project/glossary.md"):
+        for identity in ("SPEC-0001", "docs/00.workspace/01.project/0002-glossary.md"):
             with self.subTest(identity=identity):
                 self.assertEqual(
                     "authorization row for artifact is absent or ambiguous",
@@ -243,7 +243,8 @@ class ApprovalInjectionTests(unittest.TestCase):
             self.original.replace(
                 line,
                 line.replace(
-                    "docs/00.workspace/04.quality/approval-boundaries.md", "CI green"
+                    "docs/00.workspace/04.quality/0001-approval-boundaries.md",
+                    "CI green",
                 ),
                 1,
             ),

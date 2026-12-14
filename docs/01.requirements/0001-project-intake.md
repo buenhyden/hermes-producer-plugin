@@ -1,10 +1,10 @@
 ---
 title: "Project Initialization Intake"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/requirement"
 status: "draft"
 owner: "Product Manager"
-updated: "2026-12-09"
+updated: "2026-12-14"
 layer: "requirements"
 artifact_id: "REQ-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -105,8 +105,8 @@ Source intake:
 > Local review only. Public licensing remains undecided. No publication or redistribution is authorized by this intake. The existing Producer v3 submission contract is preserved. Gateway operations, Attester, Receiver, Vault and research delivery are outside this project.
 
 - [Requirements Guide](README.md)
-- [Project Initialization Intake Policy](../00.workspace/03.process/project-initialization-intake.md)
-- [Template Document Lifecycle](../00.workspace/03.process/template-document-lifecycle.md)
+- [Project Initialization Intake Policy](../00.workspace/03.process/0005-project-initialization-intake.md)
+- [Template Document Lifecycle](../00.workspace/03.process/0008-template-document-lifecycle.md)
 - [Requirement Package Form](../99.templates/02.templates/01.requirements/requirement-package.template.md)
 
 ##### Verification Links

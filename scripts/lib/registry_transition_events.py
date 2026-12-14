@@ -103,7 +103,7 @@ def sdlc_events(repo_root: Path) -> tuple[dict[tuple[str, str], str], dict[str, 
 
     import re
 
-    text = (repo_root / "docs/00.workspace/03.process/sdlc.md").read_text(
+    text = (repo_root / "docs/00.workspace/03.process/0006-sdlc.md").read_text(
         encoding="utf-8"
     )
     pairs: dict[tuple[str, str], str] = {}

@@ -1,6 +1,6 @@
 # Pull Request / 제출된 변경 사항
 
-> **Warning**: Your PR Title MUST follow the **Conventional Commits** format (`feat:`, `fix:`, `docs:`, etc.) as mandated by `docs/00.workspace/03.process/git-workflow.md`!
+> **Warning**: Your PR Title MUST follow the **Conventional Commits** format (`feat:`, `fix:`, `docs:`, etc.) as mandated by `docs/00.workspace/03.process/0003-git-workflow.md`!
 > **주의**: PR 제목은 반드시 **Conventional Commits** 형식을 따라야 합니다.
 
 ## Related Spec Package / 관련 Spec 패키지
@@ -67,7 +67,7 @@ affected evidence when source, index, history, configuration, or trust changes.
 
 ## Validations / 필수 체크리스트
 
-- [ ] I have followed `AGENTS.md` and `docs/00.workspace/03.process/git-workflow.md`. (에이전트/PR 거버넌스를 읽고 준수함)
+- [ ] I have followed `AGENTS.md` and `docs/00.workspace/03.process/0003-git-workflow.md`. (에이전트/PR 거버넌스를 읽고 준수함)
 - [ ] My code strictly follows the governing Spec Package. (코드가 적용되는 Spec 패키지를 엄격히 따름)
 - [ ] Documentation has been added/updated utilizing the `docs/99.templates/` folder (if applicable). (템플릿을 사용하여 문서를 최신화함)
 - [ ] If this is an incomplete but valuable checkpoint, WIP state is recorded in the PR description or owning Spec Package Task. (미완료 체크포인트인 경우 WIP 상태를 PR 설명 또는 owning Spec Package Task에 기록함)

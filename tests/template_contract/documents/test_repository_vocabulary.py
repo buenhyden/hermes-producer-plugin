@@ -44,7 +44,7 @@ class RepositoryVocabularyTests(unittest.TestCase):
                     + "| TERM-POLICY | Policy | 정책 | A norm. | A Task | [Owner](owner.md) | 1.0.0 |\n",
                 ),
                 (
-                    "docs/00.workspace/01.project/glossary.md",
+                    "docs/00.workspace/01.project/0002-glossary.md",
                     "## Local Extensions\n\n"
                     + HEADER
                     + "| LOCAL-POLICY | POLICY | 로컬 정책 | A different norm. | TERM-POLICY | None | None |\n",
@@ -403,7 +403,7 @@ class RegistryLanguageAndRetentionTests(unittest.TestCase):
 
     def test_section_4_states_doc_06_and_owner_choice_stays_narrow(self) -> None:
         protocol = (
-            ROOT / "docs/00.workspace/03.process/documentation-protocol.md"
+            ROOT / "docs/00.workspace/03.process/0002-documentation-protocol.md"
         ).read_text(encoding="utf-8")
         flat = " ".join(protocol.split())
         self.assertIn(

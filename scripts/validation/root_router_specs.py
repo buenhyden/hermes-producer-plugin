@@ -15,10 +15,10 @@ ROUTER_SPECS = {
         "profile": "governance:agents-root",
         "links": (
             ".agents/governance/bootstrap.md",
-            "docs/00.workspace/04.quality/approval-boundaries.md",
-            "docs/00.workspace/04.quality/postflight.md",
-            "docs/00.workspace/01.project/standards.md",
-            "docs/00.workspace/05.environment/environment-readiness.md",
+            "docs/00.workspace/04.quality/0001-approval-boundaries.md",
+            "docs/00.workspace/04.quality/0004-postflight.md",
+            "docs/00.workspace/01.project/0001-standards.md",
+            "docs/00.workspace/05.environment/0001-environment-readiness.md",
             ".agents/roles/README.md",
             ".agents/skills/README.md",
             ".claude/README.md",
@@ -28,16 +28,16 @@ ROUTER_SPECS = {
         "section_links": {
             "Scope": (
                 ".agents/governance/bootstrap.md",
-                "docs/00.workspace/04.quality/approval-boundaries.md",
-                "docs/00.workspace/01.project/standards.md",
+                "docs/00.workspace/04.quality/0001-approval-boundaries.md",
+                "docs/00.workspace/01.project/0001-standards.md",
                 ".agents/roles/README.md",
                 ".agents/skills/README.md",
                 ".claude/README.md",
                 ".codex/README.md",
             ),
             "Verification": (
-                "docs/00.workspace/04.quality/postflight.md",
-                "docs/00.workspace/05.environment/environment-readiness.md",
+                "docs/00.workspace/04.quality/0004-postflight.md",
+                "docs/00.workspace/05.environment/0001-environment-readiness.md",
             ),
         },
         # Every provider loads the common entry, so one provider's native
@@ -62,13 +62,13 @@ ROUTER_SPECS = {
         "imports": (
             "AGENTS.md",
             ".agents/governance/bootstrap.md",
-            "docs/00.workspace/04.quality/approval-boundaries.md",
+            "docs/00.workspace/04.quality/0001-approval-boundaries.md",
         ),
         "links": (
             ".claude/README.md",
             ".agents/governance/bootstrap.md",
-            "docs/00.workspace/04.quality/approval-boundaries.md",
-            "docs/00.workspace/04.quality/postflight.md",
+            "docs/00.workspace/04.quality/0001-approval-boundaries.md",
+            "docs/00.workspace/04.quality/0004-postflight.md",
             ".agents/roles/README.md",
             ".agents/skills/README.md",
         ),
@@ -77,8 +77,8 @@ ROUTER_SPECS = {
             "Runtime Route": (
                 ".claude/README.md",
                 ".agents/governance/bootstrap.md",
-                "docs/00.workspace/04.quality/approval-boundaries.md",
-                "docs/00.workspace/04.quality/postflight.md",
+                "docs/00.workspace/04.quality/0001-approval-boundaries.md",
+                "docs/00.workspace/04.quality/0004-postflight.md",
                 ".agents/roles/README.md",
                 ".agents/skills/README.md",
             ),

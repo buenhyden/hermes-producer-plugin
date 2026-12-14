@@ -1,10 +1,10 @@
 ---
 title: "Workspace Quality Policies"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Quality Policies
@@ -58,11 +58,11 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 
 | Path | Purpose |
 | --- | --- |
-| [approval-boundaries.md](./approval-boundaries.md) | Approval Boundaries |
-| [data-handling.md](./data-handling.md) | Data Handling |
-| [design-system.md](./design-system.md) | Design System Governance |
-| [postflight.md](./postflight.md) | Postflight |
-| [quality-standards.md](./quality-standards.md) | Agent Quality and Safety Standards |
+| [approval-boundaries.md](./0001-approval-boundaries.md) | Approval Boundaries |
+| [data-handling.md](./0002-data-handling.md) | Data Handling |
+| [design-system.md](./0003-design-system.md) | Design System Governance |
+| [postflight.md](./0004-postflight.md) | Postflight |
+| [quality-standards.md](./0005-quality-standards.md) | Agent Quality and Safety Standards |
 
 ##### Owners
 

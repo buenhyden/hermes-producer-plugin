@@ -25,7 +25,7 @@ class EnvironmentReadinessTests(unittest.TestCase):
         setup = SETUP_ENVIRONMENT.read_text(encoding="utf-8")
         workspace_cli = WORKSPACE_CLI.read_text(encoding="utf-8")
         readiness = (
-            ROOT / "docs/00.workspace/05.environment/environment-readiness.md"
+            ROOT / "docs/00.workspace/05.environment/0001-environment-readiness.md"
         ).read_text(encoding="utf-8")
         scripts_readme = (ROOT / "scripts/README.md").read_text(encoding="utf-8")
 

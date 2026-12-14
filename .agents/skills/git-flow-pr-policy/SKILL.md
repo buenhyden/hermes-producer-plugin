@@ -3,7 +3,7 @@ name: "git-flow-pr-policy"
 description: "Apply the current Git and pull-request rules to a concrete change without restating them. Use this Skill when preparing a commit or pull request, auditing branch or commit history against policy, or diagnosing a repository-policy validation failure."
 metadata:
   title: "Git Flow / PR Policy"
-  version: "5.0.3"
+  version: "5.0.4"
   type: "governance/skill"
   status: "active"
   owner: "Git Commit"
@@ -56,24 +56,24 @@ those actions.
 #### Inputs
 
 - The branch roles, commit rules, and pull-request obligations are read from
-  [Git Workflow](../../../docs/00.workspace/03.process/git-workflow.md) at the time of use, not from
+  [Git Workflow](../../../docs/00.workspace/03.process/0003-git-workflow.md) at the time of use, not from
   a remembered branch list or message grammar.
 - Merge-blocking claims are bounded by
-  [GitHub Repository Governance](../../../docs/00.workspace/03.process/github-repository-governance.md).
+  [GitHub Repository Governance](../../../docs/00.workspace/03.process/0004-github-repository-governance.md).
   Local files do not prove server-side enforcement, so a claim beyond what
   hosted evidence shows is recorded as intended rather than active.
 - The pull-request body contract is read from `.github/PULL_REQUEST_TEMPLATE.md`
   and the commit format configuration from `.cz.toml`. This Skill restates
   neither.
 - Staging, committing, pushing, and pull-request actions need scoped approval
-  under [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md).
+  under [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md).
 
 #### Related Documents
 
-- [Git Workflow](../../../docs/00.workspace/03.process/git-workflow.md)
-- [GitHub Repository Governance](../../../docs/00.workspace/03.process/github-repository-governance.md)
-- [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md)
-- [Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md)
+- [Git Workflow](../../../docs/00.workspace/03.process/0003-git-workflow.md)
+- [GitHub Repository Governance](../../../docs/00.workspace/03.process/0004-github-repository-governance.md)
+- [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
+- [Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md)
 - [Commit Message Contract](../../prompts/commit-message.md)
 - [Git Commit](../../roles/git-commit.md)
 

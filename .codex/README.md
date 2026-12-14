@@ -1,10 +1,10 @@
 ---
 title: "Codex Runtime Surface"
-version: "3.2.1"
+version: "3.2.2"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin provider support", "layer": "provider"}
 ---
 # Codex Runtime Surface
@@ -115,7 +115,7 @@ Codex는 작업 디렉터리 아래의 폴더 `AGENTS.md`를 스스로 읽지 �
 Claude 훅은 여기서 결코 재생(replay)되지 않습니다. 가장 가까운 파일의
 지시문 discovery, 프로젝트 신뢰(trust), 계정 모델 액세스, 네이티브
 invocation, 권한 시행은 정적 파싱과는 다른 런타임 증거를 필요로 합니다.
-[Postflight](../docs/00.workspace/04.quality/postflight.md)에 따라 영향을 받는 검증과
+[Postflight](../docs/00.workspace/04.quality/0004-postflight.md)에 따라 영향을 받는 검증과
 실제 최종 입력을 확인합니다. 인계만으로 aggregate를 추가 실행하지 않습니다.
 
 ##### Change and Retirement
@@ -132,7 +132,7 @@ Support의 Codex 행을 같은 변경에서 고치고, 제거 승인은 Approval
 
 ###### Restricted Native Review Invocation
 
-현재 [환경 계약](../docs/00.workspace/05.environment/environment-readiness.md#restricted-review-execution)과
+현재 [환경 계약](../docs/00.workspace/05.environment/0001-environment-readiness.md#restricted-review-execution)과
 설치된 CLI 도움말로 지원하는 권한 체계를 선택합니다. named permissions를 지원하면
 명시적으로 선택한 profile 하나에서 source와 최소 runtime은 읽기, 소유한 scratch만
 쓰기를 허용하고 root와 명령의 network는 거부합니다. sandbox helper가 실제 Codex

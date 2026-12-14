@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.27"
+version: "8.0.28"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -41,11 +41,11 @@ Stage 03은 현재 governed된 구현 단위인 Spec Package를 담습니다. �
 
 ###### Inputs and Outputs
 
-Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan.md`, `tasks/`와 선택적 native contract를 포함합니다. Plan은 직접 Spec을, Task는 직접 Plan을 `parent_ids`로 명명합니다. 현재 상태와 완료 증거는 [SDLC](../00.workspace/03.process/sdlc.md)가 정의합니다.
+Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan.md`, `tasks/`와 선택적 native contract를 포함합니다. Plan은 직접 Spec을, Task는 직접 Plan을 `parent_ids`로 명명합니다. 현재 상태와 완료 증거는 [SDLC](../00.workspace/03.process/0006-sdlc.md)가 정의합니다.
 
 ##### Excluded Responsibilities
 
-현재 상태와 완료 증거의 정의는 이 README가 아니라 [SDLC](../00.workspace/03.process/sdlc.md)가 소유합니다.
+현재 상태와 완료 증거의 정의는 이 README가 아니라 [SDLC](../00.workspace/03.process/0006-sdlc.md)가 소유합니다.
 
 #### Current Contents
 
@@ -77,6 +77,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0060-migrate-dot-workspace](./0060-migrate-dot-workspace/) | Q12 `_workspace`→`.workspace/**` 전면 전환 Spec 패키지 |
 | [0061-refresh-stage00-docs](./0061-refresh-stage00-docs/) | Stage 00(`docs/00.workspace`) 문서 최신화·충돌 해소·유지보수 템플릿 완결 Spec 패키지 |
 | [0062-refresh-readmes](./0062-refresh-readmes/) | 루트 `README.md` 및 전체 폴더 `README.md` 파생 정체성·3개 공급자 정합화 Spec 패키지 |
+| [0063-stage00-a02b-prefix-migration](./0063-stage00-a02b-prefix-migration/) | Stage 00(`docs/00.workspace`) 19개 실문서 A02B `artifact_id` 접두사·번호 파일명 일괄 전환 Spec 패키지 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 
@@ -100,15 +101,15 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 
 ###### Policy and Templates
 
-- [SDLC](../00.workspace/03.process/sdlc.md)
-- [Documentation Protocol](../00.workspace/03.process/documentation-protocol.md)
+- [SDLC](../00.workspace/03.process/0006-sdlc.md)
+- [Documentation Protocol](../00.workspace/03.process/0002-documentation-protocol.md)
 - [Stage 99 Registry](../99.templates/registry.json)
 
 ##### Checks
 
 ###### Create and Review
 
-AI 에이전트의 작성 절차는 [AGENTS.md](./AGENTS.md)가, 규칙은 [Documentation Protocol](../00.workspace/03.process/documentation-protocol.md)이 안내합니다.
+AI 에이전트의 작성 절차는 [AGENTS.md](./AGENTS.md)가, 규칙은 [Documentation Protocol](../00.workspace/03.process/0002-documentation-protocol.md)이 안내합니다.
 
 ###### Transition and Exit
 

@@ -1,6 +1,6 @@
 ---
 title: "Budget and Context Control"
-version: "5.0.1"
+version: "5.0.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -37,7 +37,7 @@ it can only advise, so that no document claims a control that nothing applies.
 ###### Authority
 
 Governance Architect owns this policy, as its front matter records. Amending it
-follows the Stage 00 policy control in [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md).
+follows the Stage 00 policy control in [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md).
 
 ##### Applies To
 
@@ -109,7 +109,7 @@ Adding a control requires an existing mechanism and scoped evidence. Name a
 configured but unobserved control as such instead of promoting it to enforced.
 
 Safety refusal is not a consumption limit. Protected-action authorization
-belongs to [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md); native deny and
+belongs to [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md); native deny and
 sandbox declarations and observed enforcement belong to
 [Provider Support](./provider-support.md). More time or spend cannot lift a
 safety refusal. [Preflight](./preflight.md) resolves the environment, permission,
@@ -166,7 +166,7 @@ outcome was recorded.
 
 A billed model or API call requires an approval that names the purpose, the
 ceiling, and the stopping condition, under
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md). Absent that approval, complete
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md). Absent that approval, complete
 the local and unbilled work and record the billed step as not run, with its
 owner and resume condition. Comparative evaluation that makes billed calls
 needs this approval; local fixture evaluation does not establish provider usage
@@ -212,13 +212,13 @@ retry at a higher tier.
 ##### Exceptions
 
 A named limit may be deferred only through the exception route in
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md), with an owner, compensating
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md), with an owner, compensating
 control, expiry, and return condition. There is no exception to the billed-call
 approval requirement or to the prohibition on evading a limit.
 
 ###### Approval and Review
 
-The exception route in [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md) names the
+The exception route in [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md) names the
 approver of a deferred limit in its record. This policy records no separate
 approver or review step.
 
@@ -233,7 +233,7 @@ local observation and hosted/native enforcement. Check that an iteration guard
 is not described as a wall-clock bound, advisory limits are not called enforced,
 unapproved billed steps are not run, and the Task records the budget outcome. Run `python3 scripts/validation/delivery.py workflows` for the
 workflow limits. Final-input evidence and any broader profile selection follow
-[Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md) and [Postflight](../../docs/00.workspace/04.quality/postflight.md).
+[Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md) and [Postflight](../../docs/00.workspace/04.quality/0004-postflight.md).
 
 ##### Limits
 
@@ -249,7 +249,7 @@ fixture evaluation does not establish provider usage or spend (section 4).
 ##### Owner
 
 Governance Architect writes this policy, as its front matter records.
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md) requires approval before a Stage 00
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md) requires approval before a Stage 00
 policy changes authority, lifecycle, form, runtime route, permission, hook, or
 model selection. This policy records no separate reviewer.
 
@@ -257,15 +257,15 @@ model selection. This policy records no separate reviewer.
 
 The front matter `version` and `updated` fields identify this
 policy's current revision. An amendment updates its affected consumers under the same scope, as
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md) requires.
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md) requires.
 
 ###### Related Documents
 
-- [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [Model Policy](./model-policy.md)
 - [Memory and Context](./memory-and-context.md)
 - [Harness Governance](./harness-library.md)
-- [CI/CD Workflow](../../docs/00.workspace/03.process/ci-cd-workflow.md)
+- [CI/CD Workflow](../../docs/00.workspace/03.process/0001-ci-cd-workflow.md)
 
 ## 적용과 확인
 

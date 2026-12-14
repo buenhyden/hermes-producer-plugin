@@ -41,9 +41,9 @@ class ReleasePreviewTests(unittest.TestCase):
         source, registry = fixture()
         paths = (
             ".agents/knowledge/glossary.md",
-            "docs/00.workspace/01.project/glossary.md",
-            "docs/00.workspace/02.architecture/01.descriptions/workspace-control-plane.md",
-            "docs/00.workspace/06.maintenance/workspace-maintenance.md",
+            "docs/00.workspace/01.project/0002-glossary.md",
+            "docs/00.workspace/02.architecture/01.descriptions/0001-workspace-control-plane.md",
+            "docs/00.workspace/06.maintenance/0001-workspace-maintenance.md",
         )
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "fixture"
@@ -58,7 +58,7 @@ class ReleasePreviewTests(unittest.TestCase):
                     "Artifact": relative,
                     "Path": "draft->in-review->active",
                     "Approving instruction": "User instruction: approve seeded path owners",
-                    "Authority": "docs/00.workspace/04.quality/approval-boundaries.md",
+                    "Authority": "docs/00.workspace/04.quality/0001-approval-boundaries.md",
                     "Evidence": task_path,
                 }
                 rows.append("| " + " | ".join(values[key] for key in columns) + " |")

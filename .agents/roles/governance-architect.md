@@ -1,10 +1,10 @@
 ---
 title: "Governance Architect"
-version: "4.0.0"
+version: "4.0.1"
 type: "governance/role"
 status: "active"
 owner: "Project Maintainers"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Governance Architect
@@ -46,7 +46,7 @@ Own the provider-neutral instruction hierarchy, role and control model, harness 
 - `docs/00.workspace/**`, excluding
   `docs/00.workspace/02.architecture/**` owned by System Architect,
   `docs/00.workspace/06.maintenance/**` owned by Ops Manager, and
-  `docs/00.workspace/04.quality/data-handling.md` owned by Security Engineer.
+  `docs/00.workspace/04.quality/0002-data-handling.md` owned by Security Engineer.
   This workspace-policy writing scope does not grant authority over provider-native
   configuration, trust settings, or credentials.
 - `.agents/**` except the evaluation evidence subtree owned by Agent Evaluator,

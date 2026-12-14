@@ -1,6 +1,6 @@
 ---
 title: "Agent Bootstrap Governance"
-version: "6.0.1"
+version: "6.0.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -37,7 +37,7 @@ workspace authority.
 ###### Authority
 
 Governance Architect owns this policy, as its front matter records. Amending it
-follows the Stage 00 policy control in [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md).
+follows the Stage 00 policy control in [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md).
 
 ##### Applies To
 
@@ -76,7 +76,7 @@ The rule text below is canonical; this table is its index.
 
 1. Load the root router and matching provider note and, before working inside
    a folder, the closest folder `AGENTS.md`.
-2. Read [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md) and classify the next
+2. Read [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md) and classify the next
    state-changing action.
 3. Select one primary role from [Roles](../roles/README.md); add a reviewer or
    second owner only for a disjoint responsibility.
@@ -94,9 +94,9 @@ The rule text below is canonical; this table is its index.
    is independent of provider-native Skill discovery and explicit invocation.
 6. Use `.workspace/**` and provider context only as transient support; synchronize
    durable scope, blockers, approvals, and evidence to the owning Spec Task.
-7. Follow [Git Workflow](../../docs/00.workspace/03.process/git-workflow.md) for authoring regression and the
+7. Follow [Git Workflow](../../docs/00.workspace/03.process/0003-git-workflow.md) for authoring regression and the
    smallest focused checks while working. The integrator applies
-   [Postflight](../../docs/00.workspace/04.quality/postflight.md) to final-input evidence and the review its Review risk requires;
+   [Postflight](../../docs/00.workspace/04.quality/0004-postflight.md) to final-input evidence and the review its Review risk requires;
    handoff alone does not require a new aggregate.
 
 For derived-project initialization, complete project intake and environment
@@ -140,7 +140,7 @@ in Mechanisms.
 ##### Owner
 
 Governance Architect writes this policy, as its front matter records.
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md) requires approval before a Stage 00
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md) requires approval before a Stage 00
 policy changes authority, lifecycle, form, runtime route, permission, hook, or
 model selection. This policy records no separate reviewer.
 
@@ -148,14 +148,14 @@ model selection. This policy records no separate reviewer.
 
 The front matter `version` and `updated` fields identify this
 policy's current revision. An amendment updates its affected consumers under the same scope, as
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md) requires.
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md) requires.
 
 ###### Related Documents
 
 - [Agent Governance Hub](../README.md)
-- [SDLC](../../docs/00.workspace/03.process/sdlc.md)
-- [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
-- [Project Initialization Intake](../../docs/00.workspace/03.process/project-initialization-intake.md)
+- [SDLC](../../docs/00.workspace/03.process/0006-sdlc.md)
+- [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
+- [Project Initialization Intake](../../docs/00.workspace/03.process/0005-project-initialization-intake.md)
 - [Provider Support](./provider-support.md)
 
 ## 적용과 확인

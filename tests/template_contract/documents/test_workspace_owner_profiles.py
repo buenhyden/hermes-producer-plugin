@@ -14,9 +14,9 @@ ROOT = Path(__file__).resolve().parents[3]
 SOURCE_TREES = ("scripts/lib",)
 OWNERS = {
     ".agents/knowledge/glossary.md": "governance:knowledge",
-    "docs/00.workspace/01.project/glossary.md": "governance:workspace-glossary",
-    "docs/00.workspace/02.architecture/01.descriptions/workspace-control-plane.md": "governance:workspace-architecture",
-    "docs/00.workspace/06.maintenance/workspace-maintenance.md": "governance:workspace-maintenance",
+    "docs/00.workspace/01.project/0002-glossary.md": "governance:workspace-glossary",
+    "docs/00.workspace/02.architecture/01.descriptions/0001-workspace-control-plane.md": "governance:workspace-architecture",
+    "docs/00.workspace/06.maintenance/0001-workspace-maintenance.md": "governance:workspace-maintenance",
 }
 
 

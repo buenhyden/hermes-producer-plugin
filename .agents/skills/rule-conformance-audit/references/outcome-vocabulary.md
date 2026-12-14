@@ -1,10 +1,10 @@
 ---
 title: "Conformance Outcome Vocabulary"
-version: "2.0.0"
+version: "2.0.1"
 type: "governance/skill-reference"
 status: "active"
 owner: "QA Inspector"
-updated: "2026-11-20"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Conformance Outcome Vocabulary
@@ -123,7 +123,7 @@ recorded a belief.
 #### Related Documents
 
 - [Rule Conformance Audit](../SKILL.md)
-- [Quality Standards](../../../../docs/00.workspace/04.quality/quality-standards.md)
+- [Quality Standards](../../../../docs/00.workspace/04.quality/0005-quality-standards.md)
 - [CI Quality Check](../../ci-quality-check/SKILL.md)
 - [QA Inspector](../../../roles/qa-inspector.md)
 

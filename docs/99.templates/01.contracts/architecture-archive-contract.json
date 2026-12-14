@@ -39,9 +39,21 @@
       "profile": "governance:workspace-glossary",
       "folder": "docs/00.workspace/01.project/",
       "sections": [
-        { "id": "glossary-rules", "label": "용어 정의 규칙", "heading": "Scope" },
-        { "id": "glossary-table", "label": "로컬 용어 표", "heading": "Local Extensions" },
-        { "id": "glossary-boundary", "label": "공통 용어집과의 경계", "heading": "References" }
+        {
+          "id": "glossary-rules",
+          "label": "용어 정의 규칙",
+          "heading": "Scope"
+        },
+        {
+          "id": "glossary-table",
+          "label": "로컬 용어 표",
+          "heading": "Local Extensions"
+        },
+        {
+          "id": "glossary-boundary",
+          "label": "공통 용어집과의 경계",
+          "heading": "References"
+        }
       ]
     },
     {
@@ -54,14 +66,26 @@
           "label": "이해관계자와 관심사",
           "heading": "Audience and Boundary"
         },
-        { "id": "ws-ad-boundary", "label": "제어 평면 및 시스템 경계", "heading": "Subject" },
+        {
+          "id": "ws-ad-boundary",
+          "label": "제어 평면 및 시스템 경계",
+          "heading": "Subject"
+        },
         {
           "id": "ws-ad-components",
           "label": "구성 요소와 인터페이스",
           "heading": "Components and Flows"
         },
-        { "id": "ws-ad-runtime", "label": "실행·수명주기 관점", "heading": "Runtime" },
-        { "id": "ws-ad-quality", "label": "품질 속성 및 제약", "heading": "Evidence and Limits" }
+        {
+          "id": "ws-ad-runtime",
+          "label": "실행·수명주기 관점",
+          "heading": "Runtime"
+        },
+        {
+          "id": "ws-ad-quality",
+          "label": "품질 속성 및 제약",
+          "heading": "Evidence and Limits"
+        }
       ]
     },
     {
@@ -74,7 +98,11 @@
           "label": "현재 맥락과 결정 동인",
           "heading": "Context and Decision Drivers"
         },
-        { "id": "ws-adr-options", "label": "검토한 대안", "heading": "Considered Options" },
+        {
+          "id": "ws-adr-options",
+          "label": "검토한 대안",
+          "heading": "Considered Options"
+        },
         {
           "id": "ws-adr-decision",
           "label": "선택된 결정과 이유",
@@ -92,7 +120,11 @@
       "profile": "governance:workspace-process",
       "folder": "docs/00.workspace/03.process/",
       "sections": [
-        { "id": "process-rules", "label": "규범 규칙 표", "heading": "Normative Rules" },
+        {
+          "id": "process-rules",
+          "label": "규범 규칙 표",
+          "heading": "Normative Rules"
+        },
         {
           "id": "process-transitions",
           "label": "상태 전이 및 승인 절차",
@@ -174,7 +206,11 @@
           "label": "장애 복구 및 롤백 절차",
           "heading": "Recovery and Rollback"
         },
-        { "id": "maintenance-stop", "label": "중단 조건", "heading": "Stop Conditions" }
+        {
+          "id": "maintenance-stop",
+          "label": "중단 조건",
+          "heading": "Stop Conditions"
+        }
       ]
     },
     {
@@ -192,7 +228,11 @@
           "label": "컴포넌트 및 데이터 흐름",
           "heading": "Building Blocks"
         },
-        { "id": "prod-ad-topology", "label": "배포·운영 토폴로지", "heading": "Runtime Behavior" },
+        {
+          "id": "prod-ad-topology",
+          "label": "배포·운영 토폴로지",
+          "heading": "Runtime Behavior"
+        },
         {
           "id": "prod-ad-promotion",
           "label": "지속 운영 문서 승격 계획",
@@ -205,15 +245,35 @@
       "profile": "sdlc:architecture-decision",
       "folder": "docs/02.architecture/02.decisions/",
       "sections": [
-        { "id": "prod-adr-context", "label": "개발 맥락과 제약", "heading": "Problem and Drivers" },
-        { "id": "prod-adr-options", "label": "검토한 기술 대안", "heading": "Considered Options" },
-        { "id": "prod-adr-choice", "label": "선택과 근거", "heading": "Chosen Option" },
-        { "id": "prod-adr-impact", "label": "운영 영향 및 이관 대상", "heading": "Impacts" }
+        {
+          "id": "prod-adr-context",
+          "label": "개발 맥락과 제약",
+          "heading": "Problem and Drivers"
+        },
+        {
+          "id": "prod-adr-options",
+          "label": "검토한 기술 대안",
+          "heading": "Considered Options"
+        },
+        {
+          "id": "prod-adr-choice",
+          "label": "선택과 근거",
+          "heading": "Chosen Option"
+        },
+        {
+          "id": "prod-adr-impact",
+          "label": "운영 영향 및 이관 대상",
+          "heading": "Impacts"
+        }
       ]
     }
   ],
   "folder_prefixes": [
-    { "folder": "docs/00.workspace/01.project/", "prefix": "WS-PRJ", "legacy_prefixes": [] },
+    {
+      "folder": "docs/00.workspace/01.project/",
+      "prefix": "WS-PRJ",
+      "legacy_prefixes": []
+    },
     {
       "folder": "docs/00.workspace/02.architecture/01.descriptions/",
       "prefix": "WS-AD",
@@ -224,10 +284,26 @@
       "prefix": "WS-ADR",
       "legacy_prefixes": []
     },
-    { "folder": "docs/00.workspace/03.process/", "prefix": "WS-PRC", "legacy_prefixes": [] },
-    { "folder": "docs/00.workspace/04.quality/", "prefix": "WS-QUA", "legacy_prefixes": [] },
-    { "folder": "docs/00.workspace/05.environment/", "prefix": "WS-ENV", "legacy_prefixes": [] },
-    { "folder": "docs/00.workspace/06.maintenance/", "prefix": "WS-MNT", "legacy_prefixes": [] },
+    {
+      "folder": "docs/00.workspace/03.process/",
+      "prefix": "WS-PRC",
+      "legacy_prefixes": []
+    },
+    {
+      "folder": "docs/00.workspace/04.quality/",
+      "prefix": "WS-QUA",
+      "legacy_prefixes": []
+    },
+    {
+      "folder": "docs/00.workspace/05.environment/",
+      "prefix": "WS-ENV",
+      "legacy_prefixes": []
+    },
+    {
+      "folder": "docs/00.workspace/06.maintenance/",
+      "prefix": "WS-MNT",
+      "legacy_prefixes": []
+    },
     {
       "folder": "docs/02.architecture/01.descriptions/",
       "prefix": "PROD-AD",
@@ -267,27 +343,7 @@
   },
   "migration_exceptions": {
     "retire": "P17",
-    "unprefixed_documents": [
-      "docs/00.workspace/01.project/glossary.md",
-      "docs/00.workspace/01.project/standards.md",
-      "docs/00.workspace/02.architecture/01.descriptions/workspace-control-plane.md",
-      "docs/00.workspace/03.process/ci-cd-workflow.md",
-      "docs/00.workspace/03.process/documentation-protocol.md",
-      "docs/00.workspace/03.process/git-workflow.md",
-      "docs/00.workspace/03.process/github-repository-governance.md",
-      "docs/00.workspace/03.process/project-initialization-intake.md",
-      "docs/00.workspace/03.process/sdlc-gates.md",
-      "docs/00.workspace/03.process/sdlc.md",
-      "docs/00.workspace/03.process/template-document-lifecycle.md",
-      "docs/00.workspace/03.process/versioning.md",
-      "docs/00.workspace/04.quality/approval-boundaries.md",
-      "docs/00.workspace/04.quality/data-handling.md",
-      "docs/00.workspace/04.quality/design-system.md",
-      "docs/00.workspace/04.quality/postflight.md",
-      "docs/00.workspace/04.quality/quality-standards.md",
-      "docs/00.workspace/05.environment/environment-readiness.md",
-      "docs/00.workspace/06.maintenance/workspace-maintenance.md"
-    ],
+    "unprefixed_documents": [],
     "missing_sections": [],
     "references": [
       {

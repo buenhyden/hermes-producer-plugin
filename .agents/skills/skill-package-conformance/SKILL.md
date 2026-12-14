@@ -3,7 +3,7 @@ name: "skill-package-conformance"
 description: "Verify that a governed Skill's reachable resources and native projections survive a prepared maintenance, release, or derived-project copy with the expected file sets and bytes. Use for missing or orphaned package resources, transitive-reference failures, mixed provider metadata, or packaging omissions; governance disposition and agent behavior evaluation remain separate procedures."
 metadata:
   title: "Skill Package Conformance"
-  version: "3.0.3"
+  version: "3.0.4"
   type: "governance/skill"
   status: "active"
   owner: "Governance Architect"
@@ -77,7 +77,7 @@ bootstrap output.
 - [Governance Audit](../governance-audit/SKILL.md)
 - [Agent Instruction Surface](../agent-instruction-surface/SKILL.md)
 - [Role Activation](../../governance/role-activation.md)
-- [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 
 ### Failure Handling
 

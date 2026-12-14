@@ -31,7 +31,7 @@ CHANGED_FILES="$(
 printf 'Branch: %s\n' "$BRANCH"
 printf 'Changed files: %s\n' "$CHANGED_FILES"
 printf 'Authority: .agents/governance/bootstrap.md\n'
-printf 'Approval:  docs/00.workspace/04.quality/approval-boundaries.md\n'
-printf 'Postflight: docs/00.workspace/04.quality/postflight.md (checks follow purpose and final inputs)\n'
+printf 'Approval:  docs/00.workspace/04.quality/0001-approval-boundaries.md\n'
+printf 'Postflight: docs/00.workspace/04.quality/0004-postflight.md (checks follow purpose and final inputs)\n'
 # One line when the scheduled session analysis failed, stalled or is overdue.
 python3 "$PROJECT_DIR/scripts/harness/session-analysis.py" notice 2>/dev/null || true

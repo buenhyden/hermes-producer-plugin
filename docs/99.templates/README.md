@@ -1,6 +1,6 @@
 ---
 title: "Template Catalog"
-version: "7.2.2"
+version: "7.2.3"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
@@ -304,7 +304,7 @@ model policy가 소유합니다. 생성된 adapter 자체는 runtime discovery�
 
 - [Document Contract Registry](./registry.json)
 - [Registry schemas](01.contracts/)
-- [Documentation protocol](../00.workspace/03.process/documentation-protocol.md)
+- [Documentation protocol](../00.workspace/03.process/0002-documentation-protocol.md)
 
 ##### Checks
 

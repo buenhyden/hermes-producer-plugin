@@ -3,7 +3,7 @@ name: "agent-eval"
 description: "Judge whether a workspace agent surface produces the behavior it declares, by fixing the evaluated version before the rubric is written and recording the run against a threshold set in advance. Use this Skill when a role, Skill, prompt, or provider adapter must be evaluated, or when an evaluation result must be reproducible."
 metadata:
   title: "Agent Eval"
-  version: "3.0.3"
+  version: "3.0.4"
   type: "governance/skill"
   status: "active"
   owner: "Agent Evaluator"
@@ -93,8 +93,8 @@ must be reproducible by a second reader.
 
 - [Evaluation Surface](../../evaluations/README.md)
 - [Agent Evaluator](../../roles/agent-evaluator.md)
-- [Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md)
-- [Documentation Protocol](../../../docs/00.workspace/03.process/documentation-protocol.md)
+- [Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md)
+- [Documentation Protocol](../../../docs/00.workspace/03.process/0002-documentation-protocol.md)
 - Stage 90 References (`docs/90.references/README.md`)
 
 ### Failure Handling
@@ -127,7 +127,7 @@ owning Spec Task, as step 9 states.
 
 ### Handoff
 
-Apply [Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md) and Postflight
+Apply [Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md) and Postflight
 to selected checks, retained observations and broader validation where the
 phase or unknown impact requires it. An evaluation handoff alone adds no
 aggregate.

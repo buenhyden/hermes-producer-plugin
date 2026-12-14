@@ -1,10 +1,11 @@
 ---
 title: "Template Document Lifecycle and Ownership"
-version: "11.1.1"
+version: "11.1.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
 updated: "2026-12-14"
+artifact_id: "WS-PRC-0008"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Template Document Lifecycle and Ownership
@@ -38,7 +39,7 @@ current work while delegating each document's state machine to Stage 99.
 
 The Governance Architect owns this policy, as its front matter records.
 This file cites no amendment basis of its own. Any Stage 00 policy change still
-falls under the first row of the [Approval Boundaries](../04.quality/approval-boundaries.md)
+falls under the first row of the [Approval Boundaries](../04.quality/0001-approval-boundaries.md)
 Surface or action table.
 
 ##### Applies To
@@ -52,7 +53,7 @@ Tombstones.
 This policy records no separate exclusion. The Requirements state its
 boundary with other owners: the selected Registry profile owns each
 document's lifecycle states and transitions, and the
-[Documentation Protocol](documentation-protocol.md) owns disposition.
+[Documentation Protocol](0002-documentation-protocol.md) owns disposition.
 
 #### Rules
 
@@ -99,7 +100,7 @@ The rule text below is canonical; this table is its index.
    sole Promotion receipt carrying durable meaning to its current Stage 00, 01,
    02 or 05 owner.
 5. Lifecycle state and disposition are separate contracts. The
-   [Documentation Protocol](documentation-protocol.md) owns disposition
+   [Documentation Protocol](0002-documentation-protocol.md) owns disposition
    meaning, movement, citation, and current-authority boundaries.
 6. Every profile selects one registered retention mode. Git history owns
    provenance for a former Stage 98 body under ADR-0014.
@@ -177,8 +178,8 @@ This policy records no separate migration or adoption step.
 
 ###### Related Documents
 
-- [SDLC](sdlc.md)
-- [Documentation Protocol](documentation-protocol.md)
+- [SDLC](0006-sdlc.md)
+- [Documentation Protocol](0002-documentation-protocol.md)
 - Project Architecture (`docs/02.architecture/README.md`)
 - Document Registry (`docs/99.templates/registry.json`)
 

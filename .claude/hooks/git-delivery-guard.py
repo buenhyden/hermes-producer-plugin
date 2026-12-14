@@ -41,7 +41,7 @@ import signal
 import subprocess
 import sys
 
-DOC = "docs/00.workspace/03.process/git-workflow.md"
+DOC = "docs/00.workspace/03.process/0003-git-workflow.md"
 DEADLINE = 10  # seconds; past it the guard asks on a risky line
 PROTECTED = ("main", "dev")
 OPS = set(";&|()<>")

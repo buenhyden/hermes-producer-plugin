@@ -1,10 +1,10 @@
 ---
 title: "Role Activation"
-version: "5.1.3"
+version: "5.1.4"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-10"
+updated: "2026-12-14"
 scope: {"subject": "Project-Template agent execution", "layer": "agent"}
 ---
 # Role Activation
@@ -38,7 +38,7 @@ reviewed, and handed off.
 
 Governance Architect owns this policy, as its front matter records. Amending it
 is a Stage 00 policy change under
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md), which this policy cites.
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md), which this policy cites.
 
 ##### Applies To
 
@@ -50,7 +50,7 @@ review, and ownership handoff.
 The scope names non-trivial work units; a trivial, low-risk edit is handled
 under Exceptions. This policy assigns independent semantic review but
 does not define it: Requirements item 9 places that review under
-[Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md).
+[Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md).
 
 #### Rules
 
@@ -124,7 +124,7 @@ The rule text below is canonical; this table is its index.
 9. The role that authors a governed surface does not also judge whether that
    surface works. A policy and the check that enforces it, and a role or Skill
    and the evaluation of its behavior, are separate ownerships. Independent
-   semantic review under [Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md) uses a separate read-only agent
+   semantic review under [Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md) uses a separate read-only agent
    or the one-person owner review route. Switching the author's role label does not establish independence;
    a separate agent reviewer returns findings without editing reviewed files.
 10. Role availability, provider discovery, and task activation are distinct. A
@@ -191,7 +191,7 @@ checks; a check gets no provider credential. Named Docker or
 Kubernetes resource claims are coordination names, not external locks. Ignored
 files a worker writes are not seen by the ownership check. Actual execution
 limits and ownership-verified recovery follow
-[Environment Readiness](../../docs/00.workspace/05.environment/environment-readiness.md),
+[Environment Readiness](../../docs/00.workspace/05.environment/0001-environment-readiness.md),
 including provably owned descendants after their leader exits; unknown or
 foreign processes are not authorized cleanup targets. A failed unit is not
 automatically retried (R15).
@@ -206,8 +206,8 @@ local structural handoff validation (Requirements).
 ##### Owner
 
 Governance Architect writes this policy, as its front matter records. Under
-[Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md), routine review follows
-[Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md) and a protected Stage 00 policy
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md), routine review follows
+[Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md) and a protected Stage 00 policy
 change needs human authorization before mutation. This policy names no other
 reviewer or approver.
 
@@ -222,9 +222,9 @@ recorded checks are those under Verification.
 
 - [Roles](../roles/README.md)
 - [Role Routing](./role-routing.md)
-- [Approval Boundaries](../../docs/00.workspace/04.quality/approval-boundaries.md)
-- [Project Initialization Intake](../../docs/00.workspace/03.process/project-initialization-intake.md)
-- [SDLC](../../docs/00.workspace/03.process/sdlc.md)
+- [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
+- [Project Initialization Intake](../../docs/00.workspace/03.process/0005-project-initialization-intake.md)
+- [SDLC](../../docs/00.workspace/03.process/0006-sdlc.md)
 
 ## 적용과 확인
 

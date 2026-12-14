@@ -1,6 +1,6 @@
 ---
 title: "Evaluation Surface"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/readme"
 status: "active"
 owner: "Agent Evaluator"
@@ -103,7 +103,7 @@ Documents에 나열된 기록만 이 표면의 실제 평가 범위입니다. �
 
 [Agent Eval](../skills/agent-eval/SKILL.md)은 실행 절차,
 [Agent Evaluator](../roles/agent-evaluator.md)는 작성 책임,
-[Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md)는 검증 기준을 정의합니다.
+[Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md)는 검증 기준을 정의합니다.
 이 README의 Documents 표는 실제 구성원 파일의 색인이며 원본 기록을 대신하지 않습니다.
 
 ##### Change and Retirement
@@ -119,9 +119,9 @@ Documents에 나열된 기록만 이 표면의 실제 평가 범위입니다. �
 
 ##### Policy and Templates
 
-- [Quality Standards](../../docs/00.workspace/04.quality/quality-standards.md)
-- [Project Initialization Intake](../../docs/00.workspace/03.process/project-initialization-intake.md)
-- [Documentation Protocol](../../docs/00.workspace/03.process/documentation-protocol.md)
+- [Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md)
+- [Project Initialization Intake](../../docs/00.workspace/03.process/0005-project-initialization-intake.md)
+- [Documentation Protocol](../../docs/00.workspace/03.process/0002-documentation-protocol.md)
 
 ## 적용과 확인
 

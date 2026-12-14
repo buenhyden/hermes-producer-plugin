@@ -1,6 +1,6 @@
 ---
 title: "Agent Governance Hub"
-version: "5.0.1"
+version: "5.0.2"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -141,11 +141,11 @@ context collection, commit-message 경로입니다. 각 문서는 소비자를 �
 
 ###### Create and Review
 
-[bootstrap](./governance/bootstrap.md)을 로드하고, [approval boundaries](../docs/00.workspace/04.quality/approval-boundaries.md)를
+[bootstrap](./governance/bootstrap.md)을 로드하고, [approval boundaries](../docs/00.workspace/04.quality/0001-approval-boundaries.md)를
 통해 조치를 분류하고, 하나의 기본 [canonical role](./roles/README.md)을 선택한
-뒤 [SDLC](../docs/00.workspace/03.process/sdlc.md)를 따릅니다. 거버넌스 대상 문서의 형식과
+뒤 [SDLC](../docs/00.workspace/03.process/0006-sdlc.md)를 따릅니다. 거버넌스 대상 문서의 형식과
 생애주기는 Stage 99 Registry (`docs/99.templates/registry.json`)를 통해
-해결합니다. 최종 입력의 검증과 인계는 [Postflight](../docs/00.workspace/04.quality/postflight.md)를
+해결합니다. 최종 입력의 검증과 인계는 [Postflight](../docs/00.workspace/04.quality/0004-postflight.md)를
 따릅니다. 인계만으로 새 aggregate 실행을 요구하지 않습니다.
 
 공통 점검은 위에서 이름 붙인 aggregate 검증 경로를 사용해

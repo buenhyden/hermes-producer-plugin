@@ -1,10 +1,11 @@
 ---
 title: "Versioning"
-version: "5.0.2"
+version: "5.0.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
+artifact_id: "WS-PRC-0009"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Versioning
@@ -39,7 +40,7 @@ public contract a consumer can rely on.
 
 The Governance Architect owns this policy, as its front matter records.
 Amending it is a Stage 00 policy change under
-[Approval Boundaries](../04.quality/approval-boundaries.md). It is the Policy Owner of the
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md). It is the Policy Owner of the
 SemVer terms in [Repository Vocabulary](../../../.agents/knowledge/glossary.md), which keeps
 their meaning.
 
@@ -53,7 +54,7 @@ document identity space and the input packages this workspace reads.
 
 A derived project's product versions belong to its own policy. Who may create
 a tag or publish a release is Stage 05 operations and
-[Git Workflow](git-workflow.md); this policy states only what the version
+[Git Workflow](0003-git-workflow.md); this policy states only what the version
 value means. Document status, Task completion and a merged PR are not version
 values.
 
@@ -97,7 +98,7 @@ derived from it or refers to it.
 | Input package | the package name, such as `v14.7` revision `20261113_r1` | Kept as named; not SemVer | The user |
 
 Status, approval, execution, acceptance, completion and integration are
-separate axes under [SDLC](sdlc.md#status-axes); none of them is a version
+separate axes under [SDLC](0006-sdlc.md#status-axes); none of them is a version
 value, and none changes a version by itself.
 
 ###### 2. Grammar and precedence
@@ -189,7 +190,7 @@ reused or rewound.
 A Conventional Commit type is an input to the version decision, never the
 decision: `docs:` or `chore:` alone does not settle NO_CHANGE, and the actual
 contract difference is judged. Any type may carry a breaking marker, read as
-[Git Workflow](git-workflow.md) states. A tag is not created per commit, and
+[Git Workflow](0003-git-workflow.md) states. A tag is not created per commit, and
 only the sole producer writes a tag or CHANGELOG entry.
 
 Document identifiers live in the Baseline Namespace. The final cutover may start
@@ -225,7 +226,7 @@ no review or withdrawal step.
 | Adoption immutability | The Registry contract-adoption check, which pins each edition's digest |
 | Release order and tag reuse | `scripts/setup/versioned-release.py`, which refuses an older version, an existing tag and a version already in the source CHANGELOG |
 | Commit breaking markers | The Commitizen grammar in `.cz.toml` |
-| Document version and `updated` moving together | [Documentation Protocol](documentation-protocol.md) section 4 and the review its Review risk requires |
+| Document version and `updated` moving together | [Documentation Protocol](0002-documentation-protocol.md) section 4 and the review its Review risk requires |
 
 A rule this table does not list is confirmed by the review its Review risk requires until a
 check realizes it. The owning Task records which checks ran on its candidate,
@@ -252,15 +253,15 @@ confirms the increment of each change.
 
 ##### Review Triggers
 
-A change to this policy is governance maintenance under [SDLC](sdlc.md).
+A change to this policy is governance maintenance under [SDLC](0006-sdlc.md).
 The front matter `version` and `updated` fields identify the current revision.
 
 ###### Related Documents
 
-- [SDLC](sdlc.md)
-- [Documentation Protocol](documentation-protocol.md)
-- [Git Workflow](git-workflow.md)
-- [CI/CD Workflow](ci-cd-workflow.md)
+- [SDLC](0006-sdlc.md)
+- [Documentation Protocol](0002-documentation-protocol.md)
+- [Git Workflow](0003-git-workflow.md)
+- [CI/CD Workflow](0001-ci-cd-workflow.md)
 - [Repository Vocabulary](../../../.agents/knowledge/glossary.md)
 
 ## 적용과 확인

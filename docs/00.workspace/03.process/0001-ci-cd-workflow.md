@@ -1,10 +1,11 @@
 ---
 title: "CI/CD Workflow Governance"
-version: "5.0.4"
+version: "5.0.5"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
 updated: "2026-12-14"
+artifact_id: "WS-PRC-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # CI/CD Workflow Governance
@@ -37,7 +38,7 @@ and deployment approval with evidence appropriate to each execution boundary.
 ###### Authority
 
 Governance Architect owns this policy, as its front matter records. Amending it
-follows the Stage 00 policy control in [Approval Boundaries](../04.quality/approval-boundaries.md).
+follows the Stage 00 policy control in [Approval Boundaries](../04.quality/0001-approval-boundaries.md).
 
 ##### Applies To
 
@@ -115,8 +116,8 @@ substitutes for approval nor makes a failed required check pass.
 
 ###### 2. Pull-request and integration checks
 
-[Git Workflow](git-workflow.md) owns the stage allocation; workflows consume
-that allocation without a second phase table. [Quality Standards](../04.quality/quality-standards.md)
+[Git Workflow](0003-git-workflow.md) owns the stage allocation; workflows consume
+that allocation without a second phase table. [Quality Standards](../04.quality/0005-quality-standards.md)
 owns purpose applicability and coverage evidence.
 
 The PR-title producer reads the trusted base `.cz.toml` and applies its authored
@@ -251,7 +252,7 @@ rewrite or extra commit-range grammar producer is introduced.
 - Dispatching the release producer, whose local entry is
   `scripts/setup/versioned-release.py`, and workflows, and observing their
   runs, fall under the standing delegation whose scope
-  [Approval Boundaries](../04.quality/approval-boundaries.md) (R7) states.
+  [Approval Boundaries](../04.quality/0001-approval-boundaries.md) (R7) states.
   A `v<SemVer>` tag or GitHub Release is still created only by that producer;
   a hand-made tag or release stays prohibited (a conduct rule, not enforced
   by the guard), and every hosted gate still
@@ -292,7 +293,7 @@ rewrite or extra commit-range grammar producer is introduced.
   It must be reviewed and merged before publication. Do not generate a dev
   changelog, amend the changelog after release as the normal path, or let tag
   pushes launch a second changelog/release producer.
-- [Versioning](versioning.md) owns what a version value means and when it
+- [Versioning](0009-versioning.md) owns what a version value means and when it
   increases; this policy owns how the tag and release are produced.
 - Publication binds one immutable `v<SemVer>` tag and its matching GitHub
   Release to the exact merged main release candidate. The version, changelog,
@@ -380,7 +381,7 @@ tool limitation.
 
 This policy records no separate approver for a conditionally absent check; its
 owning policy declares the condition. A permitted integration exception is
-scoped in its current Task under [Approval Boundaries](../04.quality/approval-boundaries.md),
+scoped in its current Task under [Approval Boundaries](../04.quality/0001-approval-boundaries.md),
 as section 2 states.
 
 #### Enforcement
@@ -423,7 +424,7 @@ required hosted, generated-release or publication-candidate execution
 ##### Owner
 
 Governance Architect writes this policy, as its front matter records.
-[Approval Boundaries](../04.quality/approval-boundaries.md) requires approval before a Stage 00
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md) requires approval before a Stage 00
 policy changes authority, lifecycle, form, runtime route, permission, hook, or
 model selection. This policy records no separate reviewer.
 
@@ -431,14 +432,14 @@ model selection. This policy records no separate reviewer.
 
 The front matter `version` and `updated` fields identify this
 policy's current revision. An amendment updates its affected consumers under the same scope, as
-[Approval Boundaries](../04.quality/approval-boundaries.md) requires.
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md) requires.
 
 ###### Related Documents
 
-- [Git Workflow](git-workflow.md)
-- [Quality Standards](../04.quality/quality-standards.md)
-- [Approval Boundaries](../04.quality/approval-boundaries.md)
-- [GitHub Repository Governance](github-repository-governance.md)
+- [Git Workflow](0003-git-workflow.md)
+- [Quality Standards](../04.quality/0005-quality-standards.md)
+- [Approval Boundaries](../04.quality/0001-approval-boundaries.md)
+- [GitHub Repository Governance](0004-github-repository-governance.md)
 - Operations procedures (`docs/05.operations/README.md`)
 
 ## 적용과 확인

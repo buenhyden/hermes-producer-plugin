@@ -22,6 +22,7 @@ try:
     from .form_generations import generation7_view
     from .lifecycle_types import acceptance_identity
     from .markdown_links import anchor_present, section_destinations, visible_markdown
+    from . import policy_paths
 except ImportError:  # pragma: no cover - direct validation entrypoint
     from common_document import (
         _HEADING,
@@ -36,6 +37,7 @@ except ImportError:  # pragma: no cover - direct validation entrypoint
     from form_generations import generation7_view
     from lifecycle_types import acceptance_identity
     from markdown_links import anchor_present, section_destinations, visible_markdown
+    import policy_paths
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = "docs/99.templates/01.contracts/common-document-contract.json"
@@ -200,6 +202,14 @@ def _file_target(
     )
     _safe(root, relative)
     candidate = root / relative
+    if not candidate.is_file():
+        relocated = Path(
+            policy_paths.relocated_link_target(root, source, str(candidate))
+        )
+        if relocated != candidate and relocated.is_file():
+            relative = relocated.relative_to(root).as_posix()
+            _safe(root, relative)
+            candidate = relocated
     if not candidate.is_file() or (inventory is not None and relative not in inventory):
         raise ValueError("target is not an available repository file")
     if fragment and (

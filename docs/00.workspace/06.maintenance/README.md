@@ -1,10 +1,10 @@
 ---
 title: "Workspace Maintenance"
-version: "2.0.1"
+version: "2.0.2"
 type: "common/readme"
 status: "active"
 owner: "Ops Manager"
-updated: "2026-12-09"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Maintenance
@@ -61,7 +61,7 @@ Template 유지보수 워크스페이스에서는 템플릿 개발에 적용하�
 
 | Path | Purpose |
 | --- | --- |
-| [workspace-maintenance.md](./workspace-maintenance.md) | Workspace Maintenance |
+| [workspace-maintenance.md](./0001-workspace-maintenance.md) | Workspace Maintenance |
 
 ##### Owners
 
@@ -71,7 +71,7 @@ Engineer가, 런타임 준비는 Infra DevOps가 소유합니다.
 ###### Authority Boundary
 
 이 색인은 권한 근거를 안내하며 실행 권한을 부여하지 않습니다. 승인된 작업은
-[Approval Boundaries](../04.quality/approval-boundaries.md)와 소유 Task를 따릅니다.
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md)와 소유 Task를 따릅니다.
 
 #### Usage
 
@@ -80,12 +80,12 @@ Engineer가, 런타임 준비는 Infra DevOps가 소유합니다.
 ###### Upstream and Downstream
 
 - [Workspace Policies](../README.md)
-- [Workspace control-plane view](../02.architecture/01.descriptions/workspace-control-plane.md)
+- [Workspace control-plane view](../02.architecture/01.descriptions/0001-workspace-control-plane.md)
 - [Product operations](../../05.operations/README.md)
 
 ###### Policy and Templates
 
-- [Environment Readiness](../05.environment/environment-readiness.md)
+- [Environment Readiness](../05.environment/0001-environment-readiness.md)
 - [Memory and Context](../../../.agents/governance/memory-and-context.md)
 - [Registry](../../99.templates/README.md)
 

@@ -3,7 +3,7 @@ name: "spec-driven-sdlc"
 description: "Create, execute, verify, and close one Spec Package through the canonical SDLC without introducing a second planning or completion workflow. Use this Skill when opening or resuming a Spec Package, when a Task needs the completion evidence its change kind requires, or when checking Task-derived package completion against current Spec and Plan authority."
 metadata:
   title: "Spec-Driven SDLC"
-  version: "9.0.4"
+  version: "9.0.5"
   type: "governance/skill"
   status: "active"
   owner: "Governance Architect"
@@ -61,7 +61,7 @@ Derived-project initialization belongs to
    Authority-only Spec and Plan remain approved after completed execution; do
    not save execution summaries. Retain the package for review.
 9. Any later removal of a completed Spec Package requires separate explicit authorization
-   under the [Documentation Protocol](../../../docs/00.workspace/03.process/documentation-protocol.md).
+   under the [Documentation Protocol](../../../docs/00.workspace/03.process/0002-documentation-protocol.md).
    Apply its disposition-time hold, consumer and exact-byte Git recovery
    preconditions through Governance Audit before removal; retain that evidence
    in the owning Task without creating a parallel Archive record.
@@ -82,10 +82,10 @@ Derived-project initialization belongs to
 
 #### Related Documents
 
-- [SDLC](../../../docs/00.workspace/03.process/sdlc.md)
-- [SDLC Gates](../../../docs/00.workspace/03.process/sdlc-gates.md)
-- [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md)
-- [Documentation Protocol](../../../docs/00.workspace/03.process/documentation-protocol.md)
+- [SDLC](../../../docs/00.workspace/03.process/0006-sdlc.md)
+- [SDLC Gates](../../../docs/00.workspace/03.process/0007-sdlc-gates.md)
+- [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
+- [Documentation Protocol](../../../docs/00.workspace/03.process/0002-documentation-protocol.md)
 - Template Forms (`docs/99.templates/02.templates/README.md`)
 - Spec Packages (`docs/03.specs/README.md`)
 - [Agent Handoff Contract](../../prompts/agent-handoff.md)
@@ -119,7 +119,7 @@ execution summaries are not saved and the package is retained for review.
 
 Preserve recorded verification with its original observation attribution only
 while its relevant inputs and applicability remain unchanged under
-[Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md). Retaining a Task
+[Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md). Retaining a Task
 record does not enable a persistent PASS cache or make a validator skip its
 selected checks. For an evidence-only Task update, refresh affected document,
 relationship, status and evidence checks; follow Quality Standards for retained
@@ -164,6 +164,6 @@ record the returned verdict in the owning Task.
 ### Limits
 
 The remaining three require semantic judgement under
-[Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md): that only approved
+[Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md): that only approved
 scope was executed, that the review matched the Task's Review risk, and that residual risk was
 recorded rather than absorbed.

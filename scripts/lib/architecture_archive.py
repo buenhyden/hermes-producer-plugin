@@ -201,10 +201,19 @@ def section_findings(root: Path, contract: dict, files: list[str]) -> list[str]:
             for path in files
             if any(_posix_glob_match(target, path) for target in targets)
         ]
+        expected_type = profile.get("authored_type") or (
+            f"{profile['type']}/{profile['profile']}"
+        )
         for path in members:
             if not (root / path).is_file():
                 continue
-            headings = payload_headings((root / path).read_text(encoding="utf-8"))
+            text = (root / path).read_text(encoding="utf-8")
+            if path != profile["template"]:
+                doc_fields = _fields(text, path)
+                doc_type = (doc_fields or {}).get("type")
+                if doc_type is not None and doc_type != expected_type:
+                    continue
+            headings = payload_headings(text)
             missing = {heading for heading in required if heading not in headings}
             checked.add(path)
             if missing == recorded.get(path, set()):

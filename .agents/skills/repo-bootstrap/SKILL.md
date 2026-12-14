@@ -3,7 +3,7 @@ name: "repo-bootstrap"
 description: "Initialize a clean released Project-Template clone from explicit intake, or diagnose incomplete clone setup while preserving inherited governance. Use for the template-to-derived transition; opening or resuming an approved change package belongs to spec-driven-sdlc."
 metadata:
   title: "Repo Bootstrap"
-  version: "4.0.3"
+  version: "4.0.4"
   type: "governance/skill"
   status: "active"
   owner: "Governance Architect"
@@ -66,13 +66,13 @@ Do not use this Skill for later package lifecycle changes; they use
 #### Inputs
 
 - The intake fields come from
-  [Project Initialization Intake](../../../docs/00.workspace/03.process/project-initialization-intake.md)
+  [Project Initialization Intake](../../../docs/00.workspace/03.process/0005-project-initialization-intake.md)
   and the session-entry sequence from [Bootstrap](../../governance/bootstrap.md).
   Intake that is incomplete blocks authoring; it is not filled in with a guess.
 - Inherited-document classification follows
-  [Template Document Lifecycle](../../../docs/00.workspace/03.process/template-document-lifecycle.md).
+  [Template Document Lifecycle](../../../docs/00.workspace/03.process/0008-template-document-lifecycle.md).
 - Tool classification follows
-  [Environment Readiness](../../../docs/00.workspace/05.environment/environment-readiness.md).
+  [Environment Readiness](../../../docs/00.workspace/05.environment/0001-environment-readiness.md).
 - Bootstrap output goes on a working branch; protected branches accept reviewed
   pull requests only. Confirm the clean release origin, template identity,
   authorized target paths and any purpose-reviewed technical IO timeout; retain the pre-bootstrap
@@ -81,10 +81,10 @@ Do not use this Skill for later package lifecycle changes; they use
 #### Related Documents
 
 - [Bootstrap](../../governance/bootstrap.md)
-- [Project Initialization Intake](../../../docs/00.workspace/03.process/project-initialization-intake.md)
-- [Template Document Lifecycle](../../../docs/00.workspace/03.process/template-document-lifecycle.md)
-- [Environment Readiness](../../../docs/00.workspace/05.environment/environment-readiness.md)
-- [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md)
+- [Project Initialization Intake](../../../docs/00.workspace/03.process/0005-project-initialization-intake.md)
+- [Template Document Lifecycle](../../../docs/00.workspace/03.process/0008-template-document-lifecycle.md)
+- [Environment Readiness](../../../docs/00.workspace/05.environment/0001-environment-readiness.md)
+- [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [Governance Architect](../../roles/governance-architect.md)
 - [Spec-Driven SDLC](../spec-driven-sdlc/SKILL.md)
 

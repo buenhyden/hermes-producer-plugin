@@ -3,7 +3,7 @@ name: "change-review"
 description: "Classify the findings of a proposed change by severity and issue a verdict from a fixed set, so that two reviews of the same change produce comparable output. Use this Skill when a diff is reviewed against its approved scope, its acceptance criteria, and its validation evidence."
 metadata:
   title: "Change Review"
-  version: "4.2.0"
+  version: "4.2.1"
   type: "governance/skill"
   status: "active"
   owner: "Code Reviewer"
@@ -24,7 +24,7 @@ acceptance criteria, and its validation evidence.
 ### When Not to Use
 
 - The fields an actionable finding carries beyond the three below are owned by
-  [Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md); this Skill sets
+  [Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md); this Skill sets
   the severity rule and the verdict rule, not the report format.
 
 ## Procedure
@@ -39,7 +39,7 @@ acceptance criteria, and its validation evidence.
    found tend to be the ones that justify the tier already chosen.
 
    Before an agent review that requires a read-only boundary, use the selected
-   [environment route](../../../docs/00.workspace/05.environment/environment-readiness.md#restricted-review-execution)
+   [environment route](../../../docs/00.workspace/05.environment/0001-environment-readiness.md#restricted-review-execution)
    and provider note to obtain a restricted parent. Carry only the applicable
    requirement/design, actual candidate diff and source closure, known checks
    and limitations into a fresh context. Never preselect the verdict or present
@@ -157,7 +157,7 @@ verdict off the set, is what makes two runs comparable.
   its paths. A finding with no contract behind it is a preference.
 - Confirm the reviewer is a separate agent from the author under
   [Role Activation](../../governance/role-activation.md), with read-only scope.
-  Apply [Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md) to determine
+  Apply [Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md) to determine
   the semantic-review obligation and its evidence; a role-label change is not
   an independent assignment.
 - This procedure reads and reports. It edits nothing it reviews, and it grants
@@ -175,9 +175,9 @@ verdict off the set, is what makes two runs comparable.
 
 #### Related Documents
 
-- [Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md)
-- [Approval Boundaries](../../../docs/00.workspace/04.quality/approval-boundaries.md)
-- [SDLC Gates](../../../docs/00.workspace/03.process/sdlc-gates.md)
+- [Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md)
+- [Approval Boundaries](../../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
+- [SDLC Gates](../../../docs/00.workspace/03.process/0007-sdlc-gates.md)
 - [Spec-Driven SDLC](../spec-driven-sdlc/SKILL.md)
 - [Code Reviewer](../../roles/code-reviewer.md)
 
@@ -217,14 +217,14 @@ basis that step 7 returns to the Spec Task owner for recording.
 
 ### Handoff
 
-Final-input evidence follows [Git Workflow](../../../docs/00.workspace/03.process/git-workflow.md)
+Final-input evidence follows [Git Workflow](../../../docs/00.workspace/03.process/0003-git-workflow.md)
 and Quality Standards: retain valid unchanged-input observations, refresh
 affected checks, and select broader verification when impact cannot be bounded.
 Final handoff alone does not require another aggregate. Actual output is
 reviewed by the independent agent. An unresolved failure on applicable current
 inputs is a blocking finding under step 4, whatever the change claims about
 its own checks. Resolve findings using current, sufficient evidence under
-[Quality Standards](../../../docs/00.workspace/04.quality/quality-standards.md); retain a failed
+[Quality Standards](../../../docs/00.workspace/04.quality/0005-quality-standards.md); retain a failed
 aggregate's actual result rather than relabelling it as passed. A check that
 is skipped or unavailable is not a pass and is recorded as unevidenced.
 

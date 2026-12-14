@@ -53,7 +53,7 @@ Text.
 
 | Durable contract | Promoted to | Where |
 | --- | --- | --- |
-| The rule | `docs/00.workspace/03.process/sdlc.md` | SDLC Stages |
+| The rule | `docs/00.workspace/03.process/0006-sdlc.md` | SDLC Stages |
 """
 RESULTS9 = (
     "| Evidence | Criteria | Work Unit | Method | Candidate | Tool and Config "
@@ -73,7 +73,7 @@ RECEIPT9 = (
     "| Promotion ID | Durable contract | Promoted to | Where | Target Commit "
     "| Consumer Updated | Verification Result | Accepted By | Residual |\n"
     "| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
-    f"| PRM-0097-01 | The rule | `docs/00.workspace/03.process/sdlc.md` | SDLC Stages | {SHA} "
+    f"| PRM-0097-01 | The rule | `docs/00.workspace/03.process/0006-sdlc.md` | SDLC Stages | {SHA} "
     "| yes | PASS | Governance Architect | none |\n"
 )
 
@@ -119,7 +119,7 @@ PLAN9 = PLAN8.replace(
     "| Promotion ID | Origin | Target Owner | Target Document | Consumer Update "
     "| Verification | Receipt Task |\n"
     "| --- | --- | --- | --- | --- | --- | --- |\n"
-    "| PRM-0097-01 | AC-0097-01 | Governance Architect | `docs/00.workspace/03.process/sdlc.md` "
+    "| PRM-0097-01 | AC-0097-01 | Governance Architect | `docs/00.workspace/03.process/0006-sdlc.md` "
     "| none | contracts pass | SPEC-0097-TSK-0001 |\n"
     "| PRM-0097-02 | SPEC-0097 | Docs Governance | `docs/99.templates/README.md` "
     "| registry readers | contracts pass | SPEC-0097-TSK-0001 |\n",

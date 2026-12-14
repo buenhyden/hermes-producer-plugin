@@ -1,10 +1,11 @@
 ---
 title: "Approval Boundaries"
-version: "5.0.1"
+version: "5.0.2"
 type: "governance/control"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-09"
+updated: "2026-12-14"
+artifact_id: "WS-QUA-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Approval Boundaries
@@ -50,8 +51,8 @@ who compares the current user instruction with the exact target enforces it.
 
 This policy records no separate exclusion. The Requirements state its
 boundary with other owners: real protected values remain subject to
-[Data Handling](data-handling.md), and routine review follows
-[Quality Standards](quality-standards.md).
+[Data Handling](0002-data-handling.md), and routine review follows
+[Quality Standards](0005-quality-standards.md).
 
 #### Rules
 
@@ -100,7 +101,7 @@ allow rule or a passing check, is the approval. It covers agents working under
 an owning Task in this repository for these Git-row actions: commit and the
 staging for it, push to a work branch, PR create and view, review (including
 an approving review of another author's PR), merge under
-[Git Workflow](../03.process/git-workflow.md) section 4, and dispatch of the release
+[Git Workflow](../03.process/0003-git-workflow.md) section 4, and dispatch of the release
 producer and workflows with observation of their runs. Where the settings
 allow more than this scope, the scope governs. The Evidence record below
 (the owning Task or PR body) still applies to each action. On withdrawal or
@@ -115,7 +116,7 @@ native pre-push hook, once linked, also refuses pushes to `main` or `dev`,
 but it cannot see a merge, so a forced merge in a form the guard does not
 read stays a conduct rule. By the user's instruction of 2026-11-15, quoted
 below, these are the only Git limits the guard and settings enforce; force push and remote-history
-deletion stay agent conduct rules in [Git Workflow](../03.process/git-workflow.md)
+deletion stay agent conduct rules in [Git Workflow](../03.process/0003-git-workflow.md)
 section 4. Remote changes (`git remote`), `git reset --hard`, `git clean` and
 repository edits (`gh repo edit`) still need per-action approval, as before
 the delegation. A merged remote branch is deleted only under Git Workflow
@@ -136,7 +137,7 @@ reversible authoring of ordinary documents, redacted examples, synthetic input,
 and secret-free metadata may proceed under the existing user instruction and
 the assigned writing role. Describing a secret read, live command, remote write,
 or destructive step does not authorize performing it. Real protected values
-remain subject to [Data Handling](data-handling.md), including scanning.
+remain subject to [Data Handling](0002-data-handling.md), including scanning.
 
 An explicit request to amend a policy authorizes the bounded corrective edit;
 the policy being repaired must not permanently veto that edit. Update its
@@ -145,7 +146,7 @@ to change policy later and cannot override a provider sandbox or native refusal.
 Historical approvals, quotations, review verdicts, and authored metadata grant
 no current execution authority. Route document corrections from a read-only
 reviewer to an assigned writer; routine review follows
-[Quality Standards](quality-standards.md) without duplicate human approval.
+[Quality Standards](0005-quality-standards.md) without duplicate human approval.
 
 ##### Exceptions
 
@@ -193,7 +194,7 @@ mutation, validation result, rollback route, and post-action outcome. A PR body
 may carry the record when no Spec exists for a trivial approved Git action.
 That exception does not authorize archive disposition or replace its Task and
 historical-source contract under
-[Documentation Protocol](../03.process/documentation-protocol.md).
+[Documentation Protocol](../03.process/0002-documentation-protocol.md).
 
 ###### Verification
 
@@ -227,10 +228,10 @@ The front matter `version` and `updated` fields identify the current revision.
 
 ###### Related Documents
 
-- [SDLC](../03.process/sdlc.md)
+- [SDLC](../03.process/0006-sdlc.md)
 - [Role Activation](../../../.agents/governance/role-activation.md)
-- [Data Handling](data-handling.md)
-- [Git Workflow](../03.process/git-workflow.md)
+- [Data Handling](0002-data-handling.md)
+- [Git Workflow](../03.process/0003-git-workflow.md)
 - Operations procedures (`docs/05.operations/README.md`)
 
 ## 적용과 확인

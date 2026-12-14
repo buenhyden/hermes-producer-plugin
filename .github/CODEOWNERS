@@ -2,7 +2,7 @@
 #
 # The named owner has repository administration access. This file alone does
 # not establish that GitHub requires code-owner review on protected branches.
-# See docs/00.workspace/03.process/github-repository-governance.md §2.
+# See docs/00.workspace/03.process/0004-github-repository-governance.md §2.
 
 # Default: all files require maintainer review
 * @buenhyden

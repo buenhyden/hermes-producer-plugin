@@ -23,7 +23,7 @@ Work outside this folder routes to its own folder router or the root router.
   role, such as [Infra DevOps](../../.agents/roles/infra-devops.md) for the
   self-hosted runner documents.
 - Procedure: [Ops SOP](../../.agents/skills/ops-sop/SKILL.md) and
-  [CI/CD Workflow](../00.workspace/03.process/ci-cd-workflow.md)
+  [CI/CD Workflow](../00.workspace/03.process/0001-ci-cd-workflow.md)
 - Forms: the operations profiles in the [Registry](../99.templates/registry.json)
 - Claude: [Ops Manager](../../.claude/agents/ops-manager.md),
   [SRE Ops](../../.claude/agents/sre-ops.md) and
@@ -53,9 +53,9 @@ Manager](../../.agents/roles/ops-manager.md#hard-stops), [SRE
 Ops](../../.agents/roles/sre-ops.md#hard-stops) and [Infra
 DevOps](../../.agents/roles/infra-devops.md#hard-stops) state when work in this
 folder stops and where it escalates; [Approval
-Boundaries](../00.workspace/04.quality/approval-boundaries.md) states when a
+Boundaries](../00.workspace/04.quality/0001-approval-boundaries.md) states when a
 protected operation stops for new authorization;
-[Postflight](../00.workspace/04.quality/postflight.md) states what blocks
+[Postflight](../00.workspace/04.quality/0004-postflight.md) states what blocks
 completion.
 
 ### Secrets and External Effects
@@ -74,7 +74,7 @@ access; that stays with the current user instruction.
 ### Reporting
 
 Record results, checks not run and acceptance in the owning Spec Task under
-[Postflight](../00.workspace/04.quality/postflight.md).
+[Postflight](../00.workspace/04.quality/0004-postflight.md).
 
 #### Handoff
 

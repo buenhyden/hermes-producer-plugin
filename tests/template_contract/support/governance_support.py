@@ -81,7 +81,7 @@ ACTIVE_CONTROL_TEXT_SUFFIXES = {
 COMMON_ROUTING_LINKS = frozenset(
     {
         ".agents/governance/bootstrap.md",
-        "docs/00.workspace/04.quality/approval-boundaries.md",
+        "docs/00.workspace/04.quality/0001-approval-boundaries.md",
         ".agents/roles/README.md",
     }
 )
@@ -122,7 +122,7 @@ def active_authoring_authority_files(root: Path = ROOT) -> tuple[Path, ...]:
             "DESIGN.md",
             ".github/PULL_REQUEST_TEMPLATE.md",
             ".agents/README.md",
-            "docs/00.workspace/03.process/sdlc.md",
+            "docs/00.workspace/03.process/0006-sdlc.md",
             "docs/03.specs/README.md",
             "docs/99.templates/README.md",
             "scripts/lib/document_lifecycle.py",
@@ -297,7 +297,7 @@ CANONICAL_GATE_NAME = re.compile(
     r"\b(?:Scope|Authorization|Integration)(?:[ \t]+|\n[ \t]*)Gate\b"
 )
 
-CANONICAL_GATE_OWNER = "docs/00.workspace/03.process/sdlc-gates.md"
+CANONICAL_GATE_OWNER = "docs/00.workspace/03.process/0007-sdlc-gates.md"
 
 STRONG_AUTOMATION_QUALIFIERS = frozenset(
     {

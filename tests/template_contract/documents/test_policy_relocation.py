@@ -65,7 +65,7 @@ class PolicyRelocationTests(unittest.TestCase):
     def test_a_former_path_maps_with_its_anchor(self) -> None:
         self.assertEqual(
             policy_paths.current_policy_path(".agents/governance/sdlc.md#contract"),
-            "docs/00.workspace/03.process/sdlc.md#contract",
+            "docs/00.workspace/03.process/0006-sdlc.md#contract",
         )
 
     def test_an_unmoved_path_is_unchanged(self) -> None:
@@ -77,7 +77,7 @@ class PolicyRelocationTests(unittest.TestCase):
         task = "docs/03.specs/0001-x/tasks/tsk-0001-x.md"
         self.assertEqual(
             policy_paths.relocated_link_target(ROOT, task, old),
-            str(ROOT / "docs/00.workspace/03.process/sdlc.md"),
+            str(ROOT / "docs/00.workspace/03.process/0006-sdlc.md"),
         )
         self.assertEqual(
             policy_paths.relocated_link_target(ROOT, "docs/README.md", old), old

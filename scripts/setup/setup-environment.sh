@@ -382,6 +382,6 @@ fi
 
 echo "[ Policy ]"
 echo "  [INFO] ws setup is report-only; it must not install tools or mutate files."
-echo "  [INFO] Read docs/00.workspace/05.environment/environment-readiness.md before changing prerequisite classes."
+echo "  [INFO] Read docs/00.workspace/05.environment/0001-environment-readiness.md before changing prerequisite classes."
 
 echo "=== Prerequisite check complete ==="

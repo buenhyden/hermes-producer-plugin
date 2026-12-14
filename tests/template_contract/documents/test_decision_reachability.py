@@ -67,7 +67,7 @@ ROOT_PACKAGE_VOCABULARY: dict[str, tuple[str, ...]] = {
 # The current documents that enumerate what the common authority root owns. Each
 # states the set for a different reader, and all three drifted together.
 ROOT_ENUMERATIONS = (
-    "docs/00.workspace/03.process/documentation-protocol.md",
+    "docs/00.workspace/03.process/0002-documentation-protocol.md",
     "docs/02.architecture/01.descriptions/0001-agentic-sdlc-documentation-architecture.md",
     ".agents/skills/agent-instruction-surface/SKILL.md",
 )
@@ -123,7 +123,7 @@ class DecisionReachabilityTests(unittest.TestCase):
             unreachable,
             "an accepted decision that no current Stage 01 or Stage 02 document "
             "names is indistinguishable from one never adopted "
-            "(docs/00.workspace/03.process/documentation-protocol.md)",
+            "(docs/00.workspace/03.process/0002-documentation-protocol.md)",
         )
 
     def test_a_decision_is_not_made_reachable_by_a_stage_index_alone(self) -> None:

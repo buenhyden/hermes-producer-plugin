@@ -1,10 +1,11 @@
 ---
 title: "Data Handling"
-version: "4.0.2"
+version: "4.0.3"
 type: "governance/control"
 status: "active"
 owner: "Security Engineer"
 updated: "2026-12-14"
+artifact_id: "WS-QUA-0002"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Data Handling
@@ -37,7 +38,7 @@ Protect sensitive data, credentials, integrity, privacy, and provenance when hum
 
 The Security Engineer owns this policy, as its front matter records.
 Amending it is a Stage 00 policy change under
-[Approval Boundaries](approval-boundaries.md), which this policy cites.
+[Approval Boundaries](0001-approval-boundaries.md), which this policy cites.
 
 ##### Applies To
 
@@ -88,7 +89,7 @@ The rule text below is canonical; this table is its index.
 - Store real credentials only in an approved environment or secret manager; never in governed Markdown, fixtures, logs, prompts, or version control.
 - Authoring redacted examples, clearly synthetic input, and secret-free
   metadata is distinct from reading or executing against real secrets. Apply
-  [Approval Boundaries](approval-boundaries.md) to the operation and retain
+  [Approval Boundaries](0001-approval-boundaries.md) to the operation and retain
   content scanning; a risk word in a safe document is not a secret access or
   permission to run its example. Credential-shaped detector proof still uses
   runtime-assembled seeded input as required below, not a tracked exemption.
@@ -170,9 +171,9 @@ This policy records no separate migration or adoption step.
 
 ###### Related Documents
 
-- [Approval boundaries](approval-boundaries.md)
+- [Approval boundaries](0001-approval-boundaries.md)
 - [Memory and context](../../../.agents/governance/memory-and-context.md)
-- [GitHub governance](../03.process/github-repository-governance.md)
+- [GitHub governance](../03.process/0004-github-repository-governance.md)
 - Project Operations policies (`docs/05.operations/README.md`)
 
 ## 적용과 확인

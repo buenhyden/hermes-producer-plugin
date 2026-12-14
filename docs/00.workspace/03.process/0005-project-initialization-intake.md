@@ -1,10 +1,11 @@
 ---
 title: "Project Initialization Intake"
-version: "4.0.2"
+version: "4.0.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
 updated: "2026-12-14"
+artifact_id: "WS-PRC-0005"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Project Initialization Intake
@@ -39,7 +40,7 @@ stack-specific automation.
 
 Governance Architect owns this policy, as its front matter records. This file
 cites no separate basis for amending it. Any Stage 00 policy change still
-falls under the first row of the [Approval Boundaries](../04.quality/approval-boundaries.md)
+falls under the first row of the [Approval Boundaries](../04.quality/0001-approval-boundaries.md)
 Surface or action table.
 
 ##### Applies To
@@ -223,10 +224,10 @@ recorded checks are those under Verification.
 ###### Related Documents
 
 - [Bootstrap](../../../.agents/governance/bootstrap.md)
-- [Environment Readiness](../05.environment/environment-readiness.md)
-- [Documentation Protocol](documentation-protocol.md)
-- [SDLC Gates](sdlc-gates.md)
-- [Template Document Lifecycle](template-document-lifecycle.md)
+- [Environment Readiness](../05.environment/0001-environment-readiness.md)
+- [Documentation Protocol](0002-documentation-protocol.md)
+- [SDLC Gates](0007-sdlc-gates.md)
+- [Template Document Lifecycle](0008-template-document-lifecycle.md)
 - Stage 99 Templates (`docs/99.templates/README.md`)
 - Project Operations guides (`docs/05.operations/README.md`)
 

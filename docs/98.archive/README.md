@@ -1,6 +1,6 @@
 ---
 title: "Central Archive Index"
-version: "10.1.1"
+version: "10.1.2"
 type: "archive/catalog"
 status: "active"
 owner: "Docs Governance"
@@ -93,7 +93,7 @@ Archive root는 이 카탈로그와 위 디렉터리만 담습니다. 보관을 
 [Governance Audit](../../.agents/skills/governance-audit/SKILL.md)을 따릅니다.
 이 확인은 개별 처분 시점에 수행하며 반복적인 보관 본문 검사를 추가하지 않습니다.
 
-계약의 정본은 [Documentation Protocol](../00.workspace/03.process/documentation-protocol.md)과
+계약의 정본은 [Documentation Protocol](../00.workspace/03.process/0002-documentation-protocol.md)과
 [Registry](../99.templates/registry.json)입니다.
 
 #### Related Documents

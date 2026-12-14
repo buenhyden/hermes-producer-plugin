@@ -1,10 +1,10 @@
 ---
 title: "GitHub Repository Surface"
-version: "1.0.2"
+version: "1.0.3"
 type: "common/readme"
 status: "active"
 owner: "Infra DevOps"
-updated: "2026-12-10"
+updated: "2026-12-14"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # GitHub Repository Surface
@@ -95,17 +95,17 @@ issue·PR form은 협업 입력, `CODEOWNERS`·`SECURITY.md`·scanner 설정은 
 검증합니다. 실제 hosted 결과와 활성화 여부는 담당 Task의 관측 증거로 확인합니다.
 
 ###### Authority Boundary
-[GitHub Repository Governance](../docs/00.workspace/03.process/github-repository-governance.md)는
+[GitHub Repository Governance](../docs/00.workspace/03.process/0004-github-repository-governance.md)는
 branch protection, code owner, Actions 보안, token, secret 및 code scanning,
 required check, AI instruction layer에 대한 Stage 00 authority입니다. 이 surface는
 그 authority를 반영합니다.
 
 이 안내서는 native file과 그 소비자를 설명할 뿐, 별도의 병렬 규칙 집합을 소유하지
-않습니다. [CI/CD Workflow](../docs/00.workspace/03.process/ci-cd-workflow.md)는 실행과
+않습니다. [CI/CD Workflow](../docs/00.workspace/03.process/0001-ci-cd-workflow.md)는 실행과
 release 경계를,
-[Environment Readiness](../docs/00.workspace/05.environment/environment-readiness.md)는
+[Environment Readiness](../docs/00.workspace/05.environment/0001-environment-readiness.md)는
 전제 조건 분류를,
-[Quality Standards](../docs/00.workspace/04.quality/quality-standards.md)는
+[Quality Standards](../docs/00.workspace/04.quality/0005-quality-standards.md)는
 evidence와 조건부 application coverage를 소유합니다. validation profile은
 명시적 pre-commit workflow와 별개로 각자의 전제 조건을 선택합니다.
 
@@ -160,9 +160,9 @@ handoff 전에 `python3 scripts/validation/delivery.py workflows`,
 ##### Policy and Templates
 
 - CI/CD 및 infrastructure 소유권: [`.agents/roles/infra-devops.md`](../.agents/roles/infra-devops.md)
-- 승인 경계: [`docs/00.workspace/04.quality/approval-boundaries.md`](../docs/00.workspace/04.quality/approval-boundaries.md)
-- Git workflow 및 PR 정책: [`docs/00.workspace/03.process/git-workflow.md`](../docs/00.workspace/03.process/git-workflow.md)
-- GitHub 저장소 governance: [`docs/00.workspace/03.process/github-repository-governance.md`](../docs/00.workspace/03.process/github-repository-governance.md)
+- 승인 경계: [`docs/00.workspace/04.quality/0001-approval-boundaries.md`](../docs/00.workspace/04.quality/0001-approval-boundaries.md)
+- Git workflow 및 PR 정책: [`docs/00.workspace/03.process/0003-git-workflow.md`](../docs/00.workspace/03.process/0003-git-workflow.md)
+- GitHub 저장소 governance: [`docs/00.workspace/03.process/0004-github-repository-governance.md`](../docs/00.workspace/03.process/0004-github-repository-governance.md)
 
 ## 적용과 확인
 
