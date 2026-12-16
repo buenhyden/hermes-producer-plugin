@@ -10,7 +10,7 @@ class ReviewBundleVerification(unittest.TestCase):
     def setUp(self):
         self.members = {}
         self.rows = []
-        for kind, count in (("producer", 11), ("shared", 8)):
+        for kind, count in (("producer", 12), ("shared", 8)):
             for index in range(count):
                 name = f"{kind}_{index}.py"
                 raw = name.encode()
@@ -33,7 +33,7 @@ class ReviewBundleVerification(unittest.TestCase):
             "schema": 1,
             "status": "local_review_only",
             "source_commit": "a" * 40,
-            "bundle_members": 19,
+            "bundle_members": 20,
             "files": self.rows,
         }
 
@@ -63,7 +63,7 @@ class ReviewBundleVerification(unittest.TestCase):
                 verify_bundle(self.archive(case), self.lock)
 
     def test_local_and_assembled_pins_are_used(self):
-        for index, prefix in ((0, "local"), (11, "assembled")):
+        for index, prefix in ((0, "local"), (12, "assembled")):
             row = self.rows[index]
             name = row["canonical_path"].split("/")[-1]
             raw = b"different bytes"

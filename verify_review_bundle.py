@@ -19,7 +19,7 @@ def expected_members(lock):
         or lock.get("status") != "local_review_only"
         or not isinstance(lock.get("source_commit"), str)
         or not re.fullmatch(r"[0-9a-f]{40}", lock["source_commit"])
-        or lock.get("bundle_members") != 19
+        or lock.get("bundle_members") != 20
         or not isinstance(lock.get("files"), list)
     ):
         raise ValueError("invalid_review_lock")
@@ -80,7 +80,7 @@ def expected_members(lock):
         ):
             raise ValueError("invalid_member_pin")
         expected[name] = (size, digest)
-    if kinds != {"producer": 11, "shared": 8, "review_prompt": 1}:
+    if kinds != {"producer": 12, "shared": 8, "review_prompt": 1}:
         raise ValueError("invalid_member_count")
     return expected
 
@@ -90,7 +90,7 @@ def verify_bundle(payload, lock):
     try:
         with ZipFile(BytesIO(payload)) as archive:
             entries = archive.infolist()
-            if len(entries) != 19 or len({entry.filename for entry in entries}) != 19:
+            if len(entries) != 20 or len({entry.filename for entry in entries}) != 20:
                 raise ValueError("unexpected_archive_members")
             if {entry.filename for entry in entries} != set(expected):
                 raise ValueError("unexpected_archive_members")
@@ -129,7 +129,7 @@ def main():
         json.dumps(
             {
                 "status": "local_review_only",
-                "members": 19,
+                "members": 20,
                 "sha256": hashlib.sha256(payload).hexdigest(),
             }
         )

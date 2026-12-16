@@ -34,8 +34,8 @@ def _build() -> Path:
         object_pairs_hook=builder.strict_object,
     )
     members = builder.assemble(SOURCE, shared, lock)
-    if len(members) != 19:
-        raise ValueError("expected the full 19-member plugin package")
+    if len(members) != 20:
+        raise ValueError("expected the full 20-member plugin package")
     staging = tempfile.TemporaryDirectory(prefix="rr locked bundle ")
     atexit.register(staging.cleanup)
     root = Path(staging.name)

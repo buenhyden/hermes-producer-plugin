@@ -24,7 +24,7 @@ MAX_ITEM_FETCH_ATTEMPTS = 3
 COLLECTION_TIMEOUT = 90.0
 # POL-0091: open-web fallback. Only primary failures Crawl4AI can change; a
 # refusal (private address, oversized body) is never retried through it.
-# Through the Crawl4AI gate (SPEC-0276 TSK-0032): server B cannot reach the
+# Through the Crawl4AI gate: server B cannot reach the
 # loopback Crawl4AI. "static" keeps the old call's wait (domcontentloaded,
 # cache bypass); only the page timeout is the gate's 20 s instead of 25 s.
 CRAWL4AI_GATE_URL = "https://crawl4ai.hy.home.arpa/crawl"

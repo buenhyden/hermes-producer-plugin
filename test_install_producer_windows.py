@@ -203,7 +203,7 @@ class WindowsStagingTests(unittest.TestCase):
             self.parent, name, identity, self.bundle, self.fixture.lock
         )
         self.assertEqual(evidence.identity, identity)
-        self.assertEqual(len(list((self.parent / name).iterdir())), 19)
+        self.assertEqual(len(list((self.parent / name).iterdir())), 20)
 
     def test_backup_copy_stops_before_writing_if_sacl_unavailable(self):
         source = self.parent / "research-report"

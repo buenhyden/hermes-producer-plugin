@@ -9,6 +9,10 @@ SPDX-PackageDownloadLocation = "https://github.com/buenhyden/hermes-producer-plu
 # Template-derived files (scripts/, tests/template_contract/, .github/, docs/,
 # etc.) and prompt/research-submission-prompt.txt are intentionally excluded
 # from these annotations until their separate disposition is confirmed.
+# Legacy notice (owner decision D1, 2026-12-17): prompt/research-submission-prompt.txt
+# is kept unchanged as a legacy input pinned by SHA-256. It is not MIT-licensed,
+# and its historical wording about sending directly does not describe the
+# current submission path (installed producer -> reviewed n8n webhook).
 # The eight locked shared inputs from buenhyden/hy-home.docker are not stored
 # in this repository; they are pinned by SHA-256 in source-lock.json and
 # owner-confirmed MIT for assembly and redistribution (ADR-0030, PR #3).
