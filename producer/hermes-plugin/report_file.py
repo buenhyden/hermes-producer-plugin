@@ -58,7 +58,9 @@ def _split(report_path, roots):
 
 def _private(sddl, *, require_protected=False):
     return not acl_policy.private_acl_problems(
-        sddl, winfs.current_user_sid(), elevated=winfs.is_elevated(),
+        sddl,
+        winfs.current_user_sid(),
+        elevated=winfs.is_elevated(),
         require_protected=require_protected,
     )
 
@@ -79,7 +81,9 @@ def _pin_root(temp, pins, *, require_private_root):
         raise Refused("report_path_not_allowed")
 
 
-def read_report(report_path, roots, *, max_bytes=DEFAULT_MAX_BYTES, require_private_root=False):
+def read_report(
+    report_path, roots, *, max_bytes=DEFAULT_MAX_BYTES, require_private_root=False
+):
     temp, directory_name, name = _split(report_path, roots)
     pins = []
     fd = None

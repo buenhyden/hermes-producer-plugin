@@ -41,6 +41,7 @@ else:
     def hermes_home():
         raise Failure("profile_home_mismatch")
 
+
 TIMEOUT = 90.0
 MAX_INPUT = 8192
 MAX_WIRE = 3 * 1024 * 1024
@@ -88,7 +89,7 @@ def _environment(*, owner_home=None):
     if scoped is not None:
         if owner_home is not None and Path(owner_home) != scoped:
             raise Failure("profile_home_mismatch")
-        values['HERMES_HOME'] = str(scoped)
+        values["HERMES_HOME"] = str(scoped)
     elif owner_home is not None and Path(owner_home) != hermes_home():
         raise Failure("profile_home_mismatch")
     if any(len(value) > 4096 for value in values.values()):
@@ -123,7 +124,11 @@ def _command(parent_pid):
 
 def _run(url, timeout=TIMEOUT, *, owner_home=None):
     # Resolve the trusted child home before Job Object creation or any spawn.
-    child_env = _environment(owner_home=owner_home) if owner_home is not None else _environment()
+    child_env = (
+        _environment(owner_home=owner_home)
+        if owner_home is not None
+        else _environment()
+    )
     deadline = time.monotonic() + timeout
     job = None
     process = None
@@ -213,7 +218,7 @@ def fetch(url, *, timeout=TIMEOUT, owner_home=None):
     try:
         if not math.isfinite(timeout) or timeout <= 0:
             raise Failure("timeout")
-        owner = {'owner_home': owner_home} if owner_home is not None else {}
+        owner = {"owner_home": owner_home} if owner_home is not None else {}
         raw = _run(url, timeout=timeout, **owner)
         result = json.loads(raw)
         if not isinstance(result, dict):

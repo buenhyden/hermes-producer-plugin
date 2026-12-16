@@ -12,6 +12,7 @@ import os
 import sys
 from pathlib import Path
 
+
 def windows_context_home():
     """Consume the real loader's trusted override, not the launcher's env value.
 
@@ -20,7 +21,9 @@ def windows_context_home():
     """
     if sys.platform != "win32":
         return None
-    override = getattr(sys.modules.get("hermes_constants"), "get_hermes_home_override", None)
+    override = getattr(
+        sys.modules.get("hermes_constants"), "get_hermes_home_override", None
+    )
     raw = override() if callable(override) else None
     if raw is None:
         return None
