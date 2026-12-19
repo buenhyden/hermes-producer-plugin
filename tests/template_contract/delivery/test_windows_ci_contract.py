@@ -25,6 +25,8 @@ class WindowsCiContractTests(unittest.TestCase):
         scope_cmd = "\n".join(step.get("run", "") for step in scope["steps"])
         self.assertIn("PR Review Triage Summary", scope_cmd)
         self.assertIn("Locked-File Alert", scope_cmd)
+        self.assertIn("is_non_code_size_path", scope_cmd)
+        self.assertIn("root_governance_docs", scope_cmd)
 
         producer = workflow["jobs"]["windows-producer"]
         self.assertEqual(producer["runs-on"], "windows-2022")
@@ -92,6 +94,7 @@ class WindowsCiContractTests(unittest.TestCase):
             "test_security_contracts",
             "test_windows_ci_contract",
             "test_protected_branch_push",
+            "test_native_push_guard.StdinTests",
             "test_ci_quality_declarations",
             "test_prepare_ci_shared",
             "test_run_producer_tests",

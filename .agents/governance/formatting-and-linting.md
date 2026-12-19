@@ -1,6 +1,6 @@
 ---
 title: "Formatting and Linting Ownership"
-version: "3.1.0"
+version: "3.1.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -124,7 +124,9 @@ The always-run hook executes
 staged configuration, enforcing `final-index-style` (staged whitespace,
 `ruff format --check`, `ruff check`, and `prettier --check`) without duplicating
 the staged `markdownlint-cli2`, `yamllint`, and `shellcheck` hooks already run
-by `.pre-commit-config.yaml`. The canonical `fast`, `full`, `lint-format`, and
+by `.pre-commit-config.yaml`. The standalone `ruff-format` and `ruff-check`
+hooks stay in `stages: [manual]` so `ruff check` runs once per Python commit.
+The canonical `fast`, `full`, `lint-format`, and
 `release` profiles also include read-only `python-lint-check` (`ruff check`).
 Authoring worktree observation is a separate explicit stage. Unstaged bytes or
 configuration cannot stand in for final-index evidence. General current

@@ -1,6 +1,6 @@
 ---
 title: "Approval Boundaries"
-version: "5.0.3"
+version: "5.0.4"
 type: "governance/control"
 status: "active"
 owner: "Governance Architect"
@@ -109,10 +109,11 @@ narrowing, the agent stops and asks at once, and this record and the settings
 are corrected in the same change. In a derived project the shipped allow
 list is a default permission surface, not consent; that project's user
 confirms or narrows it at intake. The user excluded two actions: a forced
-merge (`gh pr merge --admin`) and a direct push to `main` or `dev`. Both fall
+merge (`gh pr merge --admin`) and a direct push to `main` (the sole protected
+branch in this derived repository's `main`-only GitHub Flow). Both fall
 under the no-exception rule for protected-branch bypass below. The
 PreToolUse guard and the Claude settings refuse the plain forms of both; the
-native pre-push hook, once linked, also refuses pushes to `main` or `dev`,
+native pre-push hook, once linked, also refuses pushes to `main`,
 but it cannot see a merge, so a forced merge in a form the guard does not
 read stays a conduct rule. By the user's instruction of 2026-11-15, quoted
 below, these are the only Git limits the guard and settings enforce; force push and remote-history

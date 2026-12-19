@@ -1,6 +1,6 @@
 ---
 title: "Git Workflow Governance"
-version: "8.2.0"
+version: "8.2.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -71,7 +71,7 @@ applies.
 | R13 | Semantic verification of a PR | Follows Quality Standards; its review, matched to the Task's Review risk, satisfies that review obligation with the applicable checks and is not the human authorization to merge (section 3). | manual review | none |
 | R14 | Before merge | At least one authorized human integration authorization is required: a per-PR instruction or the standing delegation in Approval Boundaries while it is in force; record which one applied, separately from the semantic-review verdict; an agent's approving review is neither that authorization nor the independent verdict on work it authored; self-approval through any account is prohibited (section 3). | manual review | Record of which authorization applied (section 3) |
 | R15 | Local checks, hosted observations and hosted-success exceptions | Remain distinct; an authenticated scoped exception may permit integration without hosted success; preserve actual failures and do not claim server-side enforcement or bypass protection (section 3). | none | none |
-| R16 | Merge method | Use squash merge for ordinary feature, fix, refactor, and documentation PRs and for a release promotion PR; a PR whose commits carry a lifecycle-transition sequence or generation-9 Task evidence naming the branch's own commits merges with a merge commit; preserve hotfix identity with the repository-approved merge strategy, then open a focused PR carrying the reusable fix from `main` to `dev` (section 4). | none for the choice of merge method; for a merge-commit PR, the merge-commit check replays the branch's non-merge commits through `transitions.py` | none |
+| R16 | Merge method | Use squash merge for ordinary feature, fix, refactor, and documentation PRs and for a release promotion PR targeting `main`; a PR whose commits carry a lifecycle-transition sequence or generation-9 Task evidence naming the branch's own commits merges with a merge commit; hotfix PRs target `main` directly under `main`-only GitHub Flow (section 4). | none for the choice of merge method; for a merge-commit PR, the merge-commit check replays the branch's non-merge commits through `transitions.py` | none |
 | R17 | An agent merging a PR | Only after the Pull request row checks of section 6 pass for the candidate head and the disposition of the review its Review risk requires is recorded (section 4). | none | Review disposition in the owning Task or the PR body (section 4) |
 | R18 | A forced merge (`gh pr merge --admin`) | Prohibited (section 4). | PreToolUse guard; Claude deny rules | none |
 | R19 | Merging with a failed, pending, cancelled or unavailable section 6 Pull request row check for the candidate head, or an open merge conflict or changes-requested review | Prohibited as an agent conduct rule; integration without hosted success under the section 3 exception needs its own per-action approval (section 4). | none (no tool enforces it where server-side protection is absent) | Per-action approval (section 4) |
@@ -173,15 +173,15 @@ Spec progress.
   A PR whose commits carry a lifecycle-transition sequence, such as a new
   governed document's `draft → in-review → active`, or carry generation-9
   Task evidence whose Candidate (generation 11: Input) cells name the branch's own commits, merges
-  with a merge commit instead, so those commits stay reachable from `dev`. Its check replays the branch's non-merge commits, each against its
+  with a merge commit instead, so those commits stay reachable from `main`. Its check replays the branch's non-merge commits, each against its
   own parent, because `transitions.py` compares the working tree with HEAD
   only; the merge commit against its first parent, like a squash, shows the
   base-to-head jump as one undeclared start.
-- Use squash merge for a release promotion PR as well. `main` is the clean
-  release-template branch, so the reviewed `release-prep` output enters it as
+- Use squash merge for a release promotion PR as well. `main` is the sole
+  integration and release branch, so the reviewed release-preparation output enters it as
   one commit rather than as the release branch's working history.
-- Preserve hotfix identity with the repository-approved merge strategy, then
-  open a focused PR carrying the reusable fix from `main` to `dev`.
+- Hotfix topic branches start from `main` and merge back into `main` through a
+  reviewed pull request under `main`-only GitHub Flow (no `dev` backport PR).
 - An agent merges a PR only after the Pull request row checks of section 6
   pass for the candidate head and the disposition of the review its Review risk requires is
   recorded in the owning Task or the PR body.
@@ -219,16 +219,16 @@ Spec progress.
   only the two actions [Approval Boundaries](../04.quality/0001-approval-boundaries.md) R10
   names from the delegation, and those are what the guard and settings
   enforce.
-- A remote branch may be deleted only after its tip is contained in `dev` or
-  `main`, and the deletion is recorded in the owning Task or PR with the
+- A remote branch may be deleted only after its tip is contained in `main`,
+  and the deletion is recorded in the owning Task or PR with the
   branch, its tip SHA, the ancestry check and the restore command
   (`gh api -X POST repos/<owner>/<repo>/git/refs -f ref=refs/heads/<b> -f
   sha=<sha>`). GitHub's `delete_branch_on_merge` repository setting is on, by the
   user's approval of 2026-11-15: GitHub deletes a PR's head branch when the PR
   merges, and the merged PR page can restore it. A branch deleted by hand
   still follows this rule.
-- Do not blanket-merge `main` back into `dev` when doing so would restore
-  release-skeleton deletions; synchronize only reusable deltas.
+- Synchronize reusable upstream template or product deltas into `main` through
+  reviewed topic pull requests without maintaining a separate `dev` branch.
 
 ###### 5. Worktree and incomplete-work handling
 
@@ -256,8 +256,8 @@ canonical profile registry owns exact leaf membership.
 | Local ordinary Markdown authoring | Common read-only diff hygiene plus profile/shape, document relationships, links and lifecycle checks; no implementation regressions solely because prose changed |
 | Commit | Always-run changed-impact check with `bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`; final-index lint/format/ruff-check is read-only on staged bytes/configuration without duplicating pre-commit markdown/yaml/shell hooks, and changes require explicit writer then restaging |
 | Commit message | Existing Commitizen hook using `.cz.toml`, then the separate exact generated-exception guard on the actual message file |
-| Push | Protected-branch guard (`main`), Python SAST (`bandit`) on pushed changes, and conditional fast Producer unit tests (`producer-unit-tests` via `scripts/qa/run-producer-tests.py --tier unit` when Producer paths change); full NTFS/SACL/coverage and native bundle regression remain PR-owned |
-| Pull request to `main` | Parallel `pr-scope` + changed-impact verification (including `ruff check`, read-only format/lint, and narrowed Producer-only scope) + conditional `windows-validation` (Producer/SACL/REUSE tests with single-pass coverage >= `COVERAGE_THRESHOLD` and native Producer regression; skipped as N/A on ordinary docs-only PRs) + PR Gitleaks scan, plus semantic review and human integration authorization |
+| Push | Protected-branch guard (`main`), Python SAST (`bandit -c bandit.yaml -ll -ii`) on pushed changes, and conditional fast Producer unit tests (`producer-unit-tests` via `scripts/qa/run-producer-tests.py --tier unit` when Producer paths change); full NTFS/SACL/coverage and native bundle regression remain PR-owned |
+| Pull request to `main` | Parallel `pr-scope` (3-tier scope + code-only LOC/Review Risk/Locked-File triage) + changed-impact verification (`pre-commit` including `ruff check`, read-only format/lint, and narrowed Producer-only scope) + conditional `windows-producer` (single-pass Producer/SACL/REUSE tests with coverage >= `COVERAGE_THRESHOLD` and native Producer regression) + conditional `windows-portability` (managed Windows toolset + portability & delivery contracts) + PR Gitleaks scan, plus semantic review and human integration authorization |
 | Integrated `main` push | Operational metadata and authorized release/tag operations only; no repetition of authoring or PR QA |
 | Final handoff | Integrator reviews applicable final-input evidence and the review its Review risk requires, retains valid unchanged-input leaf results, and refreshes affected checks; unresolved impact selects the complete applicable `full` scope through `bash scripts/ws.sh validate` |
 | Release preparation and publication | Stage 05 procedure; strict generated-byte verification and the committed materialized candidate's `release` profile; publication runs the selected read-only `lint-format` profile on its exact candidate before publishing |

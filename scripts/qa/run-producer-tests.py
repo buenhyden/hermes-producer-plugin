@@ -20,16 +20,21 @@ SOURCE_TREES = ()
 
 ROOT = Path(__file__).resolve().parents[2]
 
-UNIT_TARGETS: tuple[str, ...] = (
+PURE_UNIT_TARGETS: tuple[str, ...] = (
     "test_build_review_bundle",
     "test_verify_review_bundle",
-    "test_verify_installed_producer",
-    "test_windows_producer_filesystem",
     "test_producer_transaction_recovery",
     "test_producer_transaction_journal",
     "test_reuse_licensing",
+)
+
+FAST_FS_TARGETS: tuple[str, ...] = (
+    "test_verify_installed_producer",
+    "test_windows_producer_filesystem",
     "test_install_producer_windows.SaclFixtureTests",
 )
+
+UNIT_TARGETS: tuple[str, ...] = (*PURE_UNIT_TARGETS, *FAST_FS_TARGETS)
 
 NTFS_TARGETS: tuple[str, ...] = ("test_install_producer_windows.WindowsStagingTests",)
 
@@ -74,6 +79,10 @@ def _bash_executable() -> str:
 
 
 def targets_for_tier(tier: str) -> tuple[str, ...]:
+    if tier == "pure":
+        return PURE_UNIT_TARGETS
+    if tier == "fs":
+        return FAST_FS_TARGETS
     if tier == "unit":
         return UNIT_TARGETS
     if tier == "ntfs":
@@ -145,9 +154,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--tier",
-        choices=("unit", "ntfs", "sacl", "all", "bundle"),
+        choices=("pure", "fs", "unit", "ntfs", "sacl", "all", "bundle"),
         default="unit",
-        help="Test tier to execute (default: unit)",
+        help="Test tier to execute (default: unit; use pure for zero-NTFS logic tests)",
     )
     parser.add_argument(
         "--sacl",

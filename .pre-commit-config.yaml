@@ -97,12 +97,15 @@ repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.16.6
     hooks:
-      # Formatter stays manual (`ws format`); read-only lint runs at pre-commit
-      # and matches the `.ruff.toml` rule set.
+      # Both format and read-only lint are enforced once on staged bytes by
+      # `validate-docs-schema` -> `final-index-style` at pre-commit; keep the
+      # standalone hooks in `manual` (`ws format` / explicit all-files runs) so
+      # `ruff check` never executes twice on the same Python commit.
       - id: ruff-format
         stages: [manual]
         exclude: '^docs/98\.archive/(superseded|retired|resolved)/'
       - id: ruff-check
+        stages: [manual]
         exclude: '^docs/98\.archive/(superseded|retired|resolved)/'
 
   # --- 4. 보안 감사 (Security) ---
@@ -140,7 +143,9 @@ repos:
     rev: 1.9.4
     hooks:
       - id: bandit
-        args: ['-c', 'bandit.yaml']
+        # Match `scripts/qa/validate-security.sh` (`-ll -ii`: Medium+ severity and
+        # confidence) so pre-push and scheduled deep security enforce one policy.
+        args: ['-c', 'bandit.yaml', '-ll', '-ii']
         additional_dependencies: ['bandit[toml]']
         files: '\.py$'
         stages: [pre-push]

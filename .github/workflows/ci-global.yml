@@ -46,9 +46,15 @@ jobs:
           )
           changed = [item.decode("utf-8") for item in raw.split(b"\0") if item]
 
+          root_governance_docs = {"AGENTS.md", "CLAUDE.md", "DESIGN.md"}
+
           def is_docs_only_path(path: str) -> bool:
               if not path.endswith((".md", ".mdx")):
                   return False
+              if path in root_governance_docs:
+                  return False
+              if path in {"tests/README.md", "tests/application/README.md"}:
+                  return True
               return (
                   path.startswith("docs/")
                   and not path.startswith(("docs/00.workspace/", "docs/99.templates/"))
@@ -85,7 +91,20 @@ jobs:
                       ".yamllint",
                       ".project-template.json",
                       ".gitleaks.toml",
+                      ".gitleaksignore",
                       ".secrets.baseline",
+                      ".cz.toml",
+                      ".markdownlint-cli2.yaml",
+                      ".prettierrc.json",
+                      ".prettierignore",
+                      ".shellcheckrc",
+                      ".editorconfig",
+                      ".gitattributes",
+                      "bandit.yaml",
+                      "mkdocs.yml",
+                      "AGENTS.md",
+                      "CLAUDE.md",
+                      "DESIGN.md",
                   }
               )
 
@@ -124,12 +143,17 @@ jobs:
               ".github/checks/",
               "scripts/harness/",
               "docs/00.workspace/",
+              "docs/99.templates/",
           )
           high_risk_exact = {
               "source-lock.json",
               "REUSE.toml",
               "install_producer_windows.py",
               "windows_producer_filesystem.py",
+              "producer_transaction_journal.py",
+              "producer_transaction_recovery.py",
+              "scripts/qa/validate-security.sh",
+              "bandit.yaml",
               ".pre-commit-config.yaml",
               ".gitleaks.toml",
               ".secrets.baseline",
@@ -143,31 +167,45 @@ jobs:
               review_risk = "low"
           else:
               review_risk = "medium"
-          total_loc = None
+
+          def is_non_code_size_path(path: str) -> bool:
+              return (
+                  path.endswith((".md", ".mdx", ".lock"))
+                  or path in {"source-lock.json", ".secrets.baseline"}
+              )
+
+          code_loc = non_code_loc = None
           try:
               numstat = subprocess.check_output(
                   ["git", "diff", "--numstat", base_sha, head_sha, "--"],
                   text=True,
               )
-              added = deleted = 0
+              code_loc = non_code_loc = 0
               for line in numstat.splitlines():
                   parts = line.split("\t", 2)
-                  if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
-                      added += int(parts[0])
-                      deleted += int(parts[1])
-              total_loc = added + deleted
+                  if len(parts) == 3 and parts[0].isdigit() and parts[1].isdigit():
+                      delta = int(parts[0]) + int(parts[1])
+                      if is_non_code_size_path(parts[2]):
+                          non_code_loc += delta
+                      else:
+                          code_loc += delta
           except subprocess.SubprocessError:
-              total_loc = None
-          if total_loc is None:
+              code_loc = non_code_loc = None
+          if code_loc is None:
               size_tier = "unknown"
-          elif total_loc <= 50:
-              size_tier = f"size/XS ({total_loc} LOC)"
-          elif total_loc <= 200:
-              size_tier = f"size/S ({total_loc} LOC)"
-          elif total_loc <= 500:
-              size_tier = f"size/M ({total_loc} LOC)"
           else:
-              size_tier = f"size/L ({total_loc} LOC — consider splitting if multi-concern)"
+              extra = f", +{non_code_loc} docs/lock LOC" if non_code_loc else ""
+              if code_loc <= 50:
+                  size_tier = f"size/XS ({code_loc} code LOC{extra})"
+              elif code_loc <= 200:
+                  size_tier = f"size/S ({code_loc} code LOC{extra})"
+              elif code_loc <= 500:
+                  size_tier = f"size/M ({code_loc} code LOC{extra})"
+              else:
+                  size_tier = (
+                      f"size/L ({code_loc} code LOC{extra}"
+                      " — consider splitting if multi-concern)"
+                  )
           summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
           if summary_path:
               lines = [
@@ -207,7 +245,7 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
-          cache-dependency-path: scripts/setup/validation-env.lock
+          cache-dependency-path: .github/workflows/ci-global.yml
       - name: Install pinned coverage tool
         run: python -m pip install --target "$env:RUNNER_TEMP\cov-lib" coverage==7.13.4
       - name: Require Git Bash
@@ -272,6 +310,9 @@ jobs:
           tests.template_contract.runtime.test_security_contracts
           tests.template_contract.delivery.test_windows_ci_contract
           tests.template_contract.delivery.test_protected_branch_push
+          tests.template_contract.delivery.test_native_push_guard.StdinTests
+          tests.template_contract.delivery.test_native_push_guard.StdinAuthorityTests
+          tests.template_contract.delivery.test_native_push_guard.StdinValidationTests
           tests.template_contract.delivery.test_ci_quality_declarations
           tests.template_contract.delivery.test_prepare_ci_shared
           tests.template_contract.delivery.test_run_producer_tests

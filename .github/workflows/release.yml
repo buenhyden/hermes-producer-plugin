@@ -107,7 +107,7 @@ jobs:
         if: ${{ inputs.mode == 'prepare' }}
         run: |
           set -euo pipefail
-          python3 -m pip install pre-commit==4.6.2
+          python3 -m pip install pre-commit==4.6.2 PyYAML==6.0.1
           pre-commit install
           for hook in pre-commit commit-msg pre-push; do
             test -x "$(git rev-parse --git-path "hooks/$hook")" || exit 1
