@@ -1,6 +1,6 @@
 ---
 title: "Agent Quality and Safety Standards"
-version: "8.2.0"
+version: "8.3.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -185,11 +185,13 @@ repository, the active Windows Producer delivery modules (`build_review_bundle.p
 `verify_review_bundle.py`, `verify_installed_producer.py`, `install_producer_windows.py`,
 `windows_producer_filesystem.py`, `producer_transaction_journal.py`,
 `producer_transaction_recovery.py`) measure line coverage in a single test pass
-within `ci-global.yml` (`windows-validation`) using pinned `coverage==7.13.4`
-into Cobertura XML (`coverage/producer-coverage.xml`), enforced by
-`.github/checks/check-coverage.sh` against `COVERAGE_THRESHOLD` (default `75%`,
-observed local baseline `78.96%`; configurable via repository variable
-`vars.COVERAGE_THRESHOLD`). Once a stack is active, changed core
+within `ci-global.yml` (`windows-producer`) via `scripts/qa/run-producer-tests.py`
+using pinned `coverage==7.13.4` into Cobertura XML (`coverage/producer-coverage.xml`),
+enforced by `.github/checks/check-coverage.sh` against `COVERAGE_THRESHOLD`
+(default `75%`, observed local baseline `78.96%`, hosted `windows-2022` privileged
+SACL run `83.73%`; configurable via repository variable `vars.COVERAGE_THRESHOLD`).
+Tiered local/push execution (`--tier unit|ntfs|sacl|all|bundle`) shares the same
+runner definition so test lists and coverage scopes never drift. Once a stack is active, changed core
 behavior requires appropriate unit and integration tests. The project quality
 owner declares the measured scope, risk, baseline, measurement environment and
 line coverage threshold in its current policy or Task. No universal percentage

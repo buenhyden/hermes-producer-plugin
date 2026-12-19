@@ -1,10 +1,10 @@
 ---
 title: "Research Producer release and rollback"
-version: "0.2.1"
+version: "0.2.2"
 type: "operation/runbook"
 status: "draft"
 owner: "Ops Manager"
-updated: "2026-12-11"
+updated: "2026-12-19"
 layer: "operations"
 artifact_id: "RUN-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -69,7 +69,7 @@ LocalMachine 범위로 변경하지 않습니다. 계정, ACL, CA/DNS 및 단일
 
 | Step | Action | Expected Result | On Failure |
 | --- | --- | --- | --- |
-| 1 | 정확 ZIP·manifest·19개 해시, 소유자와 복귀 핀 확인 | 승인된 변경 기준 고정 | 중단 |
+| 1 | 정확 ZIP·manifest·20개 해시, 소유자와 복귀 핀 확인 | 승인된 변경 기준 고정 | 중단 |
 | 2 | 단일 작성자와 유휴 확인 후 검증 백업 | 원본·권한·복원 증거 마련 | 중단 |
 | 3 | 승인된 대상에만 설치하고 파일 대조 | 디스크 상태만 검증 | 조건부 복귀 판정 |
 | 4 | 다음 승인된 로드와 자연 실행 관측 | 설치와 실로드 별개 검증 | NO-GO 유지 |
@@ -104,7 +104,7 @@ Windows 계정으로 제품을 실행할 수 있는지, 유지보수 프로세�
 새로 열린 작성자를 OS 차원에서 차단하지 않습니다. 운영자가 Hermes와 다른
 작성자를 중지하는 협조적 유지보수 조건이 필수입니다. 이미 열린 쓰기 핸들은
 검사에서 거부하며 불일치나 중단 시 남은 트리와 저널을 보존합니다.
-구현 후보는 기존 lock을 읽어 19개
+구현 후보는 기존 lock을 읽어 20개
 파일과 별도 프롬프트를 검증하고, 대상과 독립된 백업에 이전 파일·상태·권한을
 보존해야 합니다. 스테이징과 교체, 실패 중 복구, 이미 변경된 대상의 충돌
 처리, 복구 후 해시와 권한 확인을 격리된 Windows NTFS에서 검증해야 합니다.
@@ -133,7 +133,7 @@ Windows 계정으로 제품을 실행할 수 있는지, 유지보수 프로세�
 
 ##### Expected Results
 
-정확한 19개 해시, 다음 승인된 실행의 버전과 ingest 전용 범위, 동일 보고서의 A/B 인수와 복귀 기준을 분리해 확인합니다.
+정확한 20개 해시, 다음 승인된 실행의 버전과 ingest 전용 범위, 동일 보고서의 A/B 인수와 복귀 기준을 분리해 확인합니다.
 
 ##### Unverified Conditions
 

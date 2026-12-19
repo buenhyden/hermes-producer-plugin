@@ -1,6 +1,6 @@
 ---
 title: "Execute QA, CI/CD, and governance documentation alignment to main-only GitHub Flow"
-version: "1.0.0"
+version: "1.1.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Infra DevOps"
@@ -108,9 +108,9 @@ Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secr
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | `main`-only GitHub Flow and deduplicated stage checks | `docs/00.workspace/03.process/0003-git-workflow.md` | Sections 1, 3, 4, 6 & `.pre-commit-config.yaml` | pending PR merge | yes | PASS | Infra DevOps | Hosted PR CI & server branch-protection verification |
-| PROM-0002 | Parallel `pr-scope`/`pre-commit`/conditional `windows-validation`, Python CodeQL, and `producer/` security scan | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | Sections 2, 4 & `.github/workflows/**` | pending PR merge | yes | PASS | Infra DevOps | Hosted PR CI confirmation |
-| PROM-0003 | Single-pass Producer coverage (`>= 75%`) and `ruff check` | `docs/00.workspace/04.quality/0005-quality-standards.md` | Section 2, `.ruff.toml`, `profiles.py` | pending PR merge | yes | PASS | Infra DevOps | Hosted PR CI confirmation |
+| PROM-0001 | `main`-only GitHub Flow and deduplicated stage checks | `docs/00.workspace/03.process/0003-git-workflow.md` | Sections 1, 3, 4, 6 & `.pre-commit-config.yaml` | `704257f` | yes | PASS | Infra DevOps | Server branch-protection tracked in SPEC-0065 |
+| PROM-0002 | Parallel `pr-scope`/`pre-commit`/conditional `windows-validation`, Python CodeQL, and `producer/` security scan | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | Sections 2, 4 & `.github/workflows/**` | `704257f` | yes | PASS | Infra DevOps | Split into `windows-producer`/`windows-portability` in SPEC-0065 |
+| PROM-0003 | Single-pass Producer coverage (`>= 75%`) and `ruff check` | `docs/00.workspace/04.quality/0005-quality-standards.md` | Section 2, `.ruff.toml`, `profiles.py` | `704257f` | yes | PASS | Infra DevOps | Unified runner added in SPEC-0065 |
 
 ##### Next Owner
 

@@ -1,6 +1,6 @@
 ---
 title: "Git Workflow Governance"
-version: "8.1.0"
+version: "8.2.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -256,7 +256,7 @@ canonical profile registry owns exact leaf membership.
 | Local ordinary Markdown authoring | Common read-only diff hygiene plus profile/shape, document relationships, links and lifecycle checks; no implementation regressions solely because prose changed |
 | Commit | Always-run changed-impact check with `bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`; final-index lint/format/ruff-check is read-only on staged bytes/configuration without duplicating pre-commit markdown/yaml/shell hooks, and changes require explicit writer then restaging |
 | Commit message | Existing Commitizen hook using `.cz.toml`, then the separate exact generated-exception guard on the actual message file |
-| Push | Protected-branch guard (`main`) and Python SAST (`bandit`) on pushed changes; no unconditional full application suite after commit |
+| Push | Protected-branch guard (`main`), Python SAST (`bandit`) on pushed changes, and conditional fast Producer unit tests (`producer-unit-tests` via `scripts/qa/run-producer-tests.py --tier unit` when Producer paths change); full NTFS/SACL/coverage and native bundle regression remain PR-owned |
 | Pull request to `main` | Parallel `pr-scope` + changed-impact verification (including `ruff check`, read-only format/lint, and narrowed Producer-only scope) + conditional `windows-validation` (Producer/SACL/REUSE tests with single-pass coverage >= `COVERAGE_THRESHOLD` and native Producer regression; skipped as N/A on ordinary docs-only PRs) + PR Gitleaks scan, plus semantic review and human integration authorization |
 | Integrated `main` push | Operational metadata and authorized release/tag operations only; no repetition of authoring or PR QA |
 | Final handoff | Integrator reviews applicable final-input evidence and the review its Review risk requires, retains valid unchanged-input leaf results, and refreshes affected checks; unresolved impact selects the complete applicable `full` scope through `bash scripts/ws.sh validate` |

@@ -7,7 +7,7 @@
 1. **워크스페이스 규칙 숙지**: [`AGENTS.md`](./AGENTS.md) 와 [`.agents/governance/bootstrap.md`](.agents/governance/bootstrap.md) 를 먼저 읽으세요.
 2. **브랜치 생성**: `main` 브랜치에서 [Git Workflow](docs/00.workspace/03.process/0003-git-workflow.md)가 정한 접두사(`feat/`, `fix/`, `docs/`, `chore/`, `ci/`, `release/` 등)로 브랜치를 만듭니다.
 3. **변경 구현**: 비사소한 변경은 `docs/03.specs/####-*/` package에서 Spec, Plan, Task와 선택적 native contract를 함께 관리합니다.
-4. **검증**: `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` 로 영향받는 검사를 실행하고 결과를 기록합니다. 영향 범위를 한정할 수 없을 때만 전체 `bash scripts/ws.sh validate` 를 실행합니다. 커밋 단계 검사는 설치된 pre-commit 훅이 실행합니다([Quality Standards](docs/00.workspace/04.quality/0005-quality-standards.md)).
+4. **검증**: 개발 중에는 `python scripts/qa/run-producer-tests.py --tier unit`(경량 70건, ~1초) 및 `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` 로 영향받는 검사를 실행합니다. 커밋 시에는 설치된 `pre-commit` 훅이 정적 린트·거버넌스를, 푸시 시에는 `pre-push` 훅이 `main` 보호·Bandit 및 Producer 경량 단위 테스트를 자동 실행합니다([Quality Standards](docs/00.workspace/04.quality/0005-quality-standards.md)).
 5. **PR 제출**: `.github/PULL_REQUEST_TEMPLATE.md` 의 모든 항목을 채워 PR을 엽니다.
 
 ## Branch Strategy
