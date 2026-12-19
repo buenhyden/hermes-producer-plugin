@@ -1,6 +1,6 @@
 ---
 title: "Scripts & Utilities"
-version: "3.3.0"
+version: "3.4.0"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
@@ -392,6 +392,7 @@ bash scripts/ws.sh format
 | active-ws     | `validation/root_router_contracts.py`          | Basis: ws consumer. `runtime.py doc-governance`가 노출하는 정확한 루트 라우터, 폴더 `AGENTS.md` 라우터, 프로바이더 오버레이, 활성 권위 링크, 중복 거버넌스 진단을 소유합니다. |
 | active-ws     | `validation/root_router_specs.py`      | Basis: ws consumer. `root_router_contracts.py`가 검사하는 루트·provider router의 H1, 역할 줄, 필수 링크, 절별 링크와 경로, 금지 토큰, 줄 예산 데이터를 담습니다. |
 | active-ws     | `validation/claude_permissions.py`     | Basis: ws consumer. `runtime_contracts.py`가 정확히 일치를 검사하는 Claude 프로젝트 권한 기준선(allow·ask·deny)입니다. 사용자의 Git 전달 상시 위임과 그 밖의 거부 규칙을 담습니다. |
+| active-ci     | `qa/run-producer-tests.py`             | Basis: CI consumer; pre-push & derived-project Producer runner. 루트 Producer 8개 모듈의 계층별 테스트(`unit`/`ntfs`/`sacl`/`all`)와 단일 패스 Cobertura 커버리지(`--coverage --threshold`) 및 네이티브 Windows 번들 회귀(`--tier bundle`)를 단일 정의로 실행합니다. |
 | active-ci     | `qa/validate-security.sh`              | Basis: CI consumer; derived-project conditional value. 명시적인 로컬/Security CI 시크릿 스캐너 구성 가드레일, 출력이 정제된 집중 시크릿 스캔, 변경된 거버넌스/런타임 파일 스캔, CI에서 폐쇄 실패하는 활성 스택 SAST 검사를 실행합니다. |
 | active-ws     | `ws.sh`                             | Basis: ws consumer. 통합 워크스페이스 명령 진입점입니다. |
 
@@ -431,6 +432,7 @@ release 프로파일은 준비된 스켈레톤 위에서 현행 표면 리프들
 | `bash scripts/harness/collect-context.sh` | 운영자가 명시적으로 저장소 코드를 실행하기로 선택한 뒤에만 편집(redact)된 로컬 진단 번들을 수집합니다. 호스팅된 실패 실행 진단은 대신 허용목록(allowlist)에 있는 이벤트 메타데이터를 게시합니다. |
 | `python3 scripts/harness/parallel-dispatch.py run <run.json>` | Task의 작업 단위(명령 또는 Claude Code·Codex native worker)를 각자의 worktree에서 병렬 실행하고 lease·fencing·취소를 적용한 뒤, 수락된 결과를 통합 worktree에서 한 번 검사합니다. 호출자 트리는 바꾸지 않고 통합 patch만 남깁니다. |
 | `python3 scripts/qa/redact-diagnostics.py < INPUT` | 표준 입력으로 명시적으로 선택된 로컬 진단 스트림을 편집(redact)하고, 안전한 출력을 만들 수 없으면 폐쇄 실패(fail closed)합니다. |
+| `python scripts/qa/run-producer-tests.py --tier unit\|ntfs\|sacl\|all\|bundle [--sacl] [--coverage --threshold 75]` | 로컬 개발(`--tier unit` ~1초, `--tier ntfs` ~4초), `pre-push` 훅, 그리고 `ci-global.yml`의 `windows-producer` 잡이 공유하는 단일 Producer 테스트·커버리지 러너입니다. |
 | `python3 scripts/qa/contract-shards.py [--jobs <n>]` | `regression` 프로필과 같은 계약 테스트 집합을 병렬로 빠르게 사전 점검합니다. 묶음별 결과·최종 상태·가져오기 실패·합계를 보고하며, 권위 있는 판정은 프로필의 leaf입니다. |
 | `python3 scripts/validation/readiness.py tdd-coverage [--fail-on-missing] [--tasks-dir PATH]` | Stage 03의 현재 Task를 변경 종류와 상태별로 요약합니다. `--fail-on-missing`은 잘못된 분류, 현재 승인된 Spec·Plan이 없는 완료, 필수 증거 누락을 거부합니다. 유효한 초안은 대기로 표시합니다. 완료된 동작(behavior) Task에는 RED·GREEN·REFACTOR, 문서·기계적 변경 Task에는 자동 검사 PASS를 요구합니다. |
 | `bash scripts/docs/update-doc-readme-index.sh <docs-relative-dir>` | 선택된 docs-상대 경로 README의 기존 `## Documents` 절만 결정적으로 교체합니다. 다른 모든 바이트, 등록된 소유권/상태 행, 두 번째 실행이 무동작(no-op)이 되는 성질을 보존합니다. 숨김 및 복구 아티팩트는 제외됩니다. |

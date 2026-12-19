@@ -17,13 +17,15 @@ jobs:
     permissions:
       contents: read
     outputs:
-      windows_required: ${{ steps.scope.outputs.windows_required }}
+      producer_required: ${{ steps.scope.outputs.producer_required }}
+      portability_required: ${{ steps.scope.outputs.portability_required }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
 
       - name: Classify Windows validation necessity
@@ -52,19 +54,119 @@ jobs:
                   and not path.startswith(("docs/00.workspace/", "docs/99.templates/"))
               ) or "/" not in path
 
-          # Fail closed: require Windows validation unless every changed file is ordinary docs.
-          windows_required = not changed or not all(is_docs_only_path(p) for p in changed)
+          def is_producer_path(path: str) -> bool:
+              return (
+                  path.startswith(("producer/", "prompt/", "LICENSES/", "tests/application/producer/"))
+                  or path in {
+                      "source-lock.json",
+                      "REUSE.toml",
+                      "scripts/qa/run-producer-tests.py",
+                      ".github/workflows/ci-global.yml",
+                      ".github/checks/check-coverage.sh",
+                  }
+                  or ("/" not in path and path.endswith(".py"))
+              )
+
+          def is_portability_path(path: str) -> bool:
+              return (
+                  path.startswith((
+                      "scripts/",
+                      "tests/template_contract/",
+                      ".github/",
+                      ".agents/",
+                      ".claude/",
+                      ".codex/",
+                      "docs/00.workspace/",
+                      "docs/99.templates/",
+                  ))
+                  or path in {
+                      ".pre-commit-config.yaml",
+                      ".ruff.toml",
+                      ".yamllint",
+                      ".project-template.json",
+                      ".gitleaks.toml",
+                      ".secrets.baseline",
+                  }
+              )
+
+          # Fail closed: require both Windows lanes if diff is empty or contains unclassified non-docs paths.
+          if not changed:
+              producer_required = True
+              portability_required = True
+          else:
+              producer_required = False
+              portability_required = False
+              for path in changed:
+                  if is_docs_only_path(path):
+                      continue
+                  prod = is_producer_path(path)
+                  port = is_portability_path(path)
+                  if not prod and not port:
+                      producer_required = True
+                      portability_required = True
+                  else:
+                      producer_required = producer_required or prod
+                      portability_required = portability_required or port
+
           with Path(output_path).open("a", encoding="utf-8") as handle:
-              handle.write(f"windows_required={'true' if windows_required else 'false'}\n")
-          print(f"Changed files: {len(changed)}; windows_required={windows_required}")
+              handle.write(f"producer_required={'true' if producer_required else 'false'}\n")
+              handle.write(f"portability_required={'true' if portability_required else 'false'}\n")
+          print(
+              f"Changed files: {len(changed)}; producer_required={producer_required}; "
+              f"portability_required={portability_required}"
+          )
           PY
 
-  windows-validation:
+  windows-producer:
+    name: Windows Producer tests & coverage
+    runs-on: windows-2022
+    timeout-minutes: 20
+    needs: pr-scope
+    if: ${{ needs.pr-scope.result == 'success' && needs.pr-scope.outputs.producer_required == 'true' }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scripts/setup/validation-env.lock
+      - name: Install pinned coverage tool
+        run: python -m pip install --target "$env:RUNNER_TEMP\cov-lib" coverage==7.13.4
+      - name: Require Git Bash
+        run: |
+          if (-not (Test-Path "$env:ProgramFiles\Git\bin\bash.exe")) { throw 'Git Bash is required.' }
+      - name: Run Windows Producer tests with coverage and privileged SACL
+        env:
+          HERMES_REQUIRE_PRIVILEGED_NTFS: '1'
+          PYTHONPATH: ${{ runner.temp }}\cov-lib
+          COVERAGE_THRESHOLD: ${{ vars.COVERAGE_THRESHOLD || '75' }}
+        run: >-
+          python scripts/qa/run-producer-tests.py
+          --tier all --sacl --coverage
+          --xml coverage/producer-coverage.xml
+          --threshold "$env:COVERAGE_THRESHOLD"
+      - name: Verify pinned shared inputs
+        run: python tests/application/producer/prepare_ci_shared.py "$env:RUNNER_TEMP/producer-ci"
+      - name: Run native Producer regression on Python 3.12
+        run: >-
+          python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py
+          --shared-dir "$env:RUNNER_TEMP/producer-ci/shared"
+          --scratch "$env:RUNNER_TEMP"
+          --git-usr-bin "$env:ProgramFiles/Git/usr/bin"
+
+  windows-portability:
     name: Windows portability checks
     runs-on: windows-2022
-    timeout-minutes: 30
+    timeout-minutes: 25
     needs: pr-scope
-    if: ${{ needs.pr-scope.result == 'success' && needs.pr-scope.outputs.windows_required == 'true' }}
+    if: ${{ needs.pr-scope.result == 'success' && needs.pr-scope.outputs.portability_required == 'true' }}
     permissions:
       contents: read
     steps:
@@ -84,45 +186,9 @@ jobs:
       - name: Use managed Windows Python toolset
         run: |
           "$env:GITHUB_WORKSPACE\.workspace-env\windows-managed\venv\Scripts" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-      - name: Install pinned coverage tool
-        run: python -m pip install --target "$env:RUNNER_TEMP\cov-lib" coverage==7.13.4
       - name: Require Git Bash
         run: |
           if (-not (Test-Path "$env:ProgramFiles\Git\bin\bash.exe")) { throw 'Git Bash is required.' }
-      - name: Run Windows Producer tests with coverage and privileged SACL
-        env:
-          HERMES_REQUIRE_PRIVILEGED_NTFS: '1'
-          PYTHONPATH: ${{ runner.temp }}\cov-lib
-        run: |
-          $includeModules = @(
-            'build_review_bundle.py',
-            'verify_review_bundle.py',
-            'verify_installed_producer.py',
-            'install_producer_windows.py',
-            'windows_producer_filesystem.py',
-            'producer_transaction_journal.py',
-            'producer_transaction_recovery.py'
-          ) -join ','
-          python -m coverage run `
-            --include="$includeModules" `
-            -m unittest `
-            test_build_review_bundle `
-            test_verify_review_bundle `
-            test_verify_installed_producer `
-            test_windows_producer_filesystem `
-            test_producer_transaction_recovery `
-            test_producer_transaction_journal `
-            test_install_producer_windows `
-            test_reuse_licensing
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          New-Item -ItemType Directory -Force -Path coverage | Out-Null
-          python -m coverage xml -o coverage/producer-coverage.xml
-          python -m coverage report -m
-      - name: Enforce Producer code coverage threshold
-        env:
-          COVERAGE_THRESHOLD: ${{ vars.COVERAGE_THRESHOLD || '75' }}
-        run: |
-          & "$env:ProgramFiles\Git\bin\bash.exe" .github/checks/check-coverage.sh coverage/producer-coverage.xml
       - name: Run Windows portability contract checks
         run: >-
           python -m unittest
@@ -133,14 +199,11 @@ jobs:
           tests.template_contract.setup.test_windows_process_job
           tests.template_contract.workspace.test_git_bash_validation
           tests.template_contract.runtime.test_security_contracts
-      - name: Verify pinned shared inputs
-        run: python tests/application/producer/prepare_ci_shared.py "$env:RUNNER_TEMP/producer-ci"
-      - name: Run native Producer regression on Python 3.12
-        run: >-
-          python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py
-          --shared-dir "$env:RUNNER_TEMP/producer-ci/shared"
-          --scratch "$env:RUNNER_TEMP"
-          --git-usr-bin "$env:ProgramFiles/Git/usr/bin"
+          tests.template_contract.delivery.test_windows_ci_contract
+          tests.template_contract.delivery.test_protected_branch_push
+          tests.template_contract.delivery.test_ci_quality_declarations
+          tests.template_contract.delivery.test_prepare_ci_shared
+          tests.template_contract.delivery.test_run_producer_tests
 
   pre-commit:
     name: Pre-commit Checks / 정적 분석 및 포맷팅
@@ -308,30 +371,41 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
-    needs: [pr-scope, pre-commit, test-coverage, windows-validation]
+    needs: [pr-scope, pre-commit, test-coverage, windows-producer, windows-portability]
     if: ${{ always() }}
     steps:
       - name: Aggregate selected results
         env:
           SCOPE_RESULT: ${{ needs.pr-scope.result }}
-          WINDOWS_REQUIRED: ${{ needs.pr-scope.outputs.windows_required }}
+          PRODUCER_REQUIRED: ${{ needs.pr-scope.outputs.producer_required }}
+          PORTABILITY_REQUIRED: ${{ needs.pr-scope.outputs.portability_required }}
           PR_RESULT: ${{ needs.pre-commit.result }}
           APPLICATION_REQUIRED: ${{ needs.pre-commit.outputs.application_required }}
           COVERAGE_RESULT: ${{ needs.test-coverage.result }}
-          WINDOWS_RESULT: ${{ needs.windows-validation.result }}
+          WINDOWS_PRODUCER_RESULT: ${{ needs.windows-producer.result }}
+          WINDOWS_PORTABILITY_RESULT: ${{ needs.windows-portability.result }}
         run: |
           set -euo pipefail
-          printf 'Scope classifier: %s\nSelected validation: %s\nWindows validation: %s (required=%s)\nCoverage job: %s\n' \
-            "$SCOPE_RESULT" "$PR_RESULT" "$WINDOWS_RESULT" "$WINDOWS_REQUIRED" "$COVERAGE_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Scope classifier: %s\nSelected validation: %s\nWindows Producer: %s (required=%s)\nWindows Portability: %s (required=%s)\nCoverage job: %s\n' \
+            "$SCOPE_RESULT" "$PR_RESULT" "$WINDOWS_PRODUCER_RESULT" "$PRODUCER_REQUIRED" \
+            "$WINDOWS_PORTABILITY_RESULT" "$PORTABILITY_REQUIRED" "$COVERAGE_RESULT" >> "$GITHUB_STEP_SUMMARY"
           [[ "$SCOPE_RESULT" == success ]] || exit 1
           [[ "$PR_RESULT" == success ]] || exit 1
-          case "$WINDOWS_REQUIRED" in
-            true) [[ "$WINDOWS_RESULT" == success ]] || exit 1 ;;
+          case "$PRODUCER_REQUIRED" in
+            true) [[ "$WINDOWS_PRODUCER_RESULT" == success ]] || exit 1 ;;
             false)
-              [[ "$WINDOWS_RESULT" == skipped ]] || exit 1
-              printf 'Windows validation: NOT_APPLICABLE (ordinary docs-only PR)\n' >> "$GITHUB_STEP_SUMMARY"
+              [[ "$WINDOWS_PRODUCER_RESULT" == skipped ]] || exit 1
+              printf 'Windows Producer: NOT_APPLICABLE (no Producer paths changed)\n' >> "$GITHUB_STEP_SUMMARY"
               ;;
-            *) echo 'Windows applicability is unavailable.' >&2; exit 1 ;;
+            *) echo 'Windows Producer applicability is unavailable.' >&2; exit 1 ;;
+          esac
+          case "$PORTABILITY_REQUIRED" in
+            true) [[ "$WINDOWS_PORTABILITY_RESULT" == success ]] || exit 1 ;;
+            false)
+              [[ "$WINDOWS_PORTABILITY_RESULT" == skipped ]] || exit 1
+              printf 'Windows Portability: NOT_APPLICABLE (no harness/scripts paths changed)\n' >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            *) echo 'Windows Portability applicability is unavailable.' >&2; exit 1 ;;
           esac
           case "$APPLICATION_REQUIRED" in
             true) [[ "$COVERAGE_RESULT" == success ]] || exit 1 ;;

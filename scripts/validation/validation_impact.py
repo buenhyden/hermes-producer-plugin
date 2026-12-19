@@ -433,7 +433,10 @@ def _ordinary_document(
         for profile in registry.profiles
         if any(_posix_glob_match(target, path) for target in profile.targets)
     ]
-    if len(matches) != 1 or matches[0].exception_class == "native-format":
+    is_mapped_policy = allow_mapped_policy and path in MAPPED_POLICY_DOCUMENTS
+    if (not matches if is_mapped_policy else len(matches) != 1) or any(
+        profile.exception_class == "native-format" for profile in matches
+    ):
         return False
     candidate = root / path
     current = root
