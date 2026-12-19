@@ -3,7 +3,7 @@
   "status": "local_review_only",
   "target_repository": "https://github.com/buenhyden/hermes-producer-plugin.git",
   "source_repository": "https://github.com/buenhyden/hy-home.docker.git",
-  "source_commit": "0747cf816feecde51441efa6c435703926fe9bd1",
+  "source_commit": "445c49bffd35056840509f31153253f8c1350fd7",
   "source_workload": "infra/07-workflow/n8n/workloads/hermes-blog-ingestion",
   "bundle_members": 20,
   "files": [
@@ -22,8 +22,8 @@
     {
       "kind": "producer",
       "canonical_path": "hermes-plugin/plugin.yaml",
-      "bytes": 204,
-      "sha256": "bab6ae60d132a02488bf37495473072c0851c6cc40bc75863fb2334e3877f609"
+      "bytes": 205,
+      "sha256": "8e12035a16bf74f69bf76f2b1726fe2701414bae8aa1aa6eb0ee32a18d55d261"
     },
     {
       "kind": "producer",
@@ -46,10 +46,10 @@
     {
       "kind": "producer",
       "canonical_path": "hermes-plugin/tools.py",
-      "bytes": 74891,
-      "sha256": "ea347ef05b3f22cc4662c1feaf05eabf87ca2a062c533f622d8823673bd8f712",
-      "local_bytes": 76365,
-      "local_sha256": "a17ae953bcef392d9bbc79f01aa57646803201a793c763b15c8890ec23461a51"
+      "bytes": 75010,
+      "sha256": "5bac9c3daec965ae304b194e0099339eeab97c7602f621274597a6cc93df2dd2",
+      "local_bytes": 76438,
+      "local_sha256": "5bc11239bea99394a33f7938be3d3ca2e2affe52aa6fc58eb59d9257eba7631d"
     },
     {
       "kind": "producer",

@@ -39,15 +39,15 @@ OUTBOX_DIR = HERMES_HOME / "data" / "research-report-outbox"
 SOURCE_DIR = HERMES_HOME / "data" / "research-source-evidence"
 # One private directory per cron execution: the report bytes and what derives from them.
 REPORT_DIR = HERMES_HOME / "data" / "research-report-store"
-# node-exporter's textfile collector reads this host directory (SPEC-0192 writes
-# hyhome_backup*.prom beside it); the plugin never creates it.
+# node-exporter's textfile collector reads this host directory (the backup unit
+# writes hyhome_backup*.prom beside it); the plugin never creates it.
 METRICS_DIR = Path.home() / "backups" / "metrics"
 METRICS_FILE = "hermes_research.prom"
 # Private state behind the gauges, so values survive across runs.
 METRICS_STATE_DIR = HERMES_HOME / "data" / "research-metrics"
 METRICS_LOCK_SECONDS = 1.0
-# The same series over OTLP/HTTP JSON to Alloy's authenticated Hermes receiver
-# (SPEC-0276 TSK-0036): the textfile directory does not exist on Windows.
+# The same series over OTLP/HTTP JSON to Alloy's authenticated Hermes receiver:
+# the textfile directory does not exist on Windows.
 OTLP_METRICS_URL = "https://hermes-otlp.hy.home.arpa/v1/metrics"
 OTLP_TOKEN_FILE = HERMES_HOME / "secrets" / "hermes-otlp.token"
 OTLP_TIMEOUT = 5
@@ -655,6 +655,7 @@ def _write_metrics(text: str) -> None:
             stream.write(text.encode("utf-8"))
             stream.flush()
             # Readable by node-exporter like hyhome_backup*.prom; no secret, no ID.
+            # Windows has no fchmod; the textfile path is POSIX-only there anyway.
             if os.name != "nt":
                 os.fchmod(stream.fileno(), 0o644)
             os.fsync(stream.fileno())
@@ -1138,7 +1139,7 @@ def _submit(args: dict[str, Any], seen: dict[str, int] | None = None) -> dict[st
     if seen is not None:
         seen["bytes"] = len(report_raw)
     if fresh:
-        # ADR-0060 1.1.0 (plugin 0.4.7): a newly finalized report has CRLF turned
+        # PROD-ADR-0020 1.1.0 (plugin 0.4.7): a newly finalized report has CRLF turned
         # into LF before it is stored, hashed and sent; a lone CR stays. A stored
         # copy is never rewritten, so an older CRLF copy still compares as stored.
         report_raw = report_raw.replace(b"\r\n", b"\n")
