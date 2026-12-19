@@ -90,6 +90,10 @@ def release_publish_fragment() -> str:
 
 
 class CiBoundaryTests(unittest.TestCase):
+    @unittest.skipUnless(
+        (ROOT / ".github/workflows/release-template-pr.yml").is_file(),
+        "template-only workflow retired in derived workspace",
+    )
     def test_release_template_pins_the_spec_reference_to_its_source(self) -> None:
         steps = workflow("release-template-pr.yml")["jobs"]["prepare-release-pr"][
             "steps"
@@ -330,7 +334,14 @@ class CiBoundaryTests(unittest.TestCase):
         job = workflow("ci-global.yml")["jobs"]["ci-result"]
         self.assertIn("always()", job["if"])
         self.assertEqual(
-            {"pre-commit", "test-coverage", "windows-validation"}, set(job["needs"])
+            {
+                "pr-scope",
+                "pre-commit",
+                "test-coverage",
+                "windows-producer",
+                "windows-portability",
+            },
+            set(job["needs"]),
         )
         step = job["steps"][0]
         for prerequisite in ("success", "failure", "cancelled", "skipped", ""):
@@ -345,10 +356,14 @@ class CiBoundaryTests(unittest.TestCase):
                             text=True,
                             check=False,
                             env={
+                                "SCOPE_RESULT": "success",
+                                "PRODUCER_REQUIRED": "true",
+                                "PORTABILITY_REQUIRED": "true",
                                 "PR_RESULT": prerequisite,
                                 "APPLICATION_REQUIRED": required,
                                 "COVERAGE_RESULT": coverage,
-                                "WINDOWS_RESULT": "success",
+                                "WINDOWS_PRODUCER_RESULT": "success",
+                                "WINDOWS_PORTABILITY_RESULT": "success",
                                 "GITHUB_STEP_SUMMARY": "/dev/null",
                             },
                         )
@@ -366,10 +381,14 @@ class CiBoundaryTests(unittest.TestCase):
                 text=True,
                 check=False,
                 env={
+                    "SCOPE_RESULT": "success",
+                    "PRODUCER_REQUIRED": "true",
+                    "PORTABILITY_REQUIRED": "false",
                     "PR_RESULT": "success",
                     "APPLICATION_REQUIRED": "false",
                     "COVERAGE_RESULT": "skipped",
-                    "WINDOWS_RESULT": windows,
+                    "WINDOWS_PRODUCER_RESULT": windows,
+                    "WINDOWS_PORTABILITY_RESULT": "skipped",
                     "GITHUB_STEP_SUMMARY": "/dev/null",
                 },
             )
@@ -415,47 +434,48 @@ class CiBoundaryTests(unittest.TestCase):
             jobs = changed[Path(".github/workflows/ci-global.yml")]["jobs"]
             aggregate = jobs["ci-result"]
             if corruption == "removed":
-                del jobs["windows-validation"]
-                aggregate["needs"].remove("windows-validation")
+                del jobs["windows-producer"]
+                aggregate["needs"].remove("windows-producer")
             elif corruption == "ignored":
                 aggregate["steps"][0]["run"] = aggregate["steps"][0]["run"].replace(
-                    '[[ "$WINDOWS_RESULT" == success ]] || exit 1', ":"
+                    'true) [[ "$WINDOWS_PRODUCER_RESULT" == success ]] || exit 1 ;;',
+                    "true) : ;;",
                 )
             elif corruption == "not_bound":
-                aggregate["steps"][0]["env"]["WINDOWS_RESULT"] = "success"
+                aggregate["steps"][0]["env"]["WINDOWS_PRODUCER_RESULT"] = "success"
             elif corruption == "suite_removed":
-                jobs["windows-validation"]["steps"] = [
+                jobs["windows-producer"]["steps"] = [
                     step
-                    for step in jobs["windows-validation"]["steps"]
+                    for step in jobs["windows-producer"]["steps"]
                     if step.get("name")
                     != "Run native Producer regression on Python 3.12"
                 ]
             elif corruption == "wrong_python":
                 next(
                     step
-                    for step in jobs["windows-validation"]["steps"]
+                    for step in jobs["windows-producer"]["steps"]
                     if step.get("name") == "Set up Python"
                 )["with"]["python-version"] = "3.13"
             elif corruption == "duplicate_runner":
                 runner = next(
                     step
-                    for step in jobs["windows-validation"]["steps"]
+                    for step in jobs["windows-producer"]["steps"]
                     if step.get("name")
                     == "Run native Producer regression on Python 3.12"
                 )
                 duplicate = copy.deepcopy(runner)
                 duplicate["name"] = "Additional Producer regression"
-                jobs["windows-validation"]["steps"].append(duplicate)
+                jobs["windows-producer"]["steps"].append(duplicate)
             elif corruption == "installer_removed":
-                jobs["windows-validation"]["steps"] = [
+                jobs["windows-portability"]["steps"] = [
                     step
-                    for step in jobs["windows-validation"]["steps"]
+                    for step in jobs["windows-portability"]["steps"]
                     if step.get("name") != "Install managed Windows Python toolset"
                 ]
             else:
                 next(
                     step
-                    for step in jobs["windows-validation"]["steps"]
+                    for step in jobs["windows-producer"]["steps"]
                     if step.get("name")
                     == "Run native Producer regression on Python 3.12"
                 )["if"] = "${{ false }}"
@@ -1014,6 +1034,10 @@ class DeliveryEvidenceWorkflowTests(unittest.TestCase):
             steps[publish]["run"], r"git push[^\n]*(?:--force|--force-with-lease)"
         )
 
+    @unittest.skipUnless(
+        (ROOT / ".github/workflows/release-template-pr.yml").is_file(),
+        "template-only workflow retired in derived workspace",
+    )
     def test_release_generated_branch_updates_are_safe_in_local_git(self) -> None:
         publish_script = release_publish_fragment()
         with tempfile.TemporaryDirectory() as temp:
@@ -1123,6 +1147,10 @@ class DeliveryEvidenceWorkflowTests(unittest.TestCase):
                 run_git(remote, "rev-parse", f"refs/heads/{ff_branch}").stdout.strip(),
             )
 
+    @unittest.skipUnless(
+        (ROOT / ".github/workflows/release-template-pr.yml").is_file(),
+        "template-only workflow retired in derived workspace",
+    )
     def test_release_stages_only_materialized_files_and_owned_deletions(self) -> None:
         fragment = release_staging_fragment()
         self.assertIn("git --literal-pathspecs add", fragment)
@@ -1204,6 +1232,10 @@ class DeliveryEvidenceWorkflowTests(unittest.TestCase):
             # release proof must reject this cache entry at commit time.
             self.assertIn("__pycache__/noise.pyc", records)
 
+    @unittest.skipUnless(
+        (ROOT / ".github/workflows/release-template-pr.yml").is_file(),
+        "template-only workflow retired in derived workspace",
+    )
     def test_identical_release_materialization_has_empty_cached_diff(self) -> None:
         fragment = release_staging_fragment()
         with tempfile.TemporaryDirectory() as temp:
@@ -1245,6 +1277,10 @@ class DeliveryEvidenceWorkflowTests(unittest.TestCase):
             self.assertGreater((runner / "release-preview-paths.z").stat().st_size, 0)
             self.assertEqual(0, (runner / "release-deleted-paths.z").stat().st_size)
 
+    @unittest.skipUnless(
+        (ROOT / ".github/workflows/release-template-pr.yml").is_file(),
+        "template-only workflow retired in derived workspace",
+    )
     def test_release_validation_precedes_publication(self) -> None:
         # The candidate is validated as the commit it publishes: validated
         # uncommitted, lifecycle-transitions reads every state `dev` already

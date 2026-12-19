@@ -1,6 +1,6 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.2.0"
+version: "3.3.0"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
@@ -121,16 +121,10 @@ bash scripts/ws.sh setup
 bash scripts/ws.sh validate --profile changed --base HEAD --stage author --plan
 bash scripts/ws.sh validate
 
-# 3. 루트 Producer 단위 테스트 전체(8개 모듈)
-python -m unittest \
-  test_build_review_bundle \
-  test_verify_review_bundle \
-  test_verify_installed_producer \
-  test_install_producer_windows \
-  test_windows_producer_filesystem \
-  test_producer_transaction_journal \
-  test_producer_transaction_recovery \
-  test_reuse_licensing
+# 3. 루트 Producer 계층별 테스트 및 커버리지 (단일 통합 러너)
+python scripts/qa/run-producer-tests.py --tier unit
+python scripts/qa/run-producer-tests.py --tier ntfs
+python scripts/qa/run-producer-tests.py --tier all --coverage --threshold 75
 ```
 
 `setup`은 사전 요건을 보고하며 도구를 설치하지 않습니다. `validate`의 기본값은
@@ -142,11 +136,13 @@ worktree와 staged 입력을 혼동하지 않습니다. 포맷 수정은 `bash s
 [Workspace commands](./scripts/README.md)가 안내합니다.
 
 고정된 공유 입력을 준비한 Native Windows 환경에서는
-`tests/application/producer/run_windows_bundle_tests.py`로 번들 회귀를 실행하고,
-`coverage`로 생성한 Cobertura XML을 `COVERAGE_THRESHOLD=75 bash .github/checks/check-coverage.sh <coverage.xml>`로
-검증할 수 있습니다. 단계별 중복 방지 및 소유자는
+`python scripts/qa/run-producer-tests.py --tier bundle --shared-dir <SHARED> --scratch <SCRATCH>`
+(또는 `tests/application/producer/run_windows_bundle_tests.py`)로 번들 회귀(121건)를 실행하고,
+`--tier all --coverage --threshold 75`로 단일 패스 Cobertura 커버리지(`>= 75%`)를 검증합니다.
+`pre-push` 훅은 Producer 경로 변경 시 `--tier unit`(70건, ~1초)을 자동 실행합니다.
+단계별 중복 방지 및 소유자는
 [Git Workflow](docs/00.workspace/03.process/0003-git-workflow.md)를,
-호스티드 PR 파이프라인(`pr-scope` 분류, `pre-commit` 및 조건부 `windows-validation` 병렬 실행,
+호스티드 PR 파이프라인(`pr-scope` 3단계 분류, `pre-commit`·조건부 `windows-producer`·조건부 `windows-portability` 병렬 실행,
 단일 패스 커버리지 `>= 75%`, `producer/`·루트 모듈 보안 스캔, Python·Actions CodeQL)은
 [CI/CD Workflow](docs/00.workspace/03.process/0001-ci-cd-workflow.md)를 따릅니다.
 

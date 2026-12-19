@@ -473,8 +473,12 @@ def validate(lockfile: Path, inspect_acl, arguments: list[str]) -> int:
         )
     with _verified(root, lockfile, inspect_acl) as (venv, _digest):
         environment = os.environ.copy()
+        path_entries = [str(venv / "Scripts")]
+        node_bin = root / ".workspace-env/node/node_modules/.bin"
+        if node_bin.is_dir():
+            path_entries.append(str(node_bin))
         environment["PATH"] = (
-            str(venv / "Scripts") + os.pathsep + environment.get("PATH", "")
+            os.pathsep.join(path_entries) + os.pathsep + environment.get("PATH", "")
         )
         entry = worktree / "scripts/validation/cli.py"
         return run_python(

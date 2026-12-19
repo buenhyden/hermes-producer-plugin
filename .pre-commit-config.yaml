@@ -92,10 +92,6 @@ repos:
     hooks:
       - id: check-dependabot
         files: '^\.github/dependabot\.yml$'
-      - id: check-readthedocs
-        # The repository carries `.readthedocs.yaml`; both spellings are matched
-        # so the hook validates the file that exists rather than a name it does not.
-        files: '^\.readthedocs\.ya?ml$'
 
   # --- 2b. 코드 스타일 및 정적 린트 (Ruff) ---
   - repo: https://github.com/astral-sh/ruff-pre-commit
@@ -118,6 +114,26 @@ repos:
         language: python
         pass_filenames: false
         always_run: true
+        stages: [pre-push]
+
+      - id: producer-unit-tests
+        name: Run fast Producer unit tests
+        entry: python scripts/qa/run-producer-tests.py --tier unit
+        language: python
+        pass_filenames: false
+        files: |
+          (?x)^(
+            producer/|prompt/|LICENSES/|
+            (
+              source-lock\.json|REUSE\.toml|
+              build_review_bundle\.py|verify_review_bundle\.py|
+              verify_installed_producer\.py|install_producer_windows\.py|
+              windows_producer_filesystem\.py|
+              producer_transaction_journal\.py|
+              producer_transaction_recovery\.py|
+              test_.*\.py|scripts/qa/run-producer-tests\.py
+            )$
+          )
         stages: [pre-push]
 
   - repo: https://github.com/PyCQA/bandit
@@ -144,18 +160,12 @@ repos:
       - id: gitleaks
         args: ['--config=.gitleaks.toml']
 
-  # --- 5. 인프라 및 도커 검사 (Infrastructure) ---
+  # --- 5. 인프라 검사 (Infrastructure) ---
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: v1.24.1
     hooks:
       - id: zizmor
         files: '^\.github/workflows/.*\.(yaml|yml)$'
-
-  - repo: https://github.com/hadolint/hadolint
-    rev: v2.14.0
-    hooks:
-      - id: hadolint-docker
-        files: '(^|/)(Dockerfile|Dockerfile\.[^/]+)$'
 
   - repo: https://github.com/rhysd/actionlint
     rev: v1.7.12

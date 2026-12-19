@@ -1,10 +1,10 @@
 ---
 title: "Versioning"
-version: "5.0.3"
+version: "5.0.4"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-19"
 artifact_id: "WS-PRC-0009"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -70,7 +70,7 @@ values.
 | R4 | A product release tag | Is `v` followed by MAJOR.MINOR.PATCH and an optional prerelease, with SemVer 2.0.0 precedence and no build metadata; the product parser owns that grammar; existing tags and published versions keep their original spelling (section 2) | The product parser | none |
 | R5 | Each versioned object | First declares its public contract; compatibility is whether every earlier valid producer and consumer still works without breaking that contract; an object with no such surface is not given one (section 3) | manual review (the review its Review risk requires) | The owning Task records the judgment |
 | R6 | A version change | Takes MAJOR, MINOR, PATCH or NO_CHANGE by the increment table, with its listed limits: fixing every consumer in the same change does not make a breaking change compatible; an added key a strict reader rejects is not MINOR; a checker fix is PATCH only when it rejects no earlier valid input; another object's change never raises this object's version; changes not yet adopted in one release unit take the highest increment of that unit; MAJOR resets MINOR and PATCH to 0 and MINOR resets PATCH; adopting the deprecation of an API in a contract is at least MINOR; in the 0.y.z range a breaking change or a feature raises MINOR and a compatible fix raises PATCH; `1.0.0` is an explicit act, never reached by renumbering (section 3) | manual review (the review its Review risk requires) | The owning Task records the judgment and the checks run |
-| R7 | A form generation that `dev` adopts while earlier-generation documents stay frozen and readable | Each adopted generation takes its own MAJOR even before the next `main` release; that release then publishes the latest adopted generation (section 3) | manual review (the review its Review risk requires) | The value `main` carries, read from Git |
+| R7 | A form generation adopted on a working branch while earlier-generation documents stay frozen and readable | Each adopted generation takes its own MAJOR even before the next `main` release; that release then publishes the latest adopted generation (section 3) | manual review (the review its Review risk requires) | The value `main` carries, read from Git |
 | R8 | A released or adopted contract ID and version | Never silently overwrite it; changing a common contract's content makes a new edition, and each workspace records its own adoption after checking its actual producers and consumers; the adoption record pins the edition's content digest (section 4) | The Registry contract-adoption check, which pins each edition's digest | The adoption record and its pinned digest |
 | R9 | Existing editions such as `v14.5`, `v14.6` and the integer schema versions | Are not mass-converted to `1.0.0`; a meaning-preserving mapping comes from the actual release history; such mapping material is not kept as a history table in the current documents after the final cutover (section 4) | manual review (the review its Review risk requires) | none |
 | R10 | A published tag or release | Is never reused or rewound (section 4) | `scripts/setup/versioned-release.py`, which refuses an older version, an existing tag and a version already in the source CHANGELOG | none |
@@ -151,7 +151,7 @@ object with no such surface is not given one.
   reached by renumbering and is independent of a baseline cutover.
 
 The release unit of the Registry data structure is a `main` release. A form
-generation that `dev` adopts while documents of the earlier generation stay
+generation adopted on a working branch while documents of the earlier generation stay
 frozen and readable is an adopted edition, which section 4 forbids overwriting,
 so each adopted generation takes its own MAJOR even before the next `main`
 release; that release then publishes the latest adopted generation. The

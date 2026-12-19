@@ -522,6 +522,10 @@ class VersionedReleaseTests(unittest.TestCase):
                 with self.subTest(asset_id=bad), self.assertRaises(owner.ReleaseError):
                     owner.asset_bytes(bad, "asset.tar.gz", "fixture-token")
 
+    @unittest.skipUnless(
+        (ROOT / ".github/workflows/release-template-pr.yml").is_file(),
+        "template-only workflow retired in derived workspace",
+    )
     def test_release_template_pr_does_not_embed_token_in_git_remote(self) -> None:
         workflow = yaml.safe_load(
             (ROOT / ".github/workflows/release-template-pr.yml").read_text()

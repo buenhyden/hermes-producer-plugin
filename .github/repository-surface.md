@@ -1,6 +1,6 @@
 ---
 title: "GitHub Repository Surface"
-version: "1.1.0"
+version: "1.2.0"
 type: "common/readme"
 status: "active"
 owner: "Infra DevOps"
@@ -113,7 +113,7 @@ evidence와 조건부 application coverage를 소유합니다. validation profil
 
 | Workflow | Classification | Purpose |
 | :--- | :--- | :--- |
-| `ci-global.yml` | CI/CD workflow | `main` 대상 PR에서 `pr-scope`로 문서 전용 여부를 선행 판정하고, `pre-commit`(canonical `changed --stage pr` + `ruff check`/format)과 `windows-validation`(Producer 단위/SACL/REUSE 라이선스 테스트 + 단일 패스 코드 커버리지 + 고정 공유 입력 Native 회귀)을 병렬 실행합니다. 통합 push에서는 동일 QA를 재실행하지 않습니다. |
+| `ci-global.yml` | CI/CD workflow | `main` 대상 PR에서 `pr-scope` 3단계 분류(`docs_only` / `producer_required` / `portability_required`) 후 `pre-commit`(canonical `changed --stage pr` + `ruff check`/format), 조건부 `windows-producer`(`scripts/qa/run-producer-tests.py` 단일 패스 커버리지 `>=75%` + 특권 SACL + `test_reuse_licensing` + 네이티브 번들 회귀), 조건부 `windows-portability`(관리형 도구셋 + Windows 이식성 및 파생 배송 계약 테스트)를 병렬 실행하고 `ci-result`로 fail-closed 집계합니다. |
 | `ci-security.yml` | Security workflow | `main` 대상 PR에서 독립 Gitleaks secret scan을 실행하고 redacted SARIF를 하루 동안 보존합니다. schedule/manual에서는 trusted `main`의 전체 `validate-security.sh`(Bandit SAST·시크릿 스캔에 `producer/`·루트 `.py`·`scripts/` 포함)와 CodeQL `actions, python` 분석을 실행합니다. |
 | `pr-lint.yml` | CI/CD workflow | `main` 대상 PR에서 base revision의 `.cz.toml` commit schema로 Pull Request 제목 형식을 검증합니다. |
 | `release.yml` | Release automation | 신뢰된 `main`의 고정 SHA와 명시적 SemVer로 changelog PR을 먼저 준비하거나, 병합된 정확한 changelog와 tag·asset digest를 확인한 뒤 버전 release를 게시합니다. 기존 tag와 공개 asset은 바꾸지 않습니다. |

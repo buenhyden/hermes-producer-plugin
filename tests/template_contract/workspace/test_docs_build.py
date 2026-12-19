@@ -382,6 +382,10 @@ class DocsBuildTests(unittest.TestCase):
         self.assertIn("snapshot", result.stdout)
         self.assertFalse(Path(json.loads(self.report.read_text())["source"]).exists())
 
+    @unittest.skipUnless(
+        (ROOT / ".readthedocs.yaml").is_file(),
+        "ReadTheDocs config retired in derived workspace",
+    )
     def test_readthedocs_build_uses_ws_and_transfers_only_built_output(self) -> None:
         import yaml
 

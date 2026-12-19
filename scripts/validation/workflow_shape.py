@@ -535,7 +535,11 @@ def validate_workflow(path: Path) -> list[str]:
             if not repository_path(script_ref).exists():
                 errors.append(f"{prefix}: references missing script `{script_ref}`")
         stack_text = run_text
-        if path.name == "ci-global.yml" and job_id == "windows-validation":
+        if path.name == "ci-global.yml" and job_id in {
+            "pr-scope",
+            "windows-producer",
+            "windows-validation",
+        }:
             try:
                 derived = (
                     load_identity(repository_path(Path("."))).workspace_mode
@@ -547,6 +551,8 @@ def validate_workflow(path: Path) -> list[str]:
                 for script in (
                     "tests/application/producer/prepare_ci_shared.py",
                     "tests/application/producer/run_windows_bundle_tests.py",
+                    "tests/application/producer/",
+                    "tests/template_contract/",
                 ):
                     stack_text = re.sub(
                         re.escape(script) + r"(?=$|[\s\"'])", "", stack_text
