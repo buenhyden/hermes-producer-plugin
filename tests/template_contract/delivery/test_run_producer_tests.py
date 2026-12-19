@@ -27,7 +27,15 @@ class RunProducerTestsContractTests(unittest.TestCase):
         self.assertEqual(8, len(runner.ALL_ROOT_MODULES))
         self.assertIn("test_reuse_licensing", runner.ALL_ROOT_MODULES)
         self.assertIn("test_install_producer_windows", runner.ALL_ROOT_MODULES)
+        self.assertEqual(5, len(runner.PURE_UNIT_TARGETS))
+        self.assertEqual(3, len(runner.FAST_FS_TARGETS))
+        self.assertEqual(
+            (*runner.PURE_UNIT_TARGETS, *runner.FAST_FS_TARGETS),
+            runner.UNIT_TARGETS,
+        )
         self.assertEqual(8, len(runner.UNIT_TARGETS))
+        self.assertEqual(runner.PURE_UNIT_TARGETS, runner.targets_for_tier("pure"))
+        self.assertEqual(runner.FAST_FS_TARGETS, runner.targets_for_tier("fs"))
         self.assertIn(
             "test_install_producer_windows.SaclFixtureTests",
             runner.UNIT_TARGETS,
@@ -60,6 +68,8 @@ class RunProducerTestsContractTests(unittest.TestCase):
 
     def test_dry_run_unit_and_all_coverage_succeed(self) -> None:
         runner = _load_runner()
+        self.assertEqual(0, runner.main(["--tier", "pure", "--dry-run"]))
+        self.assertEqual(0, runner.main(["--tier", "fs", "--dry-run"]))
         self.assertEqual(0, runner.main(["--tier", "unit", "--dry-run"]))
         self.assertEqual(
             0,

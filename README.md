@@ -1,6 +1,6 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.3.0"
+version: "3.3.1"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
@@ -122,6 +122,7 @@ bash scripts/ws.sh validate --profile changed --base HEAD --stage author --plan
 bash scripts/ws.sh validate
 
 # 3. 루트 Producer 계층별 테스트 및 커버리지 (단일 통합 러너)
+python scripts/qa/run-producer-tests.py --tier pure
 python scripts/qa/run-producer-tests.py --tier unit
 python scripts/qa/run-producer-tests.py --tier ntfs
 python scripts/qa/run-producer-tests.py --tier all --coverage --threshold 75
@@ -139,7 +140,7 @@ worktree와 staged 입력을 혼동하지 않습니다. 포맷 수정은 `bash s
 `python scripts/qa/run-producer-tests.py --tier bundle --shared-dir <SHARED> --scratch <SCRATCH>`
 (또는 `tests/application/producer/run_windows_bundle_tests.py`)로 번들 회귀(121건)를 실행하고,
 `--tier all --coverage --threshold 75`로 단일 패스 Cobertura 커버리지(`>= 75%`)를 검증합니다.
-`pre-push` 훅은 Producer 경로 변경 시 `--tier unit`(70건, ~1초)을 자동 실행합니다.
+`pre-push` 훅은 `main` 직접 푸시 차단, Medium+ Bandit(`-ll -ii`), Producer 경로 변경 시 `--tier unit`(70건, ~1.2초; 순수 로직만 필요하면 `--tier pure` 29건, ~0.3초)을 실행합니다.
 단계별 중복 방지 및 소유자는
 [Git Workflow](docs/00.workspace/03.process/0003-git-workflow.md)를,
 호스티드 PR 파이프라인(`pr-scope` 3단계 분류, `pre-commit`·조건부 `windows-producer`·조건부 `windows-portability` 병렬 실행,

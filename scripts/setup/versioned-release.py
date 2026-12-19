@@ -30,6 +30,7 @@ from commit_contract import (  # noqa: E402
     load_contract,
     parse_conventional,
 )
+from project_template_identity import load_identity  # noqa: E402
 from semver_rules import compare_semver, parse_semver  # noqa: E402
 
 OID = re.compile(r"[0-9a-f]{40}\Z")
@@ -216,6 +217,8 @@ def changelog_at(oid: str) -> str:
             "committed CHANGELOG.md must be a regular nonexecutable file"
         )
     content = run("git", "show", f"{oid}:CHANGELOG.md").decode("utf-8")
+    if content == HEADER.rstrip("\n") + "\n":
+        return HEADER
     if not content.startswith(HEADER):
         raise ReleaseError("existing CHANGELOG.md has no canonical header")
     return content
@@ -396,9 +399,59 @@ def require_remote_main(repo: str, main_oid: str, token: str) -> None:
         raise ReleaseError("remote main moved from fixed publication OID")
 
 
-def require_strict_distribution() -> None:
-    """Validate the exact checked-out main skeleton before any remote write."""
+def _workspace_identity(root: Path | None = None) -> tuple[str, str]:
+    """Return (workspace_mode, project_name), falling back to template defaults."""
 
+    target = Path.cwd() if root is None else root
+    if not (target / ".project-template.json").is_file():
+        return "template", "Project-Template"
+    try:
+        identity = load_identity(target)
+    except (OSError, ValueError, TypeError) as error:
+        raise ReleaseError(f"invalid workspace identity: {error}") from error
+    if identity.workspace_mode == "derived" and identity.project_name:
+        return "derived", identity.project_name
+    return identity.workspace_mode, "Project-Template"
+
+
+def _archive_project_name(main_oid: str) -> str:
+    """Resolve the release archive prefix from the exact committed identity."""
+
+    try:
+        present = run(
+            "git", "ls-tree", "--name-only", main_oid, "--", ".project-template.json"
+        ).strip()
+        if not present:
+            return "Project-Template"
+        raw = run("git", "show", f"{main_oid}:.project-template.json")
+        data = json.loads(raw.decode("utf-8"))
+    except (
+        ReleaseError,
+        subprocess.CalledProcessError,
+        OSError,
+        UnicodeError,
+        json.JSONDecodeError,
+    ):
+        return "Project-Template"
+    if (
+        isinstance(data, dict)
+        and data.get("workspace_mode") == "derived"
+        and isinstance(data.get("project_name"), str)
+        and re.fullmatch(r"[A-Za-z0-9._-]+", data["project_name"])
+    ):
+        return data["project_name"]
+    return "Project-Template"
+
+
+def require_strict_distribution() -> None:
+    """Validate the exact checked-out main candidate before any remote write."""
+
+    mode, _ = _workspace_identity()
+    if mode == "derived":
+        run(sys.executable, "scripts/validation/runtime.py", "doc-governance")
+        if (Path.cwd() / "test_reuse_licensing.py").is_file():
+            run(sys.executable, "-m", "unittest", "test_reuse_licensing")
+        return
     run(
         sys.executable,
         "scripts/validation/workspace.py",
@@ -408,12 +461,13 @@ def require_strict_distribution() -> None:
 
 
 def archive(main_oid: str, version: str) -> tuple[str, bytes, bytes]:
-    name = f"Project-Template-{version}.tar.gz"
+    project_name = _archive_project_name(main_oid)
+    name = f"{project_name}-{version}.tar.gz"
     raw = run(
         "git",
         "archive",
         "--format=tar",
-        f"--prefix=Project-Template-{version}/",
+        f"--prefix={project_name}-{version}/",
         main_oid,
     )
     output = io.BytesIO()

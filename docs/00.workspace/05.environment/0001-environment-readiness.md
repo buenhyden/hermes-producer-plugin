@@ -1,6 +1,6 @@
 ---
 title: "Environment Readiness"
-version: "4.5.0"
+version: "4.5.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -266,14 +266,14 @@ untrusted write access. A parent without such grants is still `unverified` by
 that ACL diagnostic alone; it does not prove safe ancestry or race resistance.
 Do not change an existing directory's ACL as an implicit side effect of validation.
 
-The `windows-validation` CI job installs pinned `coverage==7.13.4` into an
+The `windows-producer` CI job installs pinned `coverage==7.13.4` into an
 isolated `$env:RUNNER_TEMP\cov-lib` target (leaving `.workspace-env/windows-managed/venv`
 unmodified) and enforces Cobertura XML line coverage through
 `.github/checks/check-coverage.sh` in the same single Producer test pass.
-Local pre-commit hooks invoke `validate-docs-schema` through
-`bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`,
-and `protected-branch-push` / `commit-message-exceptions` through `language: python`,
-avoiding the Windows Store `python3` stub on native Windows.
+Local pre-commit hooks invoke `validate-docs-schema` directly through the
+managed Windows Python toolset (`.workspace-env/windows-managed/venv/Scripts/python.exe scripts/validation/cli.py --profile changed --base HEAD --stage commit`)
+or POSIX fallback, and `protected-branch-push` / `commit-message-exceptions`
+through `language: python`, avoiding the Windows Store `python3` stub on native Windows.
 
 The optional Bandit scanner has a separate hash lock, `scripts/setup/bandit.lock`.
 After explicit authorization to install it, create a repository-local Python

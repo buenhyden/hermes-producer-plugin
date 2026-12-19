@@ -1,6 +1,6 @@
 ---
 title: "CI/CD Workflow Governance"
-version: "5.2.0"
+version: "5.2.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -135,8 +135,8 @@ rewrite or extra commit-range grammar producer is introduced.
   Spec packages the change touches, including when a global-impact change falls
   back to the full check set; the integrator's final full run and the release
   profile still check every package, so a finding in an untouched package stays
-  visible there. The repository uses GitHub-hosted `windows-2022` for the PR
-  portability job and `ubuntu-24.04` for other jobs, each provisioning a fresh VM without requiring a
+  visible there. The repository uses GitHub-hosted `windows-2022` for the
+  conditional `windows-producer` and `windows-portability` PR jobs and `ubuntu-24.04` for other jobs, each provisioning a fresh VM without requiring a
   repository runner registration. Do not expose persistent credentials,
   trusted workspaces, operator or production host sockets, or production
   connectivity to untrusted PR code. A standard runner's own disposable VM
@@ -266,7 +266,7 @@ rewrite or extra commit-range grammar producer is introduced.
   applies. A release never deletes or moves a tag or a GitHub Release, and
   never deletes or overwrites a release asset (a conduct rule, not enforced
   by the guard). The two excluded actions, a forced merge and a direct push
-  to `main` or `dev`, are listed in Approval Boundaries R10.
+  to `main`, are listed in Approval Boundaries R10.
 - No release step pushes directly to `main`; it publishes a work branch and
   opens a PR.
 - Generated changes are staged before index-aware validation and validated
@@ -295,7 +295,10 @@ rewrite or extra commit-range grammar producer is introduced.
   Preparation creates a reviewed `main`-target release-preparation PR from the
   main-based distribution candidate and commits its versioned `CHANGELOG.md`.
   Publication is a separate dispatch selecting that merged `main` version.
-  Neither operation approves or merges the PR on its own.
+  In a derived repository (`workspace_mode: "derived"`), `versioned-release.py`
+  names its release archive from `.project-template.json` (`<project_name>-<version>.tar.gz`)
+  and runs derived governance/licensing checks instead of template-only
+  `template-distribution --strict`. Neither operation approves or merges the PR on its own.
 - `CHANGELOG.md` is canonical only on the template `main` release surface.
   It must be reviewed and merged before publication. Do not generate a dev
   changelog, amend the changelog after release as the normal path, or let tag

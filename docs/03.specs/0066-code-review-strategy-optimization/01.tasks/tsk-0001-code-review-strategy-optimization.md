@@ -1,6 +1,6 @@
 ---
 title: "Execute Code Review strategy, CODEOWNERS, PR triage, and contributor guidance alignment"
-version: "1.0.0"
+version: "1.1.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Infra DevOps"
@@ -104,8 +104,8 @@ Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secr
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | `pr-scope` PR Review Triage Summary and expanded labeler rules | `.github/repository-surface.md` | Workflow Inventory (`ci-global.yml`, `labeler.yml`) | pending PR merge | yes | PASS | Infra DevOps | Hosted PR CI confirmation |
-| PROM-0002 | Automated-vs-human Code Review Guidelines and risk/severity contract | `CONTRIBUTING.md` | `## Code Review Guidelines` | pending PR merge | yes | PASS | Governance Architect | Hosted PR CI confirmation |
+| PROM-0001 | `pr-scope` PR Review Triage Summary and expanded labeler rules | `.github/repository-surface.md` | Workflow Inventory (`ci-global.yml`, `labeler.yml`) | `10f71d1` | yes | PASS | Infra DevOps | Verified in PR #34 |
+| PROM-0002 | Automated-vs-human Code Review Guidelines and risk/severity contract | `CONTRIBUTING.md` | `## Code Review Guidelines` | `10f71d1` | yes | PASS | Governance Architect | Verified in PR #34 |
 
 ##### Next Owner
 

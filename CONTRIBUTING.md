@@ -7,7 +7,7 @@
 1. **워크스페이스 규칙 숙지**: [`AGENTS.md`](./AGENTS.md) 와 [`.agents/governance/bootstrap.md`](.agents/governance/bootstrap.md) 를 먼저 읽으세요.
 2. **브랜치 생성**: `main` 브랜치에서 [Git Workflow](docs/00.workspace/03.process/0003-git-workflow.md)가 정한 접두사(`feat/`, `fix/`, `docs/`, `chore/`, `ci/`, `release/` 등)로 브랜치를 만듭니다.
 3. **변경 구현**: 비사소한 변경은 `docs/03.specs/####-*/` package에서 Spec, Plan, Task와 선택적 native contract를 함께 관리합니다.
-4. **검증**: 개발 중에는 `python scripts/qa/run-producer-tests.py --tier unit`(경량 70건, ~1초) 및 `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` 로 영향받는 검사를 실행합니다. 커밋 시에는 설치된 `pre-commit` 훅이 정적 린트·거버넌스를, 푸시 시에는 `pre-push` 훅이 `main` 보호·Bandit 및 Producer 경량 단위 테스트를 자동 실행합니다([Quality Standards](docs/00.workspace/04.quality/0005-quality-standards.md)).
+4. **검증**: 개발 중에는 `python scripts/qa/run-producer-tests.py --tier pure`(순수 로직 29건, ~0.3초) 또는 `--tier unit`(경량 70건, ~1.2초) 및 `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` 로 영향받는 검사를 실행합니다. 커밋 시에는 설치된 `pre-commit` 훅이 정적 린트·거버넌스(`final-index-style`이 `ruff format`/`ruff check` 단일 소유)를, 푸시 시에는 `pre-push` 훅이 `main` 보호·Bandit(`-ll -ii`) 및 Producer 경량 단위 테스트를 자동 실행합니다([Quality Standards](docs/00.workspace/04.quality/0005-quality-standards.md)).
 5. **PR 제출**: `.github/PULL_REQUEST_TEMPLATE.md` 의 모든 항목을 채워 PR을 엽니다.
 
 ## Branch Strategy
@@ -61,7 +61,7 @@ main          ← integration & release line (PR-only Squash merge, protected, G
 - **Review Risk 계층 ([Quality Standards](docs/00.workspace/04.quality/0005-quality-standards.md) §4):**
   - `low`: 일반 문서·README 변경 → 작성자 자가 diff 점검 + 자동 체크 통과.
   - `medium`: 일반 스크립트·비보안 로직·테스트 변경 → 작성자 외 리뷰어 1인(1인 소유자 프로젝트에서는 `solo_owner_review=performed` 기록).
-  - `high`: `producer/**`, `source-lock.json`, `REUSE.toml`, `install_producer_windows.py`, `windows_producer_filesystem.py`, `.github/workflows/**`, `scripts/harness/**`, `docs/00.workspace/**`, 보안·권한·릴리스 경계 → 독립 read-only 검토 또는 소유자 대조 검토(`solo_owner_review=performed`) + 반례·롤백 확인.
+  - `high`: `producer/**`, `source-lock.json`, `REUSE.toml`, `install_producer_windows.py`, `windows_producer_filesystem.py`, `producer_transaction_journal.py`, `producer_transaction_recovery.py`, `.github/workflows/**`, `scripts/harness/**`, `scripts/qa/validate-security.sh`, `bandit.yaml`, `docs/00.workspace/**`, `docs/99.templates/**`, 보안·권한·릴리스 경계 → 독립 read-only 검토 또는 소유자 대조 검토(`solo_owner_review=performed`) + 반례·롤백 확인.
 - **심각도 분류 및 판정 ([Change Review](.agents/skills/change-review/SKILL.md)):**
   - **Blocking:** 현행 계약 위반 + 병합 시 결함 실현 → 해결 전 병합 차단.
   - **Advisory:** 현행 계약 위반이나 병합 즉시 실현되지 않거나 구조·가독성 개선 사항 → 비차단 권고.

@@ -138,5 +138,5 @@ if [ "$major" -gt 2 ] || { [ "$major" -eq 2 ] && [ "$minor" -ge 54 ]; }; then
 fi
 
 echo "push guard: NOT installed. No pre-commit pre-push hook in $hooks and no" >&2
-echo "config-based hook support; pushes to main and dev are unguarded here." >&2
+echo "config-based hook support; pushes to main are unguarded here." >&2
 exit 1
