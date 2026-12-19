@@ -1,10 +1,10 @@
 ---
 title: "Project Test Surface"
-version: "1.0.2"
+version: "1.1.0"
 type: "common/readme"
 status: "active"
 owner: "QA Inspector"
-updated: "2026-12-14"
+updated: "2026-12-19"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Project Test Surface
@@ -67,11 +67,11 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 | [template_contract](./template_contract/) | active |
-| [application](./application/) | reserved |
+| [application](./application/) | active (`application/producer/` Windows Native Producer 회귀 스위트) |
 
 ##### Classification
 
-이 표면은 `template_contract/`(활성)와 `application/`(예약)의 두 트리로 나뉘며, 각 트리의 정본 경계는 위 Inputs and Outputs와 아래 Authority Boundary가 기록합니다.
+이 표면은 `template_contract/`(활성 거버넌스·전달 계약)와 `application/`(활성 `application/producer/` 네이티브 Windows Producer 회귀 스위트)의 두 트리로 나뉩니다. 루트 Producer 테스트(`test_*_producer*.py`, `test_*review_bundle*.py`, `test_reuse_licensing.py`)는 `ci-global.yml`의 `windows-validation`에서 단일 패스 커버리지(`coverage==7.13.4`, 기본 임계값 `75%`)와 함께 실행됩니다. 각 트리의 정본 경계는 위 Inputs and Outputs와 아래 Authority Boundary가 기록합니다.
 
 #### Workflow
 

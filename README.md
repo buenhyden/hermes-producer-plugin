@@ -1,10 +1,10 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.0.5"
+version: "3.1.0"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
-updated: "2026-12-14"
+updated: "2026-12-19"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # hermes-producer-plugin
@@ -42,8 +42,8 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 이 저장소는 Hermes의 연구 원천 수집과 로컬 보고서 저장, digest, 기존 v3 Gateway
 ingest 및 내구적 영수증 확인을 담당하는 Producer 후보를 보유합니다. `producer/`의
-11개 제품 파일과 Docker 정본에서 해시로 고정한 공유 입력 8개를 합쳐 19개 파일의
-검토용 패키지를 만듭니다. 연구 프롬프트는 별도 입력입니다.
+제품 파일(12개 및 공유 패치 1개)과 Docker 정본에서 해시로 고정한 공유 입력 8개를 합쳐
+`source-lock.json` 기준 20개 멤버의 검토용 패키지를 만듭니다. 연구 프롬프트는 별도 입력입니다.
 
 기존 반입과 CI 통과는 제품 릴리스, 실제 Hermes 설치·로드 또는 운영 전환의 증거가
 아닙니다. 현재 승인과 미완료 조건은 도입 작업 기록에서 확인합니다.
@@ -103,9 +103,11 @@ CI 통과만으로 설치된 Hermes 버전이나 다른 Python 버전의 운영 
 ###### Verify
 
 ```bash
+bash scripts/harness/install-push-guard.sh
+bash scripts/ws.sh setup
 bash scripts/ws.sh validate --profile changed --base HEAD --stage author --plan
 bash scripts/ws.sh validate
-python -m unittest test_build_review_bundle test_verify_review_bundle test_verify_installed_producer
+python -m unittest test_build_review_bundle test_verify_review_bundle test_verify_installed_producer test_reuse_licensing
 ```
 
 `setup`은 사전 요건을 보고하며 도구를 설치하지 않습니다. `validate`의 기본값은

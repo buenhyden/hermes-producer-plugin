@@ -1,10 +1,10 @@
 ---
 title: "Environment Readiness"
-version: "4.4.1"
+version: "4.5.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-19"
 artifact_id: "WS-ENV-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -266,6 +266,15 @@ untrusted write access. A parent without such grants is still `unverified` by
 that ACL diagnostic alone; it does not prove safe ancestry or race resistance.
 Do not change an existing directory's ACL as an implicit side effect of validation.
 
+The `windows-validation` CI job installs pinned `coverage==7.13.4` into an
+isolated `$env:RUNNER_TEMP\cov-lib` target (leaving `.workspace-env/windows-managed/venv`
+unmodified) and enforces Cobertura XML line coverage through
+`.github/checks/check-coverage.sh` in the same single Producer test pass.
+Local pre-commit hooks invoke `validate-docs-schema` through
+`bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`,
+and `protected-branch-push` / `commit-message-exceptions` through `language: python`,
+avoiding the Windows Store `python3` stub on native Windows.
+
 The optional Bandit scanner has a separate hash lock, `scripts/setup/bandit.lock`.
 After explicit authorization to install it, create a repository-local Python
 3.12 virtual environment and install with `pip --isolated install --require-hashes
@@ -361,7 +370,7 @@ Use the smallest applicable check:
 | Local Git hook activation report | `bash scripts/ws.sh setup` | Reports where hooks resolve, whether a `pre-commit` hook is installed, and whether a repository hook references a missing script. Report-only; it never changes user-owned hook or Git configuration. |
 | Repository formatting | `bash scripts/ws.sh format` | Runs mutating formatter/fixer hooks only with explicit intent; review the resulting diff before handoff. |
 | Parallel contract pre-check | `python3 scripts/qa/contract-shards.py [--jobs <n>]` | Runs the test set of the `regression` profile's `contract-tests` leaf in disjoint module groups, and runs alone after them every module that declares `MUTATES_LIVE_TREE = True`. A failing or killed group, a module that cannot be imported, an empty discovery or a count different from discovery fails it. Groups do not share one interpreter, so the leaf stays the authoritative gate. |
-| Scoped security evidence | `bash scripts/qa/validate-security.sh` | Runs separately when security-sensitive scope requires it; it is not silently inserted into `ws validate`. |
+| Scoped security evidence | `bash scripts/qa/validate-security.sh` | Runs separately when security-sensitive scope requires it; scans workspace tooling (`scripts/`), `producer/`, and root Producer Python modules for hardcoded secrets and Bandit SAST. It is not silently inserted into `ws validate`. |
 | Derived project after bootstrap | `bash scripts/ws.sh validate-derived` | Adds strict derived-project placeholder and metadata validation. |
 | Release-template skeleton | `bash scripts/ws.sh validate-distribution` | Must pass on prepared `main` release skeleton; branch-aware raw `dev` may report maintenance history as dev-only exclusions; the empty catalog router remains required. |
 | Workspace validation environment | `bash scripts/ws.sh env doctor`, then `bash scripts/ws.sh validate` | `doctor` only reports. Validation runs in the current workspace and is not isolated. |
