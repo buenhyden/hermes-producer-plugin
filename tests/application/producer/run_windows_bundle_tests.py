@@ -91,6 +91,14 @@ def _child(root: Path) -> int:
         "scope": "isolated flat package; synthetic transport and loopback TLS only",
     }
     print(json.dumps(summary, sort_keys=True), flush=True)
+    if result.skipped:
+        print(
+            "NOTE: Native bundle tests fail closed on skipped tests. "
+            "On local Windows hosts, enable Developer Mode or run from an "
+            "elevated shell so symlink/junction tests execute.",
+            file=sys.stderr,
+            flush=True,
+        )
     return (
         0
         if result.wasSuccessful()

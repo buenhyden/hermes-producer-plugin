@@ -22,6 +22,9 @@ class WindowsCiContractTests(unittest.TestCase):
                 "portability_required": "${{ steps.scope.outputs.portability_required }}",
             },
         )
+        scope_cmd = "\n".join(step.get("run", "") for step in scope["steps"])
+        self.assertIn("PR Review Triage Summary", scope_cmd)
+        self.assertIn("Locked-File Alert", scope_cmd)
 
         producer = workflow["jobs"]["windows-producer"]
         self.assertEqual(producer["runs-on"], "windows-2022")

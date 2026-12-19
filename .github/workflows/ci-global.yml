@@ -115,6 +115,77 @@ jobs:
               f"Changed files: {len(changed)}; producer_required={producer_required}; "
               f"portability_required={portability_required}"
           )
+
+          # Advisory PR Review Triage Summary (zero extra jobs or runners).
+          import os
+          high_risk_prefixes = (
+              "producer/",
+              ".github/workflows/",
+              ".github/checks/",
+              "scripts/harness/",
+              "docs/00.workspace/",
+          )
+          high_risk_exact = {
+              "source-lock.json",
+              "REUSE.toml",
+              "install_producer_windows.py",
+              "windows_producer_filesystem.py",
+              ".pre-commit-config.yaml",
+              ".gitleaks.toml",
+              ".secrets.baseline",
+          }
+          locked_touched = [
+              p for p in changed if p.startswith("producer/") or p == "source-lock.json"
+          ]
+          if any(p.startswith(high_risk_prefixes) or p in high_risk_exact for p in changed):
+              review_risk = "high"
+          elif all(is_docs_only_path(p) for p in changed) and changed:
+              review_risk = "low"
+          else:
+              review_risk = "medium"
+          total_loc = None
+          try:
+              numstat = subprocess.check_output(
+                  ["git", "diff", "--numstat", base_sha, head_sha, "--"],
+                  text=True,
+              )
+              added = deleted = 0
+              for line in numstat.splitlines():
+                  parts = line.split("\t", 2)
+                  if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+                      added += int(parts[0])
+                      deleted += int(parts[1])
+              total_loc = added + deleted
+          except subprocess.SubprocessError:
+              total_loc = None
+          if total_loc is None:
+              size_tier = "unknown"
+          elif total_loc <= 50:
+              size_tier = f"size/XS ({total_loc} LOC)"
+          elif total_loc <= 200:
+              size_tier = f"size/S ({total_loc} LOC)"
+          elif total_loc <= 500:
+              size_tier = f"size/M ({total_loc} LOC)"
+          else:
+              size_tier = f"size/L ({total_loc} LOC — consider splitting if multi-concern)"
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              lines = [
+                  "### PR Review Triage Summary",
+                  f"- **Changed files:** `{len(changed)}` | **Estimated size:** `{size_tier}`",
+                  f"- **Inferred Review Risk (`0005-quality-standards.md` §4):** `{review_risk}`",
+                  f"- **Windows CI selection:** `producer_required={producer_required}`, `portability_required={portability_required}`",
+              ]
+              if locked_touched:
+                  lines.append(
+                      "- **Locked-File Alert:** touched `"
+                      + "`, `".join(locked_touched[:10])
+                      + "` — verify explicit authorization and SHA-256 lock integrity."
+                  )
+              else:
+                  lines.append("- **Locked-File Alert:** none (`producer/` and `source-lock.json` untouched)")
+              with Path(summary_path).open("a", encoding="utf-8") as summary:
+                  summary.write("\n".join(lines) + "\n")
           PY
 
   windows-producer:
