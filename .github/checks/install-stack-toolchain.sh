@@ -33,7 +33,7 @@ fi
 # Python under `scripts/`. Gating the install on a manifest alone left the
 # wrapper demanding a tool CI had not installed.
 if [[ "$PURPOSE" == security ]]; then
-  if [[ -n "$python_manifests" ]] || find "$REPO_ROOT/scripts" -type f \
+  if [[ -n "$python_manifests" ]] || [[ -d "$REPO_ROOT/producer" ]] || find "$REPO_ROOT/scripts" -type f \
     -name '*.py' -print -quit 2>/dev/null | grep -q .; then
     python3 -m pip install bandit==1.9.4
   fi

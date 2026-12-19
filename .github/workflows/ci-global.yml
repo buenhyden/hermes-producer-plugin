@@ -2,7 +2,7 @@ name: Template CI / 템플릿 정합성 검증
 
 on:
   pull_request:
-    branches: [main, dev]
+    branches: [main]
     types: [opened, synchronize, reopened]
 
 concurrency:
@@ -10,10 +10,61 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pr-scope:
+    name: Classify PR validation scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      windows_required: ${{ steps.scope.outputs.windows_required }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Classify Windows validation necessity
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo 'PR base SHA is required.' >&2; exit 1; }
+          python3 - "$BASE_SHA" "$GITHUB_SHA" "$GITHUB_OUTPUT" <<'PY'
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          base_sha, head_sha, output_path = sys.argv[1:4]
+          raw = subprocess.check_output(
+              ["git", "diff", "--name-only", "-z", base_sha, head_sha, "--"]
+          )
+          changed = [item.decode("utf-8") for item in raw.split(b"\0") if item]
+
+          def is_docs_only_path(path: str) -> bool:
+              if not path.endswith((".md", ".mdx")):
+                  return False
+              return (
+                  path.startswith("docs/")
+                  and not path.startswith(("docs/00.workspace/", "docs/99.templates/"))
+              ) or "/" not in path
+
+          # Fail closed: require Windows validation unless every changed file is ordinary docs.
+          windows_required = not changed or not all(is_docs_only_path(p) for p in changed)
+          with Path(output_path).open("a", encoding="utf-8") as handle:
+              handle.write(f"windows_required={'true' if windows_required else 'false'}\n")
+          print(f"Changed files: {len(changed)}; windows_required={windows_required}")
+          PY
+
   windows-validation:
     name: Windows portability checks
     runs-on: windows-2022
     timeout-minutes: 30
+    needs: pr-scope
+    if: ${{ needs.pr-scope.result == 'success' && needs.pr-scope.outputs.windows_required == 'true' }}
     permissions:
       contents: read
     steps:
@@ -26,28 +77,55 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Verify privileged SACL copy and restore
-        env:
-          HERMES_REQUIRE_PRIVILEGED_NTFS: '1'
-        run: python -m unittest test_install_producer_windows.PrivilegedSaclCopyTests
+          cache: 'pip'
+          cache-dependency-path: scripts/setup/validation-env.lock
       - name: Install managed Windows Python toolset
         run: python scripts/setup/validation-env.py install --apply
       - name: Use managed Windows Python toolset
         run: |
           "$env:GITHUB_WORKSPACE\.workspace-env\windows-managed\venv\Scripts" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Install pinned coverage tool
+        run: python -m pip install --target "$env:RUNNER_TEMP\cov-lib" coverage==7.13.4
       - name: Require Git Bash
         run: |
           if (-not (Test-Path "$env:ProgramFiles\Git\bin\bash.exe")) { throw 'Git Bash is required.' }
-      - name: Run Windows portability and bundle checks
+      - name: Run Windows Producer tests with coverage and privileged SACL
+        env:
+          HERMES_REQUIRE_PRIVILEGED_NTFS: '1'
+          PYTHONPATH: ${{ runner.temp }}\cov-lib
+        run: |
+          $includeModules = @(
+            'build_review_bundle.py',
+            'verify_review_bundle.py',
+            'verify_installed_producer.py',
+            'install_producer_windows.py',
+            'windows_producer_filesystem.py',
+            'producer_transaction_journal.py',
+            'producer_transaction_recovery.py'
+          ) -join ','
+          python -m coverage run `
+            --include="$includeModules" `
+            -m unittest `
+            test_build_review_bundle `
+            test_verify_review_bundle `
+            test_verify_installed_producer `
+            test_windows_producer_filesystem `
+            test_producer_transaction_recovery `
+            test_producer_transaction_journal `
+            test_install_producer_windows `
+            test_reuse_licensing
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force -Path coverage | Out-Null
+          python -m coverage xml -o coverage/producer-coverage.xml
+          python -m coverage report -m
+      - name: Enforce Producer code coverage threshold
+        env:
+          COVERAGE_THRESHOLD: ${{ vars.COVERAGE_THRESHOLD || '75' }}
+        run: |
+          & "$env:ProgramFiles\Git\bin\bash.exe" .github/checks/check-coverage.sh coverage/producer-coverage.xml
+      - name: Run Windows portability contract checks
         run: >-
           python -m unittest
-          test_build_review_bundle
-          test_verify_review_bundle
-          test_verify_installed_producer
-          test_windows_producer_filesystem
-          test_producer_transaction_recovery
-          test_producer_transaction_journal
-          test_install_producer_windows
           tests.template_contract.profiles.test_windows_python_runner
           tests.template_contract.profiles.test_git_lineage_utf8
           tests.template_contract.setup.test_validation_env_windows
@@ -63,10 +141,11 @@ jobs:
           --shared-dir "$env:RUNNER_TEMP/producer-ci/shared"
           --scratch "$env:RUNNER_TEMP"
           --git-usr-bin "$env:ProgramFiles/Git/usr/bin"
+
   pre-commit:
     name: Pre-commit Checks / 정적 분석 및 포맷팅
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 25
     permissions:
       contents: read
     outputs:
@@ -97,6 +176,8 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scripts/setup/validation-env.lock
 
       - name: Plan and run PR purpose checks
         id: impact_plan
@@ -227,20 +308,31 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
-    needs: [pre-commit, test-coverage, windows-validation]
+    needs: [pr-scope, pre-commit, test-coverage, windows-validation]
     if: ${{ always() }}
     steps:
       - name: Aggregate selected results
         env:
+          SCOPE_RESULT: ${{ needs.pr-scope.result }}
+          WINDOWS_REQUIRED: ${{ needs.pr-scope.outputs.windows_required }}
           PR_RESULT: ${{ needs.pre-commit.result }}
           APPLICATION_REQUIRED: ${{ needs.pre-commit.outputs.application_required }}
           COVERAGE_RESULT: ${{ needs.test-coverage.result }}
           WINDOWS_RESULT: ${{ needs.windows-validation.result }}
         run: |
           set -euo pipefail
-          printf 'Selected validation: %s\nCoverage job: %s\n' "$PR_RESULT" "$COVERAGE_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Scope classifier: %s\nSelected validation: %s\nWindows validation: %s (required=%s)\nCoverage job: %s\n' \
+            "$SCOPE_RESULT" "$PR_RESULT" "$WINDOWS_RESULT" "$WINDOWS_REQUIRED" "$COVERAGE_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$SCOPE_RESULT" == success ]] || exit 1
           [[ "$PR_RESULT" == success ]] || exit 1
-          [[ "$WINDOWS_RESULT" == success ]] || exit 1
+          case "$WINDOWS_REQUIRED" in
+            true) [[ "$WINDOWS_RESULT" == success ]] || exit 1 ;;
+            false)
+              [[ "$WINDOWS_RESULT" == skipped ]] || exit 1
+              printf 'Windows validation: NOT_APPLICABLE (ordinary docs-only PR)\n' >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            *) echo 'Windows applicability is unavailable.' >&2; exit 1 ;;
+          esac
           case "$APPLICATION_REQUIRED" in
             true) [[ "$COVERAGE_RESULT" == success ]] || exit 1 ;;
             false)

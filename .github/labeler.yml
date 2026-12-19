@@ -30,7 +30,13 @@ template:
       - any-glob-to-any-file: 'docs/99.templates/**'
       - any-glob-to-any-file: 'DESIGN.md'
 
-# Optional examples
-example:
+# Producer product & bundle tooling
+producer:
   - changed-files:
-      - any-glob-to-any-file: 'examples/**'
+      - any-glob-to-any-file: 'producer/**'
+      - any-glob-to-any-file: 'source-lock.json'
+      - any-glob-to-any-file: 'REUSE.toml'
+      - any-glob-to-any-file: 'LICENSES/**'
+      - any-glob-to-any-file: '*_producer*.py'
+      - any-glob-to-any-file: '*review_bundle*.py'
+      - any-glob-to-any-file: 'test_reuse_licensing.py'
