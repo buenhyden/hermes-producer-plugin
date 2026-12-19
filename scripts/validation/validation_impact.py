@@ -359,6 +359,10 @@ def _plan(
     target_branch: str | None = None,
     affected_tests: tuple[str, ...] = (),
 ) -> ImpactPlan:
+    if mode == "derived":
+        members = tuple(
+            member for member in members if not profiles.LEAVES[member].template_only
+        )
     if mode == "template" and stage == "pr" and target_branch == "main":
         members = tuple(dict.fromkeys((*members, "template-distribution-strict")))
         reasons = (
@@ -366,9 +370,19 @@ def _plan(
             "pr stage: template main target requires strict distribution",
         )
     if stage == "commit" and paths:
-        # The staged candidate has one format/style owner. The final-index
-        # leaf checks the exact affected blobs and staged formatter config.
-        replaced = {"code-style", "python-format-check", "prettier-format-check"}
+        # The staged candidate has one format/style/lint owner per concern.
+        # `final-index-style` checks staged whitespace, Python format/lint, and
+        # Prettier, while `.pre-commit-config.yaml` owns staged markdownlint,
+        # yamllint, and shellcheck hooks so none of them execute twice.
+        replaced = {
+            "code-style",
+            "python-format-check",
+            "python-lint-check",
+            "prettier-format-check",
+            "tracked-markdown-lint",
+            "yaml-lint",
+            "shell-lint",
+        }
         members = tuple(member for member in members if member not in replaced)
         members = tuple(dict.fromkeys((*members, "final-index-style")))
     return ImpactPlan(
@@ -489,10 +503,11 @@ def _select_impact(
     event_target = os.environ.get("GITHUB_BASE_REF", "")
     # A PR is classified by its governed target, including an attached source
     # checkout. An invalid declared target cannot fall back to the source name.
+    allowed_pr_targets = {"main"} if mode == "derived" else {"dev", "main"}
     if (
         stage == "pr"
         and event == "pull_request"
-        and event_target not in {"dev", "main"}
+        and event_target not in allowed_pr_targets
     ):
         raise ImpactError("PR target branch is unavailable")
     if stage == "pr" and event == "pull_request":
@@ -722,6 +737,67 @@ def _select_impact(
                 target_branch=branch,
             )
     if mode == "derived":
+        producer_roots = {
+            "LICENSES",
+            "REUSE.toml",
+            "producer",
+            "prompt",
+            "source-lock.json",
+            "build_review_bundle.py",
+            "install_producer_windows.py",
+            "producer_transaction_journal.py",
+            "producer_transaction_recovery.py",
+            "test_build_review_bundle.py",
+            "test_install_producer_windows.py",
+            "test_producer_transaction_journal.py",
+            "test_producer_transaction_recovery.py",
+            "test_reuse_licensing.py",
+            "test_verify_installed_producer.py",
+            "test_verify_review_bundle.py",
+            "test_windows_producer_filesystem.py",
+            "verify_installed_producer.py",
+            "verify_review_bundle.py",
+            "windows_producer_filesystem.py",
+        }
+        if (
+            getattr(identity, "project_name", None) == "hermes-producer-plugin"
+            and paths
+            and all(
+                path.split("/", 1)[0] in producer_roots
+                or path.startswith("tests/application/producer/")
+                for path in paths
+            )
+        ):
+            narrow: list[str] = ["workspace-paths", "code-style"]
+            if any(path.endswith(".py") for path in paths):
+                narrow.extend(["python-format-check", "python-lint-check"])
+            if any(path.endswith((".yaml", ".yml")) for path in paths):
+                narrow.append("yaml-lint")
+            if any(
+                any(
+                    fnmatch.fnmatch(path, pattern)
+                    for pattern in profiles.validation_prettier.FORMATTABLE_PATTERNS
+                )
+                for path in paths
+            ):
+                narrow.append("prettier-format-check")
+            return _plan(
+                base,
+                resolved_base,
+                paths,
+                tuple(dict.fromkeys(narrow)),
+                (
+                    f"{stage} stage: derived Producer-only change selects "
+                    "affected code/style checks",
+                ),
+                None,
+                mode,
+                stage,
+                candidate=candidate,
+                application_required=_active_application(content_root),
+                content_root=content_root,
+                target_branch=branch,
+            )
         return _plan(
             base,
             resolved_base,

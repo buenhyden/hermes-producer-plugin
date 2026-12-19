@@ -1,16 +1,35 @@
-# Python formatting for this workspace's tooling.
+# Python formatting and static linting for hermes-producer-plugin.
 #
-# `scripts/**` is the workspace's own governance tooling, not a derived
-# project's application stack, so this file is not the stack manifest that
-# `environment-readiness.md` defers to intake. It configures the formatter and
-# nothing else: no lint rule set is selected, and `ruff check` stays dormant in
-# `.pre-commit-config.yaml` until an intake activates a Python profile.
-#
-# `line-length` is the corpus's own shape rather than a preference: of 45,769
-# tracked Python lines, 99% are 88 characters or fewer.
+# `line-length` matches the repository corpus shape (88 characters, Python 3.12).
 line-length = 88
 target-version = "py312"
 
 [format]
 quote-style = "double"
 indent-style = "space"
+
+[lint]
+# Pyflakes (F) and critical pycodestyle (E4, E7, E9) catch undefined names,
+# unused imports/variables, syntax errors, and statement issues without
+# rewriting locked producer source files.
+select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+# Appended onto shared publisher/winfs.py during bundle assembly; symbols come
+# from the host module rather than local imports.
+"producer/patches/winfs_local_admin.py" = ["F821"]
+# Inherited template automation, skills, and contract tests rely on dynamic
+# sys.path imports and wildcard support helpers.
+".agents/skills/**/*.py" = ["E402"]
+"scripts/**/*.py" = ["E402", "E731", "F401", "F403", "F405", "F541", "F841"]
+"tests/template_contract/**/*.py" = [
+  "E402",
+  "E731",
+  "E741",
+  "F401",
+  "F403",
+  "F405",
+  "F541",
+  "F811",
+  "F841",
+]

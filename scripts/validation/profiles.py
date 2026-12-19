@@ -91,6 +91,7 @@ PROFILES: dict[str, tuple[str, ...]] = {
         "yaml-lint",
         "shell-lint",
         "python-format-check",
+        "python-lint-check",
     ),
     "task": (
         "document-contract-all",
@@ -117,6 +118,7 @@ PROFILES: dict[str, tuple[str, ...]] = {
         "shell-lint",
         "code-style",
         "python-format-check",
+        "python-lint-check",
         "prettier-format-check",
         "script-inventory",
         "github-workflows",
@@ -153,6 +155,7 @@ PROFILES["lint-format"] = (
     "shell-lint",
     "code-style",
     "python-format-check",
+    "python-lint-check",
     "prettier-format-check",
 )
 
@@ -255,6 +258,9 @@ LEAVES: dict[str, ValidationLeaf] = {
     ),
     "python-format-check": ValidationLeaf(
         adapter="python-format-check", optional_binaries=("ruff",)
+    ),
+    "python-lint-check": ValidationLeaf(
+        adapter="python-lint-check", optional_binaries=("ruff",)
     ),
     "prettier-format-check": ValidationLeaf(
         adapter="prettier-format-check", required_binaries=("prettier",)
@@ -483,7 +489,9 @@ def check_selected_prerequisites(members: tuple[str, ...], *, root: Path = ROOT)
             f"ERROR: {binary} is unavailable for selected changed validation.",
             file=sys.stderr,
         )
-    if "python-format-check" in active and "ruff" not in missing:
+    if {"python-format-check", "python-lint-check"} & set(
+        active
+    ) and "ruff" not in missing:
         pinned = _pinned_ruff_version(root)
         local = _local_ruff_version()
         if pinned is None or _pinned_ruff_command(pinned, local) is None:
@@ -939,10 +947,33 @@ def _run_python_format_check(*, root: Path, stdin: BinaryIO) -> int | None:
     return _run_command((*command, "format", "--check", "."), root=root, stdin=stdin)
 
 
+def _run_python_lint_check(*, root: Path, stdin: BinaryIO) -> int | None:
+    """Report static Python lint issues read-only using the pinned Ruff build."""
+
+    binary = LEAVES["python-lint-check"].optional_binaries[0]
+    if shutil.which(binary) is None:
+        print("WARNING: ruff is not installed; Python lint checking was skipped.")
+        return None
+    pinned = _pinned_ruff_version(root)
+    local = _local_ruff_version()
+    command = _pinned_ruff_command(pinned, local)
+    if command is None:
+        print(
+            f"WARNING: Python lint checking was skipped; this host has Ruff "
+            f"{local} and the enforcing `ruff-check` hook pins {pinned}, and "
+            "the pinned build could not be resolved. Run `pre-commit run "
+            "ruff-check --all-files` for the enforced verdict.",
+            flush=True,
+        )
+        return None
+    return _run_command((*command, "check", "."), root=root, stdin=stdin)
+
+
 # None means an unavailable tool; a completed or inapplicable adapter returns
 # its normal exit status.
 ADAPTER_RUNNERS: dict[str, Callable[..., int | None]] = {
     "python-format-check": _run_python_format_check,
+    "python-lint-check": _run_python_lint_check,
     "prettier-format-check": validation_prettier.run_check,
     "shell-lint": _run_shell_lint,
     "tracked-markdown-lint": _run_tracked_markdown_lint,
@@ -1014,7 +1045,7 @@ def _unexecuted_members(
         # A host Ruff that is not the pinned one cannot reach the enforced
         # verdict, so the member declines. Declining is a skip, and this
         # reporter is where a skip is kept from reading as a pass.
-        if member == "python-format-check":
+        if member in {"python-format-check", "python-lint-check"}:
             pinned = _pinned_ruff_version(root)
             local = _local_ruff_version()
             if shutil.which("ruff") is not None and (
