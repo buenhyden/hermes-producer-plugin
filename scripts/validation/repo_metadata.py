@@ -19,6 +19,7 @@ from delivery_scan import (  # noqa: E402
 )
 from readme_index import nested_section_span, section_span  # noqa: E402
 from form_generations import READABLE_GENERATIONS  # noqa: E402
+from project_template_identity import load_identity  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -91,6 +92,12 @@ REQUIRED_CODEOWNERS_PATHS = {
     ".github/scripts/**": "GitHub workflow helper scripts require devops/infra owner review",
     ".github/zizmor.yml": "workflow scanner config requires devops/infra owner review",
     ".github/**": "remaining GitHub metadata requires maintainer review",
+}
+
+DERIVED_PRODUCER_CODEOWNERS_PATHS = {
+    "producer/**": "locked Producer product sources require product/security owner review",
+    "source-lock.json": "SHA-256 lock manifest requires product/security owner review",
+    "REUSE.toml": "MIT licensing scope requires maintainer review",
 }
 
 
@@ -198,7 +205,17 @@ def validate_codeowners() -> list[str]:
         parts = stripped.split()
         if len(parts) >= 2:
             entry_positions[parts[0]] = line_number
-    for required_path, reason in REQUIRED_CODEOWNERS_PATHS.items():
+    required_paths = dict(REQUIRED_CODEOWNERS_PATHS)
+    try:
+        identity = load_identity(ROOT)
+        if (
+            identity.workspace_mode == "derived"
+            and identity.project_name == "hermes-producer-plugin"
+        ):
+            required_paths.update(DERIVED_PRODUCER_CODEOWNERS_PATHS)
+    except (OSError, ValueError):
+        pass
+    for required_path, reason in required_paths.items():
         pattern = re.compile(
             rf"^{re.escape(required_path)}\s+{CODEOWNER_OWNER_RE}\s*$",
             re.MULTILINE,

@@ -11,6 +11,8 @@ governance:
   - changed-files:
       - any-glob-to-any-file: '.agents/**'
       - any-glob-to-any-file: '.claude/**'
+      - any-glob-to-any-file: '.codex/**'
+      - any-glob-to-any-file: 'docs/00.workspace/**'
       - any-glob-to-any-file: 'AGENTS.md'
       - any-glob-to-any-file: 'CLAUDE.md'
 
@@ -34,9 +36,36 @@ template:
 producer:
   - changed-files:
       - any-glob-to-any-file: 'producer/**'
+      - any-glob-to-any-file: 'prompt/**'
       - any-glob-to-any-file: 'source-lock.json'
       - any-glob-to-any-file: 'REUSE.toml'
       - any-glob-to-any-file: 'LICENSES/**'
       - any-glob-to-any-file: '*_producer*.py'
       - any-glob-to-any-file: '*review_bundle*.py'
       - any-glob-to-any-file: 'test_reuse_licensing.py'
+      - any-glob-to-any-file: 'tests/application/producer/**'
+
+# Test suites & runners
+tests:
+  - changed-files:
+      - any-glob-to-any-file: 'test_*.py'
+      - any-glob-to-any-file: 'tests/application/producer/**'
+      - any-glob-to-any-file: 'tests/template_contract/**'
+      - any-glob-to-any-file: 'scripts/qa/run-producer-tests.py'
+
+# Operations & runbooks
+runbook:
+  - changed-files:
+      - any-glob-to-any-file: '**/03.runbooks/**'
+
+# High-risk security, NTFS/SACL, lock manifest, and license boundary
+security-lock:
+  - changed-files:
+      - any-glob-to-any-file: 'producer/**'
+      - any-glob-to-any-file: 'source-lock.json'
+      - any-glob-to-any-file: 'REUSE.toml'
+      - any-glob-to-any-file: 'install_producer_windows.py'
+      - any-glob-to-any-file: 'windows_producer_filesystem.py'
+      - any-glob-to-any-file: '.github/workflows/ci-security.yml'
+      - any-glob-to-any-file: 'scripts/qa/validate-security.sh'
+      - any-glob-to-any-file: '.gitleaks.toml'

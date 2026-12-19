@@ -1,6 +1,6 @@
 ---
 title: "Execute test placement, Windows CI split, DX, legacy cleanup, and GitHub protection alignment"
-version: "1.0.0"
+version: "1.1.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Infra DevOps"
@@ -106,9 +106,9 @@ Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secr
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Unified tiered Producer runner and `windows-producer` coverage | `docs/00.workspace/04.quality/0005-quality-standards.md` | Section 2 & `scripts/qa/run-producer-tests.py` | pending PR merge | yes | PASS | Infra DevOps | Hosted PR CI confirmation |
-| PROM-0002 | 3-tier `pr-scope`, parallel `windows-producer`/`windows-portability`, retired `.readthedocs.yaml` | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | R8, R45, Sections 2 & 6 | pending PR merge | yes | PASS | Infra DevOps | Hosted PR CI confirmation |
-| PROM-0003 | 20-member lock alignment in Producer release runbook | `docs/05.operations/03.runbooks/0001-producer-release-and-rollback.md` | Procedure & Verification | pending PR merge | yes | PASS | Ops Manager | Hosted PR CI confirmation |
+| PROM-0001 | Unified tiered Producer runner and `windows-producer` coverage | `docs/00.workspace/04.quality/0005-quality-standards.md` | Section 2 & `scripts/qa/run-producer-tests.py` | `f01cb79` | yes | PASS | Infra DevOps | Hosted PR #33 `windows-producer` 51s PASS |
+| PROM-0002 | 3-tier `pr-scope`, parallel `windows-producer`/`windows-portability`, retired `.readthedocs.yaml` | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | R8, R45, Sections 2 & 6 | `f01cb79` | yes | PASS | Infra DevOps | GitHub server `main` protection & Squash-only applied |
+| PROM-0003 | 20-member lock alignment in Producer release runbook | `docs/05.operations/03.runbooks/0001-producer-release-and-rollback.md` | Procedure & Verification | `f01cb79` | yes | PASS | Ops Manager | Verified in PR #33 |
 
 ##### Next Owner
 
