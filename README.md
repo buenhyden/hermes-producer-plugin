@@ -1,6 +1,6 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.1.0"
+version: "3.2.0"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
@@ -27,23 +27,26 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ### 본문과 규칙
 
-> Windows Native Hermes 연구 보고서 Producer의 소스와 검토용 배포물 저장소.
+> Windows Native Hermes 연구 보고서 Producer의 소스, 재현 가능한 검토 번들 조립·검증 도구, 트랜잭션 설치 후보와 회귀 검증 저장소.
 
 #### Purpose
 
 ##### Audience
 
-- Hermes 연구 Producer를 유지보수하고 설치를 검토하는 소유자와 운영자
-- 제품 소스와 재현 가능한 번들, 회귀 검증을 담당하는 maintainer
+- Hermes 연구 Producer를 유지보수하고 설치·전환을 검토하는 소유자와 운영자
+- 제품 소스, 재현 가능한 검토 번들, Windows 설치·검증 도구와 회귀 검증을 담당하는 maintainer
 - `AGENTS.md`, `CLAUDE.md`를 통해 작업하는 AI agents
-- GitHub metadata, CI/CD, 보안 검증을 검토하는 운영자
+- GitHub metadata, CI/CD, 정적 린트·커버리지와 보안 검증을 검토하는 운영자
 
 ##### Outcome
 
 이 저장소는 Hermes의 연구 원천 수집과 로컬 보고서 저장, digest, 기존 v3 Gateway
-ingest 및 내구적 영수증 확인을 담당하는 Producer 후보를 보유합니다. `producer/`의
-제품 파일(12개 및 공유 패치 1개)과 Docker 정본에서 해시로 고정한 공유 입력 8개를 합쳐
-`source-lock.json` 기준 20개 멤버의 검토용 패키지를 만듭니다. 연구 프롬프트는 별도 입력입니다.
+ingest 및 내구적 영수증 확인을 담당하는 Windows Native Producer 후보와 검증 도구를 보유합니다.
+`producer/`의 제품 파일 12개(`hermes-plugin/` 9개, `publisher/` 3개)와 공유 패치 1개(`producer/patches/winfs_local_admin.py`)를
+`buenhyden/hy-home.docker`(`0747cf8`)에서 해시 고정한 공유 입력 8개와 합쳐
+`source-lock.json` 기준 **20개 멤버**의 검토용 패키지를 오프라인으로 조립합니다.
+레거시 연구 프롬프트(`prompt/research-submission-prompt.txt`)는 번들 외부의 별도 입력 1건으로
+SHA-256이 고정되어 있습니다.
 
 기존 반입과 CI 통과는 제품 릴리스, 실제 Hermes 설치·로드 또는 운영 전환의 증거가
 아닙니다. 현재 승인과 미완료 조건은 도입 작업 기록에서 확인합니다.
@@ -56,15 +59,21 @@ ingest 및 내구적 영수증 확인을 담당하는 Producer 후보를 보유�
   Email·Telegram 실제 발송과 승인·배달 ACK는 각 기존 소유자의 범위입니다.
 - `report.md`, `email.html`, `telegram.txt`는 기존 로컬 저장·읽기 계약의 일부입니다.
   발송 소유권과 로컬 산출물의 존재를 혼동하지 않습니다.
-- `source-lock.json`은 원본, 로컬 수정과 공유 패치를 각각 고정합니다. 공유 8개는
-  제품 원본 트리에 별도 정본으로 복사하지 않으며 빌드 시 고정된 입력이 필요합니다.
-- `build_review_bundle.py`는 검토용 ZIP만 조립합니다. 설치·실제 로드·자연 실행을
+- `source-lock.json`은 원본, 로컬 수정과 공유 패치·조립 해시를 각각 고정합니다.
+  공유 입력 8개는 제품 원본 트리에 별도 정본으로 복사하지 않으며 빌드·네이티브 회귀 시 고정된 입력이 필요합니다.
+- `build_review_bundle.py`는 검토용 ZIP만 오프라인으로 조립합니다. 설치·실제 로드·자연 실행을
   수행하지 않습니다. 대상 경로, 실행 중인 버전과 Hermes 호환성은 인수 때 별도로 확인합니다.
-- `python verify_review_bundle.py <검토-ZIP>`은 같은 lock에 고정된 19개 멤버와
+- `python verify_review_bundle.py <검토-ZIP>`은 같은 lock에 고정된 **20개 멤버**와
   로컬 수정·조립 해시를 추출 없이 확인합니다. 성공은 설치·운영 승인이 아닙니다.
 - Windows에서 `python verify_installed_producer.py --home <HERMES_HOME>`은
-  고정된 19개 설치 파일을 읽기 전용으로 확인합니다. 추가 파일이나 실행 중인
+  고정된 **20개 설치 파일**을 읽기 전용으로 확인합니다. 추가 파일이나 실행 중인
   프로세스의 로드 버전은 판정하지 않습니다.
+- `install_producer_windows.py`(및 `windows_producer_filesystem.py`, `producer_transaction_journal.py`,
+  `producer_transaction_recovery.py`)는 Windows 스테이징·검증·트랜잭션 전환 후보입니다.
+  협력적 quiescence가 필요하며 특권 SACL 복원 및 전체 릴리스 경로는 비관리자 환경 기준 미검증 상태입니다.
+- `REUSE.toml`과 `LICENSES/MIT.txt`는 라이선스 경계를 분리합니다. `producer/`, `source-lock.json`,
+  루트 Producer CLI·모듈 7개, 루트·`tests/application/producer/` 테스트는 MIT 범위로 관리(`test_reuse_licensing.py` 검증)되며,
+  템플릿 파생 파일과 레거시 `prompt/research-submission-prompt.txt`는 MIT 적용 대상에서 제외됩니다.
 
 아래 도구는 제품 실행기가 아닌 개발·검증용 workspace 자산입니다.
 
@@ -83,10 +92,11 @@ repo-support 임시 산출물을 격리하며 log, token, auth file, shell histo
 
 ##### Prerequisites
 
-이 저장소는 이미 초기화된 파생 프로젝트이므로 bootstrap을 반복하지 않습니다.
-제품 회귀에는 Native Windows와 고정된 공유 입력이 필요합니다. 현재 CI는 Python
-3.12 하나를 검증 기준으로 사용합니다. 이전 3.13 실행 기록은 별도 과거 증거이며,
-CI 통과만으로 설치된 Hermes 버전이나 다른 Python 버전의 운영 지원을 주장하지 않습니다.
+이 저장소는 이미 초기화된 파생 프로젝트(`workspace_mode: "derived"`)이므로 bootstrap을 반복하지 않습니다.
+제품 번들 조립·설치 검증·네이티브 회귀에는 Native Windows와 고정된 공유 입력이 필요합니다.
+관리형 검증 도구셋(Ruff, yamllint, pre-commit, PyYAML 등) 상태는 `bash scripts/ws.sh setup` 또는
+`bash scripts/ws.sh env doctor`로 확인합니다. 현재 호스티드 CI는 Python 3.12를 검증 기준으로
+사용하며, CI 통과만으로 설치된 Hermes 버전이나 다른 Python 버전의 운영 지원을 주장하지 않습니다.
 
 ##### First Use
 
@@ -96,35 +106,49 @@ CI 통과만으로 설치된 Hermes 버전이나 다른 Python 버전의 운영 
 
 변경 작업은 [SDLC Gates](docs/00.workspace/03.process/0007-sdlc-gates.md)와
 [Documentation Protocol](docs/00.workspace/03.process/0002-documentation-protocol.md)을 먼저 읽습니다.
+브랜치와 PR은 `main` 단일 GitHub Flow([Git Workflow](docs/00.workspace/03.process/0003-git-workflow.md))를 따릅니다.
 비사소한 변경은 `docs/03.specs/####-*/` Spec Package와 해당 Stage 99 form에서 시작합니다.
-작업 시작 전에 선택 검사와 필요한 도구를 확인합니다. 구현 변경의 최종 handoff에는
-공통 전체 검증을 실행합니다.
+작업 시작 전에 선택 검사와 필요한 도구를 확인하며, 구현 변경의 최종 handoff에는 공통 전체 검증을 실행합니다.
 
 ###### Verify
 
 ```bash
+# 1. 로컬 Git 훅(pre-commit, commit-msg, pre-push 가드) 설치 및 도구 상태 확인
 bash scripts/harness/install-push-guard.sh
 bash scripts/ws.sh setup
+
+# 2. 워크스페이스 거버넌스·정적 검증(ruff check + 포맷 포함)
 bash scripts/ws.sh validate --profile changed --base HEAD --stage author --plan
 bash scripts/ws.sh validate
-python -m unittest test_build_review_bundle test_verify_review_bundle test_verify_installed_producer test_reuse_licensing
+
+# 3. 루트 Producer 단위 테스트 전체(8개 모듈)
+python -m unittest \
+  test_build_review_bundle \
+  test_verify_review_bundle \
+  test_verify_installed_producer \
+  test_install_producer_windows \
+  test_windows_producer_filesystem \
+  test_producer_transaction_journal \
+  test_producer_transaction_recovery \
+  test_reuse_licensing
 ```
 
 `setup`은 사전 요건을 보고하며 도구를 설치하지 않습니다. `validate`의 기본값은
 읽기 전용 `full` 검증입니다. 일반 현행 문서 변경에는
 `--profile changed --base HEAD --stage author`로 profile·관계·링크·상태를 검사합니다.
-구현·정책·미분류 변경은 해당 단계의 검사 집합으로 확대합니다. commit hook은
-`--stage commit`, PR은 `--stage pr` 입력을 사용하며 worktree와 staged 입력을 혼동하지 않습니다.
-실제 검사 구성과 사용법은 [Workspace commands](./scripts/README.md)가 안내합니다.
-포맷 수정은 `bash scripts/ws.sh format`으로 명시적으로 실행하고 diff를 검토합니다.
-전체 파일 hook 검사는 hook 자체나 설정을 변경했을 때 별도 입력으로 확인합니다.
-같은 입력의 전체 검증을 commit·push·merge마다 반복하지 않습니다. 단계별 소유자는
-[Git Workflow](docs/00.workspace/03.process/0003-git-workflow.md)를 따릅니다.
+commit hook은 `--stage commit`(중복 린트 제거), PR은 `--stage pr` 입력을 사용하며
+worktree와 staged 입력을 혼동하지 않습니다. 포맷 수정은 `bash scripts/ws.sh format`으로
+명시적으로 실행하고 diff를 검토합니다. 실제 검사 구성과 사용법은
+[Workspace commands](./scripts/README.md)가 안내합니다.
 
-CI는 workspace identity와 대상 브랜치에 따라 유지보수 원본, 배포 skeleton,
-초기화된 파생 프로젝트를 구분합니다. 적용 경계는
+고정된 공유 입력을 준비한 Native Windows 환경에서는
+`tests/application/producer/run_windows_bundle_tests.py`로 번들 회귀를 실행하고,
+`coverage`로 생성한 Cobertura XML을 `COVERAGE_THRESHOLD=75 bash .github/checks/check-coverage.sh <coverage.xml>`로
+검증할 수 있습니다. 단계별 중복 방지 및 소유자는
+[Git Workflow](docs/00.workspace/03.process/0003-git-workflow.md)를,
+호스티드 PR 파이프라인(`pr-scope` 분류, `pre-commit` 및 조건부 `windows-validation` 병렬 실행,
+단일 패스 커버리지 `>= 75%`, `producer/`·루트 모듈 보안 스캔, Python·Actions CodeQL)은
 [CI/CD Workflow](docs/00.workspace/03.process/0001-ci-cd-workflow.md)를 따릅니다.
-기본 템플릿의 application stack 부재는 측정된 application coverage를 의미하지 않습니다.
 
 실제 secret은 환경 또는 secret store에서 관리하고 repository에는 placeholder 이름만 둡니다.
 외부 배포나 publish는 명시적 승인과 보호된 environment 승인 요건을 통과해야 합니다.
@@ -137,16 +161,24 @@ CI는 workspace identity와 대상 브랜치에 따라 유지보수 원본, 배�
 
 ##### Current Paths
 
-최상위 디렉터리와 주요 파일의 책임은 아래 Documents 표가 소유합니다.
+최상위 제품 경로와 워크스페이스 디렉터리의 책임은 아래 Documents 표가 소유합니다.
 
 ###### Documents
 
 | Path | Purpose |
 | --- | --- |
+| `producer/` | Windows Native Producer 제품 소스(`hermes-plugin/` 9개, `publisher/` 3개)와 공유 패치(`patches/winfs_local_admin.py`) |
+| `prompt/` | `source-lock.json`에 SHA-256으로 고정된 레거시 검토 프롬프트(`research-submission-prompt.txt`, MIT 제외) |
+| `source-lock.json` | 12개 Producer + 8개 공유 입력(20개 번들 멤버), 1개 레거시 프롬프트 및 패치·조립 해시 매니페스트 |
+| `build_review_bundle.py`, `verify_review_bundle.py`, `verify_installed_producer.py` | 오프라인 검토 ZIP 조립, 비추출 번들 검증, 설치 파일 20개 읽기 전용 검증 CLI |
+| `install_producer_windows.py`, `windows_producer_filesystem.py`, `producer_transaction_journal.py`, `producer_transaction_recovery.py` | Windows 스테이징·검증·트랜잭션 전환 후보 및 저널·복구·파일시스템 모듈 |
+| `test_*.py` | 루트 Producer 단위 테스트 8개 모듈(번들·설치·파일시스템·저널·복구·REUSE 라이선스) |
+| `REUSE.toml`, `LICENSES/` | Producer 코드·테스트의 MIT 라이선스 적용 범위 정의 및 라이선스 전문 |
+| `CONTRIBUTING.md`, `CHANGELOG.md` | `main` 단일 GitHub Flow 기여 절차·PR 기준 및 릴리스 변경 이력 |
 | `AGENTS.md`, `CLAUDE.md` | 지원 provider의 얇은 runtime adapter |
 | 폴더별 `AGENTS.md` | 역할이 있는 폴더에서 README.md(사람용) 옆에 두는 AI 에이전트용 라우트 |
 | `.claude/`, `.codex/` | Claude·Codex의 provider-native runtime configuration |
-| `.github/` | repository metadata, pull request 양식, CI workflow, 의존성 대기 기간 정책(`.github/dependency-policy.json`) |
+| `.github/` | repository metadata, pull request 양식, `main` 기준 CI/보안/릴리스 workflow, 의존성 정책(`.github/dependency-policy.json`) |
 | `.agents/` | governance, roles, skills(Codex·Antigravity 정본 탐색), provider routes를 소유하는 공통 governance 권위 |
 | `docs/00.workspace/` | 사람과 에이전트가 함께 지키는 워크스페이스(W) 정책·제어 평면·환경·유지보수 정본 |
 | `docs/01.requirements/` | 숫자 경로의 단일 Requirement Package |
@@ -156,8 +188,8 @@ CI는 workspace identity와 대상 브랜치에 따라 유지보수 원본, 배�
 | `docs/90.references/` | research, audit, data package의 비권위 증거 |
 | `docs/98.archive/` | disposition catalog와 대체된 결정 본문; 그 밖의 이전 본문은 Git 이력으로 복구 |
 | `docs/99.templates/` | 문서 registry, contracts, template forms |
-| `scripts/` | bootstrap, validation, security, maintenance automation |
-| `tests/` | 템플릿 contract test와 파생 애플리케이션 test의 경계 |
+| `scripts/` | validation, security, harness, maintenance automation |
+| `tests/` | `tests/application/producer/` 네이티브 회귀 테스트와 `tests/template_contract/` 거버넌스 계약 테스트 |
 | `.agents/evaluations/` | 템플릿과 파생 프로젝트의 평가 자료; 정책 권한 없음 |
 | `.workspace/README.md` | 분석과 dry-run 같은 repo-support 임시 산출물을 위한 격리된 작업 공간 |
 
@@ -180,8 +212,11 @@ CI는 workspace identity와 대상 브랜치에 따라 유지보수 원본, 배�
 ##### Related Documentation
 
 - [Workspace agent router](./AGENTS.md)
+- [Contributing guide](./CONTRIBUTING.md)
+- [License scope (`REUSE.toml`)](./REUSE.toml)
 - [Documentation hub](./docs/README.md)
 - [Common agent governance](.agents/README.md)
+- Producer release and rollback runbook (`docs/05.operations/03.runbooks/0001-producer-release-and-rollback.md`)
 - Spec Packages (`docs/03.specs/README.md`)
 - Supporting reference evidence (`docs/90.references/README.md`)
 - Template Catalog (`docs/99.templates/README.md`)
