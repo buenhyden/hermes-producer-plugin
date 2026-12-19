@@ -1,6 +1,6 @@
 ---
 title: "GitHub Repository Surface"
-version: "1.2.0"
+version: "1.3.0"
 type: "common/readme"
 status: "active"
 owner: "Infra DevOps"
@@ -113,12 +113,12 @@ evidence와 조건부 application coverage를 소유합니다. validation profil
 
 | Workflow | Classification | Purpose |
 | :--- | :--- | :--- |
-| `ci-global.yml` | CI/CD workflow | `main` 대상 PR에서 `pr-scope` 3단계 분류(`docs_only` / `producer_required` / `portability_required`) 후 `pre-commit`(canonical `changed --stage pr` + `ruff check`/format), 조건부 `windows-producer`(`scripts/qa/run-producer-tests.py` 단일 패스 커버리지 `>=75%` + 특권 SACL + `test_reuse_licensing` + 네이티브 번들 회귀), 조건부 `windows-portability`(관리형 도구셋 + Windows 이식성 및 파생 배송 계약 테스트)를 병렬 실행하고 `ci-result`로 fail-closed 집계합니다. |
+| `ci-global.yml` | CI/CD workflow | `main` 대상 PR에서 `pr-scope` 3단계 분류(`docs_only` / `producer_required` / `portability_required`) 및 PR 리뷰 트리아지 요약(크기 `XS/S/M/L`, 추정 Review Risk, `producer/`·`source-lock.json` 잠금 경보) 후 `pre-commit`(canonical `changed --stage pr` + `ruff check`/format), 조건부 `windows-producer`(`scripts/qa/run-producer-tests.py` 단일 패스 커버리지 `>=75%` + 특권 SACL + `test_reuse_licensing` + 네이티브 번들 회귀), 조건부 `windows-portability`(관리형 도구셋 + Windows 이식성 및 파생 배송 계약 테스트)를 병렬 실행하고 `ci-result`로 fail-closed 집계합니다. |
 | `ci-security.yml` | Security workflow | `main` 대상 PR에서 독립 Gitleaks secret scan을 실행하고 redacted SARIF를 하루 동안 보존합니다. schedule/manual에서는 trusted `main`의 전체 `validate-security.sh`(Bandit SAST·시크릿 스캔에 `producer/`·루트 `.py`·`scripts/` 포함)와 CodeQL `actions, python` 분석을 실행합니다. |
 | `pr-lint.yml` | CI/CD workflow | `main` 대상 PR에서 base revision의 `.cz.toml` commit schema로 Pull Request 제목 형식을 검증합니다. |
 | `release.yml` | Release automation | 신뢰된 `main`의 고정 SHA와 명시적 SemVer로 changelog PR을 먼저 준비하거나, 병합된 정확한 changelog와 tag·asset digest를 확인한 뒤 버전 release를 게시합니다. 기존 tag와 공개 asset은 바꾸지 않습니다. |
 | `ai-remediation.yml` | Diagnostics | 모든 head branch에서 실패한 지정 workflow run의 허용 목록 metadata를 격리 runner에서 보존합니다. 실패한 head의 내용을 checkout하거나 실행하지 않으며, 그 artifact를 내려받거나 수정 사항을 push하지 않습니다. |
-| `labeler.yml` | Repository automation | stack 중립적인 저장소 metadata를 사용해 PR에 label을 붙입니다. PR head를 checkout하거나 실행하지 않으며, fork PR의 읽기 전용 token으로는 label 쓰기가 실패할 수 있습니다. |
+| `labeler.yml` | Repository automation | `producer`, `tests`, `runbook`, `security-lock`, `governance`, `cicd`, `scripts`, `documentation`, `template` 경로 규칙으로 PR에 label을 자동 부착합니다. PR head를 checkout하거나 실행하지 않으며, fork PR의 읽기 전용 token으로는 label 쓰기가 실패할 수 있습니다. |
 | `stale.yml` | Repository automation | 30일 동안 활동이 없는 issue와 PR에 `status: stale` 라벨만 붙입니다. 자동으로 닫지 않으며 상태 판단은 담당자와 소유 Task가 합니다. QA나 merge 요건이 아닙니다. |
 
 ###### Evidence Boundary
