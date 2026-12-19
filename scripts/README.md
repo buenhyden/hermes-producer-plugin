@@ -1,10 +1,10 @@
 ---
 title: "Scripts & Utilities"
-version: "3.2.22"
+version: "3.3.0"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-14"
+updated: "2026-12-19"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Scripts & Utilities
@@ -417,12 +417,12 @@ release 프로파일은 준비된 스켈레톤 위에서 현행 표면 리프들
 
 | Command                                                       | Use                                                                                                                                                                                |
 | :------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bash scripts/ws.sh validate --profile changed --base <sha> --stage author\|commit\|pr [--plan] [--format text\|json]` | 실제 Git 기준 커밋과 단계별 후보에서 정규 리프를 선택합니다. `author`는 worktree, `commit`은 설정까지 포함한 정확한 staged index tree, `pr`은 checkout된 후보와 HEAD commit을 입력으로 삼습니다. Commit 단계 리프는 격리된 index checkout에서 읽기 전용으로 실행합니다. 일반 Markdown의 계약·관계·저장소 내부 링크·생애주기 영향도 선택하며 Actions checkout도 링크 검사를 실행합니다. `--plan --format json`은 선택 이유·도구와 `candidate`, `application_required`를 출력합니다. 애플리케이션 검사는 활성화된 파생 스택과 실제 영향이 있을 때 선택하며, 필요한 도구가 없으면 실패합니다. 알 수 없는 영향은 적용 가능한 범위로 확대하거나 명시적으로 실패합니다. Commitizen은 실제 commit message를 한 번 검증합니다. 기본 `bash scripts/ws.sh validate`는 `full`입니다. |
+| `bash scripts/ws.sh validate --profile changed --base <sha> --stage author\|commit\|pr [--plan] [--format text\|json]` | 실제 Git 기준 커밋과 단계별 후보에서 정규 리프를 선택합니다. `author`는 worktree, `commit`은 설정까지 포함한 정확한 staged index tree(pre-commit 개별 markdown/yaml/shell 훅 중복 제거), `pr`은 checkout된 후보와 HEAD commit(파생 Producer 전용 변경 경량화 포함)을 입력으로 삼습니다. `--plan --format json`은 선택 이유·도구와 `candidate`, `application_required`를 출력합니다. 기본 `bash scripts/ws.sh validate`는 `full`입니다. |
 | `bash scripts/ws.sh env doctor` / `install\|update\|remove [--apply]` / `cleanup [--apply]` | 작업 공간 도구를 진단·설치·갱신·제거합니다. Linux의 `cleanup`은 이전 격리 실행의 소유 잔여물을 정리합니다. 변경은 `--apply`에서만 실행됩니다. |
 | `bash scripts/ws.sh validate --profile regression` | 템플릿 유지 보수의 전체 계약 회귀 테스트를 구현 authoring 수용에서 한 번 실행합니다. `full`은 현행 저장소 표면 검증을 담당합니다. |
-| `bash scripts/ws.sh validate --profile lint-format --base <40-hex-commit>` | 배포 직전의 고정된 기준 커밋부터 현재 HEAD까지 공백 diff를 검사하고, 추적 Markdown lint·YAML lint·ShellCheck·Python 형식·고정 버전 Prettier를 읽기 전용으로 실행합니다. 선택된 도구나 정확한 포매터 버전이 없으면 실패합니다. |
-| `python3 scripts/validation/final_index_style.py` | staged candidate와 설정을 읽기 전용으로 검사하는 pre-commit hook의 direct command입니다. 실패하면 명시적 `bash scripts/ws.sh format`으로 수정하고 변경을 검토한 뒤 다시 staging합니다. |
-| `python3 scripts/harness/protected-branch-push.py` | pre-push 훅이 호출하는 direct command로, `main`·`dev`로 향하는 직접 push와 그 두 브랜치의 삭제를 거부합니다. 실패하면 작업 브랜치로 push하고 PR을 통해 병합합니다. |
+| `bash scripts/ws.sh validate --profile lint-format --base <40-hex-commit>` | 배포 직전의 고정된 기준 커밋부터 현재 HEAD까지 공백 diff를 검사하고, 추적 Markdown lint·YAML lint·ShellCheck·Python 형식(`ruff format --check`)·Python 정적 린트(`ruff check`)·고정 버전 Prettier를 읽기 전용으로 실행합니다. 선택된 도구나 정확한 포매터 버전이 없으면 실패합니다. |
+| `python3 scripts/validation/final_index_style.py` | staged candidate와 설정을 읽기 전용으로 검사(공백, `ruff format --check`, `ruff check`, Prettier)하는 pre-commit hook의 direct command입니다. 실패하면 명시적 `bash scripts/ws.sh format`으로 수정하고 변경을 검토한 뒤 다시 staging합니다. |
+| `python3 scripts/harness/protected-branch-push.py` | pre-push 훅이 호출하는 direct command로, `main`-only GitHub Flow의 보호 브랜치 `main`으로 향하는 직접 push와 삭제를 거부합니다. 실패하면 작업 브랜치로 push하고 PR을 통해 병합합니다. |
 | `bash scripts/harness/install-push-guard.sh` | 추적되는 `scripts/harness/git-hooks/pre-push`를 pre-commit의 `pre-push.legacy`로 연결한 뒤 `pre-commit install`을 실행하는 direct command입니다. 모든 push ref를 검사합니다. |
 | `python3 scripts/validation/commit_message_exceptions.py <commit-msg-file>` | Commitizen의 commit-only 생성 메시지 예외를 동일한 `.cz.toml` 형태로 제한하는 commit-msg hook direct command입니다. |
 | `python3 scripts/validation/project_view.py --spec docs/03.specs/<package>/spec.md [--issue-metadata <file>]` | 현재 로컬 Spec·Task의 유효 상태와 선택적 Issue priority를 읽기 전용 Project 제안 JSON으로 출력합니다. |

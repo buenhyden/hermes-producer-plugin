@@ -133,12 +133,12 @@ def validate_ci_skip_substitutes(
         pr = ci_events.get("pull_request")
         if (
             not isinstance(pr, dict)
-            or workflow_shape.normalize_branches(pr.get("branches")) != {"dev", "main"}
+            or workflow_shape.normalize_branches(pr.get("branches")) != {"main"}
             or set(pr) - {"branches", "types"}
         ):
             fail(
                 ci_path,
-                "PR purpose validation must cover dev/main without path restriction",
+                "PR purpose validation must cover main without path restriction",
             )
     ci_jobs = ci.get("jobs", {})
     ci_job = ci_jobs.get("pre-commit", {}) if isinstance(ci_jobs, dict) else {}
@@ -297,6 +297,7 @@ def validate_ci_skip_substitutes(
         fail(ci_path, "Windows producer requirement has unavailable workspace identity")
         windows_required = False
     if windows_required:
+        scope_job = ci_jobs.get("pr-scope") if isinstance(ci_jobs, dict) else None
         windows = (
             ci_jobs.get("windows-validation") if isinstance(ci_jobs, dict) else None
         )
@@ -348,10 +349,18 @@ def validate_ci_skip_substitutes(
             if isinstance(windows_steps, list)
             else []
         )
+        expected_windows_if = (
+            "${{ needs.pr-scope.result == 'success' && "
+            "needs.pr-scope.outputs.windows_required == 'true' }}"
+        )
         if (
-            not isinstance(windows, dict)
+            not isinstance(scope_job, dict)
+            or scope_job.get("outputs")
+            != {"windows_required": "${{ steps.scope.outputs.windows_required }}"}
+            or not isinstance(windows, dict)
             or windows.get("runs-on") != "windows-2022"
-            or windows.get("if") is not None
+            or windows.get("needs") != "pr-scope"
+            or windows.get("if") != expected_windows_if
             or windows.get("continue-on-error") not in (None, False, "false")
             or len(windows_run_steps) != len(expected_windows_runs)
             or not isinstance(windows_steps, list)
@@ -385,7 +394,9 @@ def validate_ci_skip_substitutes(
             or not isinstance(summaries[0].get("env"), dict)
             or summaries[0].get("env", {}).get("WINDOWS_RESULT")
             != "${{ needs.windows-validation.result }}"
-            or '[[ "$WINDOWS_RESULT" == success ]] || exit 1'
+            or summaries[0].get("env", {}).get("WINDOWS_REQUIRED")
+            != "${{ needs.pr-scope.outputs.windows_required }}"
+            or 'true) [[ "$WINDOWS_RESULT" == success ]] || exit 1 ;;'
             not in shell_commands(summaries[0].get("run"))
         ):
             fail(ci_path, "Windows producer job must run and block failed results")
@@ -393,7 +404,7 @@ def validate_ci_skip_substitutes(
     if windows_required or (
         isinstance(ci_jobs, dict) and "windows-validation" in ci_jobs
     ):
-        expected_jobs.add("windows-validation")
+        expected_jobs.update({"pr-scope", "windows-validation"})
     needs = aggregate.get("needs") if isinstance(aggregate, dict) else None
     if (
         not isinstance(aggregate, dict)

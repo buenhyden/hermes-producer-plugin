@@ -56,7 +56,7 @@ SKIP_CI_RE = re.compile(
 STACK_PATH_RE = re.compile(r"\b(web|server|app|desktop|monitoring|tests)/")
 
 
-REQUIRED_BRANCHES = {"main", "dev"}
+REQUIRED_BRANCHES = {"main"}
 
 
 PR_CONCURRENCY_GROUP = (
@@ -364,7 +364,7 @@ def validate_workflow(path: Path) -> list[str]:
     if not isinstance(data, dict):
         return [f"{path}: workflow must be a mapping"]
 
-    if path.name == "release-template-pr.yml":
+    if path.name == "release.yml":
         for literal in PROHIBITED_INLINE_RELEASE_EVIDENCE:
             if literal.casefold() in source_text.casefold():
                 errors.append(

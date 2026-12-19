@@ -6,6 +6,8 @@ ignore: |
   .history/
   .mypy_cache/
   .sisyphus/
+  .workspace/**
+  .workspace-env/
   node_modules/
   dist/
   coverage/

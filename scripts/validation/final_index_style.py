@@ -177,6 +177,8 @@ def check(root: Path = profiles.ROOT) -> int:
                 return 1
             if not _run((*command, "format", "--check", "--", *python_paths), snapshot):
                 return 1
+            if not _run((*command, "check", "--", *python_paths), snapshot):
+                return 1
         if prettier_paths:
             binary = profiles.validation_prettier.pinned_binary(snapshot)
             if binary is None:

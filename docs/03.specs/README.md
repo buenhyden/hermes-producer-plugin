@@ -1,10 +1,10 @@
 ---
 title: "Spec Packages"
-version: "8.0.28"
+version: "8.0.29"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-19"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Spec Packages
@@ -78,6 +78,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0061-refresh-stage00-docs](./0061-refresh-stage00-docs/) | Stage 00(`docs/00.workspace`) 문서 최신화·충돌 해소·유지보수 템플릿 완결 Spec 패키지 |
 | [0062-refresh-readmes](./0062-refresh-readmes/) | 루트 `README.md` 및 전체 폴더 `README.md` 파생 정체성·3개 공급자 정합화 Spec 패키지 |
 | [0063-stage00-a02b-prefix-migration](./0063-stage00-a02b-prefix-migration/) | Stage 00(`docs/00.workspace`) 19개 실문서 A02B `artifact_id` 접두사·번호 파일명 일괄 전환 Spec 패키지 |
+| [0064-qa-cicd-github-flow-optimization](./0064-qa-cicd-github-flow-optimization/) | `main`-only GitHub Flow 정렬·중복 Job 제거·`ruff check`·제품 커버리지·보안 스캔 및 문서 최신화 Spec 패키지 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

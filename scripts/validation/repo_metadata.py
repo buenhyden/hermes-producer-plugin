@@ -294,7 +294,6 @@ def validate_security_branch_policy() -> list[str]:
     errors: list[str] = []
     required_rows = {
         "main": "production security support",
-        "dev": "integration security validation",
     }
     for branch, reason in required_rows.items():
         pattern = re.compile(rf"^\|\s*{branch}\s*\|.*\bYes\b", re.MULTILINE)

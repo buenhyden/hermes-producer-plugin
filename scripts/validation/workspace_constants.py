@@ -87,9 +87,6 @@ QUOTED_WORKSPACE_PREFIXES: dict[str, tuple[str, ...]] = {
         "$REPO_ROOT/",
         "${REPO_ROOT}/",
     ),
-    ".github/workflows/release-template-pr.yml": (
-        "bash scripts/ws.sh release-prep --output-dir ",
-    ),
 }
 SECRET_NAME_RE = re.compile(
     r"(?:^\.env(?:[._-].+)?$|"
@@ -132,9 +129,6 @@ PATH_REQUIREMENTS: dict[str, tuple[str, ...]] = {
         ".workspace/repo-support/previews/release-template",
     ),
     ".github/workflows/ai-remediation.yml": (".workspace/diagnostics/ci",),
-    ".github/workflows/release-template-pr.yml": (
-        ".workspace/repo-support/previews/release-template",
-    ),
     "docs/00.workspace/03.process/0001-ci-cd-workflow.md": (
         ".workspace/repo-support/previews/release-template",
     ),
@@ -180,7 +174,6 @@ PATH_ALLOWED_PREFIXES: dict[str, tuple[str, ...]] = {
         ".workspace/repo-support/previews/release-template",
     ),
     ".github/workflows/ai-remediation.yml": (".workspace/diagnostics/ci",),
-    ".github/workflows/release-template-pr.yml": (".workspace/repo-support/previews",),
     "docs/00.workspace/03.process/0001-ci-cd-workflow.md": (
         ".workspace/repo-support/previews",
     ),

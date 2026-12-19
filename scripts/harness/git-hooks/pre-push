@@ -4,4 +4,11 @@
 # Installed as hooks/pre-push.legacy by install-push-guard.sh; pre-commit runs it
 # with the pre-push stdin and aborts the push on a non-zero exit.
 here="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
-exec python3 "$here/../protected-branch-push.py"
+repo_root="$(git rev-parse --show-toplevel 2>/dev/null || (cd "$here/../../.." && pwd))"
+if [ -x "$repo_root/.workspace-env/windows-managed/venv/Scripts/python.exe" ]; then
+  exec "$repo_root/.workspace-env/windows-managed/venv/Scripts/python.exe" "$here/../protected-branch-push.py"
+fi
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 "$here/../protected-branch-push.py"
+fi
+exec python "$here/../protected-branch-push.py"

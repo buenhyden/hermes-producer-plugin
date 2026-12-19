@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refuse a push whose remote ref is main or dev, a deletion of either included.
+"""Refuse a push whose remote ref is main, a deletion included.
 
 Run as a pre-push hook. The pre-push lines
 `<local ref> <local sha> <remote ref> <remote sha>` on stdin are authoritative;
@@ -13,7 +13,7 @@ import os
 import re
 import sys
 
-PROTECTED = frozenset({"refs/heads/main", "refs/heads/dev"})
+PROTECTED = frozenset({"refs/heads/main"})
 
 
 def protected_refs(lines: list[str]) -> list[str]:
@@ -45,7 +45,7 @@ def main() -> int:
         refs.append(remote)
     for ref in refs:
         print(
-            f"refused: push to or deletion of {ref}; main and dev change only "
+            f"refused: push to or deletion of {ref}; main changes only "
             "through a merged pull request "
             "(Git Workflow).",
             file=sys.stderr,

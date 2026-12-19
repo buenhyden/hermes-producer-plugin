@@ -1,10 +1,10 @@
 ---
 title: "Workspace Control Plane"
-version: "1.1.1"
+version: "1.2.0"
 type: "governance/workspace-architecture"
 status: "active"
 owner: "System Architect"
-updated: "2026-12-14"
+updated: "2026-12-19"
 artifact_id: "WS-AD-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -89,17 +89,17 @@ boundary or proof of native provider access.
 
 ##### Development and Validation
 
-The following routes describe the maintained Template toolchain. In Template
-maintenance mode the PR and publication rows apply to its dev/main flow; a
-derived workspace binds equivalent routes through its own policy and source.
+The following routes describe this derived repository's active `main`-only
+GitHub Flow toolchain (no separate `dev` branch or template-only skeleton
+workflow is maintained).
 
 | Event | Current input and consumer | Meaning boundary |
 | --- | --- | --- |
-| Authoring | Worktree changes enter the changed selector and affected regression route | Author feedback does not certify staged or hosted bytes |
-| Commit | Native hook index and staged settings enter an isolated candidate shared by selected validators | Mixed edits stay distinct; candidate drift rejects the observation |
-| Push | The installed chain replays all ref updates to native protection and framework consumers | Ref protection and its existing security checks are separate from PR corpus checks |
-| Pull request in Template maintenance mode | `ci-global.yml` supplies the event base and actual merge candidate to one PR plan | The always-run aggregate accounts for selected outcomes; valid application N/A is distinct from failed or missing execution |
-| Publication in Template maintenance mode | The trusted release workflow consumes the prepared main projection | Local dev evidence neither proves main publication nor grants its authority |
+| Authoring | Worktree changes enter the changed selector (`--stage author`) and affected unit tests | Author feedback does not certify staged or hosted bytes |
+| Commit | Native hook (`bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`) runs isolated `final-index-style` (whitespace, `ruff format --check`, `ruff check`, Prettier) without duplicating `.pre-commit-config.yaml` markdown/yaml/shell hooks | Mixed edits stay distinct; candidate drift rejects the observation |
+| Push | The installed `pre-push` chain (`pre-push.legacy` + `protected-branch-push`) refuses direct pushes to `main` and runs `bandit` on Python changes | Ref protection and SAST are separate from PR corpus checks |
+| Pull request to `main` | `ci-global.yml` runs `pr-scope` (docs-only vs code classification) followed in parallel by `pre-commit` (canonical `changed --stage pr`, narrowed for Producer-only diffs) and conditional `windows-validation` (Producer/SACL/REUSE tests + single-pass coverage >= `COVERAGE_THRESHOLD` + Native Producer regression); `ci-security.yml` runs independent Gitleaks; `pr-lint.yml` validates the PR title against base `.cz.toml` | The always-run `ci-result` aggregate accounts for selected outcomes; valid docs-only Windows N/A and stack-absent N/A stay distinct from failed or missing execution |
+| Publication on `main` | `release.yml` (`prepare` → reviewed PR → `publish`) consumes the exact merged `main` commit, runs `lint-format` and `test_reuse_licensing`, and publishes an immutable `v<SemVer>` tag and GitHub Release | Local or PR evidence neither proves main publication nor grants its authority |
 
 Ordinary document input shares one invocation index across five content leaves.
 Global identity and relationship context remains available while expensive body
