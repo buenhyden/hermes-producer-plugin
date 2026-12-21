@@ -140,6 +140,68 @@ class FullFlow(ToolsBase):
         self.assertEqual(result["error"], "source_quality")
         self.assertFalse(tools.OUTBOX_DIR.exists() and os.listdir(tools.OUTBOX_DIR))
 
+    def test_refused_item_is_dropped_and_the_rest_is_submitted(self):
+        good = self.item()
+        bad = dict(
+            self.item(),
+            item_id="b2",
+            body="Competitor Acme announced a 40% price cut on all products today.",
+            source_quotes=["Acme cut prices."],
+        )
+        self.collect()
+        source_collection.collect(
+            tools.SOURCE_DIR,
+            JOB,
+            self.execution,
+            "2026-12-04T00:00:00.000Z",
+            "b2",
+            URL,
+            fetcher=fetcher,
+        )
+        posted = []
+
+        def post(url, body, token, policy, *, timeout):
+            posted.append(body)
+            return fake_response()
+
+        with mock.patch.object(wt, "post", post):
+            result = self.submit(self.write_report(self.report_text()), [good, bad])
+        self.assertEqual(
+            (result["ok"], result["status"], result["status_code"]),
+            (True, "persisted", 201),
+        )
+        self.assertEqual(
+            [failure["item_id"] for failure in result["dropped_items"]], ["b2"]
+        )
+        self.assertIn("quote_not_found", result["dropped_items"][0]["codes"])
+        sent = json.loads(posted[0])
+        self.assertEqual([item["item_id"] for item in sent["items"]], ["a1"])
+        record = json.loads(
+            (tools.OUTBOX_DIR / f"{JOB}%3A{JOB}-{self.execution}.json").read_bytes()
+        )
+        self.assertEqual(record["status"], "persisted")
+
+    def test_no_backed_item_is_a_validation_rejection_with_no_record(self):
+        self.collect()
+        bad = dict(
+            self.item(),
+            body="Competitor Acme announced a 40% price cut on all products today.",
+            source_quotes=["Acme cut prices."],
+        )
+        with mock.patch.object(wt, "post", side_effect=AssertionError("must not post")):
+            result = self.submit(self.write_report(self.report_text()), [bad])
+        self.assertEqual(result["error"], "source_quality")
+        self.assertEqual([f["item_id"] for f in result["failed_items"]], ["a1"])
+        self.assertFalse(tools.OUTBOX_DIR.exists() and os.listdir(tools.OUTBOX_DIR))
+        state = json.loads(
+            (tools.METRICS_STATE_DIR / "state.json").read_text(encoding="utf-8")
+        )
+        outcomes = state["news"]["outcomes"]
+        self.assertIn("validation_rejected", outcomes)
+        self.assertNotIn("gateway_error", outcomes)
+        text = (self.metrics / tools.METRICS_FILE).read_text(encoding="utf-8")
+        self.assertIn('outcome="validation_rejected"', text)
+
 
 if __name__ == "__main__":
     unittest.main()
