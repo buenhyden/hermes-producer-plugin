@@ -56,7 +56,7 @@ SKIP_CI_RE = re.compile(
 STACK_PATH_RE = re.compile(r"\b(web|server|app|desktop|monitoring|tests)/")
 
 
-REQUIRED_BRANCHES = {"main", "dev"}
+REQUIRED_BRANCHES = {"main"}
 
 
 PR_CONCURRENCY_GROUP = (
@@ -364,7 +364,7 @@ def validate_workflow(path: Path) -> list[str]:
     if not isinstance(data, dict):
         return [f"{path}: workflow must be a mapping"]
 
-    if path.name == "release-template-pr.yml":
+    if path.name == "release.yml":
         for literal in PROHIBITED_INLINE_RELEASE_EVIDENCE:
             if literal.casefold() in source_text.casefold():
                 errors.append(
@@ -535,7 +535,10 @@ def validate_workflow(path: Path) -> list[str]:
             if not repository_path(script_ref).exists():
                 errors.append(f"{prefix}: references missing script `{script_ref}`")
         stack_text = run_text
-        if path.name == "ci-global.yml" and job_id == "windows-validation":
+        if path.name == "ci-global.yml" and job_id in {
+            "pr-scope",
+            "windows-producer",
+        }:
             try:
                 derived = (
                     load_identity(repository_path(Path("."))).workspace_mode
@@ -547,6 +550,10 @@ def validate_workflow(path: Path) -> list[str]:
                 for script in (
                     "tests/application/producer/prepare_ci_shared.py",
                     "tests/application/producer/run_windows_bundle_tests.py",
+                    "tests/application/producer/",
+                    "tests/application/README.md",
+                    "tests/README.md",
+                    "tests/template_contract/",
                 ):
                     stack_text = re.sub(
                         re.escape(script) + r"(?=$|[\s\"'])", "", stack_text

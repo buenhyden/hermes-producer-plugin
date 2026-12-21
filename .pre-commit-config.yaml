@@ -92,40 +92,60 @@ repos:
     hooks:
       - id: check-dependabot
         files: '^\.github/dependabot\.yml$'
-      - id: check-readthedocs
-        # The repository carries `.readthedocs.yaml`; both spellings are matched
-        # so the hook validates the file that exists rather than a name it does not.
-        files: '^\.readthedocs\.ya?ml$'
 
-  # --- 2b. 코드 스타일 (Ruff) ---
+  # --- 2b. 코드 스타일 및 정적 린트 (Ruff) ---
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.16.6
     hooks:
-      # The formatter owns the shape of this workspace's Python tooling; its
-      # settings are in `.ruff.toml`. `ruff-check` stays dormant below: adopting
-      # a lint rule set is a separate change with its own corpus to answer for.
+      # Both format and read-only lint are enforced once on staged bytes by
+      # `validate-docs-schema` -> `final-index-style` at pre-commit; keep the
+      # standalone hooks in `manual` (`ws format` / explicit all-files runs) so
+      # `ruff check` never executes twice on the same Python commit.
       - id: ruff-format
         stages: [manual]
         exclude: '^docs/98\.archive/(superseded|retired|resolved)/'
-      # - id: ruff-check
-      #   args: [--fix]
+      - id: ruff-check
+        stages: [manual]
+        exclude: '^docs/98\.archive/(superseded|retired|resolved)/'
 
   # --- 4. 보안 감사 (Security) ---
   - repo: local
     hooks:
       - id: protected-branch-push
-        name: Refuse direct push to main or dev
-        entry: python3 scripts/harness/protected-branch-push.py
-        language: system
+        name: Refuse direct push to main
+        entry: python scripts/harness/protected-branch-push.py
+        language: python
         pass_filenames: false
         always_run: true
+        stages: [pre-push]
+
+      - id: producer-unit-tests
+        name: Run fast Producer unit tests
+        entry: python scripts/qa/run-producer-tests.py --tier unit
+        language: python
+        pass_filenames: false
+        files: |
+          (?x)^(
+            producer/|prompt/|LICENSES/|
+            (
+              source-lock\.json|REUSE\.toml|
+              build_review_bundle\.py|verify_review_bundle\.py|
+              verify_installed_producer\.py|install_producer_windows\.py|
+              windows_producer_filesystem\.py|
+              producer_transaction_journal\.py|
+              producer_transaction_recovery\.py|
+              test_.*\.py|scripts/qa/run-producer-tests\.py
+            )$
+          )
         stages: [pre-push]
 
   - repo: https://github.com/PyCQA/bandit
     rev: 1.9.4
     hooks:
       - id: bandit
-        args: ['-c', 'bandit.yaml']
+        # Match `scripts/qa/validate-security.sh` (`-ll -ii`: Medium+ severity and
+        # confidence) so pre-push and scheduled deep security enforce one policy.
+        args: ['-c', 'bandit.yaml', '-ll', '-ii']
         additional_dependencies: ['bandit[toml]']
         files: '\.py$'
         stages: [pre-push]
@@ -145,18 +165,12 @@ repos:
       - id: gitleaks
         args: ['--config=.gitleaks.toml']
 
-  # --- 5. 인프라 및 도커 검사 (Infrastructure) ---
+  # --- 5. 인프라 검사 (Infrastructure) ---
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: v1.24.1
     hooks:
       - id: zizmor
         files: '^\.github/workflows/.*\.(yaml|yml)$'
-
-  - repo: https://github.com/hadolint/hadolint
-    rev: v2.14.0
-    hooks:
-      - id: hadolint-docker
-        files: '(^|/)(Dockerfile|Dockerfile\.[^/]+)$'
 
   - repo: https://github.com/rhysd/actionlint
     rev: v1.7.12
@@ -169,7 +183,21 @@ repos:
     hooks:
       - id: validate-docs-schema
         name: Validate Documentation Schema and Governance
-        entry: python3 scripts/validation/cli.py --profile changed --base HEAD --stage commit
+        entry: >-
+          bash -eu -o pipefail -c '
+            if [ -d ".workspace-env/node/node_modules/.bin" ]; then
+              export PATH="$PWD/.workspace-env/node/node_modules/.bin:$PATH"
+            fi
+            if [ -x ".workspace-env/windows-managed/venv/Scripts/python.exe" ]; then
+              export PATH="$PWD/.workspace-env/windows-managed/venv/Scripts:$PATH"
+              exec .workspace-env/windows-managed/venv/Scripts/python.exe scripts/validation/cli.py --profile changed --base HEAD --stage commit
+            elif [ -x ".workspace-env/venv/bin/python" ]; then
+              export PATH="$PWD/.workspace-env/venv/bin:$PATH"
+              exec .workspace-env/venv/bin/python scripts/validation/cli.py --profile changed --base HEAD --stage commit
+            else
+              exec python3 scripts/validation/cli.py --profile changed --base HEAD --stage commit
+            fi
+          '
         language: system
         pass_filenames: false
         # This hook passes no filenames, so without `always_run` the global
@@ -295,7 +323,7 @@ repos:
     hooks:
       - id: commit-message-exceptions
         name: Validate Generated Git Commit Message Exceptions
-        entry: python3 scripts/validation/commit_message_exceptions.py
-        language: system
+        entry: python scripts/validation/commit_message_exceptions.py
+        language: python
         stages: [commit-msg]
         always_run: true

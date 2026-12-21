@@ -1,10 +1,10 @@
 ---
 title: "GitHub Repository Surface"
-version: "1.0.3"
+version: "1.3.1"
 type: "common/readme"
 status: "active"
 owner: "Infra DevOps"
-updated: "2026-12-14"
+updated: "2026-12-19"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # GitHub Repository Surface
@@ -113,13 +113,12 @@ evidence와 조건부 application coverage를 소유합니다. validation profil
 
 | Workflow | Classification | Purpose |
 | :--- | :--- | :--- |
-| `ci-global.yml` | CI/CD workflow | PR의 base SHA와 실제 candidate에 묶인 canonical `changed --stage pr` 계획을 한 controller에서 한 번 선택하고 선택된 도구와 leaf를 실행합니다. 활성 application verifier와 단일 coverage producer는 각자의 실제 결과를 기록합니다. 통합 push에서는 동일 QA를 다시 실행하지 않습니다. |
-| `ci-security.yml` | Security workflow | 전용 runner label을 요구하는 PR 실행에서 독립 Gitleaks secret scan을 실행하고 redacted SARIF를 하루 동안 보존합니다. schedule/manual에서는 trusted main의 전체 local security와 CodeQL Actions 분석을 추가로 실행합니다. 통합 push의 중복 검사는 없습니다. |
-| `pr-lint.yml` | CI/CD workflow | 전용 runner label을 요구하는 PR 실행에서 base revision의 commit schema로 Pull Request 제목 형식을 검증합니다. |
-| `release.yml` | Release automation | 신뢰된 `main`의 고정 SHA와 명시적 SemVer로 changelog PR을 먼저 준비하거나, 병합된 정확한 changelog와 tag·asset digest를 확인한 뒤 버전 release를 게시합니다. 기존 tag와 공개 asset은 바꾸지 않습니다. |
-| `release-template-pr.yml` | Release automation | `dev`의 실제 생성기로 preview를 만들고 현재 `main`의 changelog blob을 유지합니다. `main` 기반 generated branch에 명시적으로 staging한 뒤 게시 전에 committed candidate release profile을 실행하고 검토용 PR 본문을 렌더링합니다. |
+| `ci-global.yml` | CI/CD workflow | `main` 대상 PR에서 `pr-scope` 3단계 분류(`docs_only` / `producer_required` / `portability_required`, 루트 거버넌스 문서·워크스페이스 설정 정확 매핑) 및 PR 리뷰 트리아지 요약(문서·잠금 제외 코드 LOC 기준 `XS/S/M/L`, 추정 Review Risk, `producer/`·`source-lock.json` 잠금 경보) 후 `pre-commit`(canonical `changed --stage pr` + `ruff check`/format), 조건부 `windows-producer`(`scripts/qa/run-producer-tests.py` 단일 패스 커버리지 `>=75%` + 특권 SACL + `test_reuse_licensing` + 네이티브 번들 회귀), 조건부 `windows-portability`(관리형 도구셋 + Windows 이식성 및 `test_native_push_guard` 포함 파생 배송 계약 테스트)를 병렬 실행하고 `ci-result`로 fail-closed 집계합니다. |
+| `ci-security.yml` | Security workflow | `main` 대상 PR에서 독립 Gitleaks secret scan을 실행하고 redacted SARIF를 하루 동안 보존합니다. schedule/manual에서는 trusted `main`의 전체 `validate-security.sh`(Bandit SAST·시크릿 스캔에 `producer/`·루트 `.py`·`scripts/` 포함)와 CodeQL `actions, python` 분석을 실행합니다. |
+| `pr-lint.yml` | CI/CD workflow | `main` 대상 PR에서 base revision의 `.cz.toml` commit schema로 Pull Request 제목 형식을 검증합니다. |
+| `release.yml` | Release automation | 신뢰된 `main`의 고정 SHA와 명시적 SemVer로 `prepare`(`PyYAML==6.0.1` 포함 훅 검증 후 changelog PR 준비) 또는 `publish`(파생 저장소 `hermes-producer-plugin-<version>.tar.gz`·`SHA256SUMS` 생성 및 파생 거버넌스·라이선스 검증 후 버전 release 게시)를 수행합니다. 기존 tag와 공개 asset은 바꾸지 않습니다. |
 | `ai-remediation.yml` | Diagnostics | 모든 head branch에서 실패한 지정 workflow run의 허용 목록 metadata를 격리 runner에서 보존합니다. 실패한 head의 내용을 checkout하거나 실행하지 않으며, 그 artifact를 내려받거나 수정 사항을 push하지 않습니다. |
-| `labeler.yml` | Repository automation | stack 중립적인 저장소 metadata를 사용해 PR에 label을 붙입니다. PR head를 checkout하거나 실행하지 않으며, fork PR의 읽기 전용 token으로는 label 쓰기가 실패할 수 있습니다. |
+| `labeler.yml` | Repository automation | `producer`, `tests`, `runbook`, `security-lock`, `governance`, `cicd`, `scripts`, `documentation`, `template` 경로 규칙으로 PR에 label을 자동 부착합니다. PR head를 checkout하거나 실행하지 않으며, fork PR의 읽기 전용 token으로는 label 쓰기가 실패할 수 있습니다. |
 | `stale.yml` | Repository automation | 30일 동안 활동이 없는 issue와 PR에 `status: stale` 라벨만 붙입니다. 자동으로 닫지 않으며 상태 판단은 담당자와 소유 Task가 합니다. QA나 merge 요건이 아닙니다. |
 
 ###### Evidence Boundary
@@ -131,7 +130,7 @@ evidence와 조건부 application coverage를 소유합니다. validation profil
 - coverage 자동 탐색은 예제·템플릿·빌드 출력 경로를 제외합니다. 그 위치의 보고서를 의도적으로 사용할 때는 `COVERAGE_FILE`을 명시하며, producer가 이번 실행에서 생성한 보고서여야 합니다.
 - PR의 Windows 호환성 및 Producer 회귀 검사는 GitHub-hosted `windows-2022`에서 실행하고, 나머지 job은 `ubuntu-24.04`를 사용합니다. Producer 검사는 공개 원본의 고정 커밋에서 공유 입력을 가져와 해시를 확인합니다. PR 실행에는 운영망 접근, 운영 호스트 소켓, 영구 자격 증명 또는 신뢰 작업 공간을 연결하지 않습니다.
 - 릴리스·예약·수동 작업은 같은 이미지 라벨을 사용하지만, 기존 이벤트·참조·권한 제한은 별도로 유지합니다. 라벨은 실제 실행 증거가 아닙니다. 적용 후 해당 PR과 정확한 후보 SHA의 실행 결과 및 required-check 설정을 소유 Spec Task에 기록합니다.
-- 유지보수 source tree에서 완료한 검사는 `release-template-pr.yml`이 생성한 skeleton bytes의 검사로 전환되지 않습니다. 이 workflow의 committed candidate `release` 검사가 생성 결과를 소유하며, `release.yml`의 publication lint/format은 병합된 정확한 main candidate를 다시 소비합니다.
+- `hermes-producer-plugin`은 `main`-only GitHub Flow 파생 저장소이며, 상위 템플릿 전용 스켈레톤 PR 워크플로우(`release-template-pr.yml`)는 제거되었습니다. `release.yml`의 publication `lint-format`이 병합된 정확한 `main` candidate를 최종 검증합니다.
 
 ###### GitHub Governance Change Boundary
 - workflow와 GitHub metadata 변경은 governed intake, 활성 stack manifest, template-extension task가 구체적인 stack을 선언하지 않는 한 stack 중립을 유지해야 합니다.

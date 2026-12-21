@@ -32,15 +32,19 @@ TRACKED = (
     "scripts/setup/versioned-release.py",
     "docs/99.templates/registry.json",
 )
-FULL_CHECKOUTS = (
-    ("ci-global.yml", "pre-commit", None),
-    ("ci-global.yml", "test-coverage", None),
-    ("ci-security.yml", "security-audit", None),
-    ("ci-security.yml", "security-deep", None),
-    ("ci-security.yml", "codeql-analyze", None),
-    ("release.yml", "version-release", None),
-    ("release-template-pr.yml", "prepare-release-pr", "source"),
-    ("release-template-pr.yml", "prepare-release-pr", "release"),
+FULL_CHECKOUTS = tuple(
+    item
+    for item in (
+        ("ci-global.yml", "pre-commit", None),
+        ("ci-global.yml", "test-coverage", None),
+        ("ci-security.yml", "security-audit", None),
+        ("ci-security.yml", "security-deep", None),
+        ("ci-security.yml", "codeql-analyze", None),
+        ("release.yml", "version-release", None),
+        ("release-template-pr.yml", "prepare-release-pr", "source"),
+        ("release-template-pr.yml", "prepare-release-pr", "release"),
+    )
+    if (ROOT / ".github/workflows" / item[0]).is_file()
 )
 
 

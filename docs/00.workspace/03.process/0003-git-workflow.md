@@ -1,10 +1,10 @@
 ---
 title: "Git Workflow Governance"
-version: "8.0.4"
+version: "8.2.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-19"
 artifact_id: "WS-PRC-0003"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -56,9 +56,9 @@ applies.
 
 | Rule ID | Condition | Requirement | Enforcement | Evidence |
 | --- | --- | --- | --- | --- |
-| R1 | Branch roles and topic branches | `main` is the clean release-template branch and `dev` the template-maintenance integration branch; development topics normally start from `dev` and their names describe their work without a separate prefix gate; hotfix branches start from `main` (section 1). | none | none |
-| R2 | Changes to `main` and `dev` | Change only through a merged pull request (section 1). | PreToolUse guard (plain forms), Claude deny rules and the `protected-branch-push` pre-push hook where linked refuse direct pushes (section 4) | none |
-| R3 | A release branch based on `main` | Receives reviewed `release-prep` output for promotion; project-maintenance documents do not enter the `main` skeleton (section 1). | none | none |
+| R1 | Branch roles and topic branches | `main` is the sole long-lived integration and release branch (GitHub Flow); development, release-prep, and hotfix topic branches start from `main` and their names describe their work without a separate prefix gate; no separate `dev` branch is maintained in this derived repository (section 1). | none | none |
+| R2 | Changes to `main` | Change only through a merged pull request (section 1). | PreToolUse guard (plain forms), Claude deny rules and the `protected-branch-push` pre-push hook where linked refuse direct pushes (section 4) | none |
+| R3 | Release preparation | A release-notes branch based on `main` receives reviewed `release.yml` (`prepare`) output for promotion; template-only skeleton workflows (`release-template-pr.yml`) are retired in this derived repository (section 1). | none | none |
 | R4 | Each commit | Represents one logical change and leaves the repository in a reviewable state (section 2). | manual review | none |
 | R5 | Commit message grammar | Use the Conventional Commit grammar in `.cz.toml`; that schema alone owns allowed types, optional scope and breaking-change markers and nonempty Unicode summary shape; no uppercase, character-count or trailing-period gate applies; consumers read that schema instead of maintaining another grammar or type list (section 2). | Commitizen `commit-msg` hook | none |
 | R6 | Generated Merge/Revert messages, PR titles and the `release` type | Preserve the empty-abort path; the separate local exception guard reads the same schema-owned generated Merge/Revert shapes after Commitizen's normalization, a prefix alone is insufficient, and it delegates ordinary grammar validation to Commitizen; PR titles use the trusted base `.cz.toml` without commit-only exceptions; the `release` type is reserved for the Stage 05 release procedure (section 2). | local exception guard; Commitizen | none |
@@ -67,19 +67,19 @@ applies.
 | R9 | Agent-authored commits | Include a short body explaining why the change exists and how it was verified (section 2). | manual review | Commit body (section 2) |
 | R10 | Issue references and branch tracking | Reference an issue when known; do not create a separate branch/SHA tracking document (section 2). | manual review | none |
 | R11 | Commit SHAs in governed documents | Copy a full commit SHA only when an operational release, incident, rollback, or external audit record needs that exact immutable identifier (the Documentation Protocol also permits one immutable baseline input observation in the owning Task); do not maintain branch-head snapshots, recovery-commit fields, or SHA inventories for ordinary Spec progress (section 2). | manual review (Verification) | none |
-| R12 | Opening a pull request | Use `.github/PULL_REQUEST_TEMPLATE.md` as the PR body source and complete all sections before requesting review; target normal work to `dev` and a reviewed release branch or hotfix to `main` as applicable; record the owning Spec file, change summary, actual validation evidence, risks, and rollback (section 3). | manual review | PR body (section 3) |
+| R12 | Opening a pull request | Use `.github/PULL_REQUEST_TEMPLATE.md` as the PR body source and complete all sections before requesting review; target pull requests to `main`; record the owning Spec file, change summary, actual validation evidence, risks, and rollback (section 3). | manual review | PR body (section 3) |
 | R13 | Semantic verification of a PR | Follows Quality Standards; its review, matched to the Task's Review risk, satisfies that review obligation with the applicable checks and is not the human authorization to merge (section 3). | manual review | none |
 | R14 | Before merge | At least one authorized human integration authorization is required: a per-PR instruction or the standing delegation in Approval Boundaries while it is in force; record which one applied, separately from the semantic-review verdict; an agent's approving review is neither that authorization nor the independent verdict on work it authored; self-approval through any account is prohibited (section 3). | manual review | Record of which authorization applied (section 3) |
 | R15 | Local checks, hosted observations and hosted-success exceptions | Remain distinct; an authenticated scoped exception may permit integration without hosted success; preserve actual failures and do not claim server-side enforcement or bypass protection (section 3). | none | none |
-| R16 | Merge method | Use squash merge for ordinary feature, fix, refactor, and documentation PRs and for a release promotion PR; a PR whose commits carry a lifecycle-transition sequence or generation-9 Task evidence naming the branch's own commits merges with a merge commit; preserve hotfix identity with the repository-approved merge strategy, then open a focused PR carrying the reusable fix from `main` to `dev` (section 4). | none for the choice of merge method; for a merge-commit PR, the merge-commit check replays the branch's non-merge commits through `transitions.py` | none |
+| R16 | Merge method | Use squash merge for ordinary feature, fix, refactor, and documentation PRs and for a release promotion PR targeting `main`; a PR whose commits carry a lifecycle-transition sequence or generation-9 Task evidence naming the branch's own commits merges with a merge commit; hotfix PRs target `main` directly under `main`-only GitHub Flow (section 4). | none for the choice of merge method; for a merge-commit PR, the merge-commit check replays the branch's non-merge commits through `transitions.py` | none |
 | R17 | An agent merging a PR | Only after the Pull request row checks of section 6 pass for the candidate head and the disposition of the review its Review risk requires is recorded (section 4). | none | Review disposition in the owning Task or the PR body (section 4) |
 | R18 | A forced merge (`gh pr merge --admin`) | Prohibited (section 4). | PreToolUse guard; Claude deny rules | none |
 | R19 | Merging with a failed, pending, cancelled or unavailable section 6 Pull request row check for the candidate head, or an open merge conflict or changes-requested review | Prohibited as an agent conduct rule; integration without hosted success under the section 3 exception needs its own per-action approval (section 4). | none (no tool enforces it where server-side protection is absent) | Per-action approval (section 4) |
-| R20 | Pushes to `main` or `dev` | Do not push directly to `main` or `dev` (section 4). | PreToolUse guard (plain forms); Claude deny rules (`:main`/`:dev` text forms); `protected-branch-push` pre-push hook where linked; `install-push-guard.sh --check` verifies the installer's supported routes | none |
+| R20 | Pushes to `main` | Do not push directly to `main` (section 4). | PreToolUse guard (plain forms); Claude deny rules (`:main` text forms); `protected-branch-push` pre-push hook where linked; `install-push-guard.sh --check` verifies the installer's supported routes | none |
 | R21 | A custom hook chain | Verify it through its actual Git invocation and make any missing guard fail closed (section 4). | manual verification | none |
 | R22 | Git history and hooks | Do not rewrite Git history, force-push, or delete remote history, and do not bypass hooks with `--no-verify`, `SKIP` or a `core.hooksPath` override (section 4). | none (agent conduct, not enforced by the guard) | none |
-| R23 | Deleting a remote branch | Only after its tip is contained in `dev` or `main`, with the deletion recorded with the branch, its tip SHA, the ancestry check and the restore command; a branch deleted by hand still follows this rule (section 4). | none | Deletion record in the owning Task or PR (section 4) |
-| R24 | Synchronizing `main` into `dev` | Do not blanket-merge `main` back into `dev` when doing so would restore release-skeleton deletions; synchronize only reusable deltas (section 4). | none | none |
+| R23 | Deleting a remote branch | Only after its tip is contained in `main`, with the deletion recorded with the branch, its tip SHA, the ancestry check and the restore command; a branch deleted by hand still follows this rule (section 4). | none | Deletion record in the owning Task or PR (section 4) |
+| R24 | Synchronizing upstream template or product deltas | Synchronize reusable upstream deltas into `main` through reviewed topic PRs; no separate `dev` integration branch is maintained (section 4). | none | none |
 | R25 | Worktree cleanup | Before cleanup inspect `git status`, the active branch, and whether the checkout is a normal repository or worktree; preserve host-managed, unknown, or concurrently owned worktrees; remove or discard work only with explicit approval that names the exact branch and path (section 5). | manual review | Explicit approval naming branch and path (section 5) |
 | R26 | Incomplete but valuable work | Remains in its worktree and is recorded in the owning Spec Task or PR; do not create WIP commits or merge incomplete work unless the user explicitly requests that workflow (section 5). | none | Owning Spec Task or PR record (section 5) |
 | R27 | Each point in the section 6 table | Run the required check that the table names for that point, from before execution through scheduled or manually invoked security (section 6). | the checks and profiles the table names | Owning Task record (section 6) |
@@ -97,15 +97,14 @@ The rule text below is canonical; this table is its index.
 
 ###### 1. Branch roles
 
-- `main` is the clean release-template branch.
-- `dev` is the template-maintenance integration branch.
-- Development topics normally start from `dev`; `feat/`, `fix/`, `refactor/`,
-  `docs/`, `ci/`, `test/`, `build/`, `chore/`, `perf/` and provider `codex/`
-  names describe their work without a separate prefix gate. Hotfix branches
-  start from `main`.
-- `main` and `dev` change only through a merged pull request.
-- A release branch based on `main` receives reviewed `release-prep` output for
-  promotion. Project-maintenance documents do not enter the `main` skeleton.
+- `main` is the sole long-lived integration and release branch (`main`-only GitHub Flow).
+- Development, release-prep, and hotfix topic branches start from `main`;
+  `feat/`, `fix/`, `refactor/`, `docs/`, `ci/`, `test/`, `build/`, `chore/`,
+  `perf/`, `release/`, and provider `codex/` names describe their work without
+  a separate prefix gate.
+- `main` changes only through a merged pull request.
+- No separate `dev` branch or template-only skeleton release workflow
+  (`release-template-pr.yml`) is maintained in this derived repository.
 
 ###### 2. Commits
 
@@ -150,8 +149,7 @@ Spec progress.
 
 - Use `.github/PULL_REQUEST_TEMPLATE.md` as the PR body source and complete all
   sections before requesting review.
-- Target normal work to `dev`; target a reviewed release branch or hotfix to
-  `main` as applicable.
+- Target pull requests to `main`.
 - Record the owning Spec file, change summary, actual validation evidence,
   risks, and rollback.
 - Semantic verification follows [Quality Standards](../04.quality/0005-quality-standards.md).
@@ -175,15 +173,15 @@ Spec progress.
   A PR whose commits carry a lifecycle-transition sequence, such as a new
   governed document's `draft → in-review → active`, or carry generation-9
   Task evidence whose Candidate (generation 11: Input) cells name the branch's own commits, merges
-  with a merge commit instead, so those commits stay reachable from `dev`. Its check replays the branch's non-merge commits, each against its
+  with a merge commit instead, so those commits stay reachable from `main`. Its check replays the branch's non-merge commits, each against its
   own parent, because `transitions.py` compares the working tree with HEAD
   only; the merge commit against its first parent, like a squash, shows the
   base-to-head jump as one undeclared start.
-- Use squash merge for a release promotion PR as well. `main` is the clean
-  release-template branch, so the reviewed `release-prep` output enters it as
+- Use squash merge for a release promotion PR as well. `main` is the sole
+  integration and release branch, so the reviewed release-preparation output enters it as
   one commit rather than as the release branch's working history.
-- Preserve hotfix identity with the repository-approved merge strategy, then
-  open a focused PR carrying the reusable fix from `main` to `dev`.
+- Hotfix topic branches start from `main` and merge back into `main` through a
+  reviewed pull request under `main`-only GitHub Flow (no `dev` backport PR).
 - An agent merges a PR only after the Pull request row checks of section 6
   pass for the candidate head and the disposition of the review its Review risk requires is
   recorded in the owning Task or the PR body.
@@ -195,15 +193,15 @@ Spec progress.
   rule; no tool enforces it where server-side protection is absent.
   Integration without hosted success under the section 3 exception needs its
   own per-action approval.
-- Do not push directly to `main` or `dev`. The PreToolUse guard refuses the
+- Do not push directly to `main`. The PreToolUse guard refuses the
   plain forms of such a push (a destination, a deletion, a glob that can
-  match either, `--all`, `--branches`, `--mirror`, and a bare push whose
-  branch, upstream, push remote or `push.default=matching` reaches either);
+  match it, `--all`, `--branches`, `--mirror`, and a bare push whose
+  branch, upstream, push remote or `push.default=matching` reaches `main`);
   [Provider Support](../../../.agents/governance/provider-support.md) lists the forms it does not read.
-  The Claude deny rules repeat the `:main`/`:dev` text forms; and the
+  The Claude deny rules repeat the `:main` text forms; and the
   `protected-branch-push` pre-push hook
   (`scripts/harness/protected-branch-push.py`) refuses every pushed ref whose
-  remote ref is `main` or `dev`, reading the pre-push stdin (an exported
+  remote ref is `main`, reading the pre-push stdin (an exported
   `PRE_COMMIT_REMOTE_BRANCH` only adds a ref), in a clone where
   the repository installer has linked its native guard or the operator has
   connected it with the original stdin in the effective hook chain.
@@ -221,16 +219,16 @@ Spec progress.
   only the two actions [Approval Boundaries](../04.quality/0001-approval-boundaries.md) R10
   names from the delegation, and those are what the guard and settings
   enforce.
-- A remote branch may be deleted only after its tip is contained in `dev` or
-  `main`, and the deletion is recorded in the owning Task or PR with the
+- A remote branch may be deleted only after its tip is contained in `main`,
+  and the deletion is recorded in the owning Task or PR with the
   branch, its tip SHA, the ancestry check and the restore command
   (`gh api -X POST repos/<owner>/<repo>/git/refs -f ref=refs/heads/<b> -f
   sha=<sha>`). GitHub's `delete_branch_on_merge` repository setting is on, by the
   user's approval of 2026-11-15: GitHub deletes a PR's head branch when the PR
   merges, and the merged PR page can restore it. A branch deleted by hand
   still follows this rule.
-- Do not blanket-merge `main` back into `dev` when doing so would restore
-  release-skeleton deletions; synchronize only reusable deltas.
+- Synchronize reusable upstream template or product deltas into `main` through
+  reviewed topic pull requests without maintaining a separate `dev` branch.
 
 ###### 5. Worktree and incomplete-work handling
 
@@ -256,11 +254,11 @@ canonical profile registry owns exact leaf membership.
 | Before execution | Record purpose, changed surfaces, prerequisite plan, actual resource constraints and cancellation/failure handling in the owning Task; no work deadline or verification-reserve approval |
 | While authoring | Meaningful affected negative/boundary regressions for changed behavior; the explicit regression profile supplies broader acceptance only when that scope or unknown impact requires it |
 | Local ordinary Markdown authoring | Common read-only diff hygiene plus profile/shape, document relationships, links and lifecycle checks; no implementation regressions solely because prose changed |
-| Commit | Always-run changed-impact check with `python3 scripts/validation/cli.py --profile changed --base HEAD --stage commit`; final-index lint/format is read-only on staged bytes/configuration, and changes require explicit writer then restaging |
+| Commit | Always-run changed-impact check with `bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`; final-index lint/format/ruff-check is read-only on staged bytes/configuration without duplicating pre-commit markdown/yaml/shell hooks, and changes require explicit writer then restaging |
 | Commit message | Existing Commitizen hook using `.cz.toml`, then the separate exact generated-exception guard on the actual message file |
-| Push | Commit/PR grammar, delivery metadata and current-input checks or security observations applicable to that delivery; no unconditional application suite after commit |
-| Pull request to `dev` or `main` | Changed-impact verification, including selected read-only format/lint checks, using a validated PR-base-to-candidate comparison in an isolated ephemeral job, including repository-confined document links, plus the semantic review its Review risk requires and human integration authorization |
-| Integrated `dev` or `main` push | Operational metadata and authorized release/tag operations only; no repetition of authoring or PR QA |
+| Push | Protected-branch guard (`main`), Python SAST (`bandit -c bandit.yaml -ll -ii`) on pushed changes, and conditional fast Producer unit tests (`producer-unit-tests` via `scripts/qa/run-producer-tests.py --tier unit` when Producer paths change); full NTFS/SACL/coverage and native bundle regression remain PR-owned |
+| Pull request to `main` | Parallel `pr-scope` (3-tier scope + code-only LOC/Review Risk/Locked-File triage) + changed-impact verification (`pre-commit` including `ruff check`, read-only format/lint, and narrowed Producer-only scope) + conditional `windows-producer` (single-pass Producer/SACL/REUSE tests with coverage >= `COVERAGE_THRESHOLD` and native Producer regression) + conditional `windows-portability` (managed Windows toolset + portability & delivery contracts) + PR Gitleaks scan, plus semantic review and human integration authorization |
+| Integrated `main` push | Operational metadata and authorized release/tag operations only; no repetition of authoring or PR QA |
 | Final handoff | Integrator reviews applicable final-input evidence and the review its Review risk requires, retains valid unchanged-input leaf results, and refreshes affected checks; unresolved impact selects the complete applicable `full` scope through `bash scripts/ws.sh validate` |
 | Release preparation and publication | Stage 05 procedure; strict generated-byte verification and the committed materialized candidate's `release` profile; publication runs the selected read-only `lint-format` profile on its exact candidate before publishing |
 | Applicable server build or deployment | Read-only format/lint validation of the selected candidate before build or deployment; one consuming check owner for the same purpose, inputs and trust boundary |

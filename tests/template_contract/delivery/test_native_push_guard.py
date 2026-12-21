@@ -34,8 +34,8 @@ class StdinTests(unittest.TestCase):
     def test_refused(self) -> None:
         for stdin in (
             f"refs/heads/w {SHA} refs/heads/w {Z40}\nrefs/heads/main {SHA} refs/heads/main {SHA}\n",
-            f"refs/heads/main {SHA} refs/heads/main {Z40}\nrefs/heads/dev {SHA} refs/heads/dev {Z40}\n",
-            f"(delete) {Z40} refs/heads/dev {SHA}\n",
+            f"refs/heads/main {SHA} refs/heads/main {Z40}\nrefs/heads/feature {SHA} refs/heads/feature {Z40}\n",
+            f"(delete) {Z40} refs/heads/main {SHA}\n",
         ):
             with self.subTest(stdin=stdin):
                 self.assertEqual(1, guard(stdin).returncode)
@@ -43,7 +43,7 @@ class StdinTests(unittest.TestCase):
     def test_allowed(self) -> None:
         for ref in ("refs/heads/w", "refs/tags/v1"):
             self.assertEqual(0, guard(f"{ref} {SHA} {ref} {Z40}\n").returncode)
-        # The user asked only for main and dev (2026-11-15): deleting another
+        # Main-only GitHub Flow protects refs/heads/main: deleting another
         # remote ref is not refused here.
         for ref in ("refs/heads/w", "refs/tags/v1"):
             self.assertEqual(0, guard(f"(delete) {Z40} {ref} {SHA}\n").returncode)
@@ -64,7 +64,7 @@ class StdinAuthorityTests(unittest.TestCase):
         self.assertEqual(1, result.returncode, result.stderr)
 
     def test_the_environment_still_counts_without_stdin(self) -> None:
-        env = dict(os.environ, PRE_COMMIT_REMOTE_BRANCH="refs/heads/dev")
+        env = dict(os.environ, PRE_COMMIT_REMOTE_BRANCH="refs/heads/main")
         result = subprocess.run(
             [sys.executable, str(SCRIPT)],
             input="",

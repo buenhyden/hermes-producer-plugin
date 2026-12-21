@@ -319,11 +319,11 @@ def validate_workflow_roles(workflow_data: dict[Path, dict[str, Any]]) -> list[s
                 command in validation
                 for command in (
                     "python3 scripts/validation/runtime.py doc-governance",
-                    "python3 scripts/validation/workspace.py template-distribution --strict",
+                    "python3 -m unittest test_reuse_licensing",
                 )
             ):
                 errors.append(
-                    f"{versioned_path}: committed changelog requires governance and strict distribution checks"
+                    f"{versioned_path}: committed changelog requires governance and licensing checks"
                 )
             review = str(
                 named_step(job, "Publish changelog review branch").get("run", "")
@@ -350,56 +350,10 @@ def validate_workflow_roles(workflow_data: dict[Path, dict[str, Any]]) -> list[s
 
     release_path = WORKFLOW_DIR / "release-template-pr.yml"
     release_data = workflow_data.get(release_path)
-    if release_data is None:
-        errors.append(f"{release_path}: retained strict release workflow is missing")
-    else:
-        release_text = workflow_run_text(release_data)
-        if RELEASE_PR_HELPER not in release_text:
-            errors.append(
-                f"{release_path}: release PR body must be rendered by "
-                f"`{RELEASE_PR_HELPER}`"
-            )
-        if not repository_path(RELEASE_PR_HELPER).exists():
-            errors.append(f"{release_path}: missing helper `{RELEASE_PR_HELPER}`")
-        jobs = release_data.get("jobs")
-        release_job = jobs.get("prepare-release-pr") if isinstance(jobs, dict) else None
-        materialize = (
-            named_step(release_job, "Materialize release branch and open PR")
-            if isinstance(release_job, dict)
-            else {}
+    if release_data is not None:
+        errors.append(
+            f"{release_path}: template-only release workflow must not be active in derived main-only flow"
         )
-        commands = shell_commands(materialize.get("run"))
-        ordered_commands = (
-            ("rsync -a --delete", False),
-            ("git --literal-pathspecs add", False),
-            ("if git diff --cached --quiet", False),
-            ("git commit", False),
-            ("bash scripts/ws.sh validate --profile release", True),
-            ("git push origin", False),
-        )
-        positions = [
-            next(
-                (
-                    index
-                    for index, command in enumerate(commands)
-                    if command == expected
-                    or (not exact and command.startswith(expected))
-                ),
-                -1,
-            )
-            for expected, exact in ordered_commands
-        ]
-        if -1 in positions or positions != sorted(positions):
-            errors.append(
-                f"{release_path}: materialized release must stage owned files, detect no-op, commit the candidate, validate the strict release profile, then publish"
-            )
-        if any(
-            marker in release_text
-            for marker in ("git add -A", "git add .", "pip install --upgrade pip")
-        ):
-            errors.append(
-                f"{release_path}: release preparation must avoid blanket staging and mutable pip self-upgrade"
-            )
 
     diagnostics_path = WORKFLOW_DIR / "ai-remediation.yml"
     diagnostics = workflow_data.get(diagnostics_path)

@@ -1,10 +1,10 @@
 ---
 title: "Approval Boundaries"
-version: "5.0.2"
+version: "5.0.4"
 type: "governance/control"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-19"
 artifact_id: "WS-QUA-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -69,7 +69,7 @@ boundary with other owners: real protected values remain subject to
 | R7 | Git delivery by agents working under an owning Task in this repository | The user's instruction of 2026-11-14, not this record, an allow rule or a passing check, is the approval; it covers commit and the staging for it, push to a work branch, PR create and view, review (including an approving review of another author's PR), merge under Git Workflow section 4, and dispatch of the release producer and workflows with observation of their runs; where the settings allow more than this scope, the scope governs [Requirements] | none (agent conduct; the settings are a permission surface, not the scope) | the Evidence record (the owning Task or PR body) for each action |
 | R8 | Withdrawal or narrowing of the Git delegation | The agent stops and asks at once, and this record and the settings are corrected in the same change [Requirements] | none | none |
 | R9 | A derived project's shipped allow list | It is a default permission surface, not consent; that project's user confirms or narrows it at intake [Requirements] | none | none |
-| R10 | A forced merge (`gh pr merge --admin`) or a direct push to `main` or `dev` | The user excluded both; both fall under the no-exception rule for protected-branch bypass [Requirements] | PreToolUse guard and Claude settings (plain forms); native pre-push hook, once linked (pushes to `main` or `dev`) | none |
+| R10 | A forced merge (`gh pr merge --admin`) or a direct push to `main` (the sole protected branch in this derived repository's `main`-only GitHub Flow) | The user excluded both; both fall under the no-exception rule for protected-branch bypass [Requirements] | PreToolUse guard and Claude settings (plain forms); native pre-push hook, once linked (pushes to `main`) | none |
 | R11 | Force push and remote-history deletion | They stay agent conduct rules in Git Workflow section 4 [Requirements] | none | none |
 | R12 | Remote changes, `git reset --hard`, `git clean`, repository edits, and merged remote branches | Remote changes (`git remote`), `git reset --hard`, `git clean` and repository edits (`gh repo edit`) still need per-action approval; a merged remote branch is deleted only under Git Workflow section 4 [Requirements] | manual review | none |
 | R13 | Approval for a Spec or Plan | It authorizes only its stated scope, not later scope expansion, a new protected action, or an external side effect that was not named [Requirements] | none | none |
@@ -109,10 +109,11 @@ narrowing, the agent stops and asks at once, and this record and the settings
 are corrected in the same change. In a derived project the shipped allow
 list is a default permission surface, not consent; that project's user
 confirms or narrows it at intake. The user excluded two actions: a forced
-merge (`gh pr merge --admin`) and a direct push to `main` or `dev`. Both fall
+merge (`gh pr merge --admin`) and a direct push to `main` (the sole protected
+branch in this derived repository's `main`-only GitHub Flow). Both fall
 under the no-exception rule for protected-branch bypass below. The
 PreToolUse guard and the Claude settings refuse the plain forms of both; the
-native pre-push hook, once linked, also refuses pushes to `main` or `dev`,
+native pre-push hook, once linked, also refuses pushes to `main`,
 but it cannot see a merge, so a forced merge in a form the guard does not
 read stays a conduct rule. By the user's instruction of 2026-11-15, quoted
 below, these are the only Git limits the guard and settings enforce; force push and remote-history

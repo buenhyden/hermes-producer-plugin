@@ -203,6 +203,11 @@ class VersionedReleaseTests(unittest.TestCase):
     def test_publish_refuses_failed_strict_distribution_before_api(self) -> None:
         owner = release_owner()
         with (
+            patch.object(
+                owner,
+                "_workspace_identity",
+                return_value=("template", "Project-Template"),
+            ),
             patch.object(owner, "require_checkout"),
             patch.object(owner, "publication_notes", return_value="reviewed notes"),
             patch.object(
@@ -522,6 +527,10 @@ class VersionedReleaseTests(unittest.TestCase):
                 with self.subTest(asset_id=bad), self.assertRaises(owner.ReleaseError):
                     owner.asset_bytes(bad, "asset.tar.gz", "fixture-token")
 
+    @unittest.skipUnless(
+        (ROOT / ".github/workflows/release-template-pr.yml").is_file(),
+        "template-only workflow retired in derived workspace",
+    )
     def test_release_template_pr_does_not_embed_token_in_git_remote(self) -> None:
         workflow = yaml.safe_load(
             (ROOT / ".github/workflows/release-template-pr.yml").read_text()
@@ -627,6 +636,11 @@ class VersionedReleaseTests(unittest.TestCase):
     def test_conflicting_version_tag_fails_before_release_write(self) -> None:
         owner = release_owner()
         with (
+            patch.object(
+                owner,
+                "_workspace_identity",
+                return_value=("template", "Project-Template"),
+            ),
             patch.object(owner, "require_checkout"),
             patch.object(owner, "publication_notes", return_value="reviewed notes"),
             patch.object(
@@ -907,6 +921,70 @@ class VersionedReleaseTests(unittest.TestCase):
                     ["Project-Template-v1.2.3", "Project-Template-v1.2.3/README.md"],
                     archive.getnames(),
                 )
+
+    def test_derived_archive_uses_project_name_and_derived_check(self) -> None:
+        owner = release_owner()
+        with tempfile.TemporaryDirectory(prefix="release-derived-") as temporary:
+            root = Path(temporary)
+            subprocess.run(["git", "init", "-q", "-b", "main", str(root)], check=True)
+            (root / ".project-template.json").write_text(
+                '{"schema_version":1,"workspace_mode":"derived","project_name":"hermes-producer-plugin"}\n',
+                encoding="utf-8",
+            )
+            (root / "README.md").write_text("# Producer\n", encoding="utf-8")
+            subprocess.run(
+                ["git", "add", ".project-template.json", "README.md"],
+                cwd=root,
+                check=True,
+            )
+            subprocess.run(
+                [
+                    "git",
+                    "-c",
+                    "user.name=Fixture",
+                    "-c",
+                    "user.email=fixture@example.invalid",
+                    "commit",
+                    "-qm",
+                    "fixture",
+                ],
+                cwd=root,
+                check=True,
+            )
+            oid = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+            with patch.object(
+                owner,
+                "run",
+                side_effect=lambda *args, **kwargs: subprocess.check_output(
+                    args, cwd=root
+                ),
+            ):
+                name, body, _ = owner.archive(oid, "v0.4.10")
+            self.assertEqual("hermes-producer-plugin-v0.4.10.tar.gz", name)
+            with tarfile.open(fileobj=io.BytesIO(body), mode="r:gz") as archive:
+                self.assertIn(
+                    "hermes-producer-plugin-v0.4.10/README.md", archive.getnames()
+                )
+        with (
+            patch.object(
+                owner,
+                "_workspace_identity",
+                return_value=("derived", "hermes-producer-plugin"),
+            ),
+            patch.object(owner, "run") as mocked_run,
+        ):
+            owner.require_strict_distribution()
+            calls = [call.args for call in mocked_run.call_args_list]
+            self.assertTrue(
+                any("doc-governance" in args for args in calls),
+                f"expected derived doc-governance check, got {calls}",
+            )
+            self.assertFalse(
+                any("template-distribution" in args for args in calls),
+                f"derived release must not invoke template-distribution: {calls}",
+            )
 
     def test_only_explicit_versioned_dispatch_reaches_release(self) -> None:
         workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))

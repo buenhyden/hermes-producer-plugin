@@ -179,6 +179,14 @@ SCAN_TARGETS=(
   ".claude"
   ".codex"
   "docs"
+  "producer"
+  "build_review_bundle.py"
+  "install_producer_windows.py"
+  "producer_transaction_journal.py"
+  "producer_transaction_recovery.py"
+  "verify_installed_producer.py"
+  "verify_review_bundle.py"
+  "windows_producer_filesystem.py"
 )
 
 for target in "${SCAN_TARGETS[@]}"; do
@@ -209,15 +217,33 @@ done < <(
   } | sort -u
 )
 
-# The template's own Python declares no manifest: it is repository tooling
-# under `scripts/`, not an application stack. Selecting roots by manifest alone
-# therefore skipped this check on the very tree that carries the Python, and it
-# reported that as "not required". A derived project keeps using its manifests.
-if [ "${#PYTHON_SAST_ROOTS[@]}" -eq 0 ] && [ -d "$REPO_ROOT/scripts" ]; then
-  if find "$REPO_ROOT/scripts" -type f -name '*.py' -print -quit | grep -q .; then
+# Include workspace tooling (`scripts/`) and derived product Python sources
+# (`producer/` and root Producer modules) even when no pyproject/requirements
+# manifest exists (stdlib-first product).
+if [ "${#PYTHON_SAST_ROOTS[@]}" -eq 0 ]; then
+  if [ -d "$REPO_ROOT/scripts" ] && find "$REPO_ROOT/scripts" -type f -name '*.py' -print -quit | grep -q .; then
     PYTHON_SAST_ROOTS+=("$REPO_ROOT/scripts")
   fi
+  if [ -d "$REPO_ROOT/producer" ] && find "$REPO_ROOT/producer" -type f -name '*.py' -print -quit | grep -q .; then
+    PYTHON_SAST_ROOTS+=("$REPO_ROOT/producer")
+  fi
 fi
+
+ROOT_PRODUCER_PY=(
+  "build_review_bundle.py"
+  "install_producer_windows.py"
+  "producer_transaction_journal.py"
+  "producer_transaction_recovery.py"
+  "verify_installed_producer.py"
+  "verify_review_bundle.py"
+  "windows_producer_filesystem.py"
+)
+EXISTING_ROOT_PRODUCER_PY=()
+for producer_file in "${ROOT_PRODUCER_PY[@]}"; do
+  if [ -f "$REPO_ROOT/$producer_file" ]; then
+    EXISTING_ROOT_PRODUCER_PY+=("$REPO_ROOT/$producer_file")
+  fi
+done
 
 BANDIT_CONFIG_ARGS=()
 if [ -f "$REPO_ROOT/bandit.yaml" ]; then
@@ -225,7 +251,7 @@ if [ -f "$REPO_ROOT/bandit.yaml" ]; then
   BANDIT_CONFIG_ARGS=(-c "$REPO_ROOT/bandit.yaml")
 fi
 
-if [ "${#PYTHON_SAST_ROOTS[@]}" -eq 0 ]; then
+if [ "${#PYTHON_SAST_ROOTS[@]}" -eq 0 ] && [ "${#EXISTING_ROOT_PRODUCER_PY[@]}" -eq 0 ]; then
   echo "  ✅ Python SAST: not required; no Python source found."
 elif ! command -v bandit >/dev/null 2>&1; then
   if [ "${CI:-false}" = "true" ]; then
@@ -245,6 +271,16 @@ else
       echo "  ✅ Bandit: OK for $(relpath "$python_root")"
     fi
   done
+  if [ "${#EXISTING_ROOT_PRODUCER_PY[@]}" -gt 0 ]; then
+    if ! bandit "${BANDIT_CONFIG_ARGS[@]}" "${EXISTING_ROOT_PRODUCER_PY[@]}" -ll -ii \
+      > "$BANDIT_RESULTS" 2>&1; then
+      echo "  ❌ FAIL: Bandit found security issues in root Producer Python modules."
+      sed -n '1,120p' "$BANDIT_RESULTS"
+      FAILURES=$((FAILURES + 1))
+    else
+      echo "  ✅ Bandit: OK for ${#EXISTING_ROOT_PRODUCER_PY[@]} root Producer module(s)"
+    fi
+  fi
 fi
 
 # 3. SAST (JavaScript)

@@ -133,12 +133,12 @@ def validate_ci_skip_substitutes(
         pr = ci_events.get("pull_request")
         if (
             not isinstance(pr, dict)
-            or workflow_shape.normalize_branches(pr.get("branches")) != {"dev", "main"}
+            or workflow_shape.normalize_branches(pr.get("branches")) != {"main"}
             or set(pr) - {"branches", "types"}
         ):
             fail(
                 ci_path,
-                "PR purpose validation must cover dev/main without path restriction",
+                "PR purpose validation must cover main without path restriction",
             )
     ci_jobs = ci.get("jobs", {})
     ci_job = ci_jobs.get("pre-commit", {}) if isinstance(ci_jobs, dict) else {}
@@ -297,8 +297,12 @@ def validate_ci_skip_substitutes(
         fail(ci_path, "Windows producer requirement has unavailable workspace identity")
         windows_required = False
     if windows_required:
-        windows = (
-            ci_jobs.get("windows-validation") if isinstance(ci_jobs, dict) else None
+        scope_job = ci_jobs.get("pr-scope") if isinstance(ci_jobs, dict) else None
+        windows_producer = (
+            ci_jobs.get("windows-producer") if isinstance(ci_jobs, dict) else None
+        )
+        windows_portability = (
+            ci_jobs.get("windows-portability") if isinstance(ci_jobs, dict) else None
         )
         steps = aggregate.get("steps", []) if isinstance(aggregate, dict) else []
         summaries = (
@@ -311,28 +315,46 @@ def validate_ci_skip_substitutes(
             if isinstance(steps, list)
             else []
         )
-        windows_steps = windows.get("steps", []) if isinstance(windows, dict) else []
+        producer_steps = (
+            windows_producer.get("steps", [])
+            if isinstance(windows_producer, dict)
+            else []
+        )
+        portability_steps = (
+            windows_portability.get("steps", [])
+            if isinstance(windows_portability, dict)
+            else []
+        )
         native_runner = (
             "python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py "
             '--shared-dir "$env:RUNNER_TEMP/producer-ci/shared" '
             '--scratch "$env:RUNNER_TEMP" '
             '--git-usr-bin "$env:ProgramFiles/Git/usr/bin"'
         )
-        expected_windows_runs = {
-            "Install managed Windows Python toolset": "python scripts/setup/validation-env.py install --apply",
+        expected_producer_runs = {
             "Verify pinned shared inputs": (
                 "python tests/application/producer/prepare_ci_shared.py "
                 '"$env:RUNNER_TEMP/producer-ci"'
             ),
             "Run native Producer regression on Python 3.12": native_runner,
         }
-        windows_run_steps = (
+        producer_run_steps = (
             [
                 step
-                for step in windows_steps
-                if isinstance(step, dict) and step.get("name") in expected_windows_runs
+                for step in producer_steps
+                if isinstance(step, dict) and step.get("name") in expected_producer_runs
             ]
-            if isinstance(windows_steps, list)
+            if isinstance(producer_steps, list)
+            else []
+        )
+        portability_install_steps = (
+            [
+                step
+                for step in portability_steps
+                if isinstance(step, dict)
+                and step.get("name") == "Install managed Windows Python toolset"
+            ]
+            if isinstance(portability_steps, list)
             else []
         )
         version_order = (
@@ -342,22 +364,46 @@ def validate_ci_skip_substitutes(
         version_steps = (
             [
                 step
-                for step in windows_steps
+                for step in producer_steps
                 if isinstance(step, dict) and step.get("name") in version_order
             ]
-            if isinstance(windows_steps, list)
+            if isinstance(producer_steps, list)
             else []
         )
+        expected_producer_if = (
+            "${{ needs.pr-scope.result == 'success' && "
+            "needs.pr-scope.outputs.producer_required == 'true' }}"
+        )
+        expected_portability_if = (
+            "${{ needs.pr-scope.result == 'success' && "
+            "needs.pr-scope.outputs.portability_required == 'true' }}"
+        )
         if (
-            not isinstance(windows, dict)
-            or windows.get("runs-on") != "windows-2022"
-            or windows.get("if") is not None
-            or windows.get("continue-on-error") not in (None, False, "false")
-            or len(windows_run_steps) != len(expected_windows_runs)
-            or not isinstance(windows_steps, list)
+            not isinstance(scope_job, dict)
+            or scope_job.get("outputs")
+            != {
+                "producer_required": "${{ steps.scope.outputs.producer_required }}",
+                "portability_required": "${{ steps.scope.outputs.portability_required }}",
+            }
+            or not isinstance(windows_producer, dict)
+            or windows_producer.get("runs-on") != "windows-2022"
+            or windows_producer.get("needs") != "pr-scope"
+            or windows_producer.get("if") != expected_producer_if
+            or windows_producer.get("continue-on-error") not in (None, False, "false")
+            or not isinstance(windows_portability, dict)
+            or windows_portability.get("runs-on") != "windows-2022"
+            or windows_portability.get("needs") != "pr-scope"
+            or windows_portability.get("if") != expected_portability_if
+            or windows_portability.get("continue-on-error")
+            not in (None, False, "false")
+            or len(producer_run_steps) != len(expected_producer_runs)
+            or len(portability_install_steps) != 1
+            or portability_install_steps[0].get("run")
+            != "python scripts/setup/validation-env.py install --apply"
+            or not isinstance(producer_steps, list)
             or sum(
                 "run_windows_bundle_tests.py" in str(step.get("run", ""))
-                for step in windows_steps
+                for step in producer_steps
                 if isinstance(step, dict)
             )
             != 1
@@ -373,27 +419,36 @@ def validate_ci_skip_substitutes(
                 not in (None, False, "false")
                 for index, version in ((0, "3.12"),)
             )
-            or [step.get("name") for step in windows_run_steps]
-            != list(expected_windows_runs)
+            or [step.get("name") for step in producer_run_steps]
+            != list(expected_producer_runs)
             or any(
-                step.get("run") != expected_windows_runs[step["name"]]
+                step.get("run") != expected_producer_runs[step["name"]]
                 or step.get("if") is not None
                 or step.get("continue-on-error") not in (None, False, "false")
-                for step in windows_run_steps
+                for step in producer_run_steps
             )
             or len(summaries) != 1
             or not isinstance(summaries[0].get("env"), dict)
-            or summaries[0].get("env", {}).get("WINDOWS_RESULT")
-            != "${{ needs.windows-validation.result }}"
-            or '[[ "$WINDOWS_RESULT" == success ]] || exit 1'
+            or summaries[0].get("env", {}).get("WINDOWS_PRODUCER_RESULT")
+            != "${{ needs.windows-producer.result }}"
+            or summaries[0].get("env", {}).get("PRODUCER_REQUIRED")
+            != "${{ needs.pr-scope.outputs.producer_required }}"
+            or summaries[0].get("env", {}).get("WINDOWS_PORTABILITY_RESULT")
+            != "${{ needs.windows-portability.result }}"
+            or summaries[0].get("env", {}).get("PORTABILITY_REQUIRED")
+            != "${{ needs.pr-scope.outputs.portability_required }}"
+            or 'true) [[ "$WINDOWS_PRODUCER_RESULT" == success ]] || exit 1 ;;'
+            not in shell_commands(summaries[0].get("run"))
+            or 'true) [[ "$WINDOWS_PORTABILITY_RESULT" == success ]] || exit 1 ;;'
             not in shell_commands(summaries[0].get("run"))
         ):
             fail(ci_path, "Windows producer job must run and block failed results")
     expected_jobs = {"pre-commit", "test-coverage"}
     if windows_required or (
-        isinstance(ci_jobs, dict) and "windows-validation" in ci_jobs
+        isinstance(ci_jobs, dict)
+        and ("windows-producer" in ci_jobs or "windows-portability" in ci_jobs)
     ):
-        expected_jobs.add("windows-validation")
+        expected_jobs.update({"pr-scope", "windows-producer", "windows-portability"})
     needs = aggregate.get("needs") if isinstance(aggregate, dict) else None
     if (
         not isinstance(aggregate, dict)

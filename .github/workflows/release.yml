@@ -71,6 +71,8 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scripts/setup/validation-env.lock
 
       - name: Verify exact main checkout for publication
         if: ${{ inputs.mode == 'publish' }}
@@ -105,7 +107,7 @@ jobs:
         if: ${{ inputs.mode == 'prepare' }}
         run: |
           set -euo pipefail
-          python3 -m pip install pre-commit==4.6.2
+          python3 -m pip install pre-commit==4.6.2 PyYAML==6.0.1
           pre-commit install
           for hook in pre-commit commit-msg pre-push; do
             test -x "$(git rev-parse --git-path "hooks/$hook")" || exit 1
@@ -131,7 +133,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/validation/runtime.py doc-governance
-          python3 scripts/validation/workspace.py template-distribution --strict
+          python3 -m unittest test_reuse_licensing
 
       - name: Publish changelog review branch
         if: ${{ inputs.mode == 'prepare' }}

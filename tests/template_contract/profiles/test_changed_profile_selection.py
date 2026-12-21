@@ -60,7 +60,7 @@ class ChangedProfileSelectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             git(root, "init", "-q")
-            git(root, "branch", "-M", "dev")
+            git(root, "branch", "-M", "main")
             registry = root / "docs/99.templates/registry.json"
             registry.parent.mkdir(parents=True)
             shutil.copyfile(ROOT / "docs/99.templates/registry.json", registry)

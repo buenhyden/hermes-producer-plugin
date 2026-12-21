@@ -7,6 +7,22 @@
 # Default: all files require maintainer review
 * @buenhyden
 
+# Producer product, lock manifest, NTFS installer, and license scope (high-risk review surface)
+producer/**                        @buenhyden
+prompt/**                          @buenhyden
+source-lock.json                   @buenhyden
+REUSE.toml                         @buenhyden
+LICENSES/**                        @buenhyden
+build_review_bundle.py             @buenhyden
+verify_review_bundle.py            @buenhyden
+verify_installed_producer.py       @buenhyden
+install_producer_windows.py        @buenhyden
+windows_producer_filesystem.py     @buenhyden
+producer_transaction_journal.py    @buenhyden
+producer_transaction_recovery.py   @buenhyden
+test_*.py                          @buenhyden
+tests/application/producer/**      @buenhyden
+
 # Governance layer — requires architect/governance owner review
 .agents/** @buenhyden
 docs/00.workspace/** @buenhyden

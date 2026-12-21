@@ -1,10 +1,10 @@
 ---
 title: "Spec Packages"
-version: "8.0.28"
+version: "8.0.32"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-19"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Spec Packages
@@ -78,6 +78,10 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0061-refresh-stage00-docs](./0061-refresh-stage00-docs/) | Stage 00(`docs/00.workspace`) 문서 최신화·충돌 해소·유지보수 템플릿 완결 Spec 패키지 |
 | [0062-refresh-readmes](./0062-refresh-readmes/) | 루트 `README.md` 및 전체 폴더 `README.md` 파생 정체성·3개 공급자 정합화 Spec 패키지 |
 | [0063-stage00-a02b-prefix-migration](./0063-stage00-a02b-prefix-migration/) | Stage 00(`docs/00.workspace`) 19개 실문서 A02B `artifact_id` 접두사·번호 파일명 일괄 전환 Spec 패키지 |
+| [0064-qa-cicd-github-flow-optimization](./0064-qa-cicd-github-flow-optimization/) | `main`-only GitHub Flow 정렬·중복 Job 제거·`ruff check`·제품 커버리지·보안 스캔 및 문서 최신화 Spec 패키지 |
+| [0065-test-placement-ci-dx-optimization](./0065-test-placement-ci-dx-optimization/) | 테스트 계층 분리·통합 러너·3단계 `pr-scope`·`windows-producer`/`windows-portability` 병렬 분리·로컬 DX·유산 설정 정리 및 서버 보호 규칙 적용 Spec 패키지 |
+| [0066-code-review-strategy-optimization](./0066-code-review-strategy-optimization/) | 코드 리뷰 전략 통합(`CODEOWNERS` 제품·잠금 계층, PR 템플릿·라벨, `pr-scope` 리뷰 트리아지 요약, `CONTRIBUTING.md` 리뷰 가이드) Spec 패키지 |
+| [0067-devops-qa-release-review-optimization](./0067-devops-qa-release-review-optimization/) | DevOps·QA·릴리스·리뷰 통합 최적화(`ruff-check` 중복 제거, Bandit 정책 정렬, `pure`/`fs` 테스트 계층, `pr-scope` 경로·코드 LOC·고위험 수정, 파생 `release.yml`/`versioned-release.py`/`CHANGELOG.md` 정상화, 잔존 `dev`/`windows-validation` 문서 정리) Spec 패키지 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

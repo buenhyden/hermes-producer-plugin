@@ -1,4 +1,4 @@
-"""The pre-push guard refuses main and dev and allows every other ref."""
+"""The pre-push guard refuses main and allows every other ref."""
 
 from __future__ import annotations
 
@@ -28,12 +28,11 @@ def run(stdin: str = "", remote: str | None = None) -> subprocess.CompletedProce
 
 
 class ProtectedBranchPushTests(unittest.TestCase):
-    def test_git_stdin_refuses_main_dev_and_their_deletion(self) -> None:
+    def test_git_stdin_refuses_main_and_its_deletion(self) -> None:
         for line in (
             f"refs/heads/x {SHA} refs/heads/main {Z40}",
-            f"refs/heads/dev {SHA} refs/heads/dev {SHA}",
             f"(delete) {Z40} refs/heads/main {SHA}",
-            f"refs/heads/x {SHA} refs/heads/feat {Z40}\nrefs/heads/x {SHA} refs/heads/dev {Z40}",
+            f"refs/heads/x {SHA} refs/heads/feat {Z40}\nrefs/heads/x {SHA} refs/heads/main {Z40}",
         ):
             with self.subTest(line=line):
                 result = run(line + "\n")
@@ -53,7 +52,6 @@ class ProtectedBranchPushTests(unittest.TestCase):
 
     def test_pre_commit_environment(self) -> None:
         self.assertEqual(1, run(remote="refs/heads/main").returncode)
-        self.assertEqual(1, run(remote="refs/heads/dev").returncode)
         self.assertEqual(0, run(remote="refs/heads/docs/x").returncode)
         self.assertEqual(0, run(remote="refs/tags/v1.0.0").returncode)
 
@@ -89,7 +87,6 @@ class ProtectedBranchPushTests(unittest.TestCase):
                 ("origin", "HEAD:main"),
                 ("origin", "x:refs/heads/main"),
                 ("origin", "main"),
-                ("origin", "x:dev"),
             ):
                 with self.subTest(refspec=" ".join(args)):
                     result = git(work, "push", *args)
@@ -99,7 +96,7 @@ class ProtectedBranchPushTests(unittest.TestCase):
 
     def test_hook_is_installed_at_pre_push(self) -> None:
         config = (ROOT / ".pre-commit-config.yaml").read_text(encoding="utf-8")
-        self.assertIn("entry: python3 scripts/harness/protected-branch-push.py", config)
+        self.assertIn("entry: python scripts/harness/protected-branch-push.py", config)
         block = config.split("id: protected-branch-push", 1)[1].split("- repo:", 1)[0]
         self.assertIn("stages: [pre-push]", block)
 

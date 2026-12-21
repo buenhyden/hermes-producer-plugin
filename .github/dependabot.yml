@@ -19,8 +19,8 @@ updates:
   # Updates GitHub Actions dependencies.
   - package-ecosystem: 'github-actions'
     directory: '/'
-    # Bumps land on dev, the source the release projects to main.
-    target-branch: 'dev'
+    # Bumps land on main in this derived repository's GitHub Flow.
+    target-branch: 'main'
     schedule:
       interval: 'weekly'
     cooldown:

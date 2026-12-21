@@ -12,8 +12,7 @@ Open **Report a vulnerability** on the repository's Security Advisories page. Do
 
 | Branch | Purpose | Security support |
 | --- | --- | --- |
-| main | Security corrections for the release line | Yes |
-| dev | Integration security checks when the branch exists | Yes |
+| main | Production release line and primary integration branch (GitHub Flow) | Yes |
 
 이 표는 브랜치의 역할을 설명합니다. 운영 설치나 지원 중인 릴리스가 있다는 뜻은 아닙니다. 공개 가능한 수정은 검토된 PR로 반영하며, 보호 브랜치에 직접 push하지 않습니다.
 

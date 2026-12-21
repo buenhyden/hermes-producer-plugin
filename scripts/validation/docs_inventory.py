@@ -76,9 +76,35 @@ def load_readme_readme_contracts() -> dict[str, bool]:
 README_README_CONTRACTS = load_readme_readme_contracts()
 
 
-def _documents_span(path: str, text: str) -> tuple[int, int] | None:
-    registry, diagnostics = load_registry(DOCUMENT_CONTRACT_REGISTRY, repo_root=ROOT)
+_REGISTRY_CACHE: dict[tuple[str, str, int, int], object] = {}
+
+
+def _load_cached_registry(registry_path: Path, repo_root: Path):
+    """Cache parsed Stage 99 registry by file identity so index loops stay fast."""
+
+    try:
+        stat_result = registry_path.stat()
+    except OSError:
+        return None
+    key = (
+        str(registry_path.resolve()),
+        str(repo_root.resolve()),
+        stat_result.st_mtime_ns,
+        stat_result.st_size,
+    )
+    cached = _REGISTRY_CACHE.get(key)
+    if cached is not None:
+        return cached
+    registry, diagnostics = load_registry(registry_path, repo_root=repo_root)
     if registry is None or diagnostics:
+        return None
+    _REGISTRY_CACHE[key] = registry
+    return registry
+
+
+def _documents_span(path: str, text: str) -> tuple[int, int] | None:
+    registry = _load_cached_registry(DOCUMENT_CONTRACT_REGISTRY, ROOT)
+    if registry is None:
         return None
     try:
         parent, heading = readme_index_shape(registry, path)

@@ -1,10 +1,10 @@
 ---
 title: "Application Test Surface"
-version: "1.0.2"
+version: "1.1.0"
 type: "common/readme"
 status: "active"
 owner: "QA Inspector"
-updated: "2026-12-14"
+updated: "2026-12-19"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Application Test Surface
@@ -73,11 +73,12 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 뒤에만 여기에 테스트를 추가합니다. 저장소 계약 테스트는 `tests/template_contract/`
 아래에 유지하고, 인계(handoff) 전에 `bash scripts/ws.sh validate`를 실행합니다.
 
-Producer 제품 시험은 [Windows 시험 실행기](producer/run_windows_bundle_tests.py)로 실행합니다.
+Producer 제품 시험은 통합 러너(`scripts/qa/run-producer-tests.py --tier bundle`) 또는 직접 [Windows 시험 실행기](producer/run_windows_bundle_tests.py)로 실행합니다.
 `--shared-dir`에는 `source-lock.json`이 고정한 공용 입력만, `--scratch`에는 저장소 밖의
 격리 디렉터리를 지정합니다. `--git-usr-bin`에는 OpenSSL을 제공하는 Git의 도구 디렉터리를
 지정합니다. 실행 결과는 Windows Native에서 확인하고, Linux 건너뜀이나 루프백 시험을
-실제 제출·발송 증거로 사용하지 않습니다.
+실제 제출·발송 증거로 사용하지 않습니다. 참고로 `run_windows_bundle_tests.py`는 건너뛴 테스트(`skipped`)가
+1건이라도 있으면 실패 처리하므로, 로컬 Windows 호스트에서 실행할 때는 symlink·junction 생성 권한(개발자 모드 또는 관리자 권한)이 필요합니다.
 
 ###### Authority Boundary
 
@@ -89,7 +90,7 @@ Producer 제품 시험은 [Windows 시험 실행기](producer/run_windows_bundle
 
 ##### Change and Retirement
 
-프로젝트 인테이크가 런타임과 테스트 프레임워크를 선택하고 스택 매니페스트가 갖추어지면, 이 예약 디렉터리에 첫 테스트가 추가됩니다. 그 전까지는 전이할 항목이 없습니다.
+현재 `tests/application/producer/`에는 121개 네이티브 Windows 번들 회귀 테스트가 활성 운영 중이며, 루트 8개 Producer 단위·NTFS·SACL·라이선스 테스트와 함께 `scripts/qa/run-producer-tests.py` 및 `ci-global.yml`(`windows-producer`)에서 관리됩니다. 테스트 추가·분리·은퇴는 해당 Spec Package의 검증 기준을 따릅니다.
 
 #### Related Documents
 

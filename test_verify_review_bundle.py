@@ -1,6 +1,7 @@
 import hashlib
 from io import BytesIO
 import unittest
+import warnings
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 from verify_review_bundle import verify_bundle
@@ -60,7 +61,10 @@ class ReviewBundleVerification(unittest.TestCase):
             [*entries, entries[0]],
         ):
             with self.subTest(case=len(case)), self.assertRaises(ValueError):
-                verify_bundle(self.archive(case), self.lock)
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", UserWarning)
+                    blob = self.archive(case)
+                verify_bundle(blob, self.lock)
 
     def test_local_and_assembled_pins_are_used(self):
         for index, prefix in ((0, "local"), (12, "assembled")):

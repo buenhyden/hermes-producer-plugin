@@ -383,6 +383,10 @@ class ReleaseTemplatePullRequestBodyTests(unittest.TestCase):
                         with self.subTest(workflow=str(path), job=name):
                             self.assertTrue(managed, step.get("name"))
 
+    @unittest.skipUnless(
+        (ROOT / ".github/workflows/release-template-pr.yml").is_file(),
+        "template-only workflow retired in derived workspace",
+    )
     def test_release_workflow_uses_current_context_renderer(self) -> None:
         workflow = (ROOT / ".github/workflows/release-template-pr.yml").read_text(
             encoding="utf-8"
