@@ -18,8 +18,8 @@ DETECT_SECRETS_VERSION = "1.5.0"
 _REVIEWED_SOURCE_LOCK = "source-lock.json"
 _REVIEWED_JOB_MAP = "producer/hermes-plugin/tools.py"
 _REVIEWED_PRODUCER_FILES = {
-    _REVIEWED_SOURCE_LOCK: "sha256:ccd4ae40045557da197712221468984c2f1dcbda44c3c6ce55474fed664e3772",
-    _REVIEWED_JOB_MAP: "sha256:c65277032615ce2de132f3b82153d19bbae32fd798804bee437bc967b97c8643",
+    _REVIEWED_SOURCE_LOCK: "sha256:91e65fcbe6fed3691dc6f414262ec6e9d01725466be8cec3021fbabf2ee1425b",
+    _REVIEWED_JOB_MAP: "sha256:1ec94a4f76fa7bcb6d87d5481a719b511137fc61bb2e11b336a490fee428b298",
 }
 _REVIEWED_LOCK_LINES = (
     6,
@@ -29,7 +29,7 @@ _REVIEWED_LOCK_LINES = (
     32,
     38,
     44,
-    46,
+    50,
     52,
     58,
     64,
@@ -43,11 +43,12 @@ _REVIEWED_LOCK_LINES = (
     112,
     118,
     124,
-    126,
-    128,
+    130,
+    132,
     134,
+    140,
 )
-_REVIEWED_JOB_LINES = (64, 65, 66)
+_REVIEWED_JOB_LINES = (65, 66, 67)
 FindingKey = tuple[int, str, str]
 
 
