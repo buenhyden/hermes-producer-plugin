@@ -1,6 +1,6 @@
 ---
 title: "Execute derived contract suite repair and agent template update"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -69,7 +69,7 @@ On 2026-12-22 the user approved four notes for `scripts/AGENTS.md` with a commit
 
 ##### Blockers and Decisions
 
-- `render-release-pr-body.py` and `release_pr_body.py` serve only the retired release-template workflow and no longer match this repository's PR form. Their tests are skipped here; removing the scripts needs a decision.
+- **Corrected on 2026-12-22:** `render-release-pr-body.py` and `release_pr_body.py` are used by the current `release.yml`, not only by the retired release-template workflow. They do not match the PR form, so the release preparation fails (EVD-0005). The skip of their four tests hid this. The repair restores those tests and aligns the text that the renderer replaces.
 - Two timeout tests in `test_execution_resources.py` allowed 0.1 and 2 seconds and failed on a loaded machine before the payload started. They now allow 1 and 5 seconds and still require the timeout result.
 - `test_parallel_dispatch` is timing-sensitive: it fails when other CI jobs load the machine, on unmodified `main` as well. Such a failure can leave a reservation in the host admission pool, and later runs then fail even on an idle machine. The pool keeps a foreign workspace's reservation by design, as [Environment Readiness](../../../00.workspace/05.environment/0001-environment-readiness.md) and its test state, so the code is unchanged. Each leftover was removed with the module's own `recover` function after its creator and unit were confirmed dead and its paths absent. Whether the pool should release a dead reservation that owns nothing is left to the user.
 
@@ -83,10 +83,13 @@ On 2026-12-22 the user approved four notes for `scripts/AGENTS.md` with a commit
 | EVD-0002 | AC-0002 | WU2 | automated | 228 contract modules, one process each | WSL Ubuntu, Python 3.12 | `xargs -a modules.txt -P 5 -I{} python3 -m unittest {}` | 0 | PASS | 225 passed in one run. The other three passed after the evidence table was filled in or the machine load dropped. Cases for absent template documents, template identity and Node.js are skipped | true | none |
 | EVD-0003 | AC-0002 | WU2 | automated | The parallel dispatch module, run alone | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_parallel_dispatch` | 0 | PASS | All 34 tests passed with the machine idle at the start (load 2.5) and leftover reservations recovered. Earlier runs on a loaded machine failed 1 to 7 tests | true | none |
 | EVD-0004 | AC-0001 | WU1 | automated | Lifecycle transitions of this change | Windows, Python 3.12 | `python scripts/validation/transitions.py` | 0 | PASS | No finding; every other member of the changed profile also passed, each run separately | true | none |
+| EVD-0005 | AC-0002 | WU2 | automated | The release PR body command of `release.yml` with the current PR template, on `main` `5646994` | Windows, Python 3.12 | `python scripts/setup/render-release-pr-body.py --template .github/PULL_REQUEST_TEMPLATE.md` | 1 | FAIL | The renderer looks for template text that the PR form no longer has, so the prepare job of the release workflow stops after it pushes its branch. Four tests that detect this were skipped by WU2 | true | none |
+| EVD-0006 | AC-0001 | WU1 | review | PR #39 (`18c2c22`) and the current files | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported | true | none |
+| EVD-0007 | AC-0003 | WU3 | review | PR #39 (`18c2c22`) and the current files | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported | true | none |
 
 ##### Resolution Links
 
-Not applicable: no recorded failure is resolved by a later row.
+EVD-0005 is open. The run in EVD-0002 did not exit 0 as a whole: 225 of 228 modules passed, and the other three passed only in later runs, so that row does not show one clean run. A new full run on the repaired revision replaces it.
 
 #### Acceptance Decision
 
@@ -94,13 +97,13 @@ Not applicable: no recorded failure is resolved by a later row.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | Pending review | none | Governance Architect | none |
-| AC-0002 | undecided | pending | none | Pending review | none | Governance Architect | none |
-| AC-0003 | undecided | pending | none | Pending review | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0004; EVD-0006 | Every member of the changed profile passed | Repository owner | Governance Architect | none |
+| AC-0002 | undecided | pending | none | The review found that four skipped tests hide a defect in the release workflow | none | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0001; EVD-0007 | The generated agents matched the template | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-Hosted PR checks and the merge.
+The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872799f`. On 2026-12-22 the user instructed the review and approval of this package. AC-0002 stays pending until the release PR body is repaired and a full run passes. The Task stays `in-progress`: it is a behavior Task, and its evidence has no recorded RED row, which completion requires. The failures seen before the change are described only in prose, and no row is added afterwards to replace them.
 
 #### Handoff
 
@@ -108,11 +111,11 @@ Hosted PR checks and the merge.
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Claude agents read their role file | `docs/99.templates/02.templates/92.runtime/claude-agent.template.md` | Native payload | pending PR merge | yes | Pending | none | Review |
+| PROM-0001 | Claude agents read their role file | `docs/99.templates/02.templates/92.runtime/claude-agent.template.md` | Native payload | `18c2c224c877e66e976a6bc2b863f0403872799f` | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-The user decides on the pool behavior and the unused release scripts.
+Governance Architect keeps the Task until a RED disposition is approved. The user decides on the pool behavior.
 
 ## 적용과 확인
 

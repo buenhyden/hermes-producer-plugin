@@ -1,6 +1,6 @@
 ---
 title: "Template Catalog"
-version: "7.2.4"
+version: "7.2.5"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
@@ -148,8 +148,9 @@ profile diagnostic을 보고하면 internal ID로 [registry.json](./registry.jso
 `retain-in-place` 중 하나이며 disposition 동작만 나타내고 profile의 domain
 lifecycle을 대체하지 않습니다.
 
-- `move-frozen-body`는 governed payload를 등록된 Stage 98 target으로 옮기며,
-  옮긴 본문은 수정하지 않습니다.
+- `move-frozen-body`는 담당 Task가 감사·보안 근거로 필요하다고 기록한 governed
+  payload를 등록된 Stage 98 target으로 옮기며, 옮긴 본문은 수정하지 않습니다.
+  그렇지 않은 본문은 트리에서 제거해 Git 이력으로 보관합니다.
 - `sealed-record`는 Stage 98 route에 metadata-only disposition을 생성합니다.
 - `git-history-only`는 non-current 본문을 working authority surface에서 제거하며
   복구는 Git 이력에 의존합니다. 완료된 Spec, Plan, Task와 package contract가

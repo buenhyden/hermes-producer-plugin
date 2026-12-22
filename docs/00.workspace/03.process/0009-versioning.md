@@ -1,6 +1,6 @@
 ---
 title: "Versioning"
-version: "5.0.5"
+version: "6.0.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -32,15 +32,16 @@ their meaning.
 
 ##### Applies To
 
-The template product release, the Registry data structure, the common contract
+The Producer plugin that this repository releases, the Registry data structure, the common contract
 editions this workspace adopts, each governed document's own revision, the
 document identity space and the input packages this workspace reads.
 
 ###### Exclusions
 
-A derived project's product versions belong to its own policy. Who may create
-a tag or publish a release is Stage 05 operations and
-[Git Workflow](0003-git-workflow.md); this policy states only what the version
+The product version of the upstream template belongs to the template
+repository. Who may create a tag or publish a release is
+[Approval Boundaries](../04.quality/0001-approval-boundaries.md) and
+[CI/CD Workflow](0001-ci-cd-workflow.md); this policy states only what the version
 value means. Document status, Task completion and a merged PR are not version
 values.
 
@@ -64,6 +65,9 @@ values.
 | R12 | The final cutover or a version change | The cutover resets no version of any object, and no version change reissues an identifier (section 5) | manual review (the review its Review risk requires) | none |
 | R13 | A candidate with a version change | Review each version change against the increment table and the object's declared public contract, and record the judgment and the checks run in the owning Task; the owning Task records which checks ran on its candidate, and a missing check is never reported as a pass (Verification; Mechanisms) | manual review (the review its Review risk requires) | The owning Task records the judgment and the checks run |
 | R14 | A version that cannot follow this policy | Is a blocker recorded in the owning Task, not a local variant (Exceptions) | manual review | The owning Task |
+| R15 | The Producer product version | Is the `version` value of `producer/hermes-plugin/plugin.yaml`; the canonical source repository that `source-lock.json` names raises it, and this repository imports it with the pinned files and never edits it alone, until an approved handover makes this repository the canonical source (section 6) | manual review (the review its Review risk requires); `source-lock.json` pins the file's bytes | The import commit and `source-lock.json` |
+| R16 | A Producer release tag | Is `v` followed by exactly the imported product version, on a `main` commit whose `plugin.yaml` carries that value, and only the sole producer creates it (section 6) | manual review (the review its Review risk requires) | The tag and its CHANGELOG entry |
+| R17 | A change made only here to a product file | Keeps the imported product version and gets no new release tag; `source-lock.json` records its local digest, and a candidate or tag that contains it is identified by its commit and those digests as well (section 6) | manual review (the review its Review risk requires) | The `local_sha256` and patch digests in `source-lock.json` |
 
 The rule text below is canonical; this table is its index.
 
@@ -74,7 +78,8 @@ derived from it or refers to it.
 
 | Object | Version field | Rule | Producer |
 | --- | --- | --- | --- |
-| Template product release | Git tag `v<SemVer>` and its CHANGELOG entry | SemVer with the 0.y.z rule in section 3 | `scripts/setup/versioned-release.py`, the sole producer |
+| Producer product | `version` in `producer/hermes-plugin/plugin.yaml` | SemVer with the 0.y.z rule in section 3, and section 6 | The canonical source repository that `source-lock.json` names; this repository imports the value |
+| Producer product release | Git tag `v<product version>` and its CHANGELOG entry, both derived from the product version | Section 6 | `scripts/setup/versioned-release.py`, the sole producer |
 | Registry data structure | `schema_version` in `docs/99.templates/registry.json` | Registry Schema Version: MAJOR when a reader of the earlier structure breaks | The Registry change under its Spec |
 | Common contract edition | `contract_adoptions[].version` | Contract Version is X.Y.Z (Q03). The contract ID and external package label have their own fields | The common contract snapshot |
 | Per-profile form binding | `template_definition.contract_version` | The bound common edition, or the local template's own numeric edition when no shared form is bound | The Registry |
@@ -131,7 +136,7 @@ object with no such surface is not given one.
 - Adopting the deprecation of an API in a contract is at least a MINOR
   change. Removing this workspace's own earlier operating scheme is not such a
   deprecation, and it leaves no permanent deprecated layer behind.
-- In the 0.y.z range, which the template product is in, a breaking change or a
+- In the 0.y.z range, which the Producer product is in, a breaking change or a
   feature raises MINOR and a compatible fix raises PATCH.
 - `1.0.0` is an explicit act that declares a contract stable. It is never
   reached by renumbering and is independent of a baseline cutover.
@@ -191,6 +196,37 @@ superseded trial material belong to the final transition, P17 in the current
 remediation sequence, after required work and acceptance are complete and durable
 meaning has current owners. This distinction changes neither an object's version
 nor the publication spelling of retained product releases.
+
+###### 6. Producer product version
+
+The product is the Producer plugin. Its public contract is what Hermes, the
+operator and the receiving webhook depend on: the tool names and their input
+schemas, the submitted payload and its receipt handling, the configuration and
+credential inputs, the supported platform, and the member list of the bundle.
+
+- The canonical source repository judges the increment and writes `version` in
+  `plugin.yaml`. Importing it here is one change: the product files,
+  `source-lock.json` and the tests that show the difference.
+- The review of an import compares the new files with the public contract above.
+  An increment that does not fit the actual difference is a blocker recorded in
+  the owning Task and is corrected in the canonical source, not here.
+- A release tag is the product version with a `v` prefix. One product version has
+  at most one release tag.
+- A change to documents, tests, CI or governance raises no product version.
+- A change made only here to a product file keeps the imported version and gets
+  no new release tag. The version alone does not identify a candidate or tag
+  that contains such a change, so name the commit and the local digests in
+  `source-lock.json` with it.
+- When an approved handover makes this repository the canonical source, it judges
+  the increment and writes the value itself. The decision that records the
+  handover changes this section.
+- An imported version, a tag and a GitHub Release do not show that Hermes loaded
+  that version. The release runbook owns that observation.
+
+The tags `v0.4.8-843`, `v0.4.9`, `v0.4.10` and `v0.4.11` were made before this
+section and have no CHANGELOG entry. The commits of the first two carry the
+product version `0.4.8`. All four keep their spelling and target, and they are
+not a pattern for a new tag.
 
 ##### Exceptions
 

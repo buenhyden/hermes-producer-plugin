@@ -1,6 +1,6 @@
 ---
 title: "Documentation Protocol"
-version: "20.3.1"
+version: "20.4.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -101,7 +101,7 @@ follow section 5.
 | R52 | Link roles | A link has one of four roles the Registry's `link_classes` define: a normative link cites the canonical owner's ID, the applied edition and the applied scope, and must resolve (Related Documents and traceability entries are normative); an evidence link is a Task Evidence Location naming the candidate revision, input, result and location of a check; a historical link is `commit:path` with byte-for-byte recovery and is not authority; a navigation link asserts only that its target, and its anchor when it names one, exists (section 4). | Registry `link_classes` (section 4) | none |
 | R53 | Release document role and relation keys | No profile registers a separate Release document role under any name; release facts belong to Task evidence, the operations procedures, Git tags, GitHub Releases and the CHANGELOG release history; among frontmatter relation keys, only the supersession pair is written on both sides (section 4). | the Registry check; `cross-links`; the lifecycle check (section 4) | none |
 | R54 | Evidence artifacts and transient records versus governed Stage 05 documents | Runtime logs, CI artifacts, agent memory and context, and Vault or personal knowledge areas follow their own owners, not section 5; governed Stage 05 documents, incidents and postmortems included, follow section 5 (Exclusions). | none | none |
-| R55 | A governed document that is no longer current | It leaves its stage: a `move-frozen-body` profile moves it to the matching Stage 98 disposition, a `git-history-only` profile removes it from the tree, and Stage 00 and 99 documents are edited in place; disposition requires its own authorization and is atomic with inbound-link reconciliation and any required replacement or current-owner record (section 5). | `scripts/validation/docs_ledger.py`, only for the stage sets section 5 states against the ledger (section 1); none for the disposition itself | none |
+| R55 | A governed document that is no longer current | It leaves its stage: a `move-frozen-body` profile moves it to the matching Stage 98 disposition when its owning Task records that the body is needed as audit or security evidence and otherwise removes it from the tree, a `git-history-only` profile removes it from the tree, and Stage 00 and 99 documents are edited in place; disposition requires its own authorization and is atomic with inbound-link reconciliation and any required replacement or current-owner record (section 5). | `scripts/validation/docs_ledger.py`, only for the stage sets section 5 states against the ledger (section 1); none for the disposition itself | none |
 | R56 | The `move-frozen-body` mode | It is recorded as an exception on the role core adoption record with its condition, owner, verification, review and removal criteria, and lapses when that exception is removed (section 5). | none | The adoption record's exception (section 5). |
 | R57 | A completed package in Stage 03 | It stays only while a named live consumer, an unresolved hold, or a removal still awaiting its authorization keeps it; the Stage 03 index carries no status; when only the authorization remains, the review asks for it, and the package leaves only under its own removal authorization (section 5). | none | The live retention-review Task records each kept package's reason (section 5). |
 | R58 | Before moving or removing a candidate | Its owning Task records the exact path and source revision, current and historical consumers, retention value, and any legal, audit, recovery or owner hold; an unresolved hold or consumer blocks the candidate; a disposition relying on Git history requires a committed source blob reachable from the retained delivery branch (its fetched remote-tracking ref, an ancestor relation, and none of the excluded sources section 5 lists) and a temporary restore whose bytes, or LFS payload or submodule commit content, equal the preserved original; keep the original until this comparison succeeds (section 5). | none | The owning Task's record (section 5). |
@@ -827,8 +827,9 @@ not change.
 
 Registry profiles declare fields only when their lifecycle needs the meaning.
 A resolved Incident records an actual timezone-qualified resolution timestamp and
-observed closure evidence. The current operations policy determines whether a
-Postmortem is needed from incident risk and actual follow-up consumers; record
+observed closure evidence. Until an operations policy sets the criteria, SRE Ops
+determines whether a Postmortem is needed from incident risk, the importance of
+the recovery, the chance of recurrence and actual follow-up consumers; record
 the decision, rationale and owner in the Incident's Resolution > Remaining
 Work. A resolved Incident
 may stand without a Postmortem. An existing Postmortem retains its package
