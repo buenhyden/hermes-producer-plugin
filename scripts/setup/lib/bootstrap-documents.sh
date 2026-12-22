@@ -204,7 +204,6 @@ if common_form:
     pending = wrap_document(
         pending, kind=binding["kind"],
         scope={"subject": name, "layer": binding["scope_layer"]},
-        prose_language=profile["prose_language"],
     )
 sys.stdout.write(pending)
 PY
@@ -485,7 +484,6 @@ if common_form:
     pending = wrap_document(
         pending, kind=binding["kind"],
         scope={"subject": project_name, "layer": binding["scope_layer"]},
-        prose_language=profile["prose_language"],
     )
 if "<!--" in pending or re.search(r"<[^>\n]+>", pending):
     fail("generated Requirement Package contains unresolved form prompts")

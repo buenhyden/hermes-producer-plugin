@@ -1,7 +1,7 @@
 ---
 name: frontend-engineer
 description: Change implementation specialist for user flows, client state, accessibility, and frontend behavior within approved scope.
-model: sonnet
+model: opus
 effort: high
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---

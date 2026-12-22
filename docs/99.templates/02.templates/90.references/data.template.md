@@ -11,11 +11,9 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "reference"}
 ---
 # {{TITLE}}
 
+<!-- 작성 규칙: `본문과 규칙` 밖의 절은 본문과 front matter에 없는 내용이 있을 때만 남깁니다. 남길 내용이 없으면 제목까지 지웁니다. -->
+
 ## 문서 개요
-
-### 목적과 독자
-
-<!-- 작성 규칙: 이 문서의 목적과 실제 독자를 적습니다. Record one dataset: scope, provenance, refresh, schema, repository facts and staleness boundaries. -->
 
 ### 책임과 적용 범위
 

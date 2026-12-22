@@ -1,6 +1,6 @@
 ---
 title: "Agent Handoff Contract"
-version: "7.1.3"
+version: "7.1.4"
 type: "governance/prompt"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Agent Handoff Contract
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Agent Handoff Contract. Purpose and readers: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Inputs and assumptions: [Scope](#scope), [Inputs](#inputs).
 
 ### 본문과 규칙
 
@@ -235,23 +221,3 @@ store supplies missing fields.
 - [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [Provider Support Matrix](../governance/provider-support.md)
 - [Scoped Task Contract](./scoped-task.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [References](#references), [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

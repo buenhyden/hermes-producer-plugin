@@ -64,7 +64,7 @@ CASES = {
         "template",
         lambda: (
             SPEC_TEMPLATE,
-            document(SPEC_TEMPLATE).replace("### 확인 기준\n", "### Missing\n", 1),
+            document(SPEC_TEMPLATE).replace("### 본문과 규칙\n", "### Missing\n", 1),
         ),
     ),
     "DOC_UNREGISTERED_TEMPLATE": Case(

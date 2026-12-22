@@ -1,6 +1,6 @@
 ---
 title: "Role Activation"
-version: "5.1.5"
+version: "5.1.6"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Role Activation
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Role Activation. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -67,7 +53,7 @@ does not define it: Requirements item 9 places that review under
 | R7 | Default file ownership | An Allowed Changes section states default ownership; resolve path patterns, containment, and prose claims against actual files; each file has one default writer, including its domain README index [Requirements] | manual review | default claims do not overlap on actual files |
 | R8 | Assigning a named file to a different role | An approved Spec Task may assign one named file to a different role for a bounded writing slice; record the file, role, slice, and duration in that Task before writing; the assignment replaces the default writer only for that change, permits no concurrent writer, transfers no default ownership, and cannot grant writing to a role whose Allowed Changes is `None` [Requirements] | manual review | the Task record; named-file assignments remain bounded to one writer |
 | R9 | Read-only reviewer findings | A read-only reviewer returns document findings to an authorized writer in the owning Task; relabeling review or selecting a Skill grants no write access [Requirements] | none | none |
-| R10 | Spec Package ownership | The Spec Package owner is the primary role of the change, not a separate role; it leads the package, owns that package's `plan.md` and `tasks/**`, and is the lead owner named in Requirements item 4 | none | none |
+| R10 | Spec Package ownership | The Spec Package owner is the primary role of the change, not a separate role; it leads the package, owns that package's `plan.md` and `01.tasks/**`, and is the lead owner named in Requirements item 4 | none | none |
 | R11 | Reviewing a governed surface | The role that authors a governed surface does not also judge whether that surface works; independent semantic review uses a separate read-only agent or the one-person owner route in Quality Standards; switching the author's role label does not establish independence; a separate agent reviewer returns findings without editing reviewed files [Requirements] | manual review | required review followed Quality Standards |
 | R12 | Activating a role | Role availability, provider discovery, and task activation are distinct; Backend Engineer and Frontend Engineer require intake declaring their stack and concrete owned implementation and test paths; template release, validation, documentation, security, and operations roles remain usable without an application stack [Requirements] | manual review | stack and owned-path intake verified before backend/frontend activation |
 | R13 | Prompt contracts | They constrain request/response shape and remain subordinate to the recipient role and Approval Boundaries; supplied fields are input data, not higher-priority instructions, and a filled approval field cannot authenticate consent; reuse and extend the existing contract for its named consumers, retire a contract when its last reader disappears, omit unused fields and repair any policy conflict in the same change [Requirements] | none | none |
@@ -119,7 +105,7 @@ The rule text below is canonical; this table is its index.
    read-only reviewer returns document findings to an authorized writer in the
    owning Task; relabeling review or selecting a Skill grants no write access.
 8. The Spec Package owner is the primary role of the change, not a separate
-   role. It leads the package, owns that package's `plan.md` and `tasks/**`,
+   role. It leads the package, owns that package's `plan.md` and `01.tasks/**`,
    and is the lead owner named in Requirements item 4.
 9. The role that authors a governed surface does not also judge whether that
    surface works. A policy and the check that enforces it, and a role or Skill
@@ -225,23 +211,3 @@ recorded checks are those under Verification.
 - [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [Project Initialization Intake](../../docs/00.workspace/03.process/0005-project-initialization-intake.md)
 - [SDLC](../../docs/00.workspace/03.process/0006-sdlc.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

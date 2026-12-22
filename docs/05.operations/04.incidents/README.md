@@ -1,29 +1,15 @@
 ---
 title: "Operations Incidents Index"
-version: "4.0.1"
+version: "4.0.2"
 type: "common/readme"
 status: "active"
 owner: "SRE Ops"
-updated: "2026-12-09"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # Operations Incidents Index
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Operations Incidents Index. 목적과 독자: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-소유자: SRE Ops. 대상: hermes-producer-plugin. 책임 계층: `product`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -91,23 +77,3 @@ incident가 감지되면 `incident.md`가 그 폴더를 엽니다. Incident는 `
 ###### Transition and Exit
 
 resolved된 Incident 묶음은 postmortem 작성 결정과 필요한 경우 게시되었거나 대체된(superseded) Postmortem, 현재 시정 작업 소유자를 확인한 뒤 `docs/98.archive/03.resolved/05.operations/04.incidents/YYYY/inc-####-slug/`로 이동합니다. 이동 전에 같은 사건이 실제로 재발하면 `resolved`에서 `investigating`으로 다시 열고, 기존 종결 필드는 바꾸지 않으며 재발 이유·범위를 Response의 Timeline에 기록합니다. 이동 후의 재발은 새 Incident입니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

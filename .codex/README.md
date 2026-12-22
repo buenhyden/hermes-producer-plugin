@@ -1,6 +1,6 @@
 ---
 title: "Codex Runtime Surface"
-version: "3.2.3"
+version: "3.2.4"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin provider support", "layer": "provider
 ---
 # Codex Runtime Surface
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Codex Runtime Surface. 목적과 독자: [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Governance Architect. 대상: hermes-producer-plugin provider support. 책임 계층: `provider`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -169,23 +155,3 @@ Task에는 정확한 version, 설정 출처, 입력과 surface, 실제 읽기·�
 - [Provider Support Matrix](../.agents/governance/provider-support.md)
 - [Harness Governance](../.agents/governance/harness-library.md)
 - [Role Routing](../.agents/governance/role-routing.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Workflow](#workflow).
-
-### 확인 기준
-
-내용: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-관련 문서: [Related Documents](#related-documents).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

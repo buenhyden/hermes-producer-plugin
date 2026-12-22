@@ -1,29 +1,15 @@
 ---
 title: "Workspace Architecture Descriptions"
-version: "1.0.2"
+version: "1.0.3"
 type: "common/readme"
 status: "active"
 owner: "System Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Architecture Descriptions
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Workspace Architecture Descriptions. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: System Architect. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -87,23 +73,3 @@ Disposition 표나 별도 AD 번호를 만들지 않습니다.
 ###### Transition and Exit
 
 문서를 이동하면 이 색인과 링크 소비자를 함께 갱신하고 기존 실행 근거는 보존합니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

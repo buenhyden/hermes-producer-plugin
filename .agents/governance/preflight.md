@@ -1,6 +1,6 @@
 ---
 title: "Preflight"
-version: "5.0.2"
+version: "5.0.3"
 type: "governance/control"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Preflight
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Preflight. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -145,23 +131,3 @@ This policy records no separate migration or adoption step.
 - [Approval boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [SDLC Gates](../../docs/00.workspace/03.process/0007-sdlc-gates.md)
 - [Postflight](../../docs/00.workspace/04.quality/0004-postflight.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

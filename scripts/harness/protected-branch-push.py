@@ -24,7 +24,7 @@ def protected_refs(lines: list[str]) -> list[str]:
             re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", parts[index]) for index in (1, 3)
         ):
             raise ValueError(f"malformed ref update at line {number}")
-        if parts[2] in PROTECTED:  # a push to, or a deletion of, main or dev
+        if parts[2] in PROTECTED:  # a push to, or a deletion of, main
             refs.append(parts[2])
     return refs
 

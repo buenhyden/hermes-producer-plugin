@@ -1,6 +1,6 @@
 ---
 name: product-manager
-description: Stage 01, 05 specialist for PRD creation, prioritization, and planning within approved scope.
+description: Stage 01, 03 specialist for PRD creation, prioritization, and planning within approved scope.
 model: fable
 effort: high
 tools: Read, Grep, Glob, Bash, Write, Edit

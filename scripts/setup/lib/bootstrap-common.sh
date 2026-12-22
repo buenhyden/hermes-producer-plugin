@@ -195,40 +195,6 @@ def replace_line(content: bytes, pattern: str, replacement: str) -> bytes:
     return "".join(lines).encode("utf-8")
 
 
-def refresh_workspace_responsibility(text, lines, scope, replacement) -> str:
-    from common_document import _HEADING, outer_descriptions
-    from commonmark_blocks import _project_commonmark_blocks
-
-    visible = _project_commonmark_blocks(text, for_sections=True).splitlines()
-    headings = [
-        (index, match) for index, line in enumerate(visible)
-        if (match := _HEADING.fullmatch(line))
-    ]
-    section = next(
-        index + 1 for index, match in headings
-        if len(match[1]) == 3 and match[2] == "책임과 적용 범위"
-    )
-    boundary = next(
-        (index for index, match in headings
-         if index >= section and len(match[1]) <= 3),
-        len(lines),
-    )
-    responsibility = "".join(lines[section:boundary])
-    for language in ("en-first", "ko-first"):
-        previous = outer_descriptions(
-            text, scope=scope, prose_language=language,
-        )["책임과 적용 범위"]
-        if responsibility.strip() == previous:
-            current = outer_descriptions(
-                text, scope=replacement, prose_language=language,
-            )["책임과 적용 범위"]
-            return "".join([
-                *lines[:section], responsibility.replace(previous, current, 1),
-                *lines[boundary:],
-            ])
-    return "".join(lines)
-
-
 def rebind_workspace_scope(content: bytes, subject: str) -> bytes:
     sys.path.insert(0, str(root / "scripts/lib"))
     from common_document import envelope_findings, is_enveloped, parse_scope
@@ -261,9 +227,7 @@ def rebind_workspace_scope(content: bytes, subject: str) -> bytes:
             break
     else:
         fail(f"workspace scope header is unavailable: {relative}")
-    return refresh_workspace_responsibility(
-        text, lines, scope, replacement,
-    ).encode("utf-8")
+    return "".join(lines).encode("utf-8")
 
 
 try:

@@ -1,29 +1,15 @@
 ---
 title: "GitHub Repository Surface"
-version: "1.3.1"
+version: "1.3.2"
 type: "common/readme"
 status: "active"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # GitHub Repository Surface
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: GitHub Repository Surface. 목적과 독자: [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Infra DevOps. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -31,8 +17,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 
 ##### Purpose and Readers
 
-이 디렉터리는 최소 구성의 언어 중립 governance template을 위한 GitHub 전용
-metadata를 보관합니다. 기본 application stack을 전제하지 않고 저장소
+이 디렉터리는 hermes-producer-plugin의 GitHub 전용 metadata를 보관하고 저장소
 governance를 설명하고 검증합니다.
 
 루트에 README가 없으면 GitHub가 `.github/`에서 저장소 README를 찾기 때문에 이
@@ -46,7 +31,7 @@ GitHub 동작을 evidence로 인용하기 전에 확인해야 하는 agent를 �
 
 ##### Inputs and Outputs
 
-이곳이 소유하는 대상은 workflow, check helper, workflow helper script, issue 및
+이곳이 소유하는 대상은 workflow, check helper, issue 및
 pull request form, `CODEOWNERS`, security policy, workflow scanner 설정입니다.
 
 AI instruction layer는 이곳이 소유하지 않습니다. 공통 authority는 `.agents/`에
@@ -56,7 +41,7 @@ AI instruction layer는 이곳이 소유하지 않습니다. 공통 authority는
 
 ##### Current Items
 
-`workflows/`는 실행 topology를, `checks/`와 `scripts/`는 native helper를,
+`workflows/`는 실행 topology를, `checks/`는 native helper를,
 issue 및 PR form은 협업 입력을 제공합니다. 아래 Documents 표는 직접 구성 요소로
 안내하고 Workflow Inventory는 실제 workflow consumer와 연결됩니다.
 
@@ -66,7 +51,6 @@ issue 및 PR form은 협업 입력을 제공합니다. 아래 Documents 표는 �
 | --- | --- |
 | `workflows/` | CI/CD·보안·릴리스 노트·진단·저장소 자동화 job |
 | `checks/` | coverage 준비와 활성 스택의 프로젝트 선언 기준을 검사하는 quality-check helper |
-| `scripts/` | 생성 내용을 YAML 밖에 두기 위한 workflow helper |
 | `ISSUE_TEMPLATE/` | 구조화된 bug 및 feature request form |
 | [PULL_REQUEST_TEMPLATE.md](./PULL_REQUEST_TEMPLATE.md) | PR 추적성, validation evidence, risk checklist |
 | [CODEOWNERS](./CODEOWNERS) | `@buenhyden`을 소유자로 지정하며 서버 측 리뷰 강제 여부는 별도 확인이 필요합니다 |
@@ -79,7 +63,7 @@ issue 및 PR form은 협업 입력을 제공합니다. 아래 Documents 표는 �
 ##### Classification
 
 
-하위 구분: `workflows/`는 실행 topology, `checks/`와 `scripts/`는 native helper,
+하위 구분: `workflows/`는 실행 topology, `checks/`는 native helper,
 issue·PR form은 협업 입력, `CODEOWNERS`·`SECURITY.md`·scanner 설정은 저장소
 정책 파일입니다. 정본은 이 파일들 자체이며, 이 문서와 Workflow Inventory는 그 위치를
 안내하는 비권위 기록입니다. 디렉터리 항목은 생성된 site index가 아니라 원본 저장소
@@ -162,23 +146,3 @@ handoff 전에 `python3 scripts/validation/delivery.py workflows`,
 - 승인 경계: [`docs/00.workspace/04.quality/0001-approval-boundaries.md`](../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - Git workflow 및 PR 정책: [`docs/00.workspace/03.process/0003-git-workflow.md`](../docs/00.workspace/03.process/0003-git-workflow.md)
 - GitHub 저장소 governance: [`docs/00.workspace/03.process/0004-github-repository-governance.md`](../docs/00.workspace/03.process/0004-github-repository-governance.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Workflow](#workflow).
-
-### 확인 기준
-
-내용: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-관련 문서: [Related Documents](#related-documents).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

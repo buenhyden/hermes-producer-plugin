@@ -1,30 +1,16 @@
 ---
 title: "hermes-producer-plugin Workspace Glossary"
-version: "2.0.3"
+version: "2.0.4"
 type: "governance/workspace-glossary"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 artifact_id: "WS-PRJ-0002"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # hermes-producer-plugin Workspace Glossary
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: hermes-producer-plugin Workspace Glossary. Purpose and readers: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Inputs and assumptions: [Scope](#scope).
 
 ### 본문과 규칙
 
@@ -54,23 +40,3 @@ Governance Architect owns these local bindings. Update them through their policy
 - [Repository Vocabulary](../../../.agents/knowledge/glossary.md)
 - [Project Initialization Intake](../03.process/0005-project-initialization-intake.md)
 - [Workspace Project Map](README.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [References](#references).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

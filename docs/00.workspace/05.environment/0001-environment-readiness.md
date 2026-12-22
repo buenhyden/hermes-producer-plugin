@@ -1,6 +1,6 @@
 ---
 title: "Environment Readiness"
-version: "4.5.2"
+version: "4.5.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -10,21 +10,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Environment Readiness
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Environment Readiness. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -64,7 +50,7 @@ applies.
 | R6 | A tool found in a local path | Do not encode machine-specific paths as portable template requirements; do not mutate `.zshrc`, shell profiles, or global PATH from repository tasks; before automation depends on a local tool, verify it with `command -v <tool>` or invoke it through an explicit, task-local PATH prefix; prefer `bash scripts/ws.sh validate` for canonical repository validation (Local Tool Location Evidence) | manual review | none |
 | R7 | A derived project activates a stack profile | Only after product/software and stack intake records the selection: intake must name the profile and concrete tool choices before stack manifests, package manager files, framework directories, or stack-specific CI jobs; detection does not replace the intake record; `ws setup` must not install optional profile tools or fail the base template because they are missing; derived projects must update root `README.md`, stage READMEs, `.env.example`, `DESIGN.md` when UI is in scope, and GitHub metadata; CI/CD must remain governance-only in the base template and become stack-specific only in a derived project or a reviewed template extension (Conditional Technology Stack Profiles) | manual review | The intake record |
 | R8 | Local-only surfaces | Must not be copied into reusable template policy or committed as portable defaults; delete scratch/comparison/backup artifacts before closure; agents must not read credentials or promote local state into governance documents without explicit user approval and a clear task need (Local-Only Surfaces) | manual review | none |
-| R9 | Choosing a readiness check | Use the smallest applicable check; `bash scripts/ws.sh format` runs mutating hooks only with explicit intent and the resulting diff is reviewed before handoff; `bash scripts/ws.sh validate-distribution` must pass on the prepared `main` release skeleton (Readiness Checks) | The commands in the Readiness Checks table | The command result |
+| R9 | Choosing a readiness check | Use the smallest applicable check; `bash scripts/ws.sh format` runs mutating hooks only with explicit intent and the resulting diff is reviewed before handoff; in a template workspace only, `bash scripts/ws.sh validate-distribution` must pass on the prepared `main` release skeleton (Readiness Checks) | The commands in the Readiness Checks table | The command result |
 | R10 | A provider-native change | Record it as covered by the staged secret scanners plus the always-run document and governance check; a hook that must not rewrite a generated adapter names that path itself (Enforcement Coverage of Provider-Native Paths) | The staged secret scanners and `validate-docs-schema` | The recorded coverage |
 | R11 | Before closing a task | Stop and resolve when any listed condition applies: a missing core prerequisite the task depends on; a missing binary the selected profile requires when its evidence is required; a selected validation or explicit pre-commit invocation lacking a required tool or version in the consuming job; a tool installed or configuration mutated from `ws setup`, or outside `.workspace-env/` by `ws env`; `ws validate` mutating repository files; a formatter/fixer hook mutating files without explicit intent or with an unreviewed diff; a stack-specific tool treated as required before intake declares the stack; a profile-specific directory, manifest, CI job or tool added before intake activates the profile; local-only surfaces committed, copied into reusable policy, or used as canonical runtime authority; optional missing tools presented as proof that the base template is invalid without a declared task or stack (Hard Stops) | manual review | none |
 | R12 | A task touches setup, validation, local tooling, runtime readiness, bootstrap, CI portability, or agent-environment consistency | Load this rule; run `bash scripts/ws.sh setup` when tool availability is unknown or relevant; classify missing tools by the Local Prerequisite Classes table before deciding whether the task is blocked; inspect prerequisites directly with `python3 scripts/validation/profiles.py check-prerequisites <profile>` only when needed, not solely for handoff; select affected checks under Git Workflow and Quality Standards; missing required tools or versions leave the selected validation failed or incomplete; check `pre-commit` separately before an explicit pre-commit workflow; in final handoff record final-input evidence and the review its Review risk requires, and label skipped or non-applicable checks `skipped` or `N/A`, neither being a pass (Procedure) | `bash scripts/ws.sh setup`; `python3 scripts/validation/profiles.py check-prerequisites <profile>`; `bash scripts/ws.sh validate` | Final-input evidence in handoff |
@@ -372,7 +358,7 @@ Use the smallest applicable check:
 | Parallel contract pre-check | `python3 scripts/qa/contract-shards.py [--jobs <n>]` | Runs the test set of the `regression` profile's `contract-tests` leaf in disjoint module groups, and runs alone after them every module that declares `MUTATES_LIVE_TREE = True`. A failing or killed group, a module that cannot be imported, an empty discovery or a count different from discovery fails it. Groups do not share one interpreter, so the leaf stays the authoritative gate. |
 | Scoped security evidence | `bash scripts/qa/validate-security.sh` | Runs separately when security-sensitive scope requires it; scans workspace tooling (`scripts/`), `producer/`, and root Producer Python modules for hardcoded secrets and Bandit SAST. It is not silently inserted into `ws validate`. |
 | Derived project after bootstrap | `bash scripts/ws.sh validate-derived` | Adds strict derived-project placeholder and metadata validation. |
-| Release-template skeleton | `bash scripts/ws.sh validate-distribution` | Must pass on prepared `main` release skeleton; an unprepared checkout may report maintenance history as exclusions; the empty catalog router remains required. |
+| Release-template skeleton | `bash scripts/ws.sh validate-distribution` | Template workspace only; a derived identity refuses it. Must pass on prepared `main` release skeleton; an unprepared checkout may report maintenance history as exclusions; the empty catalog router remains required. |
 | Workspace validation environment | `bash scripts/ws.sh env doctor`, then `bash scripts/ws.sh validate` | `doctor` only reports. Validation runs in the current workspace and is not isolated. |
 | Release-template reusable checks | `bash scripts/ws.sh validate --profile release` | Runs existing document, runtime, delivery, lint, and security leaves against the skeleton without maintenance contract tests. Requires complete Git history for issued-identity checks. |
 
@@ -493,23 +479,3 @@ policy's current revision. An amendment updates its affected consumers under the
 - [Scripts & Utilities](../../../scripts/README.md)
 - [Workspace Router](../../../AGENTS.md)
 - [Claude root adapter](../../../CLAUDE.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules), [Procedure](#procedure).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

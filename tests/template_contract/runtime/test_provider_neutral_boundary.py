@@ -301,7 +301,7 @@ class ProviderNeutralBoundaryTests(unittest.TestCase):
                 header = yaml.safe_load(rendered[claude].split("---", 2)[1])
                 self.assertEqual(description, header["description"])
                 self.assertNotIn("permissionMode", header)
-                self.assertEqual("sonnet", header["model"])
+                self.assertEqual("opus", header["model"])
                 self.assertEqual(
                     description, tomllib.loads(rendered[codex])["description"]
                 )

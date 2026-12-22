@@ -1,6 +1,6 @@
 ---
 title: "Template Document Lifecycle and Ownership"
-version: "11.2.0"
+version: "11.2.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -10,21 +10,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Template Document Lifecycle and Ownership
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Template Document Lifecycle and Ownership. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -67,7 +53,7 @@ document's lifecycle states and transitions, and the
 | R4 | Spec Package identity and execution | A Spec declares `SPEC-####` in `artifact_id`; its Plan and Tasks reference the direct owner through one-element `parent_ids`, Plan to Spec and Task to Plan; Tasks own execution input; under the authority-only contract, Spec and Plan retain authority status and the shared read-only view derives execution and completion [Requirements] | Registry/document validation | none |
 | R5 | Package completion | Completion requires Task evidence, full acceptance coverage, review and the sole Promotion receipt carrying durable meaning to its current Stage 00, 01, 02 or 05 owner [Requirements] | none | Task evidence and the Promotion receipt |
 | R6 | Lifecycle state and disposition | They are separate contracts; the Documentation Protocol owns disposition meaning, movement, citation, and current-authority boundaries [Requirements] | none | none |
-| R7 | Retention | Every profile selects one registered retention mode; Git history owns provenance for a former Stage 98 body under ADR-0014 [Requirements] | none | none |
+| R7 | Retention | Every profile selects one registered retention mode; Git history owns provenance for a former Stage 98 body under upstream ADR-0014 [Requirements] | none | none |
 | R8 | Historical-evidence citation and current-link repair | They follow the Documentation Protocol; no lifecycle state creates a redirect, compatibility copy, or current authority dependency by itself [Requirements] | current-link validation | compatibility copies and redirects are absent |
 | R9 | Maintenance surface, release projection and generated evidence | The maintenance surface retains its selected current Stage 90 evidence; the release-template projection keeps the registered empty routing structure; generated evidence remains transient under `.workspace/**` unless a registered profile and approved owner explicitly promote it [Requirements] | strict distribution checks | the release output retains only the skeleton admitted by the distribution validator |
 | R10 | Runtime caches, diagnostics, previews, auth material, personal notes, and provider memory | They are never document authority [Requirements] | none | none |
@@ -103,7 +89,7 @@ The rule text below is canonical; this table is its index.
    [Documentation Protocol](0002-documentation-protocol.md) owns disposition
    meaning, movement, citation, and current-authority boundaries.
 6. Every profile selects one registered retention mode. Git history owns
-   provenance for a former Stage 98 body under ADR-0014.
+   provenance for a former Stage 98 body under upstream ADR-0014.
 7. Historical-evidence citation and current-link repair follow the Documentation
    Protocol. No lifecycle state creates a redirect, compatibility copy, or
    current authority dependency by itself.
@@ -184,23 +170,3 @@ This policy records no separate migration or adoption step.
 - [Documentation Protocol](0002-documentation-protocol.md)
 - Project Architecture (`docs/02.architecture/README.md`)
 - Document Registry (`docs/99.templates/registry.json`)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

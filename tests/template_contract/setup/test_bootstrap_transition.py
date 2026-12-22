@@ -1227,7 +1227,6 @@ class BootstrapEndToEndTests(unittest.TestCase):
             intake_path = "docs/01.requirements/0001-project-intake.md"
             intake = (root / intake_path).read_text(encoding="utf-8")
             self.assertIn('artifact_id: "REQ-0001"', intake)
-            self.assertIn("## 문서 개요\n", intake)
             self.assertIn("## 내용 계약\n", intake)
             self.assertIn(
                 'scope: {"subject": "SampleProject", "layer": "product"}', intake

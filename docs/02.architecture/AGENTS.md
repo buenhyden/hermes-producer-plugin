@@ -43,7 +43,7 @@ One current decision per architectural concern; a new decision amends or
 supersedes an earlier one through `superseded_by` rather than rewriting it,
 and the superseded body leaves this folder: to
 `docs/98.archive/01.superseded/02.architecture/02.decisions/` when audit or
-security evidence needs it, otherwise through Git history (ADR-0014).
+security evidence needs it, otherwise through Git history (upstream ADR-0014).
 
 ## Boundaries
 

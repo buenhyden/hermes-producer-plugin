@@ -1,29 +1,15 @@
 ---
 title: "Workspace Architecture"
-version: "1.0.1"
+version: "1.0.2"
 type: "common/readme"
 status: "active"
 owner: "System Architect"
-updated: "2026-12-09"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Architecture
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Workspace Architecture. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: System Architect. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -32,8 +18,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ##### Purpose
 
 현재 governance workspace의 개발·검증·에이전트·메모리 구성과 소유 관계를 설명합니다.
-Template 유지보수 모드에서는 dev 작업환경의 실제 도구와 projection 흐름을 함께 다룹니다.
-배포되는 Template의 제공 기능과 인터페이스는 [제품 아키텍처](../../02.architecture/README.md)가 소유합니다.
+배포되는 hermes-producer-plugin의 제공 기능과 인터페이스는 [제품 아키텍처](../../02.architecture/README.md)가 소유합니다.
 
 ###### Audience
 
@@ -93,23 +78,3 @@ System Architect가 현재 구조 설명을 소유합니다. 유지 절차는
 
 구성원이 바뀌면 이 Documents 표와 실제 경로 소비자를 함께 갱신합니다. 현재
 구조 설명을 실행 성공이나 승인 근거로 사용하지 않습니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

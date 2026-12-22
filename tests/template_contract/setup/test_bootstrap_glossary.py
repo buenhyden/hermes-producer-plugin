@@ -137,46 +137,8 @@ class BootstrapGlossaryTests(unittest.TestCase):
                     re.search(r"^## (?:Purpose|Overview)$", role_view(text), re.M)
                 )
 
-    def test_bound_generators_follow_registered_outer_prose_language(self) -> None:
-        from scripts.lib.common_document import role_view
-
-        payloads = {}
-        with tempfile.TemporaryDirectory() as directory:
-            for language in ("en-first", "ko-first"):
-                root = Path(directory) / language
-                root.mkdir()
-                script = self.generator_fixture(root)
-                registry_path = root / "docs/99.templates/registry.json"
-                registry = json.loads(registry_path.read_text())
-                for profile in registry["profiles"]:
-                    if profile["id"] in {
-                        "governance:workspace-glossary",
-                        "sdlc:requirement",
-                    }:
-                        profile["prose_language"] = language
-                registry_path.write_text(json.dumps(registry))
-                result = self.run_generators(root, script)
-                self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-                payloads[language] = {}
-                for relative in (LOCAL, "docs/01.requirements/0001-project-intake.md"):
-                    text = (root / relative).read_text()
-                    outer_purpose = text.split("### 목적과 독자\n", 1)[1].split(
-                        "### 책임과 적용 범위", 1
-                    )[0]
-                    if language == "ko-first":
-                        self.assertNotIn("This ", outer_purpose)
-                        self.assertRegex(outer_purpose, "[가-힣]")
-                    else:
-                        self.assertIn("Document: ", outer_purpose)
-                    payloads[language][relative] = role_view(text)
-        self.assertEqual(payloads["en-first"], payloads["ko-first"])
-
     def test_bootstrap_rebinds_only_workspace_scope_headers(self) -> None:
-        from scripts.lib.common_document import (
-            outer_descriptions,
-            role_view,
-            wrap_document,
-        )
+        from scripts.lib.common_document import role_view, wrap_document
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -196,27 +158,8 @@ class BootstrapGlossaryTests(unittest.TestCase):
             )
             workspace.write_text(source)
             semantic_heading = workspace.with_name("semantic-heading.md")
-            semantic_source = source.replace(
-                "### 책임과 적용 범위", "   ###\t책임과 적용 범위 ###", 1
-            ).replace("## 내용 계약", "  ##\t내용 계약 ##", 1)
+            semantic_source = source.replace("## 내용 계약", "  ##\t내용 계약 ##", 1)
             semantic_heading.write_text(semantic_source)
-            korean = workspace.with_name("korean.md")
-            korean_source = wrap_document(
-                header,
-                kind="policy",
-                scope={"subject": "Project-Template", "layer": "workspace"},
-                prose_language="ko-first",
-            )
-            korean.write_text(korean_source)
-            custom = workspace.with_name("custom.md")
-            old_fact = outer_descriptions(
-                source, scope={"subject": "Project-Template", "layer": "workspace"}
-            )["책임과 적용 범위"]
-            custom_fact = (
-                "This authored responsibility keeps its Project-Template reference."
-            )
-            custom_source = source.replace(old_fact, custom_fact, 1)
-            custom.write_text(custom_source)
             product = workspace.with_name("product.md")
             product_source = wrap_document(
                 header,
@@ -229,28 +172,19 @@ class BootstrapGlossaryTests(unittest.TestCase):
             native_before = native.read_bytes()
             result = self.run_generators(root, script)
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-            for target, original, label in (
-                (workspace, source, "Subject"),
-                (korean, korean_source, "대상"),
-                (semantic_heading, semantic_source, "Subject"),
+            for target, original in (
+                (workspace, source),
+                (semantic_heading, semantic_source),
             ):
                 updated = target.read_text()
                 scope = json.loads(re.search(r"(?m)^scope: (.+)$", updated).group(1))
                 self.assertEqual(
                     {"subject": "Field & Lab", "layer": "workspace"}, scope
                 )
-                self.assertIn(f"{label}: Field & Lab.", updated)
-                self.assertNotIn(f"{label}: Project-Template.", updated)
                 self.assertEqual(
                     role_view(original).split("---", 2)[-1],
                     role_view(updated).split("---", 2)[-1],
                 )
-            self.assertEqual(
-                custom_source.replace(
-                    '"subject": "Project-Template"', '"subject": "Field & Lab"', 1
-                ),
-                custom.read_text(),
-            )
             self.assertEqual(product_source, product.read_text())
             self.assertEqual(native_before, native.read_bytes())
 
@@ -275,11 +209,6 @@ class BootstrapGlossaryTests(unittest.TestCase):
             ).read_text()
             scope = json.loads(re.search(r"(?m)^scope: (.+)$", retained).group(1))
             self.assertEqual({"subject": project_name, "layer": "workspace"}, scope)
-            responsibility = retained.split("### 책임과 적용 범위\n", 1)[1].split(
-                "## 내용 계약", 1
-            )[0]
-            self.assertIn(project_name, responsibility)
-            self.assertNotIn("Subject: Project-Template.", responsibility)
             self.assertEqual(common_before, (root / COMMON).read_bytes())
             local = (root / LOCAL).read_text(encoding="utf-8")
             self.assertIn(f"# {project_name} Workspace Glossary", local)

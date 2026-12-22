@@ -1,31 +1,17 @@
 ---
 title: "Project Initialization Intake"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/requirement"
 status: "draft"
 owner: "Product Manager"
-updated: "2026-12-14"
+updated: "2026-12-22"
 layer: "requirements"
 artifact_id: "REQ-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # Project Initialization Intake
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Project Initialization Intake. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Product Manager. Subject: hermes-producer-plugin. Responsibility layer: `product`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Inputs and assumptions: [Scope](#scope).
 
 ### 본문과 규칙
 
@@ -119,24 +105,3 @@ Source intake:
 | REQ-0001-NFR-0001 | AD-0001 | Verify the ingest-only boundary with synthetic inputs. |
 | REQ-0001-NFR-0002 | AD-0001 | Inspect the isolated input inventory and access boundaries. |
 | REQ-0001-NFR-0003 | AD-0001 | Review Native Windows status logs and bundle digests. |
-
-
-## 적용과 확인
-
-### 적용 방법
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-Recorded sources: [Sources](#sources).

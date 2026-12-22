@@ -1,6 +1,6 @@
 ---
 name: infra-devops
-description: Stage 05 infrastructure and delivery owner for CI/CD policy, deployment workflows, and operational readiness within approved scope.
+description: Infrastructure and delivery owner for CI/CD policy, deployment workflows, and operational readiness within approved scope.
 model: opus
 effort: medium
 tools: Read, Grep, Glob, Bash, Write, Edit

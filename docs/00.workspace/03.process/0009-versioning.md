@@ -1,30 +1,16 @@
 ---
 title: "Versioning"
-version: "5.0.4"
+version: "5.0.5"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-19"
+updated: "2026-12-22"
 artifact_id: "WS-PRC-0009"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Versioning
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Versioning. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -197,7 +183,7 @@ Document identifiers live in the Baseline Namespace. The final cutover may start
 a new namespace and issue `SPEC-0001` again, but it resets no version of any
 object, and no version change reissues an identifier.
 
-The Q07 path and owner-ID conversions were integrated through PR270 and PR271;
+The Q07 path and owner-ID conversions were integrated through upstream template PR270 and PR271;
 that partial conversion did not reset the Spec namespace. Allocation continues
 from the current Registry and verified issuance floor until the separately
 scoped final transition. The remaining Spec namespace reset and disposition of
@@ -263,23 +249,3 @@ The front matter `version` and `updated` fields identify the current revision.
 - [Git Workflow](0003-git-workflow.md)
 - [CI/CD Workflow](0001-ci-cd-workflow.md)
 - [Repository Vocabulary](../../../.agents/knowledge/glossary.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

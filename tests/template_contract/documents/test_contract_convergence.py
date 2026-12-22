@@ -95,7 +95,11 @@ class ContractConvergenceTests(unittest.TestCase):
         for hook in hooks:
             exclusion = declarations[hook].get("exclude", "(?!)")
             with self.subTest(hook=hook):
-                for disposition in ("superseded", "retired", "resolved"):
+                for disposition in (
+                    "01.superseded",
+                    "02.retired",
+                    "03.resolved",
+                ):
                     self.assertTrue(
                         re.search(
                             exclusion, f"docs/98.archive/{disposition}/payload.md"

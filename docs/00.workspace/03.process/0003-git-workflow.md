@@ -1,6 +1,6 @@
 ---
 title: "Git Workflow Governance"
-version: "9.0.0"
+version: "9.0.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -10,21 +10,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Git Workflow Governance
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Git Workflow Governance. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -85,7 +71,7 @@ applies.
 | R27 | Each point in the section 6 table | Run the required check that the table names for that point, from before execution through scheduled or manually invoked security (section 6). | the checks and profiles the table names | Owning Task record (section 6) |
 | R28 | Authoring acceptance and repeated suites | The authoring acceptance result belongs to the implementation change; relevant executable or contract changes invalidate affected evidence and the affected checks run again; a whole suite is not repeated merely because a commit, push or handoff occurred (section 6). | none | none |
 | R29 | A check that runs after an action has completed | Observes it, records evidence and can hold later delivery, but never claims to have blocked the completed action (section 6). | none | none |
-| R30 | Authoring regression | The direct route is `python3 scripts/validation/cli.py --profile regression`, whose members the profile registry owns; known ordinary document changes select their applicable document and common checks, known implementation changes use affected regressions and unknown authoring impact retains broader acceptance; commit and PR fallback does not schedule that suite; no cross-invocation PASS cache is created (section 6). | `regression` profile; profile registry | none |
+| R30 | Authoring regression | The direct route is `python3 scripts/validation/cli.py --profile regression`, whose members the profile registry owns; in a derived workspace it is not applicable and gives no regression evidence, so run the affected test modules directly; known ordinary document changes select their applicable document and common checks, known implementation changes use affected regressions and unknown authoring impact retains broader acceptance; commit and PR fallback does not schedule that suite; no cross-invocation PASS cache is created (section 6). | `regression` profile; profile registry | none |
 | R31 | Commit and PR stage selection | Select the affected static or contract checks for current inputs; unknown classification expands to the complete applicable stage scope or reports a blocker and must not silently omit an obligation; an ordinary-document-only PR selects document content checks and common observations, with application verification and coverage reported not applicable; mapped policy-document commits use their documented checks, while ambiguous, other authority or implementation changes retain conservative scope; an explicit generated release candidate retains strict release verification; the stage plan identifies its base, changed paths, selected checks and required tools before execution; local invocations consume no cross-invocation result cache; missing applicable link checks remain incomplete evidence, not an Actions-only N/A (section 6). | stage plan; repository-confined document-link validation | Stage plan (section 6) |
 | R32 | Final-input evidence across handoffs | The integrator applies Quality Standards' final-input evidence rule; neither final handoff nor a Task receipt alone requires a new aggregate; actual index, history or ref changes invalidate checks that consume them even when source bytes are unchanged, and those checks are refreshed rather than relabeled; unknown impact retains the broader applicable scope; generated release bytes and the materialized release tree require their own verification (section 6). | integrator | none |
 | R33 | A failed or unavailable required check | Remains incomplete unless the governing authority permits a scoped, prospectively recorded exception; preserve actual hosted outcomes; a local result supplies no hosted PASS or permission to bypass server protection; historical task-specific merge exceptions grant no standing exception to future work (section 6). | none | Prospectively recorded exception (section 6) |
@@ -253,13 +239,13 @@ canonical profile registry owns exact leaf membership.
 | Before execution | Record purpose, changed surfaces, prerequisite plan, actual resource constraints and cancellation/failure handling in the owning Task; no work deadline or verification-reserve approval |
 | While authoring | Meaningful affected negative/boundary regressions for changed behavior; the explicit regression profile supplies broader acceptance only when that scope or unknown impact requires it |
 | Local ordinary Markdown authoring | Common read-only diff hygiene plus profile/shape, document relationships, links and lifecycle checks; no implementation regressions solely because prose changed |
-| Commit | Always-run changed-impact check with `bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`; final-index lint/format/ruff-check is read-only on staged bytes/configuration without duplicating pre-commit markdown/yaml/shell hooks, and changes require explicit writer then restaging |
+| Commit | Always-run changed-impact check with `scripts/validation/cli.py --profile changed --base HEAD --stage commit`; final-index lint/format/ruff-check is read-only on staged bytes/configuration without duplicating pre-commit markdown/yaml/shell hooks, and changes require explicit writer then restaging |
 | Commit message | Existing Commitizen hook using `.cz.toml`, then the separate exact generated-exception guard on the actual message file |
 | Push | Protected-branch guard (`main`), Python SAST (`bandit -c bandit.yaml -ll -ii`) on pushed changes, and conditional fast Producer unit tests (`producer-unit-tests` via `scripts/qa/run-producer-tests.py --tier unit` when Producer paths change); full NTFS/SACL/coverage and native bundle regression remain PR-owned |
 | Pull request to `main` | Parallel `pr-scope` (3-tier scope + code-only LOC/Review Risk/Locked-File triage) + changed-impact verification (`pre-commit` including `ruff check`, read-only format/lint, and narrowed Producer-only scope) + conditional `windows-producer` (single-pass Producer/SACL/REUSE tests with coverage >= `COVERAGE_THRESHOLD` and native Producer regression) + conditional `windows-portability` (managed Windows toolset + portability & delivery contracts) + PR Gitleaks scan, plus semantic review and human integration authorization |
 | Integrated `main` push | Operational metadata and authorized release/tag operations only; no repetition of authoring or PR QA |
 | Final handoff | Integrator reviews applicable final-input evidence and the review its Review risk requires, retains valid unchanged-input leaf results, and refreshes affected checks; unresolved impact selects the complete applicable `full` scope through `bash scripts/ws.sh validate` |
-| Release preparation and publication | Stage 05 procedure; strict generated-byte verification and the committed materialized candidate's `release` profile; publication runs the selected read-only `lint-format` profile on its exact candidate before publishing |
+| Release preparation and publication | Stage 05 procedure; `versioned-release.py` runs the governance and licensing checks of the release archive, and a template workspace also runs the `release` profile on its materialized candidate; publication runs the selected read-only `lint-format` profile on its exact candidate before publishing |
 | Applicable server build or deployment | Read-only format/lint validation of the selected candidate before build or deployment; one consuming check owner for the same purpose, inputs and trust boundary |
 | Scheduled or manually invoked security | Independent purpose-specific security observations with their own prerequisites |
 
@@ -276,7 +262,8 @@ blocked the completed action.
 
 The direct authoring regression route is
 `python3 scripts/validation/cli.py --profile regression`. The profile registry
-owns its members. Known ordinary document changes select their applicable
+owns its members. In a derived workspace this profile is not applicable and its
+exit 0 is not regression evidence; run the affected test modules directly. Known ordinary document changes select their applicable
 document and common checks; known implementation changes use affected
 regressions, while unknown authoring impact retains broader acceptance. Commit and PR fallback remains bounded to those
 stages and does not schedule that suite. Current-surface final validation and
@@ -379,23 +366,3 @@ policy's current revision. An amendment updates its affected consumers under the
 - [CI/CD Workflow](0001-ci-cd-workflow.md)
 - [Quality Standards](../04.quality/0005-quality-standards.md)
 - Operations procedures (`docs/05.operations/README.md`)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

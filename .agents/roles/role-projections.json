@@ -47,7 +47,7 @@
     {
       "role_id": "infra-devops",
       "canonical_role": ".agents/roles/infra-devops.md",
-      "description": "Stage 05 infrastructure and delivery owner for CI/CD policy, deployment workflows, and operational readiness within approved scope.",
+      "description": "Infrastructure and delivery owner for CI/CD policy, deployment workflows, and operational readiness within approved scope.",
       "model_class": "operations"
     },
     {
@@ -65,7 +65,7 @@
     {
       "role_id": "product-manager",
       "canonical_role": ".agents/roles/product-manager.md",
-      "description": "Stage 01, 05 specialist for PRD creation, prioritization, and planning within approved scope.",
+      "description": "Stage 01, 03 specialist for PRD creation, prioritization, and planning within approved scope.",
       "model_class": "reasoning"
     },
     {
@@ -107,7 +107,7 @@
     {
       "role_id": "technical-writer",
       "canonical_role": ".agents/roles/technical-writer.md",
-      "description": "Stage 05 specialist for guides, usage documentation, and stable user- or operator-facing technical writing within approved scope.",
+      "description": "Stage 90 specialist for reference packages and stable user- or operator-facing technical writing within approved scope.",
       "model_class": "bounded"
     }
   ]

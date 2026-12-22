@@ -1,10 +1,10 @@
 ---
 title: "Pin shared inputs instead of forking"
-version: "0.2.0"
+version: "0.2.1"
 type: "sdlc/architecture-decision"
 status: "proposed"
 owner: "System Architect"
-updated: "2026-12-10"
+updated: "2026-12-22"
 layer: "architecture"
 artifact_id: "ADR-0030"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -38,7 +38,7 @@ Move only Producer ownership without changing the shared source used by A Attest
 
 ##### Decision Scope
 
-The proposal covers the 11 Producer files, eight shared dependencies, the prompt and build ownership. It does not authorize an operational cutover.
+The proposal covers the 12 Producer files, eight shared dependencies, the prompt and build ownership. It does not authorize an operational cutover.
 
 #### Options
 
@@ -62,7 +62,7 @@ source or authorize distribution.
 
 ##### Chosen Option
 
-Use A commit `ce993b1ce1090201e09f7004d47f8b9be3d97b9d` and the file hashes for assembly. This pin is not an operational release or a grant of distribution rights.
+Use the A commit that `source-lock.json` records as `source_commit`, and its file hashes, for assembly. This pin is not an operational release or a grant of distribution rights.
 
 ##### Authority and Effect
 
@@ -80,9 +80,9 @@ that report is distinct from a release-specific promotion receipt and evidence
 of execution. See the owning Task for the scope and chronology.
 
 The lock is the single file-level source of repository, commit, path, byte size
-and digest. Its 11 `producer` rows are owned here, its eight `shared` rows are
+and digest. Its 12 `producer` rows are owned here, its eight `shared` rows are
 owned by Docker, and its `review_prompt` row is a separate input. The builder
-flattens the 19 product members to `research-report/<filename>`; the prompt is
+flattens the 20 product members to `research-report/<filename>`; the prompt is
 not a ZIP member. `build_review_bundle.py`,
 `tests/application/producer/prepare_ci_shared.py`, and
 `tests/application/producer/windows/_bundle.py` consume the lock. The review
@@ -110,9 +110,10 @@ or that moving only eight plugin-directory files closes the dependency graph,
 is inconsistent with the candidate. Docker owns correction of its own handover
 documentation and must retain its Attester consumers and shared canonical files.
 
-At Docker main `e82a1b2f006adf03e8b8ad575dbfea31b4933cd3`, the Git blobs for
-all eight shared files match the locked commit above, including `winfs.py`.
-This comparison does not establish a new production pin. Keep the separately
+In a past comparison, before the current pin, the Git blobs for all eight shared
+files at Docker main `e82a1b2f006adf03e8b8ad575dbfea31b4933cd3` matched the
+commit `ce993b1ce1090201e09f7004d47f8b9be3d97b9d` that was locked then, including `winfs.py`.
+That comparison does not establish a new production pin. Keep the separately
 hashed local Administrator SID patch for review until Docker incorporates an
 equivalent fix, its consumers pass regression, and a new pin is verified. The
 modified candidate is not byte-identical to the original 0.4.8 inputs.

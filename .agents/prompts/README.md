@@ -1,29 +1,15 @@
 ---
 title: "Prompt Contracts Index"
-version: "3.0.2"
+version: "3.0.3"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Prompt Contracts Index
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Prompt Contracts Index. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Governance Architect. 대상: hermes-producer-plugin agent execution. 책임 계층: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -100,23 +86,3 @@ Registry 프로필을 명명합니다.
 ###### Transition and Exit
 
 이 색인 자체에는 상태 전이가 없습니다. 프롬프트 계약은 소비자가 사라지면 철회하며, 그 기준은 [Agent Governance Hub](../README.md#areas-adopted-after-re-review)가 기록합니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

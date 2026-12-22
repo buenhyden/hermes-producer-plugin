@@ -11,15 +11,7 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "reference"}
 ---
 # {{TITLE}}
 
-## 문서 개요
-
-### 목적과 독자
-
-<!-- 작성 규칙: 이 문서의 목적과 실제 독자를 적습니다. Record one research question with its scope, the sources read with their versions, the analysis and alternatives, and the design implications and unverified conditions. -->
-
-### 책임과 적용 범위
-
-<!-- 작성 규칙: Owns one study's evidence; decisions stay with the role that owns them. 다른 문서의 승인·인수 책임을 복제하지 않습니다. -->
+<!-- 작성 규칙: `본문과 규칙` 밖의 절은 본문과 front matter에 없는 내용이 있을 때만 남깁니다. 남길 내용이 없으면 제목까지 지웁니다. -->
 
 ## 내용 계약
 
@@ -122,7 +114,3 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "reference"}
 -->
 
 <!-- 작성 규칙: 실제 정본 소유자를 향하는 목적 있는 링크와 관계 의미를 적습니다. -->
-
-### 외부 근거
-
-<!-- 작성 규칙: 출처와 적용·제외 이유를 적습니다. 외부 권고나 링크 존재가 실행·승인 권한을 부여하지 않습니다. -->

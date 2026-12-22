@@ -1,6 +1,6 @@
 ---
 title: "Agent Evaluator"
-version: "2.0.1"
+version: "2.0.2"
 type: "governance/role"
 status: "active"
 owner: "Project Maintainers"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Agent Evaluator
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Agent Evaluator. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Project Maintainers. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Inputs and assumptions: [Inputs](#inputs).
 
 ### 본문과 규칙
 
@@ -70,23 +56,3 @@ produce the behavior they declare, and return the evidence for improving them.
 - Return registered-form findings to Docs Governance.
 - Route evaluation-harness defects to Platform Engineer, and promotion of a
   result to citable evidence to Technical Writer.
-
-## 적용과 확인
-
-### 적용 방법
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

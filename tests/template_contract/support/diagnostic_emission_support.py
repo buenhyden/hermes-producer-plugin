@@ -310,6 +310,18 @@ def edit_role_document(text: str, *changes: tuple[str, str]) -> str:
     return text
 
 
+def insert_after_payload(text: str, addition: str) -> str:
+    """Insert before the first outer H2 after the payload, or at the end."""
+    start = text.index("### 본문과 규칙\n")
+    ends = [
+        position
+        for title in ("적용과 확인", "관계와 출처")
+        if (position := text.find(f"\n## {title}\n", start)) >= 0
+    ]
+    end = min(ends, default=len(text.rstrip("\n"))) + 1
+    return text[:end] + addition + text[end:]
+
+
 def append_role_document(text: str, addition: str) -> str:
     """Seed a role-body break inside the outer rather than corrupt the outer."""
     import re
@@ -317,13 +329,8 @@ def append_role_document(text: str, addition: str) -> str:
 
     if not is_enveloped(text):
         return text + addition
-    marker = "## 적용과 확인\n"
-    if text.count(marker) != 1:
-        raise AssertionError(
-            "diagnostic source needs one complete common role boundary"
-        )
     physical = re.sub(r"(?m)^( {0,3})(#{2,4})(?= )", r"\1##\2", addition)
-    return text.replace(marker, physical + "\n" + marker, 1)
+    return insert_after_payload(text, physical + "\n")
 
 
 def document(relative: str) -> str:

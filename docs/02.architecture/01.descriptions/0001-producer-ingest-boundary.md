@@ -1,10 +1,10 @@
 ---
 title: "Research Producer ingest boundary"
-version: "0.1.1"
+version: "0.1.2"
 type: "sdlc/architecture-description"
 status: "draft"
 owner: "System Architect"
-updated: "2026-12-10"
+updated: "2026-12-22"
 layer: "architecture"
 artifact_id: "AD-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -44,7 +44,7 @@ This is a native Windows, standard-library-first Producer. It uses ingest author
 
 ##### Building Blocks
 
-The Producer owns 11 files. The eight shared files are verified build inputs from A, not source copies maintained here. The 19-member ZIP does not include the separate v3 prompt.
+The Producer owns 12 files. The eight shared files are verified build inputs from A, not source copies maintained here. The 20-member ZIP does not include the separate v3 prompt.
 
 ##### Interfaces
 
@@ -67,7 +67,7 @@ Preserve existing meanings for file conflicts, source-validation failures and un
 
 ##### Scenarios
 
-Two builds with identical inputs must produce identical ZIPs and 19 matching member hashes. Stop before writes on contention, reparse points or hash mismatches.
+Two builds with identical inputs must produce identical ZIPs and 20 matching member hashes. Stop before writes on contention, reparse points or hash mismatches.
 
 ##### Trade-offs
 
@@ -90,7 +90,7 @@ External shared-input pins add a build dependency but prevent drift from the Att
 | Requirement ID | Architecture owners | Design disposition |
 | --- | --- | --- |
 | REQ-0001-FR-0001 | AD-0001 | Preserve the reviewed intake as evidence, not as operating approval. |
-| REQ-0001-FR-0002 | AD-0001 | Keep the v3 ingest contract and reproduce the 19 pinned ZIP members. |
+| REQ-0001-FR-0002 | AD-0001 | Keep the v3 ingest contract and reproduce the 20 pinned ZIP members. |
 | REQ-0001-FR-0003 | AD-0001 | Use the registered form and trace links for every governed record. |
 | REQ-0001-NFR-0001 | AD-0001 | Keep the Producer ingest-only; no receiver, signing, publishing or sender authority. |
 | REQ-0001-NFR-0002 | AD-0001 | Use only authorized source metadata and synthetic data for local QA. |

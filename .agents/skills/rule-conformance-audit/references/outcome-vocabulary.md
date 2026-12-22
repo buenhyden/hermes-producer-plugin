@@ -1,6 +1,6 @@
 ---
 title: "Conformance Outcome Vocabulary"
-version: "2.0.2"
+version: "2.0.3"
 type: "governance/skill-reference"
 status: "active"
 owner: "QA Inspector"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Conformance Outcome Vocabulary
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Conformance Outcome Vocabulary. Purpose and readers: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-Owner: QA Inspector. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -126,23 +112,3 @@ recorded a belief.
 - [Quality Standards](../../../../docs/00.workspace/04.quality/0005-quality-standards.md)
 - [CI Quality Check](../../ci-quality-check/SKILL.md)
 - [QA Inspector](../../../roles/qa-inspector.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

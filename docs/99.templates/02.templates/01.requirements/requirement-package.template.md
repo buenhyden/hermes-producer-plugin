@@ -11,15 +11,13 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "product"}
 ---
 # {{TITLE}}
 
+<!-- 작성 규칙: `본문과 규칙` 밖의 절은 본문과 front matter에 없는 내용이 있을 때만 남깁니다. 남길 내용이 없으면 제목까지 지웁니다. -->
+
 ## 문서 개요
 
 ### 목적과 독자
 
 <!-- 작성 규칙: 이 문서의 목적과 실제 독자를 적습니다. State current product goals, requirements, constraints and acceptance criteria with their effect. -->
-
-### 책임과 적용 범위
-
-<!-- 작성 규칙: Owns the stable requirement IDs, their conditions and acceptance, and the trace to design and verification. 다른 문서의 승인·인수 책임을 복제하지 않습니다. -->
 
 ## 내용 계약
 
@@ -109,10 +107,6 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "product"}
 
 <!-- 작성 규칙: 이 종류의 문서를 실제로 사용하는 방법과 해당 소비자를 적습니다. -->
 
-### 확인 기준
-
-<!-- 작성 규칙: 본문의 목적에 해당하는 확인만 적고 구현·검증·사용자 인수를 구분합니다. 모든 문서에 코드 시험이나 사용자 인수를 강요하지 않습니다. -->
-
 ## 관계와 출처
 
 ### 관련 문서
@@ -126,7 +120,3 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "product"}
 -->
 
 <!-- 작성 규칙: 실제 정본 소유자를 향하는 목적 있는 링크와 관계 의미를 적습니다. -->
-
-### 외부 근거
-
-<!-- 작성 규칙: 출처와 적용·제외 이유를 적습니다. 외부 권고나 링크 존재가 실행·승인 권한을 부여하지 않습니다. -->

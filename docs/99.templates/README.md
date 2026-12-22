@@ -1,29 +1,15 @@
 ---
 title: "Template Catalog"
-version: "7.2.3"
+version: "7.2.4"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin document templates", "layer": "template"}
 ---
 # Template Catalog
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Template Catalog. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Docs Governance. 대상: hermes-producer-plugin document templates. 책임 계층: `template`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -67,7 +53,7 @@ Registry는 family, profile, path, stable identity, 기존 상태·보존·paylo
 양식 선택을 소유합니다. common-document-bindings는 실제 profile/target의 kind,
 scope와 상태 대응을 명시하며 미지원 의미를 자동 추론하지 않습니다.
 
-현재 Registry는 Project-Template의 지역 채택판입니다. 공동 WGOV-CORE 새
+현재 Registry는 이 저장소의 지역 채택판입니다. 공동 WGOV-CORE 새
 판본의 승인이나 다른 저장소 채택을 뜻하지 않습니다. 이 registry가 유일한 현재
 document-contract generation입니다. Generation 7 Spec·Plan·Task 본문은
 `identity_controls.form_generations` 수령 기록의 역투영으로만 읽으며, 완료 Task와
@@ -105,7 +91,10 @@ Stage 00은 policy의 의미를 소유하며, validator는 두 번째 document-c
 ###### Registry-Owned Contracts
 
 WORKSPACE-DOCUMENT-CORE의 네 H2와 여덟 H3가 현재 비-native 문서와 Markdown
-정의의 물리적 외피입니다. 역할별 section ID·표·조건은 `내용 계약 > 본문과 규칙`
+정의의 물리적 외피입니다. 필수 절은 `본문과 규칙` 하나이며, 나머지 절은 본문과
+front matter에 없는 내용이 있을 때만 등록된 순서로 둡니다. 같은 문서의 본문을
+가리키기만 하는 절, 곧 링크 외에 세 단어 이하의 라벨만 남는 절은
+`DOC_COMMON_DOCUMENT`로 거절됩니다. 역할별 section ID·표·조건은 `내용 계약 > 본문과 규칙`
 안의 payload에서 유지합니다. 아래의 기존 영어 H2/H3 명칭은 그 역할 payload의
 논리 위치이며, 물리 문서에서는 H4/H5로 배치됩니다. `common_document.role_view`
 가 물리 행 위치를 보존하면서 실제 소비자에게 이 payload를 제공합니다.
@@ -386,7 +375,7 @@ TemplateDefinition, QA-STAGES-1)의 범위는 profile 대신 실제 저장소 �
 | TemplateDefinition | 18.0.0 | adopted | 2026-11-20 | 2 |
 | QA-STAGES-1 | 1.0.0 | approved | 2026-11-12 | 1 |
 | workspace-document-role-design | 4.0.0 | adopted | 2026-11-17 | 32 |
-| WORKSPACE-DOCUMENT-CORE | 1.1.1 | adopted | 2026-12-13 | 4 |
+| WORKSPACE-DOCUMENT-CORE | 1.2.0 | adopted | 2026-12-22 | 4 |
 | WORKSPACE-GOVERNANCE-OWNERSHIP | 1.0.1 | adopted | 2026-12-13 | 4 |
 | ARCHITECTURE-ARCHIVE-CONTRACT | 1.0.0 | adopted | 2026-12-13 | 4 |
 
@@ -549,7 +538,7 @@ Stage 01–03에는 `superseded`, `deprecated`, `retired`, `rejected`, `cancelle
 상태의 문서가 남지 않습니다. 진행 중인 package 안의 `cancelled` Task만 예외입니다
 (`LIFECYCLE_NONCURRENT_STATUS`).
 
-`draft` 시작값을 갖는 17개 일반 작성 profile은 `initial_status: draft`를 명시하며,
+`draft` 시작값을 갖는 일반 작성 profile은 `initial_status: draft`를 명시하며,
 그 값은 등록된 양식의 frontmatter 시작값과 일치해야 합니다. Requirement, Spec, Plan처럼 상태 그래프에 검토 후 `draft` 복귀 전이가
 있어도 처음 작성한 초안의 출처를 보존합니다. status를 선언하지 않는 네 native runtime
 양식에는 이 값을 추측해 넣지 않습니다. `authorized_initial_statuses`는 별도 승인이
@@ -560,9 +549,9 @@ Postmortem은 `draft`→`in-review`→`published`를 거칩니다. 같은 원인
 때만 `published`→`superseded`로 이동하며, 대체는 양쪽의 `superseded_by`·`supersedes`로
 기록합니다. 이전 묶음이 `resolved/`로 이동한 뒤에는 그 본문을 바꾸지 않고 새
 Postmortem의 `supersedes`만 기록하며, 옮긴 묶음은 Git 이력으로 복구합니다. 현재
-Postmortem 양식은 `Corrective Actions` 아래 `Actions`에 시정 Task의
-링크, 책임자와 기대 검증을 기록하고, 게시 검사는 `Summary`, `Root Cause`와
-`Corrective Actions` 아래 `Actions` 표만 읽습니다.
+Postmortem 양식은 `Actions` 아래 `Owners and Checks`에 시정 Task의
+링크, 책임자와 기대 검증을 기록하고, 게시 검사는 `Facts`, `Causes`와
+`Actions` 아래 `Owners and Checks` 표만 읽습니다.
 
 Incident는 `open`→`investigating`→`mitigated`→`resolved`를 거치고, `resolved`에서
 `closed`로 가거나 실제 재발로 `investigating`으로 다시 열립니다. 재발로 다시 여는
@@ -571,23 +560,3 @@ Incident는 두 종결 필드를 그대로 유지하고 재발 이유·범위를
 
 `current_allowed_statuses`는 대체 문서가 현재 권한으로 기능할 수 있는 상태를
 프로필별로 좁힙니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

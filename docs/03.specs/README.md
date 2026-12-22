@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.35"
+version: "8.0.36"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Spec Packages
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Spec Packages. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Governance Architect. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -84,6 +70,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0067-devops-qa-release-review-optimization](./0067-devops-qa-release-review-optimization/) | DevOps·QA·릴리스·리뷰 통합 최적화(`ruff-check` 중복 제거, Bandit 정책 정렬, `pure`/`fs` 테스트 계층, `pr-scope` 경로·코드 LOC·고위험 수정, 파생 `release.yml`/`versioned-release.py`/`CHANGELOG.md` 정상화, 잔존 `dev`/`windows-validation` 문서 정리) Spec 패키지 |
 | [0068-policy-conflicts-and-derived-tests](./0068-policy-conflicts-and-derived-tests/) | 정책 충돌 4건(아카이브 보관, 세션 기록 위치, 릴리스 예외, 태그·릴리스 위임) 정리와 파생 저장소 계약 테스트 복구 Spec 패키지 |
 | [0069-derived-contract-suite-and-agent-template](./0069-derived-contract-suite-and-agent-template/) | 파생 저장소 계약 테스트 복구와 Claude 에이전트 템플릿의 역할 지시 추가 |
+| [0070-agent-parity-and-template-dedup](./0070-agent-parity-and-template-dedup/) | 세 provider의 모델 등급·effort 통일, 문서 공통 외곽의 중복 절 제거(WORKSPACE-DOCUMENT-CORE 1.2.0), 에이전트 표면의 오래된 서술 정정 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 
@@ -124,23 +111,3 @@ AI 에이전트의 작성 절차는 [AGENTS.md](./AGENTS.md)가, 규칙은 [Docu
 Task, 지속 문서로의 promotion, current-link 복구, 검증 통과가 필요합니다.
 
 완료된 package는 promotion 뒤에도 Task가 기록한 유지 사유(현행 소비자, 보존 보류, 제거 승인 대기)가 있는 동안만 트리에 둡니다. 별도 제거 승인을 받고 처분 시점 검증을 마친 경우에만 제거하며, Git 이력이 복구를 맡습니다(`git-history-only`).
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

@@ -1,29 +1,15 @@
 ---
 title: "Agent Governance Hub"
-version: "5.0.2"
+version: "5.0.3"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Agent Governance Hub
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Agent Governance Hub. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Governance Architect. 대상: hermes-producer-plugin agent execution. 책임 계층: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -174,23 +160,3 @@ class 배정을 소유합니다. 구체 모델·effort·권한·Skill 메타데�
 승격·유효성·정정·삭제 규칙에 따라 common knowledge의 현재 기록으로 둘 수
 있습니다. 필요한 출처 증거는 Stage 90에 남기며, 현재 사실 본문이나 Task 상태를
 여러 곳에 복제하지 않습니다. 지도는 소유자를 안내하고, 용어집은 공통 용어의 의미를 정의합니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).
