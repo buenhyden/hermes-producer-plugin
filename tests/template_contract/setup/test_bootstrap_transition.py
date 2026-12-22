@@ -51,10 +51,10 @@ class BootstrapTransitionTests(unittest.TestCase):
         self.assertEqual(4, len(modules))
         for module in modules:
             with self.subTest(module=module.name):
-                result = run(["bash", str(module)], cwd=ROOT)
+                relative = module.relative_to(ROOT).as_posix()
+                result = run(["bash", relative], cwd=ROOT)
                 self.assertEqual(2, result.returncode, result.stdout + result.stderr)
                 self.assertIn("source-only", result.stderr)
-                relative = module.relative_to(ROOT).as_posix()
                 self.assertEqual(1, main.count(relative))
                 self.assertNotIn("scripts/ws.sh", module.read_text(encoding="utf-8"))
 

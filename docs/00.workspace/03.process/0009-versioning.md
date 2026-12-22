@@ -1,10 +1,10 @@
 ---
 title: "Versioning"
-version: "6.0.0"
+version: "6.1.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "WS-PRC-0009"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -61,12 +61,12 @@ values.
 | R8 | A released or adopted contract ID and version | Never silently overwrite it; changing a common contract's content makes a new edition, and each workspace records its own adoption after checking its actual producers and consumers; the adoption record pins the edition's content digest (section 4) | The Registry contract-adoption check, which pins each edition's digest | The adoption record and its pinned digest |
 | R9 | Existing editions such as `v14.5`, `v14.6` and the integer schema versions | Are not mass-converted to `1.0.0`; a meaning-preserving mapping comes from the actual release history; such mapping material is not kept as a history table in the current documents after the final cutover (section 4) | manual review (the review its Review risk requires) | none |
 | R10 | A published tag or release | Is never reused or rewound (section 4) | `scripts/setup/versioned-release.py`, which refuses an older version, an existing tag and a version already in the source CHANGELOG | none |
-| R11 | A Conventional Commit type | Is an input to the version decision, never the decision; the actual contract difference is judged; a tag is not created per commit, and only the sole producer writes a tag or CHANGELOG entry (section 5) | The Commitizen grammar in `.cz.toml` for breaking markers; `scripts/setup/versioned-release.py`, the sole producer | none |
+| R11 | A Conventional Commit type | Is an input to the version decision, never the decision; the actual contract difference is judged; a tag is not created per commit, and the sole producer writes the tag and the CHANGELOG entry; a hand-made tag needs the approval that Approval Boundaries R7 states (section 5) | The Commitizen grammar in `.cz.toml` for breaking markers; `scripts/setup/versioned-release.py`, the sole producer | none |
 | R12 | The final cutover or a version change | The cutover resets no version of any object, and no version change reissues an identifier (section 5) | manual review (the review its Review risk requires) | none |
 | R13 | A candidate with a version change | Review each version change against the increment table and the object's declared public contract, and record the judgment and the checks run in the owning Task; the owning Task records which checks ran on its candidate, and a missing check is never reported as a pass (Verification; Mechanisms) | manual review (the review its Review risk requires) | The owning Task records the judgment and the checks run |
 | R14 | A version that cannot follow this policy | Is a blocker recorded in the owning Task, not a local variant (Exceptions) | manual review | The owning Task |
 | R15 | The Producer product version | Is the `version` value of `producer/hermes-plugin/plugin.yaml`; the canonical source repository that `source-lock.json` names raises it, and this repository imports it with the pinned files and never edits it alone, until an approved handover makes this repository the canonical source (section 6) | manual review (the review its Review risk requires); `source-lock.json` pins the file's bytes | The import commit and `source-lock.json` |
-| R16 | A Producer release tag | Is `v` followed by exactly the imported product version, on a `main` commit whose `plugin.yaml` carries that value, and only the sole producer creates it (section 6) | manual review (the review its Review risk requires) | The tag and its CHANGELOG entry |
+| R16 | A Producer release tag | Is `v` followed by exactly the imported product version, on a `main` commit whose `plugin.yaml` carries that value, and the sole producer creates it, or a person under the approval that Approval Boundaries R7 states (section 6) | manual review (the review its Review risk requires) | The tag and its CHANGELOG entry |
 | R17 | A change made only here to a product file | Keeps the imported product version and gets no new release tag; `source-lock.json` records its local digest, and a candidate or tag that contains it is identified by its commit and those digests as well (section 6) | manual review (the review its Review risk requires) | The `local_sha256` and patch digests in `source-lock.json` |
 
 The rule text below is canonical; this table is its index.
@@ -181,8 +181,10 @@ reused or rewound.
 A Conventional Commit type is an input to the version decision, never the
 decision: `docs:` or `chore:` alone does not settle NO_CHANGE, and the actual
 contract difference is judged. Any type may carry a breaking marker, read as
-[Git Workflow](0003-git-workflow.md) states. A tag is not created per commit, and
-only the sole producer writes a tag or CHANGELOG entry.
+[Git Workflow](0003-git-workflow.md) states. A tag is not created per commit. The
+sole producer writes the tag and the CHANGELOG entry; a hand-made tag needs the
+per-action approval that [Approval Boundaries](../04.quality/0001-approval-boundaries.md)
+R7 states.
 
 Document identifiers live in the Baseline Namespace. The final cutover may start
 a new namespace and issue `SPEC-0001` again, but it resets no version of any

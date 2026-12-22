@@ -34,7 +34,7 @@
 
 > Reviewers classify findings as **Blocking**, **Advisory**, or **Informational** and return **approve**, **request-changes**, or **reject** per `.agents/skills/change-review/SKILL.md`. Do not repeat automated style/lint checks in manual review.
 
-- [ ] **Scope & Size Discipline:** Diff stays within the approved Spec/Plan scope (`1 PR = 1 logical change`; large diffs >500 LOC justify why splitting is impractical).
+- [ ] **Scope & Size Discipline:** Diff stays within the Spec/Plan scope (`1 PR = 1 logical change`; large diffs >500 LOC justify why splitting is impractical).
 - [ ] **Design, Logic & Edge Cases:** Error paths, Windows NTFS/path/SACL/concurrency invariants, and failure behavior are verified against counterexamples.
 - [ ] **Producer Lock & License Integrity:** Locked files under `producer/` and `source-lock.json` are untouched unless explicitly authorized; `REUSE.toml` MIT scope separation is preserved.
 - [ ] **Security & Dependency Policy:** No secrets, untrusted external network calls, or unreviewed dependency cooldown bypasses (`.github/dependency-policy.json`).

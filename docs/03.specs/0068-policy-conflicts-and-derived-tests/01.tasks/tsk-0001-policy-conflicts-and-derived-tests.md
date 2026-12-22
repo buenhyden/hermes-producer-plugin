@@ -1,10 +1,10 @@
 ---
 title: "Execute policy conflict resolution and derived test repair"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0068-TSK-0001"
 parent_ids: ["SPEC-0068-PLAN-0001"]
@@ -88,6 +88,7 @@ The user chose, on 2026-12-22: archive only bodies needed as evidence; move the 
 | EVD-0005 | AC-0001 | WU1 | automated | Lifecycle transitions of this change, without the removed release exception | Windows, Python 3.12 | `python scripts/validation/transitions.py` | 0 | PASS | No transition finding; the other 25 checks that the changed profile selects also passed, each run separately | true | none |
 | EVD-0006 | AC-0002 | WU2 | review | PR #38 (`0c0ed11`) and the current files | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported | true | none |
 | EVD-0007 | AC-0004 | WU4 | review | PR #38 (`0c0ed11`) and the current files | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported. The reviewer saw no recorded live denial on Windows | true | none |
+| EVD-0008 | AC-0001 | WU1 | review | The corrected texts of SPEC-0071 (`8ab7076`) | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported: the texts that kept the former rules now agree with them | true | none |
 
 ##### Resolution Links
 
@@ -99,14 +100,14 @@ No recorded failure is resolved by a later row. The review found the former stor
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | The review found three texts that kept the former rules. SPEC-0071 corrects them | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0005; EVD-0008 | SPEC-0071 corrected the texts that kept the former rules, and the review confirmed them | Repository owner | Governance Architect | none |
 | AC-0002 | accept | accepted | EVD-0001; EVD-0006 | The ten capture, analysis and memory modules passed on Linux | Repository owner | Governance Architect | none |
 | AC-0003 | undecided | pending | none | The Linux result needs one clean run of every contract module | none | Governance Architect | none |
 | AC-0004 | accept | accepted | EVD-0003; EVD-0004; EVD-0007 | The agent-surface modules passed, and the generated agents matched their sources. SPEC-0070 later changed the model mapping | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The PR checks passed, and PR #38 merged as `0c0ed11fb73e75e02e068d36acb16eed2f1d160b`. On 2026-12-22 the user instructed the review and approval of this package. AC-0001 stays pending until the corrected texts are reviewed, and AC-0003 until a clean Linux run. The Task stays `in-progress`: it is a behavior Task, and its evidence has no recorded RED row, which completion requires. The failures seen before the change are described only in prose, and no row is added afterwards to replace them.
+The PR checks passed, and PR #38 merged as `0c0ed11fb73e75e02e068d36acb16eed2f1d160b`. On 2026-12-22 the user instructed the review and approval of this package. AC-0003 stays pending until a clean Linux run. The Task stays `in-progress`: it is a behavior Task, and its evidence has no recorded RED row, which completion requires. The failures seen before the change are described only in prose, and no row is added afterwards to replace them.
 
 #### Handoff
 
@@ -114,8 +115,8 @@ The PR checks passed, and PR #38 merged as `0c0ed11fb73e75e02e068d36acb16eed2f1d
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Archive only evidence bodies | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Archive rules | `0c0ed11fb73e75e02e068d36acb16eed2f1d160b` | yes | Pending | none | AC-0001 |
-| PROM-0002 | No release transition exception | `docs/00.workspace/03.process/0003-git-workflow.md` | Requirements | `0c0ed11fb73e75e02e068d36acb16eed2f1d160b` | yes | Pending | none | AC-0001 |
+| PROM-0001 | Archive only evidence bodies | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Archive rules | `0c0ed11fb73e75e02e068d36acb16eed2f1d160b` | yes | PASS | Repository owner | none |
+| PROM-0002 | No release transition exception | `docs/00.workspace/03.process/0003-git-workflow.md` | Requirements | `0c0ed11fb73e75e02e068d36acb16eed2f1d160b` | yes | PASS | Repository owner | none |
 | PROM-0003 | One directory for the three stores | `.agents/governance/memory-and-context.md` | Store location | `0c0ed11fb73e75e02e068d36acb16eed2f1d160b` | yes | PASS | Repository owner | none |
 | PROM-0004 | Configured provider models and hook limits | `.agents/governance/provider-support.md` | Provider mapping and gaps | `0c0ed11fb73e75e02e068d36acb16eed2f1d160b` | yes | PASS | Repository owner | none |
 

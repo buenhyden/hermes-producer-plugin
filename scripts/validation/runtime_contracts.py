@@ -66,7 +66,7 @@ CLAUDE_CAPTURE_EVENTS = (
 )
 CLAUDE_HOOK_MATCHERS = {
     "SessionStart": "*",
-    "PreToolUse": "Bash",
+    "PreToolUse": "Bash|PowerShell",
     **dict.fromkeys(CLAUDE_CAPTURE_EVENTS, "*"),
 }
 CODEX_FOLDER_ROUTER_COMMAND = (
@@ -563,7 +563,7 @@ def validate_hooks(settings: dict, errors: list[str]) -> None:
     if configured_events != set(CLAUDE_HOOK_MATCHERS):
         errors.append(
             "hooks must configure only the advisory SessionStart hook (ADR-0018), "
-            "the Git delivery guard on PreToolUse Bash (ADR-0018 amendment) "
+            "the Git delivery guard on PreToolUse Bash|PowerShell (ADR-0018 amendment) "
             "and the session capture hooks (ADR-0025)"
         )
 
@@ -642,9 +642,7 @@ def validate_hooks(settings: dict, errors: list[str]) -> None:
     if [normalized_shell_command(command) for command in guards] != [
         CLAUDE_GIT_GUARD_COMMAND
     ]:
-        errors.append(
-            "hooks.PreToolUse must run exactly the Git delivery guard on Bash"
-        )
+        errors.append("hooks.PreToolUse must run exactly the Git delivery guard")
 
 
 def validate_claude_settings(settings: dict, errors: list[str]) -> None:

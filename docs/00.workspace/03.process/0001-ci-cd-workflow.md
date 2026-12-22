@@ -1,10 +1,10 @@
 ---
 title: "CI/CD Workflow Governance"
-version: "5.2.2"
+version: "5.3.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "WS-PRC-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -70,7 +70,7 @@ applies.
 | R25 | Merging application `test` and `test:coverage` | Only after the actual scripts, inputs, executed cases and the containment of their guarantees are confirmed; the base template with no active application is not forced to run application checks (section 3). | manual review | none |
 | R26 | Release promotion | Uses the Stage 05 release procedure and a reviewed `release/notes-*` branch based on `main` via `release.yml`; template-only skeleton workflows (`release-template-pr.yml`) are retired in this derived repository (section 4). | manual review | none |
 | R27 | Workflow-created PRs | Workflows may create or update a PR but may not approve or merge their own PR (section 4). | none | none |
-| R28 | Tags, GitHub Releases and release assets | A `v<SemVer>` tag or GitHub Release is created only by `scripts/setup/versioned-release.py`; a hand-made tag or release stays prohibited; every hosted gate still applies; a release never deletes or moves a tag or a GitHub Release, and never deletes or overwrites a release asset (section 4). | none (conduct rules, not enforced by the guard) | none |
+| R28 | Tags, GitHub Releases and release assets | A `v<SemVer>` tag or GitHub Release is created by `scripts/setup/versioned-release.py`; a hand-made tag or release needs the per-action approval that Approval Boundaries R7 states; every hosted gate still applies; a release never deletes or moves a tag or a GitHub Release, and never deletes or overwrites a release asset (section 4). | none (conduct rules, not enforced by the guard) | none |
 | R29 | Release steps | No release step pushes directly to `main`; it publishes a work branch and opens a PR (section 4). | none | none |
 | R30 | Generated changes and generated branches | Staged before index-aware validation and validated before publishing their branch; an existing generated branch advances only by normal fast-forward, an identical candidate tree is a no-op and divergence stops for manual reconciliation; generated commits must not include CI-skipping markers; a maintainer's approval to run workflows is separate from the human integration authorization required by Git Workflow (section 4). | index-aware validation | none |
 | R31 | Applicable server build, deployment and publication consumers | Run read-only format/lint checks on the candidate they consume; publication uses the canonical `lint-format` profile on its exact candidate; reuse the consuming validation job when purpose, inputs and trust boundary are identical; do not add a second full QA run to integrated pushes; a violation stops that consumer without rewriting candidate bytes (section 4). | `lint-format` profile | none |
@@ -246,9 +246,10 @@ rewrite or extra commit-range grammar producer is introduced.
   `scripts/setup/versioned-release.py`, and workflows, and observing their
   runs, fall under the standing delegation whose scope
   [Approval Boundaries](../04.quality/0001-approval-boundaries.md) (R7) states.
-  A `v<SemVer>` tag or GitHub Release is still created only by that producer;
-  a hand-made tag or release stays prohibited (a conduct rule, not enforced
-  by the guard), and every hosted gate still
+  A `v<SemVer>` tag or GitHub Release is created by that producer;
+  a hand-made tag or release is outside the delegation and needs per-action
+  approval (the Claude settings ask first for `git tag` and `gh release` in Bash
+  only, and the guard reads neither), and every hosted gate still
   applies. A release never deletes or moves a tag or a GitHub Release, and
   never deletes or overwrites a release asset (a conduct rule, not enforced
   by the guard). The two excluded actions, a forced merge and a direct push
@@ -408,9 +409,9 @@ installation declarations establish neither availability nor successful
 execution; installation recipes, setup-step order and package-install command
 spelling have no separate static QA check (sections 2 and 3). The skipped-hook
 static check does not establish hosted execution, server enforcement or
-input/version equivalence (section 3). The ban on a hand-made tag or release
-and on deleting, moving or overwriting a tag, Release or release asset is a
-conduct rule, not enforced by the guard; a tag alone proves neither QA nor
+input/version equivalence (section 3). The approval for a hand-made tag or release
+and the ban on deleting, moving or overwriting a tag, Release or release asset are
+conduct rules, not enforced by the guard; a tag alone proves neither QA nor
 successful publication (section 4). Each evidence type does not prove what the
 evidence-boundaries table lists against it (section 5), and a tracked file such
 as `.readthedocs.yaml` does not prove that a hosted project is connected or

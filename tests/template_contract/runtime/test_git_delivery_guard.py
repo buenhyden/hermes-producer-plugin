@@ -17,8 +17,8 @@ HOOK = (
 )
 
 
-def decide(command, cwd=None):
-    payload = {"tool_name": "Bash", "tool_input": {"command": command}}
+def decide(command, cwd=None, tool="Bash"):
+    payload = {"tool_name": tool, "tool_input": {"command": command}}
     if cwd:
         payload["cwd"] = str(cwd)
     r = subprocess.run(
@@ -50,10 +50,48 @@ class RepoCase(unittest.TestCase):
         git(self.repo, "config", "user.name", "t")
         git(self.repo, "commit", "-q", "--allow-empty", "-m", "init")
 
-    def expect(self, level, commands):
+    def expect(self, level, commands, tool="Bash"):
         for command in commands:
             with self.subTest(command=command):
-                self.assertEqual(level, decide(command, self.repo))
+                self.assertEqual(level, decide(command, self.repo, tool))
+
+
+class PowerShellTests(RepoCase):
+    def test_powershell_forms_are_read(self):
+        self.expect(
+            "deny",
+            [
+                "gh pr merge 12 `\n --admin",
+                "git push origin `\r\n main",
+                r"C:\Tools\Git\cmd\git.exe push origin main",
+                r'& "C:\Program Files\Git\cmd\git.exe" push origin HEAD:main',
+                "git add .; if ($?) { git push origin main }",
+                "$r = gh pr merge 12 --admin",
+                "<# note #> git push origin main",
+            ],
+            tool="PowerShell",
+        )
+        self.expect(
+            "ask",
+            [
+                "Set-Location ..; git push",
+                "Push-Location x; git push origin HEAD",
+                # The rewrite must never hide a push that PowerShell would run.
+                '"<#"; git push origin main; "#>"',
+                '"<#"; git push origin main; "#>"; git push origin docs/x',
+                'echo "`""; git push origin main; echo "`""',
+            ],
+            tool="PowerShell",
+        )
+        self.expect(
+            None,
+            [
+                "git push -u origin docs/x",
+                "if ($?) { git push }",
+                r"Get-Content C:\main\push.txt",
+            ],
+            tool="PowerShell",
+        )
 
 
 class ForcedMergeTests(RepoCase):
@@ -69,6 +107,8 @@ class ForcedMergeTests(RepoCase):
                 "rtk gh pr merge 12 --admin",
                 "echo ok && gh pr merge 12 --admin",
                 "bash -c 'gh pr merge 12 --admin'",
+                "gh.exe pr merge 12 --admin",
+                "Git.exe push origin HEAD:main",
             ],
         )
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claude Code PreToolUse guard for Bash: the user's two Git delivery limits.
+"""Claude Code PreToolUse guard for shell tools: the user's two Git delivery limits.
 
 By the user's instruction of 2026-11-15 the guard enforces only what the user
 asked for (Approval Boundaries, Git Workflow section 4):
@@ -27,6 +27,8 @@ expansion forms, shell aliases and git config file aliases,
 `nocorrect`/`noglob`, scripts, the dashed programs (`git-push`,
 `git-send-pack`), a branch that is a symbolic ref to `main` or `dev`, and
 the further forms Provider Support lists; the guard reads plain forms only.
+A PowerShell line is first rewritten to POSIX spelling (backtick, backslash,
+`{ }`, `<# #>` and `$x =`), and a push after `Set-Location` and its like asks.
 The native pre-push hook is the backstop for pushes; send-pack runs no
 pre-push hook, so its unread forms and a forced merge in those forms are
 conduct rules only.
@@ -54,6 +56,7 @@ WRAPPER_VALUES = {
     "timeout": {"-s", "--signal", "-k", "--kill-after"},
     "stdbuf": {"-i", "-o", "-e", "--input", "--output", "--error"},
 }  # fmt: skip
+PS_MOVES = {"set-location", "sl", "chdir", "push-location", "pop-location", "popd"}
 WRAPPERS = set(WRAPPER_VALUES) | {
     "rtk", "proxy", "command", "builtin", "exec", "nohup", "time", "xargs",
     "then", "do", "else", "!",
@@ -72,7 +75,7 @@ EVERYTHING = ("--all", "--branches", "--mirror")
 BUILTINS = ("push", "send-pack", "checkout", "switch")
 SEND_PACK_EVERYTHING = ("--all", "--mirror", "--stdin")
 SEND_PACK_VALUE_OPTS = ("--receive-pack", "--exec", "--remote", "--push-option")
-RISKY = re.compile(r"\bgh\b.*\bmerge|\bgit\b.*\b(?:push|send-pack)", re.S)
+RISKY = re.compile(r"\bgh\b.*\bmerge|\bgit\b.*\b(?:push|send-pack)", re.S | re.I)
 
 
 class Ask(Exception):
@@ -368,6 +371,53 @@ def check(command, cwd):
     return found
 
 
+def from_powershell(command):
+    """A PowerShell line in the spelling that the POSIX reading understands.
+
+    ponytail: rewrites text, quotes included, and is no PowerShell parser; a
+    real parser is worth it only if a plain form slips through.
+    """
+    command = re.sub(r"`\r?\n", " ", command).replace("`", "").replace("\\", "/")
+    command = re.sub(r"<#.*?#>", " ", command, flags=re.S)
+    command = re.sub(r"\$[\w:]+\s*=\s*", "", command)
+    return re.sub(r"[{}]", " ; ", command)
+
+
+def decide(command, cwd, powershell=False):
+    """check(), with every failure on a risky line turned into an ask."""
+    if powershell:
+        found = decide(from_powershell(command), cwd)
+        # The rewrite knows no quotes, so these spellings could hide a command.
+        if not found and RISKY.search(command) and re.search("<#|`[\"']", command):
+            return "ask", "PowerShell quoting that the guard cannot read"
+        return found
+    risky = RISKY.search(command) is not None
+    try:
+        return check(command, cwd)
+    except Ask as e:
+        return "ask", str(e)
+    except ValueError:
+        return ("ask", "the command cannot be parsed") if risky else None
+    except Exception as e:  # noqa: BLE001 - fail safe on a guard defect
+        return ("ask", f"guard error {e!r}") if risky else None
+
+
+def decide_in_time(command, cwd, powershell=False, seconds=DEADLINE):
+    """decide(), or an ask on a risky line when the deadline passes."""
+    results = []
+
+    def judge():
+        results.append(decide(command, cwd, powershell))
+
+    # A daemon thread bounds the check on every platform; Windows has no SIGALRM.
+    worker = threading.Thread(target=judge, daemon=True)
+    worker.start()
+    worker.join(seconds)
+    if results:
+        return results[0]
+    return ("ask", "the guard deadline passed") if RISKY.search(command) else None
+
+
 def check_lines(command, cwd):
     """The decision from the lines outside heredoc bodies."""
     stack, unsure, found = [cwd], None, None
@@ -379,7 +429,8 @@ def check_lines(command, cwd):
         cmd, chdir = strip(seg)
         if not cmd:
             continue
-        name = os.path.basename(cmd[0])
+        # Windows names the same programs git.exe and gh.exe, in any case.
+        name = os.path.basename(cmd[0]).lower().removesuffix(".exe")
         here = stack[-1]
         if chdir is not None:
             here = os.path.join(here, chdir)
@@ -390,6 +441,8 @@ def check_lines(command, cwd):
                 unsure = f"cd {target} cannot be followed"
             else:
                 stack[-1] = os.path.normpath(path)
+        elif name in PS_MOVES:
+            unsure = f"{name} is not followed"
         elif name == "gh" and merge_admin(cmd[1:]):
             return "deny", "gh pr merge --admin is a forced merge"
         elif name == "git":
@@ -486,31 +539,9 @@ def main():
         if not isinstance(command, str):
             return 0
     except (ValueError, KeyError, TypeError):
-        return 0  # not a Bash payload; nothing to guard
+        return 0  # not a shell payload; nothing to guard
     cwd = data.get("cwd") or os.getcwd()
-    risky = RISKY.search(command) is not None
-
-    results = []
-
-    def judge():
-        try:
-            found = check(command, cwd)
-        except Ask as e:
-            found = ("ask", str(e))
-        except ValueError:
-            found = ("ask", "the command cannot be parsed") if risky else None
-        except Exception as e:  # noqa: BLE001 - fail safe on a guard defect
-            found = ("ask", f"guard error {e!r}") if risky else None
-        results.append(found)
-
-    # A daemon thread bounds the check on every platform; Windows has no SIGALRM.
-    worker = threading.Thread(target=judge, daemon=True)
-    worker.start()
-    worker.join(DEADLINE)
-    if results:
-        found = results[0]
-    else:
-        found = ("ask", "the guard deadline passed") if risky else None
+    found = decide_in_time(command, cwd, data.get("tool_name") == "PowerShell")
     if found:
         emit(*found)
     return 0
