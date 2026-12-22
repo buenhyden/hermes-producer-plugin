@@ -1,10 +1,10 @@
 ---
 title: "Provider Support Matrix"
-version: "8.3.4"
+version: "8.4.0"
 type: "governance/provider"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope: {"subject": "hermes-producer-plugin provider support", "layer": "provider"}
 ---
 # Provider Support Matrix
@@ -68,7 +68,7 @@ evidence named in Gaps and Fallbacks.
 | Claude | `.claude/skills/*/SKILL.md` | Skills; managed beats user beats project on a name clash | generated routes to `.agents/skills/` |
 | Claude | `.claude/agents/*.md` | subagents; `name` and `description` required | generated role adapters |
 | Claude | `.claude/commands/*.md` | legacy commands merged into Skills; a Skill wins on a name clash | not adopted |
-| Claude | hooks in settings | events merge across levels with no strict override order | advisory `SessionStart` (`.claude/hooks/session-start.sh`), the `PreToolUse` Bash guard `.claude/hooks/git-delivery-guard.py`, `scripts/harness/session-capture.py` on `SessionStart`, `UserPromptSubmit`, `Stop`, `StopFailure`, `PostToolUseFailure` (failed tool calls only), `SubagentStop`, `PreCompact` and `SessionEnd`, plus separate `native-request-brief.py hook --provider claude` on `UserPromptSubmit` |
+| Claude | hooks in settings | events merge across levels with no strict override order | advisory `SessionStart` (`.claude/hooks/session-start.sh`), the `PreToolUse` shell guard `.claude/hooks/git-delivery-guard.py` on `Bash\|PowerShell`, `scripts/harness/session-capture.py` on `SessionStart`, `UserPromptSubmit`, `Stop`, `StopFailure`, `PostToolUseFailure` (failed tool calls only), `SubagentStop`, `PreCompact` and `SessionEnd`, plus separate `native-request-brief.py hook --provider claude` on `UserPromptSubmit` |
 | Claude | `.claude/output-styles/` | custom response styles chosen by `outputStyle` | not adopted |
 | Claude | `.claude/agent-memory/`, `.claude/agent-memory-local/` | per-subagent memory selected by the `memory` field | not adopted; the shared memory store is the only memory |
 | Codex | `AGENTS.md` hierarchy | `AGENTS.override.md`, then `AGENTS.md`, per directory from root to working directory | adopted as the common entrypoint and the upstream ADR-0015 folder routers; `AGENTS.override.md` not adopted |
@@ -80,7 +80,7 @@ evidence named in Gaps and Fallbacks.
 | Codex | `.agents/skills/*/SKILL.md` | Skills read from `.agents/skills` up to the repository root | adopted as the common Skill source |
 | Codex | `agents/openai.yaml` in a Skill | display and `allow_implicit_invocation` metadata | generated; implicit invocation off |
 | Antigravity | `AGENTS.md` (workspace root) | workspace root instructions loaded up to repository root; nested `docs/**/AGENTS.md` are not auto-rediscovered on file access | adopted as the common entrypoint; nested folder routing requires explicit root routing |
-| Antigravity | native `hooks.json` under `.agents/` | official events `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` | adapter implemented (`scripts/harness/antigravity-hook-adapter.py`, `A06-HOOKS`); no native `hooks.json` is configured under `.agents/`; live runtime `NOT_RUN` |
+| Antigravity | native `hooks.json` under `.agents/` | official events `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` | adapter implemented (`scripts/harness/antigravity-hook-adapter.py`, `A06-HOOKS`); it denies a force push and takes the two delivery limits from the Claude guard; no native `hooks.json` is configured under `.agents/`; live runtime `NOT_RUN` |
 | Antigravity | `.agents/rules/*.md` and `.agents/agents/*.md` | provider-native rules (explicit `trigger`) and subagent definitions | planned (`A06-HOOKS`); native-asset syntax preserved without common Markdown envelope |
 | Antigravity | `.agents/skills/*/SKILL.md` | Skills discovered under `.agents/skills/` | shared common Skill source; live Antigravity loading requires separate observation |
 
@@ -248,13 +248,22 @@ no multiple-provider review is added to ordinary changes or CI events.
   not a script that opens files itself; Bash rules match command text, so a
   reworded command is not caught; only the sandbox enforces at the OS level.
   For the two exclusions [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
-  R10 names, `.claude/hooks/git-delivery-guard.py`, a PreToolUse hook on Bash, enforces
-  only those two limits. It strips comments, continuation lines and heredoc
+  R10 names, `.claude/hooks/git-delivery-guard.py`, a PreToolUse hook on the Bash and
+  PowerShell tools, enforces only those two limits. A Windows host without Git
+  Bash has only the PowerShell tool. The permission rules name Bash alone, and
+  while Git Bash is installed a Bash deny rule keeps the PowerShell tool off, as
+  the Claude Code documentation states. A
+  scoped `PowerShell(...)` rule would turn that tool on, so none is added. In
+  a session that has the PowerShell tool, only the guard applies: the secret-read and
+  destructive-command denies and the ask rules do not. It rewrites a PowerShell
+  line to POSIX spelling first (backtick continuation, backslash paths,
+  `{ }` blocks, `<# #>` comments and a `$x =` prefix), and a push without an explicit destination after
+  `Set-Location` and its like asks. It strips comments, continuation lines and heredoc
   bodies, splits each command into simple commands, drops redirects, looks
   past variable prefixes and the wrappers `env`, `sudo`, `nice`, `timeout`,
   `stdbuf`, `rtk` and the like (with their option values), into `bash -c`
   (and `-lc`, `-ic`), and follows a literal `cd`, `env -C`, `-C`,
-  `--git-dir`, `--work-tree` and `GIT_DIR`. It denies `gh pr merge` with
+  `--git-dir`, `--work-tree` and `GIT_DIR`. It reads `git.exe` and `gh.exe` as `git` and `gh`. It denies `gh pr merge` with
   `--admin` (flags and `-R` anywhere) and a `git push` (or `git send-pack`,
   or a `-c alias.*` push or send-pack) that reaches `main` or `dev`: a destination, a
   deletion, a glob that can match either, the matching refspec `:`,
@@ -268,13 +277,16 @@ no multiple-provider review is added to ordinary changes or CI events.
   10-second deadline), on an unparseable line holding `gh pr merge`,
   `git push` or `git send-pack`, and on a skipped heredoc body line holding
   one of them when no other line decided. Everything else gets no
-  decision. It does not read, and so does not refuse: the dashed programs
+  decision; a push of a tag ref (`refs/tags/…`, `--tags`) is among these, so asking
+  first there is a conduct rule. It does not read, and so does not refuse: the dashed programs
   (`git-push`, `git-send-pack`), a branch that is a symbolic ref to `main`
   or `dev`, `eval`, `if`/`then`/`while` and `{ }` bodies, variable,
   expansion and substitution forms (`$x`, `$'…'`, `{a,b}`, `$(…)`), shell
   aliases (`gp`, `gpf!`), git config file aliases and `!` shell aliases
   (`-c alias.x='!…'`), `nocorrect`/`noglob`, commands in a script run by
-  file or in another interpreter's string, commands run through another
+  file or in another interpreter's string (`cmd /c`, `pwsh -Command`,
+  `Start-Process`), a `Set-Location` inside `( )`, PowerShell spelling that
+  reaches the Antigravity adapter, commands run through another
   program's option (`sort --compress-program`, `--receive-pack`),
   unlisted or shell-acting wrappers (`doas`, `su -c`, `script -c`,
   `env -S`) and abbreviated wrapper long options, `git` reached under

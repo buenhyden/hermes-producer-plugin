@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
@@ -52,13 +53,51 @@ class AntigravityHookAdapterTests(unittest.TestCase):
             self.assertNotIn("auto_approve", ok)
             self.assertNotIn("permissionOverrides", ok)
 
-            for bad_cmd in ("git push --force origin main", "gh pr merge 5 --admin"):
+            for bad_cmd in (
+                "git push --force origin main",
+                "git push --force origin work",
+                "git.exe push --force origin work",
+                "gh pr merge 5 --admin",
+                "git push origin HEAD:main",
+                "git push origin main",
+                "git.exe push origin HEAD:main",
+            ):
                 with self.subTest(bad_cmd=bad_cmd):
                     res = adapter.handle_hook_bytes(
                         self._payload(root, "PreToolUse", bad_cmd),
                         canonical_workspace_root=root,
                     )
                     self.assertEqual("deny", res["decision"])
+
+    def test_pretool_leaves_a_work_branch_push_and_asks_when_unresolved(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for expected, command in (
+                ("allow", "git push -u origin feat/x"),
+                ("ask", "cd $SOMEWHERE && git push"),
+            ):
+                with self.subTest(command=command):
+                    result = adapter.handle_hook_bytes(
+                        self._payload(root, "PreToolUse", command),
+                        canonical_workspace_root=root,
+                    )
+                    self.assertEqual(expected, result["decision"])
+
+    def test_a_missing_guard_asks_on_delivery_and_keeps_its_own_denials(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            with patch.object(adapter, "GUARD", root / "missing.py"):
+                for expected, command in (
+                    ("ask", "git push origin main"),
+                    ("deny", "gh pr merge 5 --admin"),
+                    ("allow", "ls"),
+                ):
+                    with self.subTest(command=command):
+                        result = adapter.handle_hook_bytes(
+                            self._payload(root, "PreToolUse", command),
+                            canonical_workspace_root=root,
+                        )
+                        self.assertEqual(expected, result["decision"])
 
     def test_denies_malformed_json_duplicate_keys_and_stale_generation(self) -> None:
         with tempfile.TemporaryDirectory() as td:

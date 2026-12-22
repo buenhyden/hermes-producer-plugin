@@ -22,25 +22,25 @@ _SPEC_MARKER = (
 )
 _RATIONALE_MARKER = (
     "- **Reduced-Package Rationale (if applicable / 해당 시):** "
-    "N/A — governance/docs-only; evidence: [link to change evidence]"
+    "N/A — ordinary docs-only; evidence: [link to change evidence]"
 )
 _ISSUE_MARKER = (
     "- **Issue (optional when known/available / 이슈, 확인 가능한 경우):** Resolves #"
 )
 _DESCRIPTION_MARKER = (
-    "[Describe the changes made in this pull request]\n"
-    "[이번 PR에서 변경된 사항을 설명해 주세요]"
+    "[Summarize the problem, design choice, and scope boundary / "
+    "변경 목적, 설계 선택 및 범위를 설명해 주세요]"
 )
 _BREAKING_MARKER = (
-    "[If breaking, describe migration path and impact]\n"
-    "[호환성 변경이 있는 경우, 마이그레이션 경로와 영향을 설명해 주세요]"
+    "[If breaking, describe migration path and impact / "
+    "호환성 변경 시 마이그레이션 경로와 영향을 기재해 주세요]"
 )
 _VERIFICATION_MARKER = """```bash
 # Example:
-# bash scripts/ws.sh validate
-# COVERAGE_THRESHOLD=80 COVERAGE_FILE=coverage/coverage.xml bash .github/checks/check-coverage.sh
+# python scripts/qa/run-producer-tests.py --tier all --coverage --threshold 75
+# bash scripts/ws.sh validate --profile changed --base HEAD --stage author
 ```"""
-_RISK_MARKER = "- **Risk Level (위험 수준)**: [Low/Medium/High]"
+_RISK_MARKER = "- **Review Risk (리뷰 위험 등급)**: [Low / Medium / High]"
 _ROLLBACK_MARKER = (
     "- **Rollback Plan (롤백 계획)**: "
     "[Describe rollback or mitigation / 장애 시 복구 계획]"
@@ -86,7 +86,7 @@ def render_pull_request_body(
         (
             _RATIONALE_MARKER,
             "- **Reduced-Package Rationale (if applicable / 해당 시):** "
-            "N/A — generated release-template proposal; execution evidence "
+            "N/A — generated release proposal; execution evidence "
             "remains in the invoking workflow run.",
         ),
         (
@@ -107,7 +107,8 @@ def render_pull_request_body(
         ),
         (
             _RISK_MARKER,
-            "- **Risk Level (위험 수준)**: Review required\n\n" + _items(context.risks),
+            "- **Review Risk (리뷰 위험 등급)**: Review required\n\n"
+            + _items(context.risks),
         ),
         (
             _ROLLBACK_MARKER,

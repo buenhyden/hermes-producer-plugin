@@ -9,6 +9,7 @@ and returns `{"decision": "stop"}` on Stop.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import sys
@@ -22,13 +23,19 @@ from memory_state_guard import (  # noqa: E402
     normalize_antigravity_event,
 )
 
+# The Claude hook owns the reading of a push or merge; both providers share it.
+GUARD = Path(__file__).resolve().parents[2] / ".claude/hooks/git-delivery-guard.py"
+GUARD_SECONDS = 8  # below the 10-second hook timeout of the capability registry
+
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
 
 MAX_INPUT_BYTES = 1 << 20
 _FORBIDDEN_COMMANDS = (
-    re.compile(r"\bgit\s+push\b[^\n]*\s--force\b(?!-with-lease)", re.IGNORECASE),
-    re.compile(r"\bgit\s+push\b[^\n]*\s-f\b", re.IGNORECASE),
+    re.compile(
+        r"\bgit(?:\.exe)?\s+push\b[^\n]*\s--force\b(?!-with-lease)", re.IGNORECASE
+    ),
+    re.compile(r"\bgit(?:\.exe)?\s+push\b[^\n]*\s-f\b", re.IGNORECASE),
     re.compile(r"\bgh\s+pr\s+merge\b[^\n]*\s--admin\b", re.IGNORECASE),
 )
 
@@ -49,7 +56,21 @@ def _parse_strict_json(raw: bytes) -> dict[str, object]:
     return parsed
 
 
-def _check_command_guard(tool_call: dict[str, object]) -> str | None:
+def _delivery_decision(command: str, cwd: str) -> tuple[str, str] | None:
+    spec = importlib.util.spec_from_file_location("git_delivery_guard", GUARD)
+    guard = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(guard)
+    except OSError:
+        if re.search(r"\b(push|send-pack|merge)\b", command):
+            return "ask", "the delivery guard file is missing"
+        return None
+    return guard.decide_in_time(command, cwd, seconds=GUARD_SECONDS)
+
+
+def _check_command_guard(
+    tool_call: dict[str, object], cwd: str
+) -> tuple[str, str] | None:
     args = tool_call.get("args")
     if not isinstance(args, dict):
         return None
@@ -58,8 +79,11 @@ def _check_command_guard(tool_call: dict[str, object]) -> str | None:
         return None
     for pattern in _FORBIDDEN_COMMANDS:
         if pattern.search(command):
-            return f"blocked forbidden delivery command matching {pattern.pattern}"
-    return None
+            return (
+                "deny",
+                f"blocked forbidden delivery command matching {pattern.pattern}",
+            )
+    return _delivery_decision(command, cwd)
 
 
 def handle_hook_bytes(
@@ -106,9 +130,12 @@ def handle_hook_bytes(
         tool_call = payload.get("toolCall")
         if not isinstance(tool_call, dict):
             return {"decision": "deny", "reason": "PreToolUse missing toolCall object"}
-        denial = _check_command_guard(tool_call)
-        if denial is not None:
-            return {"decision": "deny", "reason": denial}
+        cwd = payload.get("cwd")
+        found = _check_command_guard(
+            tool_call, cwd if isinstance(cwd, str) else str(canonical_workspace_root)
+        )
+        if found is not None:
+            return {"decision": found[0], "reason": found[1]}
         return {"decision": "allow"}
     if event_name == "PostToolUse":
         return {}

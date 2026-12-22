@@ -390,7 +390,9 @@ class NativeProviderBoundaryTests(unittest.TestCase):
             {"SessionStart", "PreToolUse", *RUNTIME_CONTRACTS.CLAUDE_CAPTURE_EVENTS},
             set(settings["hooks"]),
         )
-        self.assertEqual("Bash", settings["hooks"]["PreToolUse"][0]["matcher"])
+        self.assertEqual(
+            "Bash|PowerShell", settings["hooks"]["PreToolUse"][0]["matcher"]
+        )
         guards = RUNTIME_CONTRACTS.event_commands(settings["hooks"], "PreToolUse")
         self.assertEqual(
             [RUNTIME_CONTRACTS.CLAUDE_GIT_GUARD_COMMAND],
@@ -399,6 +401,7 @@ class NativeProviderBoundaryTests(unittest.TestCase):
         for mutate in (
             lambda h: h.pop("PreToolUse"),
             lambda h: h["PreToolUse"][0].__setitem__("matcher", "*"),
+            lambda h: h["PreToolUse"][0].__setitem__("matcher", "Bash"),
             lambda h: h["PreToolUse"][0]["hooks"][0].__setitem__(
                 "command", "python3 other.py"
             ),
