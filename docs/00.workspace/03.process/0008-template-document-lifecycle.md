@@ -1,10 +1,10 @@
 ---
 title: "Template Document Lifecycle and Ownership"
-version: "11.1.2"
+version: "11.1.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 artifact_id: "WS-PRC-0008"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -45,7 +45,7 @@ Surface or action table.
 ##### Applies To
 
 Applies to governed documents, reusable forms, derived-project seeds, current
-Spec Packages, `dev`-maintained Stage 90 evidence, and exceptional Stage 98
+Spec Packages, Stage 90 evidence, and exceptional Stage 98
 Tombstones.
 
 ###### Exclusions

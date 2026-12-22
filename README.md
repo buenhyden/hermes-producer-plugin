@@ -1,10 +1,10 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.3.1"
+version: "3.3.2"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
-updated: "2026-12-19"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # hermes-producer-plugin
@@ -43,7 +43,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 이 저장소는 Hermes의 연구 원천 수집과 로컬 보고서 저장, digest, 기존 v3 Gateway
 ingest 및 내구적 영수증 확인을 담당하는 Windows Native Producer 후보와 검증 도구를 보유합니다.
 `producer/`의 제품 파일 12개(`hermes-plugin/` 9개, `publisher/` 3개)와 공유 패치 1개(`producer/patches/winfs_local_admin.py`)를
-`buenhyden/hy-home.docker`(`0747cf8`)에서 해시 고정한 공유 입력 8개와 합쳐
+`buenhyden/hy-home.docker`의 고정 커밋(`source-lock.json`의 `source_commit`)에서 해시 고정한 공유 입력 8개와 합쳐
 `source-lock.json` 기준 **20개 멤버**의 검토용 패키지를 오프라인으로 조립합니다.
 레거시 연구 프롬프트(`prompt/research-submission-prompt.txt`)는 번들 외부의 별도 입력 1건으로
 SHA-256이 고정되어 있습니다.
@@ -80,7 +80,7 @@ SHA-256이 고정되어 있습니다.
 - `.agents/`의 governance, roles, skills와 provider adapter 경계
 - Requirement → Architecture ↔ Spec → Plan → Task → 구현·검증 → Acceptance → Promotion → Retirement/Removal의 SDLC 흐름; SDLC 단계는 그것을 기록하는 문서 Stage와 별개의 축
 - `docs/90.references/`의 stable-ID 비권위 참고 자료와 연구 증거
-- `docs/98.archive/`의 disposition catalog와 `superseded/`에 보관된 대체된 결정 본문; 그 밖의 이전 본문은 Git 이력으로 복구
+- `docs/98.archive/`의 disposition catalog; 현재 보관된 본문은 없으며 이전 본문은 Git 이력으로 복구
 - `docs/99.templates/`의 문서 contract, governance, reusable forms
 - `.claude/`, `.codex/` provider-native adapter, Antigravity `.agents/skills/` 정본 재사용·훅 어댑터(`scripts/harness/antigravity-hook-adapter.py`, `observed_live: false`), `scripts/` validation automation
 - `bash scripts/ws.sh validate`로 연결되는 local/CI 품질 검증
@@ -183,7 +183,7 @@ worktree와 staged 입력을 혼동하지 않습니다. 포맷 수정은 `bash s
 | `docs/03.specs/` | Spec Package와 그 안의 Spec, Plan, Task, 선택적 native contract 및 검증 증거 |
 | `docs/05.operations/` | 숫자 경로의 guide, policy, runbook과 incident/postmortem |
 | `docs/90.references/` | research, audit, data package의 비권위 증거 |
-| `docs/98.archive/` | disposition catalog와 대체된 결정 본문; 그 밖의 이전 본문은 Git 이력으로 복구 |
+| `docs/98.archive/` | disposition catalog; 현재 보관된 본문은 없으며 이전 본문은 Git 이력으로 복구 |
 | `docs/99.templates/` | 문서 registry, contracts, template forms |
 | `scripts/` | validation, security, harness, maintenance automation |
 | `tests/` | `tests/application/producer/` 네이티브 회귀 테스트와 `tests/template_contract/` 거버넌스 계약 테스트 |

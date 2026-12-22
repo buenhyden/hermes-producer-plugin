@@ -1,10 +1,10 @@
 ---
 title: "Documentation Protocol"
-version: "20.2.2"
+version: "20.2.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 artifact_id: "WS-PRC-0002"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -122,14 +122,14 @@ follow section 5.
 | R59 | Disposition order | The fixed order is 1. Acceptance, 2. Promotion check, 3. Hold and authorization (the receipt names who was asked and when; "none recorded" does not answer it), 4. Recovery proof, 5. Removal impact check with the removal staged, 6. Removal in one change atomic with consumer rewiring and inbound-link reconciliation, 7. Regression and security checks; a failed step stops the candidate there (section 5). | steps 5 and 7 only: the cross-link, readiness and affected checks, and the regression and security checks (section 5); none for the other steps | The receipt (section 5). |
 | R60 | The disposition receipt and authorization | The receipt names the executing owner, current approving instruction and its exact scope, hold assessment, source `commit:path`, restore comparison, consumer and link disposition, and executable rollback route; these are disposition-time preconditions in the existing Task, not a new retention ledger or recurring Stage 98 scan; when the candidate includes the Task that completed it, that Task fixes its acceptance decision, promotion and lifecycle authorization before the final source commit; the removal authorization is recorded in a Task before the removal; only the post-commit receipt may rest in the current owner's existing removal record; a removed body is never edited to carry its own final hash (section 5). | none; automated observations may establish object reachability and byte equality but cannot authenticate consent or waive a hold (section 5) | The receipt (section 5). |
 | R61 | Stages 01, 02 and 03 | They hold no document in a `superseded`, `deprecated`, `retired`, `rejected` or `cancelled` status, except a cancelled Task inside a live package; current documents use the current Registry form and no older form is kept (section 5). | the lifecycle check (`LIFECYCLE_NONCURRENT_STATUS`) (section 5) | none |
-| R62 | A Stage 98 disposition | It carries the required meaning the disposition table assigns: `superseded/` the document that replaced it, `retired/` why it was withdrawn, `resolved/` closure evidence and current corrective-work owner, `tombstones/` the metadata-only external route (section 5). | none | none |
+| R62 | A Stage 98 disposition | It carries the required meaning the disposition table assigns: `01.superseded/` the document that replaced it, `02.retired/` why it was withdrawn, `03.resolved/` closure evidence and current corrective-work owner, `04.tombstones/` the metadata-only external route (section 5). | none | none |
 | R63 | A standing README, folder `AGENTS.md` router or folder `CLAUDE.md` shim | It is `retain-in-place`: edited in place to describe its directory's current contents and leaving only with that directory; a Stage 90 pack README leaves with its pack under `git-history-only` (section 5). | none | none |
 | R64 | Retention modes and Stage 98 bodies | Every profile declares one `retention_mode`; Git history is the only recovery record for a former Stage 98 body; no Stage 98 record carries the excluded artifacts section 5 lists; a frozen Stage 98 body keeps the form it had when it froze, is never checked against a current form or contract, and is never edited in place, a correction using a current successor; a disposition directory is created by the change that first uses it; secret-bearing history follows security policy before retention policy (section 5). | none | none |
 | R65 | A retained body and supersession | A retained body is historical evidence, never current authority; historical approval is not re-evaluated by current validation; missing history or approval provenance is unavailable, never approval; both sides of a supersession pair are written in the same change (section 5). | lifecycle validation of `superseded_by` and `supersedes` (section 5) | none |
 | R66 | Parallel Tasks | A canonical role name is no exclusive executor ID and does not limit the number of Tasks; independent parallel work names write scopes that do not overlap the actual assignees under Role Activation and is reviewed separately; the checks for a non-empty Task owner, duplicate paths, authority, state and history stay, and the registered WIP controls do not change (section 5). | the named checks (section 5) | none |
 | R67 | Registry profile fields | Profiles declare fields only when their lifecycle needs the meaning (section 6). | none | none |
 | R68 | Incidents and Postmortems | A resolved Incident records an actual timezone-qualified resolution timestamp and observed closure evidence; the Postmortem decision, rationale and owner are recorded in the Incident's Evidence > Follow-up Owners; a resolved Incident may stand without a Postmortem; an existing Postmortem retains its package identity and requires a resolved Incident before publication; published Postmortems retain substantive analysis and corrective actions with accountable owner, observable review/resume trigger, current tracking owner and verification (section 6). | none | The Incident's Evidence > Follow-up Owners (section 6). |
-| R69 | Superseding a published Postmortem | It becomes `superseded` only when the owner, with the operations decision owner, names a published Postmortem in another Incident bundle that re-analyzes the same causal scope and carries every open corrective action, and both record the reciprocal relation; `superseded` keeps the analysis and action body and the linked Incident's resolution grounds; otherwise it stays `published`, and a predecessor already under `resolved/` is replaced by a current successor, never by editing the retained body (section 6). | the machine check; SRE Ops judges the actual handoff of open actions (section 6) | Review grounds comparing cause scope, current tracking owner of each action and verification condition (section 6). |
+| R69 | Superseding a published Postmortem | It becomes `superseded` only when the owner, with the operations decision owner, names a published Postmortem in another Incident bundle that re-analyzes the same causal scope and carries every open corrective action, and both record the reciprocal relation; `superseded` keeps the analysis and action body and the linked Incident's resolution grounds; otherwise it stays `published`, and a predecessor already under `03.resolved/` is replaced by a current successor, never by editing the retained body (section 6). | the machine check; SRE Ops judges the actual handoff of open actions (section 6) | Review grounds comparing cause scope, current tracking owner of each action and verification condition (section 6). |
 | R70 | Lifecycle dates, events and empty values | A voluntarily chosen date is an action detail, not a work-permission deadline; resolving, publishing, completing corrective work and approving disposition are separate events; optional fields with no value are omitted; placeholders, empty values, impossible dates, and fake transitions do not supply evidence; native and frozen documents keep their applicable form (section 6). | none | none |
 | R71 | New documents reviewed, approved or executed before their first Git commit | Only for the explicitly registered profiles and destinations, an owning Task records the target identity, valid lifecycle path, actual prospective approving instruction, applicable authority and observed evidence, referenced through the Registry's conditional authorization field; a new accepted ADR additionally has an adoption reference from current authority; a new completed package meets all ordinary completion checks; this is no permission to invent intermediate commits or skip states; a bare terminal status, version, actor name or empty evidence does not qualify; no actual unit action inherits authorization from this mechanism (section 6). | the provider/human boundary authenticates approval; local checks verify declared scope and structure (section 6) | The owning Task's record (section 6). |
 | R72 | Lifecycle migrations | The Registry owns them; a later schema change adds a document-contract generation only through a decision that states how current documents move to it; removed readers, adoption markers and migration records remain in Git history (section 6). | none | none |
@@ -737,7 +737,7 @@ blocks that candidate. A disposition relying on Git history also requires a
 committed source blob reachable from the retained delivery branch and a
 temporary restore whose bytes equal the candidate's preserved original. The
 retained delivery branch is the Git Workflow branch that carries the document,
-observed as its fetched remote-tracking ref: `dev` for maintenance documents.
+observed as its fetched remote-tracking ref: `origin/main`.
 The source commit must be an ancestor of that ref; an unpushed local branch
 does not qualify. An object found only through
 a reflog, a dangling object, or a commit on a feature or temporary branch that
@@ -791,10 +791,10 @@ Registry form; no older form is kept for a current document.
 
 | Disposition | Required meaning |
 | --- | --- |
-| `superseded/` | The document that replaced it |
-| `retired/` | Why it was withdrawn |
-| `resolved/` | Closure evidence and current corrective-work owner |
-| `tombstones/` | Metadata-only external route: retired route, successor or absence, reason |
+| `01.superseded/` | The document that replaced it |
+| `02.retired/` | Why it was withdrawn |
+| `03.resolved/` | Closure evidence and current corrective-work owner |
+| `04.tombstones/` | Metadata-only external route: retired route, successor or absence, reason |
 
 A standing README, folder `AGENTS.md` router or folder `CLAUDE.md` shim is
 `retain-in-place`: it is edited in place to describe its directory's current
@@ -854,7 +854,7 @@ replacement chain and the frozen bundle. SRE Ops judges the actual handoff of
 open actions from review grounds that compare the cause scope, the current
 tracking owner of each action and the verification condition. A passing
 relation or state check alone never declares the handoff complete.
-Otherwise it stays `published`; a predecessor already under `resolved/` is
+Otherwise it stays `published`; a predecessor already under `03.resolved/` is
 replaced by a current successor, never by editing the retained body.
 A voluntarily chosen date is an action detail, not a work-permission deadline. Resolving an incident, publishing its analysis,
 completing corrective work, and approving disposition are separate events.

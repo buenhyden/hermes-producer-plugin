@@ -3,11 +3,11 @@ name: "governance-audit"
 description: "Audit governance, documentation, scripts, templates, fixtures, and runtime surfaces against current authority and produce an actionable disposition. Use this Skill when a surface may hold a duplicate, obsolete, unowned, or conflicting artifact, when a deletion needs its consumers proven absent before it is safe, or when ownership of a rule or a path has become ambiguous."
 metadata:
   title: "Governance Audit"
-  version: "5.0.4"
+  version: "5.0.5"
   type: "governance/skill"
   status: "active"
   owner: "Governance Architect"
-  updated: "2026-11-19"
+  updated: "2026-12-22"
 ---
 
 # Governance Audit
@@ -64,9 +64,8 @@ does not perform the removal that step 3 returns to its single current owner.
    historical consumers; identify the exact committed source with `git log`
    and `git ls-tree`; use `git cat-file -e` to confirm the commit and blob
    exist, and `git fetch` then `git merge-base --is-ancestor <commit> origin/<branch>`
-   to confirm that the fetched retained delivery branch (`dev` for maintenance
-   documents) reaches the commit; restore that
-   blob into an isolated temporary directory and compare its bytes with the
+   to confirm that the fetched retained delivery branch (`main`)
+   reaches the commit; restore that blob into an isolated temporary directory and compare its bytes with the
    preserved candidate. Refuse a missing or reflog-only source, a commit left
    only on a squashed or deleted branch, an unequal restore, or an unresolved
    consumer or hold. For an actual Git LFS pointer or submodule gitlink,

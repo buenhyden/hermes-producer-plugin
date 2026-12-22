@@ -77,14 +77,14 @@ class SecurityOwnerContractTests(unittest.TestCase):
         path = "producer/hermes-plugin/tools.py"
         identifiers = [pair * 6 for pair in ("a0", "bc", "de")]
         entries = "".join(f'    "{item}": "fixture",\n' for item in identifiers)
-        raw = ("\n" * 62 + "_ALLOWED_JOBS = {\n" + entries + "}\n").encode("utf-8")
+        raw = ("\n" * 63 + "_ALLOWED_JOBS = {\n" + entries + "}\n").encode("utf-8")
         pins = policy["_REVIEWED_PRODUCER_FILES"]
         with patch.dict(pins, {path: "sha256:" + hashlib.sha256(raw).hexdigest()}):
             expected = reviewed({path: raw})[path]
-            self.assertEqual({64, 65, 66}, {item[0] for item in expected})
+            self.assertEqual({65, 66, 67}, {item[0] for item in expected})
             self.assertIn(
                 (
-                    64,
+                    65,
                     "Hex High Entropy String",
                     hashlib.sha1(
                         identifiers[0].encode(), usedforsecurity=False

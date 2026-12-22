@@ -1,10 +1,10 @@
 ---
 title: "Central Archive Index"
-version: "10.1.2"
+version: "10.1.3"
 type: "archive/catalog"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-14"
+updated: "2026-12-22"
 layer: "archive"
 scope: {"subject": "hermes-producer-plugin reference evidence", "layer": "reference"}
 ---
@@ -68,7 +68,7 @@ Archive root는 이 카탈로그와 위 디렉터리만 담습니다. 보관을 
 ##### Members
 
 ###### Structure
-현재 보관된 본문은 `01.superseded/`의 대체된 Architecture Decision 본문입니다. 이전에 보관한 본문은 Git 이력에서 확인합니다. 디렉터리는
+현재 보관된 본문은 없습니다. 이전에 보관한 본문은 Git 이력에서 확인합니다. 디렉터리는
 위 표의 disposition을 처음 사용하는 변경이 만들고, 아래 Documents에 나열합니다.
 
 ###### Documents
