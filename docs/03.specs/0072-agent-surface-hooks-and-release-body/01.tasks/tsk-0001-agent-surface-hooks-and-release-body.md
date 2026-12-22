@@ -1,6 +1,6 @@
 ---
 title: "Execute agent surface hooks and release body repair"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -64,10 +64,11 @@ User instruction received on 2026-12-22: check, improve and update the hooks, Sk
 ##### Work Performed
 
 1. **Check:** The paths, links, `ws.sh` commands and model names in the agent documents exist and agree with their sources. The projection, runtime contract, harness contract and Skill quality checks passed before the change. The roles, Skills, prompts and knowledge files needed no correction.
-2. **WU2:** The Claude guard now also runs for the PowerShell tool and reads `git.exe` and `gh.exe`. The first review found that it read POSIX syntax only, so it now rewrites a PowerShell line before it reads it. The Antigravity adapter asks the same guard, so it denies a push to `main` or `dev`, which it allowed before. It stops waiting after 8 seconds, and it asks when the guard file is missing.
+2. **WU2:** The Claude guard now also runs for the PowerShell tool and reads `git.exe` and `gh.exe`. The first review found that it read POSIX syntax only, so it now rewrites a PowerShell line before it reads it. The Antigravity adapter asks the same guard, so it denies a push to `main` or `dev`, which it allowed before. It reads a line as POSIX and as PowerShell, waits at most 4 seconds for each, and it asks when the guard file is missing.
 3. **WU3:** The renderer looks for the text of the current PR template. One checklist line of the template lost the word `approved`, because the renderer refuses outcome words. The four skipped tests run again.
 4. **WU1:** Provider Support states what the guard covers and why no PowerShell permission rule exists. The CI/CD Workflow follows Approval Boundaries on a hand-made tag, and Versioning says the same. The note on `fcntl` names only the scripts that need it.
-5. **WU2:** `test_bootstrap_transition` passes a POSIX path to Bash, so it also passes on native Windows.
+5. **WU2:** An automated security review of commit `48ab1ec` found three gaps, all corrected: quoted `<#` could hide a push from the guard, the adapter did not read PowerShell spelling, and the adapter ignored the directory that the command names.
+6. **WU2:** `test_bootstrap_transition` passes a POSIX path to Bash, so it also passes on native Windows.
 
 ##### Blockers and Decisions
 
@@ -99,10 +100,15 @@ User instruction received on 2026-12-22: check, improve and update the hooks, Sk
 | EVD-0014 | AC-0002 | WU2 | review | Working tree of this change | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported after two findings were corrected | true | none |
 | EVD-0015 | AC-0003 | WU3 | review | Working tree of this change | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported | true | none |
 | EVD-0016 | AC-0002 | WU2 | automated | The dispatch module, run alone on this change and then on `main` (`8ab7076`) | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_parallel_dispatch` | 1 | FAIL | The same 23 results failed on both, while the shared reservation pool held two reservations. In the full contract run before the correction, the other 229 modules passed | false | none |
+| EVD-0017 | AC-0001 | WU1 | automated | The staged change, run by the pre-commit hook for commit `48ab1ec` | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every selected member passed | true | none |
+| EVD-0018 | AC-0002 | WU2 | automated | RED: the cases of the security review, on commit `48ab1ec` | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_antigravity_hook_adapter` | 1 | FAIL | The adapter allowed a push to `main` in PowerShell spelling | true | none |
+| EVD-0019 | AC-0002 | WU2 | automated | RED: the quoted comment and quote cases, on commit `48ab1ec` | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_git_delivery_guard.PowerShellTests` | 1 | FAIL | Three lines that hide a push got no decision | true | none |
+| EVD-0020 | AC-0002 | WU2 | automated | The adapter module after the security corrections | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_antigravity_hook_adapter` | 0 | PASS | All 7 tests passed | true | EVD-0018 |
+| EVD-0021 | AC-0002 | WU2 | automated | The guard module after the security corrections | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_git_delivery_guard` | 0 | PASS | All 28 tests passed | true | EVD-0019 |
 
 ##### Resolution Links
 
-EVD-0006 resolves EVD-0001. EVD-0007 and EVD-0010 resolve EVD-0002 and EVD-0005. EVD-0008 resolves EVD-0003, and EVD-0009 resolves EVD-0004.
+EVD-0006 resolves EVD-0001. EVD-0007 and EVD-0010 resolve EVD-0002 and EVD-0005. EVD-0008 resolves EVD-0003, and EVD-0009 resolves EVD-0004. EVD-0020 resolves EVD-0018, and EVD-0021 resolves EVD-0019.
 
 #### Acceptance Decision
 
@@ -110,9 +116,9 @@ EVD-0006 resolves EVD-0001. EVD-0007 and EVD-0010 resolve EVD-0002 and EVD-0005.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | Await the review of this change | none | Governance Architect | none |
-| AC-0002 | undecided | pending | none | Await the review of this change | none | Governance Architect | none |
-| AC-0003 | undecided | pending | none | Await the review of this change | none | Governance Architect | none |
+| AC-0001 | undecided | pending | none | Reviewed; await the repository owner | none | Governance Architect | none |
+| AC-0002 | undecided | pending | none | Reviewed; await the repository owner | none | Governance Architect | none |
+| AC-0003 | undecided | pending | none | Reviewed; await the repository owner | none | Governance Architect | none |
 
 ##### Remaining Conditions
 

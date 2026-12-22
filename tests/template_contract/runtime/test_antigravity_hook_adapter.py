@@ -83,6 +83,35 @@ class AntigravityHookAdapterTests(unittest.TestCase):
                     )
                     self.assertEqual(expected, result["decision"])
 
+    def test_powershell_spelling_and_the_command_directory_are_read(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for name, branch in (("work", "feat/x"), ("prot", "main")):
+                repo = str(root / name)
+                subprocess.run(["git", "init", "-q", "-b", branch, repo], check=True)
+                identity = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
+                commit = ["commit", "-q", "--allow-empty", "-m", "init"]
+                subprocess.run(["git", "-C", repo, *identity, *commit], check=True)
+            for expected, command, where in (
+                ("deny", "git push origin `\n main", None),
+                ("deny", r"C:\Git\cmd\git.exe push origin main", None),
+                ("deny", "git push", "prot"),
+                ("ask", "git push", "missing"),
+                ("ask", "git push", 7),
+                ("allow", "ls", 7),
+            ):
+                with self.subTest(command=command, where=where):
+                    payload = json.loads(self._payload(root, "PreToolUse", command))
+                    payload["cwd"] = str(root / "work")
+                    if where is not None:
+                        payload["toolCall"]["args"]["Cwd"] = (
+                            str(root / where) if isinstance(where, str) else where
+                        )
+                    result = adapter.handle_hook_bytes(
+                        json.dumps(payload).encode(), canonical_workspace_root=root
+                    )
+                    self.assertEqual(expected, result["decision"])
+
     def test_a_missing_guard_asks_on_delivery_and_keeps_its_own_denials(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

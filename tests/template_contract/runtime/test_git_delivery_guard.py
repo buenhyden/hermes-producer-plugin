@@ -73,7 +73,14 @@ class PowerShellTests(RepoCase):
         )
         self.expect(
             "ask",
-            ["Set-Location ..; git push", "Push-Location x; git push origin HEAD"],
+            [
+                "Set-Location ..; git push",
+                "Push-Location x; git push origin HEAD",
+                # The rewrite must never hide a push that PowerShell would run.
+                '"<#"; git push origin main; "#>"',
+                '"<#"; git push origin main; "#>"; git push origin docs/x',
+                'echo "`""; git push origin main; echo "`""',
+            ],
             tool="PowerShell",
         )
         self.expect(

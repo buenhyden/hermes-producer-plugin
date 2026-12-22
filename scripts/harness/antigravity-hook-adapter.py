@@ -25,7 +25,7 @@ from memory_state_guard import (  # noqa: E402
 
 # The Claude hook owns the reading of a push or merge; both providers share it.
 GUARD = Path(__file__).resolve().parents[2] / ".claude/hooks/git-delivery-guard.py"
-GUARD_SECONDS = 8  # below the 10-second hook timeout of the capability registry
+GUARD_SECONDS = 4  # per reading; two stay below the registry's 10-second timeout
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -57,15 +57,21 @@ def _parse_strict_json(raw: bytes) -> dict[str, object]:
 
 
 def _delivery_decision(command: str, cwd: str) -> tuple[str, str] | None:
+    risky = re.search(r"\b(push|send-pack|merge)\b", command, re.IGNORECASE)
     spec = importlib.util.spec_from_file_location("git_delivery_guard", GUARD)
     guard = importlib.util.module_from_spec(spec)
     try:
         spec.loader.exec_module(guard)
     except OSError:
-        if re.search(r"\b(push|send-pack|merge)\b", command):
-            return "ask", "the delivery guard file is missing"
-        return None
-    return guard.decide_in_time(command, cwd, seconds=GUARD_SECONDS)
+        return ("ask", "the delivery guard file is missing") if risky else None
+    if risky and not Path(cwd).is_dir():
+        return "ask", "the command directory cannot be read"
+    # The payload does not name the shell, so the stricter of both readings wins.
+    found = [
+        guard.decide_in_time(command, cwd, powershell, GUARD_SECONDS)
+        for powershell in (False, True)
+    ]
+    return next((x for x in found if x and x[0] == "deny"), found[0] or found[1])
 
 
 def _check_command_guard(
@@ -83,7 +89,10 @@ def _check_command_guard(
                 "deny",
                 f"blocked forbidden delivery command matching {pattern.pattern}",
             )
-    return _delivery_decision(command, cwd)
+    where = args.get("Cwd", args.get("cwd", ""))
+    # An unreadable directory becomes one that does not exist, which asks.
+    where = str(Path(cwd, where)) if isinstance(where, str) else "\0"
+    return _delivery_decision(command, where)
 
 
 def handle_hook_bytes(

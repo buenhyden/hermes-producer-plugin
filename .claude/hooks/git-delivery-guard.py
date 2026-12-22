@@ -386,7 +386,11 @@ def from_powershell(command):
 def decide(command, cwd, powershell=False):
     """check(), with every failure on a risky line turned into an ask."""
     if powershell:
-        command = from_powershell(command)
+        found = decide(from_powershell(command), cwd)
+        # The rewrite knows no quotes, so these spellings could hide a command.
+        if not found and RISKY.search(command) and re.search("<#|`[\"']", command):
+            return "ask", "PowerShell quoting that the guard cannot read"
+        return found
     risky = RISKY.search(command) is not None
     try:
         return check(command, cwd)

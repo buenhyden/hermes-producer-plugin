@@ -1,10 +1,10 @@
 ---
 title: "Execute product version policy and open record settlement"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0071-TSK-0001"
 parent_ids: ["SPEC-0071-PLAN-0001"]
@@ -114,7 +114,7 @@ The hosted PR checks, the merge, and the decision of the repository owner on the
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Producer product version, release tag and local-change rule | `docs/00.workspace/03.process/0009-versioning.md` | Section 6 | pending PR merge | not-needed | Pending | none | Review |
+| PROM-0001 | Producer product version, release tag and local-change rule | `docs/00.workspace/03.process/0009-versioning.md` | Section 6 | `8ab70762914fec99995025e18f3e0a38683e757f` | not-needed | Pending | none | Review |
 
 ##### Next Owner
 

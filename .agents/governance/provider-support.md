@@ -1,6 +1,6 @@
 ---
 title: "Provider Support Matrix"
-version: "8.4.0"
+version: "8.4.1"
 type: "governance/provider"
 status: "active"
 owner: "Governance Architect"
@@ -80,7 +80,7 @@ evidence named in Gaps and Fallbacks.
 | Codex | `.agents/skills/*/SKILL.md` | Skills read from `.agents/skills` up to the repository root | adopted as the common Skill source |
 | Codex | `agents/openai.yaml` in a Skill | display and `allow_implicit_invocation` metadata | generated; implicit invocation off |
 | Antigravity | `AGENTS.md` (workspace root) | workspace root instructions loaded up to repository root; nested `docs/**/AGENTS.md` are not auto-rediscovered on file access | adopted as the common entrypoint; nested folder routing requires explicit root routing |
-| Antigravity | native `hooks.json` under `.agents/` | official events `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` | adapter implemented (`scripts/harness/antigravity-hook-adapter.py`, `A06-HOOKS`); it denies a force push and takes the two delivery limits from the Claude guard; no native `hooks.json` is configured under `.agents/`; live runtime `NOT_RUN` |
+| Antigravity | native `hooks.json` under `.agents/` | official events `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` | adapter implemented (`scripts/harness/antigravity-hook-adapter.py`, `A06-HOOKS`); it denies a force push and takes the two delivery limits from the Claude guard, in the stricter of the POSIX and PowerShell readings and in the directory that the command names; no native `hooks.json` is configured under `.agents/`; live runtime `NOT_RUN` |
 | Antigravity | `.agents/rules/*.md` and `.agents/agents/*.md` | provider-native rules (explicit `trigger`) and subagent definitions | planned (`A06-HOOKS`); native-asset syntax preserved without common Markdown envelope |
 | Antigravity | `.agents/skills/*/SKILL.md` | Skills discovered under `.agents/skills/` | shared common Skill source; live Antigravity loading requires separate observation |
 
@@ -258,7 +258,8 @@ no multiple-provider review is added to ordinary changes or CI events.
   destructive-command denies and the ask rules do not. It rewrites a PowerShell
   line to POSIX spelling first (backtick continuation, backslash paths,
   `{ }` blocks, `<# #>` comments and a `$x =` prefix), and a push without an explicit destination after
-  `Set-Location` and its like asks. It strips comments, continuation lines and heredoc
+  `Set-Location` and its like asks, as does a push or merge line with `<#` or a
+  backtick before a quote when nothing else decided. It strips comments, continuation lines and heredoc
   bodies, splits each command into simple commands, drops redirects, looks
   past variable prefixes and the wrappers `env`, `sudo`, `nice`, `timeout`,
   `stdbuf`, `rtk` and the like (with their option values), into `bash -c`
@@ -285,8 +286,7 @@ no multiple-provider review is added to ordinary changes or CI events.
   aliases (`gp`, `gpf!`), git config file aliases and `!` shell aliases
   (`-c alias.x='!…'`), `nocorrect`/`noglob`, commands in a script run by
   file or in another interpreter's string (`cmd /c`, `pwsh -Command`,
-  `Start-Process`), a `Set-Location` inside `( )`, PowerShell spelling that
-  reaches the Antigravity adapter, commands run through another
+  `Start-Process`), a `Set-Location` inside `( )`, commands run through another
   program's option (`sort --compress-program`, `--receive-pack`),
   unlisted or shell-acting wrappers (`doas`, `su -c`, `script -c`,
   `env -S`) and abbreviated wrapper long options, `git` reached under
