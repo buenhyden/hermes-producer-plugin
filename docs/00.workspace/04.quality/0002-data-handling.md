@@ -1,30 +1,16 @@
 ---
 title: "Data Handling"
-version: "4.0.3"
+version: "4.0.4"
 type: "governance/control"
 status: "active"
 owner: "Security Engineer"
-updated: "2026-12-14"
+updated: "2026-12-22"
 artifact_id: "WS-QUA-0002"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Data Handling
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Data Handling. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Security Engineer. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -175,23 +161,3 @@ This policy records no separate migration or adoption step.
 - [Memory and context](../../../.agents/governance/memory-and-context.md)
 - [GitHub governance](../03.process/0004-github-repository-governance.md)
 - Project Operations policies (`docs/05.operations/README.md`)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

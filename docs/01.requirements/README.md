@@ -1,6 +1,6 @@
 ---
 title: "Requirements Hub"
-version: "5.0.3"
+version: "5.0.4"
 type: "common/readme"
 status: "active"
 owner: "Product Manager"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Requirements Hub
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Requirements Hub. 목적과 독자: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-소유자: Product Manager. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -89,23 +75,3 @@ Architecture 선택, Spec 범위의 설계와 Task, 운영 절차와 과거 이�
 ###### Transition and Exit
 
 요구사항 문서의 효력은 해당 Requirement Package의 `status`에 기록합니다. 실행 승인, 증거와 완료 판정은 소유 Spec Package의 Task가 기록하며, 철회된 Requirement의 ID는 이력으로 남습니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

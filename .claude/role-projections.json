@@ -17,7 +17,7 @@
       "effort": "medium"
     },
     "implementation": {
-      "model": "sonnet",
+      "model": "opus",
       "effort": "high"
     },
     "bounded": {
@@ -87,8 +87,8 @@
   "model_policy": {
     "eligible_alternatives": {
       "reasoning": ["opus"],
-      "operations": ["sonnet"],
-      "implementation": ["opus"],
+      "operations": ["fable"],
+      "implementation": ["fable"],
       "bounded": ["haiku"]
     },
     "excluded_models": [],

@@ -1,29 +1,15 @@
 ---
 title: "Documentation Hub Index"
-version: "3.0.2"
+version: "3.0.3"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Documentation Hub Index
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Documentation Hub Index. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Docs Governance. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -134,23 +120,3 @@ lifecycle 검사를 확인합니다.
 이력이 보관합니다. [Archive catalog](./98.archive/README.md)는 disposition
 디렉터리를 안내하고, 보존 방식은 Registry의 `retention_mode`가 소유합니다.
 이전 원문은 새 문서 양식에 맞추어 다시 쓰지 않습니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

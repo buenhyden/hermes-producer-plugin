@@ -1,29 +1,15 @@
 ---
 title: "Workspace Maintenance"
-version: "2.0.2"
+version: "2.0.3"
 type: "common/readme"
 status: "active"
 owner: "Ops Manager"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Maintenance
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Workspace Maintenance. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Ops Manager. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -101,23 +87,3 @@ Engineer가, 런타임 준비는 Infra DevOps가 소유합니다.
 
 현재 구성원이 바뀌면 이 Documents 표를 갱신합니다. 실행·복구·인수 근거는
 소유 Task에 남깁니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

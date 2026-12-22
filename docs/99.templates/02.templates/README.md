@@ -1,29 +1,15 @@
 ---
 title: "Template Forms"
-version: "4.0.1"
+version: "4.0.2"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin document templates", "layer": "template"}
 ---
 # Template Forms
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Template Forms. 목적과 독자: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-소유자: Docs Governance. 대상: hermes-producer-plugin document templates. 책임 계층: `template`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -128,23 +114,3 @@ digest가 같은 변경에서 갱신되고, 현재 문서는 form-migration rece
 양식을 폐지할 때는 그 profile의 대상 문서, `consumer_paths`의 소비자와 Stage 99
 README의 링크를 같은 변경에서 정리합니다. 각 문서의 상태 전이와 승격은 이 폴더가
 아니라 문서 자신의 profile과 SDLC가 정합니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

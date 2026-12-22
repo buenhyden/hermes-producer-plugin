@@ -1,6 +1,6 @@
 ---
 title: "Harness Governance"
-version: "6.1.3"
+version: "6.1.4"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Harness Governance
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Harness Governance. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -257,23 +243,3 @@ recorded checks are those under Verification.
 - [Provider Support](./provider-support.md)
 - [Environment Readiness](../../docs/00.workspace/05.environment/0001-environment-readiness.md)
 - [Scripts Inventory](../../scripts/README.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

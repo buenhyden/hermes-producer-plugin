@@ -1,6 +1,6 @@
 ---
 title: "Formatting and Linting Ownership"
-version: "3.1.2"
+version: "3.1.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Formatting and Linting Ownership
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Formatting and Linting Ownership. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -61,7 +47,7 @@ tool owns.
 | --- | --- | --- | --- | --- |
 | R1 | Formatter and linter execution | `.pre-commit-config.yaml` owns formatter and linter versions and file scopes; local final-index hooks provide read-only feedback; formatting/fixing is an explicitly invoked writer followed by review, restaging and checks of changed inputs, and hooks do not silently correct the candidate; canonical worktree and server checks consume the same tool contracts read-only, and server checks report violations without rewriting the candidate; a tool configuration outside the adopted consumers binds only its explicit invocations; every current declaration agrees with its consumer or is corrected (section 1) | The local final-index hooks, the canonical worktree and server checks | Check results |
 | R2 | Hosted check blocking and local hook results | Record the observed server setting and its date in the Stage 90 Data family; use a local hook result as evidence for its own invocation and input (section 1) | `bash scripts/ws.sh setup` reports hook configuration | The Stage 90 Data record; the local hook result |
-| R3 | Commit-stage evidence | The always-run hook executes `bash scripts/ws.sh validate --profile changed --base HEAD --stage commit` against the final index and its staged configuration, enforcing `final-index-style` (whitespace, `ruff format --check`, `ruff check`, `prettier --check`) without duplicating `.pre-commit-config.yaml`'s staged `markdownlint-cli2`, `yamllint`, or `shellcheck` hooks; unstaged bytes or configuration cannot stand in for final-index evidence; a formatter's changed bytes invalidate earlier evidence, and the affected checks are rerun against the resulting tree before claiming completion (section 1) | The always-run commit hook | The selected plan's reported input scope and check results |
+| R3 | Commit-stage evidence | The always-run hook executes `scripts/validation/cli.py --profile changed --base HEAD --stage commit` against the final index and its staged configuration, enforcing `final-index-style` (whitespace, `ruff format --check`, `ruff check`, `prettier --check`) without duplicating `.pre-commit-config.yaml`'s staged `markdownlint-cli2`, `yamllint`, or `shellcheck` hooks; unstaged bytes or configuration cannot stand in for final-index evidence; a formatter's changed bytes invalidate earlier evidence, and the affected checks are rerun against the resulting tree before claiming completion (section 1) | The always-run commit hook | The selected plan's reported input scope and check results |
 | R4 | Hook file filters and exclusions | A formatter that must not rewrite a generated adapter names that path in its own hook; each provider path still needs an owner for the observation a staged hook cannot make; a global exclusion must not match a path that a stage itself supplies (section 1) | The staged secret scanners, `secret-scan`, the hosted Gitleaks job, the runtime contract check and `shell-lint` | none |
 | R5 | Hook stages and installation | Every stage the configuration uses is named in its install list, and `bash scripts/ws.sh setup` states a disposition for each of those types (section 1) | `bash scripts/ws.sh setup` | The setup report |
 | R6 | `shell-lint` roots | The roots stay explicit, and the list is bound to the shell files the repository tracks so a script added outside it is reported instead of silently unchecked (section 1) | `shell-lint` | The reported unchecked script |
@@ -118,7 +104,7 @@ profile it invokes observes the whole workspace rather than the staged files.
 The global exclusion of the provider roots was then removed, so the
 filename-passing hooks reach a provider-only commit instead of matching nothing.
 The always-run hook executes
-`bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`
+`scripts/validation/cli.py --profile changed --base HEAD --stage commit`
 (routing through the managed Windows Python toolset on native Windows and
 `python3` on POSIX). It selects and checks the final index candidate with its
 staged configuration, enforcing `final-index-style` (staged whitespace,
@@ -285,23 +271,3 @@ policy's current revision. This policy records no separate migration or adoption
 - [CI/CD Workflow](../../docs/00.workspace/03.process/0001-ci-cd-workflow.md)
 - [Standards](../../docs/00.workspace/01.project/0001-standards.md)
 - [CI Quality Check](../skills/ci-quality-check/SKILL.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

@@ -3,11 +3,11 @@ name: "ops-sop"
 description: "Turn repeatable operational work into a governed Stage 05 document without inventing a document form. Use this Skill when a procedure, runbook, guide, or first-response flow must be written, revised, or verified for stable service ownership."
 metadata:
   title: "Ops SOP"
-  version: "5.0.4"
+  version: "5.0.5"
   type: "governance/skill"
   status: "active"
   owner: "Ops Manager"
-  updated: "2026-11-19"
+  updated: "2026-12-22"
 ---
 
 # Ops SOP
@@ -23,8 +23,8 @@ ownership.
 
 ### When Not to Use
 
-- Do not use it for a runbook, an incident or a postmortem: those are SRE Ops
-  work, not a standard operating procedure.
+- Do not use it for an operations policy, an incident or a postmortem: those are
+  SRE Ops work, not a standard operating procedure.
 - The boundary with SRE Ops is read from [Ops Manager](../../roles/ops-manager.md)
   and [SRE Ops](../../roles/sre-ops.md), whose Allowed Changes give each
   operations tree one owner.

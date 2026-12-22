@@ -1,6 +1,6 @@
 ---
 title: "Budget and Context Control"
-version: "5.0.3"
+version: "5.0.4"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Budget and Context Control
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Budget and Context Control. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -102,7 +88,7 @@ native runtime applied it. The existing mechanisms are:
 | --- | --- | --- |
 | Workflow job wall-clock | `timeout-minutes` required by `scripts/validation/workflow_shape.py` | Static declaration; hosted job enforcement requires a run receipt. |
 | Concurrent workflow runs | top-level `concurrency` with cancellation required for qualifying triggers by the workflow shape check | Static workflow/ref declaration; a hosted observation establishes cancellation. |
-| Provider hook wall-clock | hook `timeout` in `.claude/settings.json` | Configured per invocation; direct caller-deadline tests do not prove native timeout enforcement. |
+| Provider hook wall-clock | hook `timeout` in `.claude/settings.json` and `.codex/hooks.json` | Configured per invocation; direct caller-deadline tests do not prove native timeout enforcement. |
 | Correction-loop stopping conditions | `scripts/harness/correction-loop.py` and its local tests | Observed only for iterations executed through that helper; it is not a wall-clock timeout engine. |
 
 Adding a control requires an existing mechanism and scoped evidence. Name a
@@ -266,23 +252,3 @@ policy's current revision. An amendment updates its affected consumers under the
 - [Memory and Context](./memory-and-context.md)
 - [Harness Governance](./harness-library.md)
 - [CI/CD Workflow](../../docs/00.workspace/03.process/0001-ci-cd-workflow.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

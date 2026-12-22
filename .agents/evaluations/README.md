@@ -1,6 +1,6 @@
 ---
 title: "Evaluation Surface"
-version: "2.0.3"
+version: "2.0.4"
 type: "common/readme"
 status: "active"
 owner: "Agent Evaluator"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Evaluation Surface
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Evaluation Surface. 목적과 독자: [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Agent Evaluator. 대상: hermes-producer-plugin agent execution. 책임 계층: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -122,23 +108,3 @@ Documents에 나열된 기록만 이 표면의 실제 평가 범위입니다. �
 - [Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md)
 - [Project Initialization Intake](../../docs/00.workspace/03.process/0005-project-initialization-intake.md)
 - [Documentation Protocol](../../docs/00.workspace/03.process/0002-documentation-protocol.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Workflow](#workflow).
-
-### 확인 기준
-
-내용: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-관련 문서: [Related Documents](#related-documents).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

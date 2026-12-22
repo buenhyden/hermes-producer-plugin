@@ -1,29 +1,15 @@
 ---
 title: "Governed Skills Catalog"
-version: "3.0.2"
+version: "3.0.3"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Governed Skills Catalog
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Governed Skills Catalog. 목적과 독자: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-소유자: Governance Architect. 대상: hermes-producer-plugin agent execution. 책임 계층: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -105,23 +91,3 @@ Skill은 SDLC Gate가 아닙니다.
 ###### Transition and Exit
 
 이 카탈로그 자체에는 상태 전이가 없습니다. Skill의 추가·활성화·교체는 [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)의 승인을 거치며, 구성원이 바뀌면 Documents 표를 갱신합니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

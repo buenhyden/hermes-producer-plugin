@@ -1,6 +1,6 @@
 ---
 title: "Documentation Protocol"
-version: "20.3.0"
+version: "20.3.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -10,21 +10,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Documentation Protocol
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Documentation Protocol. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -111,7 +97,7 @@ follow section 5.
 | R48 | A path marked `linguist-vendored` | It is third-party content kept as received; the descendant-listing, Korean-first, and README identifier checks skip a vendored README, the path-label and cross-link checks do not; a README a Registry target governs is never vendored; the project owns and reviews the marking and never marks a document it authors (section 4). | the named checks (section 4) | none |
 | R49 | Numbered-stage references outside `docs/` | Individual numbered-stage documents must not become current runtime authority through a reference, across root, provider and GitHub surfaces, Skill resources, templates, and generated output in every listed link form; normalize encoded targets, case, separators, anchors and slash-containing refs before checking; a fence is not an exemption and invalid fixtures must have a bounded test purpose; review plain paths, identifiers and historical decisions semantically, since replacing a forbidden link with an ID does not remove its authority claim; issue forms may collect optional coordination IDs and acceptance context without treating them as policy (section 4). | checking and semantic review (section 4) | none |
 | R50 | Machine access to a target | It is a separate consumer relationship, not a citation exception; admission names the target or validated selector, actual consumer, necessity and validity boundary, and a claimed consumer alone supplies no proof; only the admitted relationships section 4 lists exist, and other relationships require review at this owner before use; no Stage 99 wildcard, matching extension, sibling file or arbitrary Markdown reference inherits admission; removing a consumer invalidates its admission (section 4). | review at this owner (section 4) | The owning Task records the concrete inventory and verification (section 4). |
-| R51 | Links to the Archive | A current document may link to the Archive index; a link to a former Stage 98 body can record a Git-history reference under ADR-0014; preserve published historical citations; current Requirements, Architecture and Specs may not cite an archived body as an explicit normative target in `Normative` and `Normative Links` sections and Spec requirement and architecture authority cells (section 4). | readiness (section 4) | none |
+| R51 | Links to the Archive | A current document may link to the Archive index; a link to a former Stage 98 body can record a Git-history reference under upstream ADR-0014; preserve published historical citations; current Requirements, Architecture and Specs may not cite an archived body as an explicit normative target in `Normative` and `Normative Links` sections and Spec requirement and architecture authority cells (section 4). | readiness (section 4) | none |
 | R52 | Link roles | A link has one of four roles the Registry's `link_classes` define: a normative link cites the canonical owner's ID, the applied edition and the applied scope, and must resolve (Related Documents and traceability entries are normative); an evidence link is a Task Evidence Location naming the candidate revision, input, result and location of a check; a historical link is `commit:path` with byte-for-byte recovery and is not authority; a navigation link asserts only that its target, and its anchor when it names one, exists (section 4). | Registry `link_classes` (section 4) | none |
 | R53 | Release document role and relation keys | No profile registers a separate Release document role under any name; release facts belong to Task evidence, the operations procedures, Git tags, GitHub Releases and the CHANGELOG release history; among frontmatter relation keys, only the supersession pair is written on both sides (section 4). | the Registry check; `cross-links`; the lifecycle check (section 4) | none |
 | R54 | Evidence artifacts and transient records versus governed Stage 05 documents | Runtime logs, CI artifacts, agent memory and context, and Vault or personal knowledge areas follow their own owners, not section 5; governed Stage 05 documents, incidents and postmortems included, follow section 5 (Exclusions). | none | none |
@@ -128,7 +114,7 @@ follow section 5.
 | R65 | A retained body and supersession | A retained body is historical evidence, never current authority; historical approval is not re-evaluated by current validation; missing history or approval provenance is unavailable, never approval; both sides of a supersession pair are written in the same change (section 5). | lifecycle validation of `superseded_by` and `supersedes` (section 5) | none |
 | R66 | Parallel Tasks | A canonical role name is no exclusive executor ID and does not limit the number of Tasks; independent parallel work names write scopes that do not overlap the actual assignees under Role Activation and is reviewed separately; the checks for a non-empty Task owner, duplicate paths, authority, state and history stay, and the registered WIP controls do not change (section 5). | the named checks (section 5) | none |
 | R67 | Registry profile fields | Profiles declare fields only when their lifecycle needs the meaning (section 6). | none | none |
-| R68 | Incidents and Postmortems | A resolved Incident records an actual timezone-qualified resolution timestamp and observed closure evidence; the Postmortem decision, rationale and owner are recorded in the Incident's Evidence > Follow-up Owners; a resolved Incident may stand without a Postmortem; an existing Postmortem retains its package identity and requires a resolved Incident before publication; published Postmortems retain substantive analysis and corrective actions with accountable owner, observable review/resume trigger, current tracking owner and verification (section 6). | none | The Incident's Evidence > Follow-up Owners (section 6). |
+| R68 | Incidents and Postmortems | A resolved Incident records an actual timezone-qualified resolution timestamp and observed closure evidence; the Postmortem decision, rationale and owner are recorded in the Incident's Resolution > Remaining Work; a resolved Incident may stand without a Postmortem; an existing Postmortem retains its package identity and requires a resolved Incident before publication; published Postmortems retain substantive analysis and corrective actions with accountable owner, observable review/resume trigger, current tracking owner and verification (section 6). | none | The Incident's Resolution > Remaining Work (section 6). |
 | R69 | Superseding a published Postmortem | It becomes `superseded` only when the owner, with the operations decision owner, names a published Postmortem in another Incident bundle that re-analyzes the same causal scope and carries every open corrective action, and both record the reciprocal relation; `superseded` keeps the analysis and action body and the linked Incident's resolution grounds; otherwise it stays `published`, and a predecessor already under `03.resolved/` is replaced by a current successor, never by editing the retained body (section 6). | the machine check; SRE Ops judges the actual handoff of open actions (section 6) | Review grounds comparing cause scope, current tracking owner of each action and verification condition (section 6). |
 | R70 | Lifecycle dates, events and empty values | A voluntarily chosen date is an action detail, not a work-permission deadline; resolving, publishing, completing corrective work and approving disposition are separate events; optional fields with no value are omitted; placeholders, empty values, impossible dates, and fake transitions do not supply evidence; native and frozen documents keep their applicable form (section 6). | none | none |
 | R71 | New documents reviewed, approved or executed before their first Git commit | Only for the explicitly registered profiles and destinations, an owning Task records the target identity, valid lifecycle path, actual prospective approving instruction, applicable authority and observed evidence, referenced through the Registry's conditional authorization field; a new accepted ADR additionally has an adoption reference from current authority; a new completed package meets all ordinary completion checks; this is no permission to invent intermediate commits or skip states; a bare terminal status, version, actor name or empty evidence does not qualify; no actual unit action inherits authorization from this mechanism (section 6). | the provider/human boundary authenticates approval; local checks verify declared scope and structure (section 6) | The owning Task's record (section 6). |
@@ -255,7 +241,8 @@ this ledger.
 Every classification folder under a Stage is numbered `NN.name`; an entity
 folder that already carries `####-slug` or `YYYY` keeps its name, and a
 folder is created only when it holds a document. The numbered layout is:
-Stage 00 `01.project`, `03.process`, `04.quality` and `05.environment`;
+Stage 00 `01.project`, `02.architecture`, `03.process`, `04.quality`,
+`05.environment` and `06.maintenance`;
 Stage 02 `01.descriptions` and `02.decisions`; each Spec Package
 `01.tasks` and `02.contracts`; Stage 05 `01.guides`, `02.policies`,
 `03.runbooks` and `04.incidents`; Stage 90 `01.research`, `02.audits` and
@@ -604,7 +591,9 @@ receipt; Spec states acceptance and Tasks link verification evidence to it.
   Overview, Scope, Access and Recovery and Related Documents. In a README
   bound to a form, each section carries its registered H3s in the registered
   order in the logical role payload. For a current common-envelope document,
-  the physical H2/H3 are the four/eight headings of WORKSPACE-DOCUMENT-CORE;
+  the physical H2/H3 come from the four/eight headings of WORKSPACE-DOCUMENT-CORE,
+  in order. Only the Body and Rules section is required. Omit any other outer
+  section that would repeat the front matter or link back to the same document;
   these role sections are nested under its Body and Rules payload and consumed
   through the shared logical view. No unregistered outer or role heading is
   added. Native Markdown outputs retain their own grammar. The Documents index
@@ -680,7 +669,7 @@ receipt; Spec states acceptance and Tasks link verification evidence to it.
   inherits admission. Removing a consumer invalidates its admission; the
   owning Task records the concrete inventory and verification.
 - A current document may link to the Archive index for discovery. A link to a
-  former Stage 98 body can record a Git-history reference under ADR-0014.
+  former Stage 98 body can record a Git-history reference under upstream ADR-0014.
   Preserve published historical citations, including links to a document that
   has left the tree. For current Requirements, Architecture and Specs,
   readiness rejects an archived body as an explicit normative target.
@@ -805,7 +794,7 @@ contents and leaves only with that directory. A Stage 90 pack README belongs to
 its pack and leaves with it under `git-history-only`.
 
 Every profile declares one `retention_mode`: `move-frozen-body`,
-`sealed-record`, `git-history-only`, or `retain-in-place`. Under ADR-0014,
+`sealed-record`, `git-history-only`, or `retain-in-place`. Under upstream ADR-0014,
 Stage 98 keeps its catalog README and the disposition directories a later move
 creates. Git history is the only recovery record for a former Stage 98 body:
 its original path, the commit that moved it and its bytes. No Stage 98 record
@@ -840,8 +829,8 @@ Registry profiles declare fields only when their lifecycle needs the meaning.
 A resolved Incident records an actual timezone-qualified resolution timestamp and
 observed closure evidence. The current operations policy determines whether a
 Postmortem is needed from incident risk and actual follow-up consumers; record
-the decision, rationale and owner in the Incident's Evidence > Follow-up
-Owners. A resolved Incident
+the decision, rationale and owner in the Incident's Resolution > Remaining
+Work. A resolved Incident
 may stand without a Postmortem. An existing Postmortem retains its package
 identity and requires a resolved Incident before publication. Published
 Postmortems retain substantive analysis and corrective actions with accountable
@@ -877,7 +866,7 @@ evidence does not qualify. The provider/human boundary authenticates approval;
 local checks verify its declared scope and structure. No actual unit action
 inherits authorization from this authoring mechanism.
 
-Lifecycle migrations are owned by the Registry. A later schema change adds a document-contract generation only through a decision that states how current documents move to it (ADR-0022, which superseded ADR-0016, and ADR-0023, which made generation 9 current and kept completed generation-8 packages frozen). Removed readers, adoption markers and migration records remain in Git history.
+Lifecycle migrations are owned by the Registry. A later schema change adds a document-contract generation only through a decision that states how current documents move to it (upstream ADR-0022, which superseded upstream ADR-0016, and upstream ADR-0023, which made generation 9 current and kept completed generation-8 packages frozen). Removed readers, adoption markers and migration records remain in Git history.
 
 ###### 7. Runtime output and context
 
@@ -1030,23 +1019,3 @@ policy's current revision. An amendment updates its affected consumers under the
 - Project Architecture (`docs/02.architecture/README.md`)
 - [Memory and Context](../../../.agents/governance/memory-and-context.md)
 - Stage 99 Templates (`docs/99.templates/README.md`)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

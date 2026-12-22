@@ -1,6 +1,6 @@
 ---
 title: "Claude Runtime Surface"
-version: "2.2.3"
+version: "2.2.4"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin provider support", "layer": "provider
 ---
 # Claude Runtime Surface
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Claude Runtime Surface. 목적과 독자: [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Governance Architect. 대상: hermes-producer-plugin provider support. 책임 계층: `provider`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -45,8 +31,8 @@ Claude-native 동작을 변경하는 유지 관리자, 그리고 Claude 런타�
 `settings.json`, `hooks/**`, `agents/*.md`, 그리고
 생성된 `skills/*/SKILL.md` entrypoint입니다. 루트 `CLAUDE.md`는 공통 진입점 `AGENTS.md`,
 bootstrap과 승인 정책을 직접 import합니다. `AGENTS.md`에는 provider 전용 문법이 없습니다.
-Claude는 폴더별 `AGENTS.md`를 자동으로 읽지 않으며, 루트 `AGENTS.md`의
-규칙에 따라 작업 폴더에 가장 가까운 것을 읽습니다.
+폴더별 `AGENTS.md`는 같은 폴더의 `CLAUDE.md`가 import해 전달합니다. 전달되지
+않으면 루트 `AGENTS.md`의 규칙에 따라 작업 폴더에 가장 가까운 것을 읽습니다.
 네이티브 원본은 모델·effort·도구·Skill 설정과 선택 제한을 소유합니다.
 생성된 역할 메타데이터는 이름, 설명과 하나의 정규 역할 경로를 가지며 모든
 역할에 `tools` allowlist를 유지합니다. 그 allowlist를 생략하면
@@ -167,23 +153,3 @@ native deny 규칙 아래 소유한 dummy source만 대상으로 쓰기 도구�
 - [Provider Support Matrix](../.agents/governance/provider-support.md)
 - [Harness Governance](../.agents/governance/harness-library.md)
 - [Role Routing](../.agents/governance/role-routing.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Workflow](#workflow).
-
-### 확인 기준
-
-내용: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-관련 문서: [Related Documents](#related-documents).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

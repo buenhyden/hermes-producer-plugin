@@ -3,7 +3,7 @@ name: "ci-quality-check"
 description: "Diagnose workspace quality failures and specify the owning check change without creating a second workflow or hook inventory. Use when a CI failure must be traced to its contract or a proposed check needs reproducible evidence; executable changes go to Platform Engineer and workflow changes to Infra DevOps."
 metadata:
   title: "CI Quality Check"
-  version: "6.0.5"
+  version: "6.0.6"
   type: "governance/skill"
   status: "active"
   owner: "QA Inspector"
@@ -183,8 +183,9 @@ profile name does not establish the required phase scope.
 
 The stack-absent question is the one most often handed to judgement when a
 command already answers it. The root Producer is Python run by its own
-runner and declares no stack manifest, so confirm the reported state: read its stack lines,
-which report each language check as not required rather than failed. A new
+runner and declares no stack manifest, so confirm the reported state: run
+`python3 scripts/validation/security.py dependency-audit` and read its audit
+lines, which report an absent stack as not required rather than failed. A new
 check that fails here has not skipped cleanly, whatever it does on a checkout
 that has a stack.
 

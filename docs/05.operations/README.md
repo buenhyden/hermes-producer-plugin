@@ -1,6 +1,6 @@
 ---
 title: "Operations Hub"
-version: "4.0.4"
+version: "4.0.5"
 type: "common/readme"
 status: "active"
 owner: "Ops Manager"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # Operations Hub
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Operations Hub. 목적과 독자: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-소유자: Ops Manager. 대상: hermes-producer-plugin. 책임 계층: `product`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -58,7 +44,7 @@ Stage 05는 이 저장소의 실제 운영 조건에 적용하는 가이드, 정
 
 ##### Owners
 
-Guide·Runbook과 이 README는 Ops Manager가, Policy와 Incident는 SRE Ops가 작성합니다. 각 문서의 `owner`는 그 내용에 책임지는 역할을 적으며, 자체 호스팅 러너처럼 실행을 Infra DevOps가 맡는 문서에서는 작성 역할과 다를 수 있습니다.
+Guide·Runbook과 이 README는 Ops Manager가, Policy와 Incident는 SRE Ops가 작성합니다. 각 문서의 `owner`는 그 내용에 책임지는 역할을 적으며, 작성 역할과 다를 수 있습니다.
 
 ###### Classification
 
@@ -104,23 +90,3 @@ Documents 표는 index generator(`scripts/docs/update-doc-readme-index.sh`)가 �
 ###### Transition and Exit
 
 release template과 bootstrap 초기화는 하위 폴더의 프로젝트 문서를 비우고 이 README, incidents README, 폴더 라우터 `AGENTS.md`와 Claude import `CLAUDE.md`를 남깁니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

@@ -9,21 +9,9 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "product"}
 ---
 # {{TITLE}}
 
-## 문서 개요
-
-### 목적과 독자
-
-<!-- 작성 규칙: 이 문서의 목적과 실제 독자를 적습니다. Give people the project entry point: purpose, repository map, a first verified path and references. -->
-
-### 책임과 적용 범위
-
-<!-- 작성 규칙: Owns navigation and the Registry-driven Documents index; grants no policy authority. 다른 문서의 승인·인수 책임을 복제하지 않습니다. -->
+<!-- 작성 규칙: `본문과 규칙` 밖의 절은 본문과 front matter에 없는 내용이 있을 때만 남깁니다. 남길 내용이 없으면 제목까지 지웁니다. -->
 
 ## 내용 계약
-
-### 입력과 전제
-
-<!-- 작성 규칙: 실제 입력, 의존 설계와 적용 전제를 적습니다. 확인하지 않은 값을 사실로 쓰지 않습니다. -->
 
 ### 본문과 규칙
 

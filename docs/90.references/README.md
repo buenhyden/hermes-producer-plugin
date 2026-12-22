@@ -1,6 +1,6 @@
 ---
 title: "References Hub"
-version: "5.1.2"
+version: "5.1.3"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin reference evidence", "layer": "refere
 ---
 # References Hub
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: References Hub. 목적과 독자: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-소유자: Docs Governance. 대상: hermes-producer-plugin reference evidence. 책임 계층: `reference`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -123,23 +109,3 @@ Research 갱신은 출처 식별, 조회 일자, 증거 등급, 한계, 요구�
 `02.audits/README.md`, `03.data/README.md`와 폴더 라우터만 남기며, 지속 운영에
 필요한 최신 내용은 P17 이전에 `docs/00.workspace/` 또는 `docs/05.operations/`로
 이관합니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

@@ -1,6 +1,6 @@
 ---
 title: "Memory and Context"
-version: "7.3.0"
+version: "7.3.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Memory and Context
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Memory and Context. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -138,7 +124,7 @@ The rule text below is canonical; this table is its index.
    stale packet returns to the integrator without overwriting a partial result.
    The local checker observes supplied assignments only; it provides no global
    lock or discovery of other machines' writers.
-10. Both providers share one memory store,
+10. All providers in the shared memory contract share one memory store,
    `scripts/harness/memory-store.py`, at `.workspace-memory/memory.sqlite3` in
    the main worktree; every linked worktree resolves the same file and no
    second store is created. It keeps decision context, failure causes,
@@ -512,23 +498,3 @@ recorded checks are those under Verification.
 - [Data Handling](../../docs/00.workspace/04.quality/0002-data-handling.md)
 - Spec Packages (`docs/03.specs/README.md`)
 - Stage 90 References (`docs/90.references/README.md`)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

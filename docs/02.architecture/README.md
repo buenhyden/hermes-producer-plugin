@@ -1,6 +1,6 @@
 ---
 title: "Architecture Hub"
-version: "4.1.0"
+version: "4.1.1"
 type: "common/readme"
 status: "active"
 owner: "System Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Architecture Hub
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Architecture Hub. 목적과 독자: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-소유자: System Architect. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -39,7 +25,7 @@ Stage 02는 배포되는 hermes-producer-plugin의 제공 기능·공개 인터�
 
 ##### Excluded Responsibilities
 
-현재 dev의 설치·운영 binding은 [Workspace Architecture](../00.workspace/02.architecture/README.md)가, 유지 절차는 [Workspace Maintenance](../00.workspace/06.maintenance/README.md)가 소유합니다. 같은 하네스가 제품과 작업 도구로 사용돼도 각 설명은 자기 대상을 유지합니다.
+현재 작업환경의 설치·운영 binding은 [Workspace Architecture](../00.workspace/02.architecture/README.md)가, 유지 절차는 [Workspace Maintenance](../00.workspace/06.maintenance/README.md)가 소유합니다. 같은 하네스가 제품과 작업 도구로 사용돼도 각 설명은 자기 대상을 유지합니다.
 
 superseded된 ADR 본문은 active decision log에 남지 않으며, 그 이동은 Usage의 Checks에 있는 Transition and Exit가 기록합니다.
 
@@ -82,7 +68,7 @@ superseded된 ADR 본문은 active decision log에 남지 않으며, 그 이동�
 
 개별 구조 설명과 결정은 위 Documents 표의 해당 컬렉션에서 찾습니다. 작성 절차와 양식은 다음 정본을 따릅니다.
 
-공용 메모리 같은 현재 결정과 대체된 결정의 관계는 위 Documents 표의 결정 컬렉션에서 찾고, Architecture Description의 Requirement Disposition이 현재 요구사항별 owner를 연결합니다.
+현재 결정과 대체된 결정의 관계는 위 Documents 표의 결정 컬렉션에서 찾고, Architecture Description의 Requirement Disposition이 현재 요구사항별 owner를 연결합니다.
 
 - [문서 작성 절차](../00.workspace/03.process/0002-documentation-protocol.md)
 - [문서 양식 안내](../99.templates/README.md)
@@ -98,23 +84,3 @@ Architecture Description에서 소유 Requirement를 인용할 때는 현재 문
 ###### Transition and Exit
 
 superseded된 ADR 본문은 `superseded_by`로 후속 decision을 가리키고 active decision log에 남지 않습니다. 감사·보안 근거로 필요한 본문만 [Stage 98](../98.archive/README.md)의 `01.superseded/` 디렉터리로 옮기고, 나머지는 Git 이력이 보관합니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

@@ -47,7 +47,7 @@ A state-changing action outside the approved scope stops for user approval; a pa
 
 ### Checks
 
-Run from the repository root in the environment [Environment Readiness](docs/00.workspace/05.environment/0001-environment-readiness.md) prepares. At commit, the installed pre-commit hook runs the changed-path selection of `scripts/validation/cli.py` via `bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`; run it directly only where `bash scripts/ws.sh setup` reports that hook inactive, not again before a hooked commit; at a final handoff with unresolved impact, `bash scripts/ws.sh validate`. Exit 0 passes; any other exit or `NOT_RUN` is a failure that blocks completion under [postflight](docs/00.workspace/04.quality/0004-postflight.md). Folder routers add their folder's commands under the same rule.
+Run from the repository root in the environment [Environment Readiness](docs/00.workspace/05.environment/0001-environment-readiness.md) prepares. At commit, the installed pre-commit hook runs the changed-path selection of `scripts/validation/cli.py` with `--profile changed --base HEAD --stage commit`; run it directly, as `bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`, only where `bash scripts/ws.sh setup` reports that hook inactive, not again before a hooked commit; at a final handoff with unresolved impact, `bash scripts/ws.sh validate`. Exit 0 passes; any other exit or `NOT_RUN` is a failure that blocks completion under [postflight](docs/00.workspace/04.quality/0004-postflight.md). Folder routers add their folder's commands under the same rule.
 
 ### Reporting
 

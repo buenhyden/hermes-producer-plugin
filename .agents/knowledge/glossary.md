@@ -1,6 +1,6 @@
 ---
 title: "Repository Vocabulary"
-version: "6.0.3"
+version: "6.0.4"
 type: "governance/knowledge"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Repository Vocabulary
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Repository Vocabulary. Purpose and readers: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Inputs and assumptions: [Scope](#scope).
 
 ### 본문과 규칙
 
@@ -152,23 +138,3 @@ local glossary link here instead of carrying independent copies.
 - [Workspace Glossary](../../docs/00.workspace/01.project/0002-glossary.md)
 - [Documentation Protocol](../../docs/00.workspace/03.process/0002-documentation-protocol.md)
 - [Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [References](#references).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

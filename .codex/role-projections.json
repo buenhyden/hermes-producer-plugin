@@ -14,11 +14,11 @@
     },
     "operations": {
       "model": "gpt-6.2-sol",
-      "reasoning_effort": "high"
+      "reasoning_effort": "medium"
     },
     "implementation": {
       "model": "gpt-6.2-sol",
-      "reasoning_effort": "medium"
+      "reasoning_effort": "high"
     },
     "bounded": {
       "model": "gpt-6.1-terra",

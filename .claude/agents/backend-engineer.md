@@ -1,7 +1,7 @@
 ---
 name: backend-engineer
 description: Change implementation specialist for API contracts, domain logic, persistence, and backend behavior within approved scope.
-model: sonnet
+model: opus
 effort: high
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---

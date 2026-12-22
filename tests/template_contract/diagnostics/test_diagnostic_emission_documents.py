@@ -280,7 +280,7 @@ DOCUMENT_CASES = {
     ),
     "DOC_COMMON_DOCUMENT": Case(
         "document",
-        lambda: (SPEC, document(SPEC).replace("### 확인 기준\n", "### Missing\n", 1)),
+        lambda: (SPEC, document(SPEC).replace("### 본문과 규칙\n", "### Missing\n", 1)),
     ),
     "DOC_INVALID_OFFSET_DATETIME": Case(
         "document",

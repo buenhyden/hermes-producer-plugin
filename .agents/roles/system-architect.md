@@ -1,6 +1,6 @@
 ---
 title: "System Architect"
-version: "3.0.1"
+version: "3.0.2"
 type: "governance/role"
 status: "active"
 owner: "Project Maintainers"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # System Architect
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: System Architect. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Project Maintainers. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Inputs and assumptions: [Inputs](#inputs).
 
 ### 본문과 규칙
 
@@ -62,23 +48,3 @@ Own architecture descriptions, consequential decisions, boundaries, quality attr
 - Hand constraints and decisions to implementing roles and QA Inspector.
 - Escalate security tradeoffs to Security Engineer and product-scope conflicts to Product Manager.
 - Return architecture wording for a requirement to Product Manager, which owns the document.
-
-## 적용과 확인
-
-### 적용 방법
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

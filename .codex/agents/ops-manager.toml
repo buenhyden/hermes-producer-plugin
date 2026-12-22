@@ -4,7 +4,7 @@
 name = "ops-manager"
 description = "Operations procedure owner for product SOPs, first-response protocols, runbooks, and current workspace maintenance within approved scope."
 model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
+model_reasoning_effort = "medium"
 developer_instructions = """
 Canonical role: .agents/roles/ops-manager.md
 Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.

@@ -1,6 +1,6 @@
 ---
 title: "Security Engineer"
-version: "4.0.2"
+version: "4.0.3"
 type: "governance/role"
 status: "active"
 owner: "Project Maintainers"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Security Engineer
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Security Engineer. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Project Maintainers. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Inputs and assumptions: [Inputs](#inputs).
 
 ### 본문과 규칙
 
@@ -65,23 +51,3 @@ Own threat modeling, security requirements, trust boundaries, vulnerability disp
 - Send implementation findings to the responsible engineer and infrastructure findings to Infra DevOps.
 - Hand operations-policy and incident wording to SRE Ops, which owns those trees.
 - Escalate residual risk to Risk Manager and live incidents to SRE Ops.
-
-## 적용과 확인
-
-### 적용 방법
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

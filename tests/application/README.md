@@ -1,6 +1,6 @@
 ---
 title: "Application Test Surface"
-version: "1.1.1"
+version: "1.1.2"
 type: "common/readme"
 status: "active"
 owner: "QA Inspector"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Application Test Surface
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Application Test Surface. 목적과 독자: [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: QA Inspector. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -89,7 +75,7 @@ Producer 제품 시험은 통합 러너(`scripts/qa/run-producer-tests.py --tier
 
 ##### Change and Retirement
 
-현재 `tests/application/producer/`에는 121개 네이티브 Windows 번들 회귀 테스트가 활성 운영 중이며, 루트 8개 Producer 단위·NTFS·SACL·라이선스 테스트와 함께 `scripts/qa/run-producer-tests.py` 및 `ci-global.yml`(`windows-producer`)에서 관리됩니다. 테스트 추가·분리·은퇴는 해당 Spec Package의 검증 기준을 따릅니다.
+현재 `tests/application/producer/`에는 123개 네이티브 Windows 번들 회귀 테스트가 활성 운영 중이며, 루트 8개 Producer 단위·NTFS·SACL·라이선스 테스트와 함께 `scripts/qa/run-producer-tests.py` 및 `ci-global.yml`(`windows-producer`)에서 관리됩니다. 테스트 추가·분리·은퇴는 해당 Spec Package의 검증 기준을 따릅니다.
 
 #### Related Documents
 
@@ -103,23 +89,3 @@ Producer 제품 시험은 통합 러너(`scripts/qa/run-producer-tests.py --tier
 - [Quality Standards](../../docs/00.workspace/04.quality/0005-quality-standards.md)
 - [Project Initialization Intake](../../docs/00.workspace/03.process/0005-project-initialization-intake.md)
 - [Scripts and Utilities](../../scripts/README.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Workflow](#workflow).
-
-### 확인 기준
-
-내용: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-관련 문서: [Related Documents](#related-documents).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

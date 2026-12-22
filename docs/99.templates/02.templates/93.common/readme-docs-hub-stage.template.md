@@ -9,15 +9,7 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 ---
 # {{TITLE}}
 
-## 문서 개요
-
-### 목적과 독자
-
-<!-- 작성 규칙: 이 문서의 목적과 실제 독자를 적습니다. Route readers through one stage, package or surface: its responsibility, current items, workflow and related owners. -->
-
-### 책임과 적용 범위
-
-<!-- 작성 규칙: Owns navigation and the Registry-driven Documents index; grants no policy authority. 다른 문서의 승인·인수 책임을 복제하지 않습니다. -->
+<!-- 작성 규칙: `본문과 규칙` 밖의 절은 본문과 front matter에 없는 내용이 있을 때만 남깁니다. 남길 내용이 없으면 제목까지 지웁니다. -->
 
 ## 내용 계약
 
@@ -70,16 +62,6 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 ##### Checks
 
 <!-- 작성 안내: 다음 단계와 소비자 중 Checks에 해당하는 사실·규칙만 기록. 내용이 없으면 이유와 후속 조건을 적고 N/A 한 단어로 채우지 않습니다. -->
-
-## 적용과 확인
-
-### 적용 방법
-
-<!-- 작성 규칙: 이 종류의 문서를 실제로 사용하는 방법과 해당 소비자를 적습니다. -->
-
-### 확인 기준
-
-<!-- 작성 규칙: 본문의 목적에 해당하는 확인만 적고 구현·검증·사용자 인수를 구분합니다. 모든 문서에 코드 시험이나 사용자 인수를 강요하지 않습니다. -->
 
 ## 관계와 출처
 

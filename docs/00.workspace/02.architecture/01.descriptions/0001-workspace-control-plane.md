@@ -1,30 +1,16 @@
 ---
 title: "Workspace Control Plane"
-version: "1.2.0"
+version: "1.2.1"
 type: "governance/workspace-architecture"
 status: "active"
 owner: "System Architect"
-updated: "2026-12-19"
+updated: "2026-12-22"
 artifact_id: "WS-AD-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Control Plane
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Workspace Control Plane. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: System Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Inputs and assumptions: [Context](#context).
 
 ### 본문과 규칙
 
@@ -34,10 +20,8 @@ Inputs and assumptions: [Context](#context).
 
 This view models the source and owner relationships of the current governance
 workspace: where policy, validation, provider bindings and private working state
-meet. In Template maintenance mode, those relationships include the maintained
-dev toolchain and its main projection flow. A derived workspace establishes its
-own branch, installed environment and runtime evidence; this source model does
-not assert their current values.
+meet. The workspace establishes its own branch, installed environment and
+runtime evidence; this source model does not assert their current values.
 
 The harness is also a distributed product. Its reusable behavior, public
 interfaces and product decisions are reached through the retained
@@ -49,7 +33,7 @@ descriptions remain product-owned rather than becoming runtime policy here.
 Maintainers, architects, QA and agents use this model to find the owner of a
 development or operating concern. [Common vocabulary](../../../../.agents/knowledge/glossary.md)
 defines reusable terms; the [workspace glossary](../../01.project/0002-glossary.md)
-owns local dev/main/derived meanings. This document adds neither policy authority nor
+owns the local identity, mode and root bindings. This document adds neither policy authority nor
 a second Requirement Disposition table. It contains no private state values,
 machine-specific paths, live-host measurements or Task progress.
 
@@ -97,8 +81,8 @@ workflow is maintained).
 | --- | --- | --- |
 | Authoring | Worktree changes enter the changed selector (`--stage author`) and affected unit tests | Author feedback does not certify staged or hosted bytes |
 | Commit | Native hook (`bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`) runs isolated `final-index-style` (whitespace, `ruff format --check`, `ruff check`, Prettier) without duplicating `.pre-commit-config.yaml` markdown/yaml/shell hooks | Mixed edits stay distinct; candidate drift rejects the observation |
-| Push | The installed `pre-push` chain (`pre-push.legacy` + `protected-branch-push`) refuses direct pushes to `main` and runs `bandit` on Python changes | Ref protection and SAST are separate from PR corpus checks |
-| Pull request to `main` | `ci-global.yml` runs `pr-scope` (docs-only vs code classification) followed in parallel by `pre-commit` (canonical `changed --stage pr`, narrowed for Producer-only diffs) and conditional `windows-validation` (Producer/SACL/REUSE tests + single-pass coverage >= `COVERAGE_THRESHOLD` + Native Producer regression); `ci-security.yml` runs independent Gitleaks; `pr-lint.yml` validates the PR title against base `.cz.toml` | The always-run `ci-result` aggregate accounts for selected outcomes; valid docs-only Windows N/A and stack-absent N/A stay distinct from failed or missing execution |
+| Push | The installed `pre-push` chain (`pre-push.legacy` + `protected-branch-push`) refuses direct pushes to `main`, runs `bandit` on Python changes and runs `producer-unit-tests` (`--tier unit`) when Producer paths change | Ref protection and SAST are separate from PR corpus checks |
+| Pull request to `main` | `ci-global.yml` runs `pr-scope` (`docs_only` / `producer_required` / `portability_required`) followed in parallel by `pre-commit` (canonical `changed --stage pr`, narrowed for Producer-only diffs) and conditional `windows-producer` (Producer/SACL/REUSE tests + single-pass coverage >= `COVERAGE_THRESHOLD` + Native Producer regression) and conditional `windows-portability` (managed Windows toolset + portability and delivery contracts); `ci-security.yml` runs independent Gitleaks; `pr-lint.yml` validates the PR title against base `.cz.toml` | The always-run `ci-result` aggregate accounts for selected outcomes; valid docs-only Windows N/A and stack-absent N/A stay distinct from failed or missing execution |
 | Publication on `main` | `release.yml` (`prepare` → reviewed PR → `publish`) consumes the exact merged `main` commit, runs `lint-format` and `test_reuse_licensing`, and publishes an immutable `v<SemVer>` tag and GitHub Release | Local or PR evidence neither proves main publication nor grants its authority |
 
 Ordinary document input shares one invocation index across five content leaves.
@@ -133,12 +117,9 @@ permission behavior. [Provider Support](../../../../.agents/governance/provider-
 distinguishes configured adoption from actual observation; this view claims no
 new native round trip or permission enforcement (`observed_live: false` for live Antigravity host execution).
 
-In Template maintenance mode, the maintained dev PR workflow targets the
-disposable PR runner class, and its metadata consumers have their own trusted
-event boundaries. Release publication uses the separate trusted producer.
-[Runner operations](../../../05.operations/README.md) owns provisioning and actual
-host/network/credential isolation evidence. A derived workspace must observe its
-own installed runner and workflow bindings. A label,
+PR jobs run on GitHub-hosted runners with a fresh VM per job;
+[CI/CD Workflow](../../03.process/0001-ci-cd-workflow.md) owns that boundary.
+Release publication uses the separate trusted producer. A label,
 workflow file or successful local check does not prove that live boundary.
 
 #### Verification
@@ -168,23 +149,3 @@ private archives or changing a provider's credentials.
 - [Workspace Maintenance](../../06.maintenance/0001-workspace-maintenance.md)
 - [Product architecture and decision navigation](../../../02.architecture/README.md)
 - [Document forms navigation](../../../99.templates/README.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [References](#references).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

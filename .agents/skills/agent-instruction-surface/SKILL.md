@@ -3,11 +3,11 @@ name: "agent-instruction-surface"
 description: "Audit and change the common Stage 00 instruction authority and the two native provider adapter sets without creating another policy or inventory owner. Use this Skill when adding, removing, or renaming a canonical role or its native adapter, when adding or reviewing a governed Skill, or when auditing root routers, provider claims, hooks, MCP, or other executable integrations for authority drift."
 metadata:
   title: "Agent Instruction Surface"
-  version: "4.0.5"
+  version: "4.0.6"
   type: "governance/skill"
   status: "active"
   owner: "Governance Architect"
-  updated: "2026-11-19"
+  updated: "2026-12-22"
 ---
 
 # Agent Instruction Surface
@@ -107,7 +107,7 @@ applicable resource/cancellation constraints before starting.
 6. `.agents/governance/provider-support.md`
 7. `docs/00.workspace/03.process/0007-sdlc-gates.md` — the transitions the hard stops under Failure Handling
    forbid an adapter from weakening
-8. `AGENTS.md`, `CLAUDE.md` and the folder `AGENTS.md` routers (ADR-0015)
+8. `AGENTS.md`, `CLAUDE.md` and the folder `AGENTS.md` routers (upstream ADR-0015)
 
 #### Related Documents
 

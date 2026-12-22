@@ -4,7 +4,7 @@
 name = "platform-engineer"
 description = "Validation, harness, and quality toolchain owner that makes a declared policy enforceable by an executable check."
 model = "gpt-6.2-sol"
-model_reasoning_effort = "medium"
+model_reasoning_effort = "high"
 developer_instructions = """
 Canonical role: .agents/roles/platform-engineer.md
 Follow that role and the common governance rules and controls. Stay within its allowed changes, respect its hard stops, and record required validation evidence in the owning Spec Task.

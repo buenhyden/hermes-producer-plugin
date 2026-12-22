@@ -1,30 +1,16 @@
 ---
 title: "Workspace Maintenance"
-version: "2.4.1"
+version: "2.4.2"
 type: "governance/workspace-maintenance"
 status: "active"
 owner: "Ops Manager"
-updated: "2026-12-14"
+updated: "2026-12-22"
 artifact_id: "WS-MNT-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Workspace Maintenance
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Workspace Maintenance. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Ops Manager. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Inputs and assumptions: [Prerequisites](#prerequisites).
 
 ### 본문과 규칙
 
@@ -274,23 +260,3 @@ changes implemented behavior.
 - [Spec Packages hub](../../03.specs/README.md): navigation to the affected
   workspace's actual execution, checks and acceptance records.
 - [Registry hub](../../99.templates/README.md): current document-form owner.
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Procedure](#procedure).
-
-### 확인 기준
-
-Verification and decisions: [Validation](#validation).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [References](#references).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

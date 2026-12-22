@@ -20,8 +20,8 @@ Work outside this folder routes to its own folder router or the root router.
 - Writers: [Ops Manager](../../.agents/roles/ops-manager.md) for guides,
   runbooks and the README; [SRE Ops](../../.agents/roles/sre-ops.md) for
   policies and incidents. A document's `owner` may name another accountable
-  role, such as [Infra DevOps](../../.agents/roles/infra-devops.md) for the
-  self-hosted runner documents.
+  role, such as [Infra DevOps](../../.agents/roles/infra-devops.md) for a
+  procedure that role runs.
 - Procedure: [Ops SOP](../../.agents/skills/ops-sop/SKILL.md) and
   [CI/CD Workflow](../00.workspace/03.process/0001-ci-cd-workflow.md)
 - Forms: the operations profiles in the [Registry](../99.templates/registry.json)

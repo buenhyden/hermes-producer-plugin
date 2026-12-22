@@ -61,7 +61,7 @@ main          ← integration & release line (PR-only Squash merge, protected, G
 - **Review Risk 계층 ([Quality Standards](docs/00.workspace/04.quality/0005-quality-standards.md) §4):**
   - `low`: 일반 문서·README 변경 → 작성자 자가 diff 점검 + 자동 체크 통과.
   - `medium`: 일반 스크립트·비보안 로직·테스트 변경 → 작성자 외 리뷰어 1인(1인 소유자 프로젝트에서는 `solo_owner_review=performed` 기록).
-  - `high`: `producer/**`, `source-lock.json`, `REUSE.toml`, `install_producer_windows.py`, `windows_producer_filesystem.py`, `producer_transaction_journal.py`, `producer_transaction_recovery.py`, `.github/workflows/**`, `scripts/harness/**`, `scripts/qa/validate-security.sh`, `bandit.yaml`, `docs/00.workspace/**`, `docs/99.templates/**`, 보안·권한·릴리스 경계 → 독립 read-only 검토 또는 소유자 대조 검토(`solo_owner_review=performed`) + 반례·롤백 확인.
+  - `high`: `producer/**`, `source-lock.json`, `REUSE.toml`, `install_producer_windows.py`, `windows_producer_filesystem.py`, `producer_transaction_journal.py`, `producer_transaction_recovery.py`, `.github/workflows/**`, `.github/checks/**`, `.pre-commit-config.yaml`, `.gitleaks.toml`, `.secrets.baseline`, `scripts/harness/**`, `scripts/qa/validate-security.sh`, `bandit.yaml`, `docs/00.workspace/**`, `docs/99.templates/**`, 보안·권한·릴리스 경계 → 독립 read-only 검토 또는 소유자 대조 검토(`solo_owner_review=performed`) + 반례·롤백 확인.
 - **심각도 분류 및 판정 ([Change Review](.agents/skills/change-review/SKILL.md)):**
   - **Blocking:** 현행 계약 위반 + 병합 시 결함 실현 → 해결 전 병합 차단.
   - **Advisory:** 현행 계약 위반이나 병합 즉시 실현되지 않거나 구조·가독성 개선 사항 → 비차단 권고.

@@ -1,7 +1,7 @@
 ---
 name: researcher
 description: Read-only pre-implementation researcher for dependency evaluation, codebase pattern analysis, prior-art review, and technical context gathering.
-model: sonnet
+model: opus
 effort: high
 tools: Read, Grep, Glob, WebFetch, WebSearch
 ---

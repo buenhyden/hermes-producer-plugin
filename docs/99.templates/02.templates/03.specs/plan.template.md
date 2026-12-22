@@ -12,6 +12,8 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "product"}
 ---
 # {{TITLE}}
 
+<!-- 작성 규칙: `본문과 규칙` 밖의 절은 본문과 front matter에 없는 내용이 있을 때만 남깁니다. 남길 내용이 없으면 제목까지 지웁니다. -->
+
 ## 문서 개요
 
 ### 목적과 독자
@@ -23,10 +25,6 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "product"}
 <!-- 작성 규칙: Owns how the Spec is delivered; acceptance stays in the Spec and evidence in Tasks. 다른 문서의 승인·인수 책임을 복제하지 않습니다. -->
 
 ## 내용 계약
-
-### 입력과 전제
-
-<!-- 작성 규칙: 실제 입력, 의존 설계와 적용 전제를 적습니다. 확인하지 않은 값을 사실로 쓰지 않습니다. -->
 
 ### 본문과 규칙
 
@@ -115,16 +113,6 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "product"}
 ##### Consumer Updates
 
 <!-- 작성 규칙: Name each consumer that must change when a meaning is promoted, and how the change is verified. -->
-
-## 적용과 확인
-
-### 적용 방법
-
-<!-- 작성 규칙: 이 종류의 문서를 실제로 사용하는 방법과 해당 소비자를 적습니다. -->
-
-### 확인 기준
-
-<!-- 작성 규칙: 본문의 목적에 해당하는 확인만 적고 구현·검증·사용자 인수를 구분합니다. 모든 문서에 코드 시험이나 사용자 인수를 강요하지 않습니다. -->
 
 ## 관계와 출처
 

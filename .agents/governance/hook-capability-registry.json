@@ -43,6 +43,6 @@
   },
   "git_hooks": {
     "pre_commit": "staged-selective-validation",
-    "pre_push": "protected-branch-and-sync-boundary"
+    "pre_push": "protected-branch-sast-and-producer-unit"
   }
 }

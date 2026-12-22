@@ -1,29 +1,15 @@
 ---
 title: "Governance Policies Index"
-version: "4.0.6"
+version: "4.0.7"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Governance Policies Index
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Governance Policies Index. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Governance Architect. 대상: hermes-producer-plugin agent execution. 책임 계층: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -118,23 +104,3 @@ Responsibility Layers가 정합니다.
 ###### Transition and Exit
 
 이 색인 자체에는 상태 전이가 없습니다. 정책이 추가되거나 제거되면 Documents 표를 갱신하며, 보존과 처분은 [Template Document Lifecycle](../../docs/00.workspace/03.process/0008-template-document-lifecycle.md)이 소유합니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

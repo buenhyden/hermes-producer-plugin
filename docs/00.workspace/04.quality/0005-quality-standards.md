@@ -1,30 +1,16 @@
 ---
 title: "Agent Quality and Safety Standards"
-version: "8.3.0"
+version: "8.3.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-19"
+updated: "2026-12-22"
 artifact_id: "WS-QUA-0005"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Agent Quality and Safety Standards
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Agent Quality and Safety Standards. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -190,7 +176,7 @@ using pinned `coverage==7.13.4` into Cobertura XML (`coverage/producer-coverage.
 enforced by `.github/checks/check-coverage.sh` against `COVERAGE_THRESHOLD`
 (default `75%`, observed local baseline `78.96%`, hosted `windows-2022` privileged
 SACL run `83.73%`; configurable via repository variable `vars.COVERAGE_THRESHOLD`).
-Tiered local/push execution (`--tier unit|ntfs|sacl|all|bundle`) shares the same
+Tiered local/push execution (`--tier pure|fs|unit|ntfs|sacl|all|bundle`) shares the same
 runner definition so test lists and coverage scopes never drift. Once a stack is active, changed core
 behavior requires appropriate unit and integration tests. The project quality
 owner declares the measured scope, risk, baseline, measurement environment and
@@ -616,23 +602,3 @@ recorded checks are those under Verification.
 - [CI/CD Workflow](../03.process/0001-ci-cd-workflow.md)
 - [Formatting and Linting Ownership](../../../.agents/governance/formatting-and-linting.md)
 - [SDLC Gates](../03.process/0007-sdlc-gates.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

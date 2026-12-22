@@ -1,6 +1,6 @@
 ---
 title: "Model Policy & Reasoning Effort"
-version: "5.0.2"
+version: "5.1.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Model Policy & Reasoning Effort
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Model Policy & Reasoning Effort. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -62,7 +48,7 @@ native authors; generated adapters and native notes do not own another catalog.
 
 | Rule ID | Condition | Requirement | Enforcement | Evidence |
 | --- | --- | --- | --- | --- |
-| R1 | Assigning a model class | The class states selection intent, not runtime permission, price, provider parity or an ordering of people; canonical role contracts continue to own paths, responsibility and hard stops [Role classes and task profiles] | none | none |
+| R1 | Assigning a model class | The class states selection intent, not runtime permission, price, equal provider capability or an ordering of people; canonical role contracts continue to own paths, responsibility and hard stops [Role classes and task profiles] | none | none |
 | R2 | Read-only reviewers sharing a class with an author | Read-only reviewers retain independence even when their model class is shared with an author [Role classes and task profiles] | none | none |
 | R3 | Before invocation | The owning Task records purpose and risk, canonical role, selected provider/model/effort/tools, available access evidence, actual applicable resource constraints and any fallback approved for that condition; reuse the configured route when applicable; deterministic checks run their existing checker and require no model call [Role classes and task profiles] | none | the owning Task record |
 | R4 | Provider native sources | Each provider source declares class mappings, per-role native permissions, Skill invocation metadata and its concrete model policy; a generated adapter is a projection, not a second model choice [Single native source] | `python3 scripts/harness/render-provider-projections.py --check`; `python3 scripts/validation/runtime.py contracts` | none |
@@ -76,6 +62,7 @@ native authors; generated adapters and native notes do not own another catalog.
 | R12 | A billed probe | It is a billed call under Budget and Context, not a free access observation [Access and fallback] | none | none |
 | R13 | Recording invocation evidence | Record support, access, invocation, effort/tools, fallback approval, failures and not-run checks separately in the owning Task [Verification] | none | the owning Task record |
 | R14 | A compatibility or fallback exception | It requires prospective approval for its actual condition and scope under Approval Boundaries; without that approval the unavailable route remains unavailable; cost or speed cannot waive review independence, required evidence or a security check [Exceptions] | manual review | the prospective approval |
+| R15 | Configuring a class | Use the same model tier and effort for the class in every configured provider; change it in all of them together [Role classes and task profiles] | `tests/template_contract/runtime/test_provider_parity.py` | none |
 
 The rule text below is canonical; this table is its index.
 
@@ -88,8 +75,13 @@ The rule text below is canonical; this table is its index.
 | implementation | Domain, client, validation, security, research and evaluation work requiring substantive reasoning and affected-behavior evidence. |
 | bounded | Narrow message, documentation and document-structure work whose inputs and outputs can be checked within an explicit assignment. |
 
-The class states selection intent, not runtime permission, price, provider
-parity or an ordering of people. Canonical role contracts continue to own paths,
+Each class uses the same model tier and the same effort in every configured
+provider, so moving a role between providers does not change its review depth.
+[Provider Support](./provider-support.md#native-file-support) holds the tier table.
+Change a class in all providers in one reviewed change.
+
+The class states selection intent, not runtime permission, price, equal
+provider capability or an ordering of people. Canonical role contracts continue to own paths,
 responsibility and hard stops. Read-only reviewers retain independence even
 when their model class is shared with an author. Native tool and sandbox fields
 project only their documented granularity; they do not enforce writable path
@@ -219,23 +211,3 @@ recorded checks are those under Verification.
 - [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
 - [Budget and Context](./budget-and-context.md)
 - [Standards](../../docs/00.workspace/01.project/0001-standards.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

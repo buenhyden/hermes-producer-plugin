@@ -1,30 +1,16 @@
 ---
 title: "CI/CD Workflow Governance"
-version: "5.2.1"
+version: "5.2.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-19"
+updated: "2026-12-22"
 artifact_id: "WS-PRC-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # CI/CD Workflow Governance
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: CI/CD Workflow Governance. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -62,12 +48,12 @@ applies.
 | R3 | PR titles and commit messages | The PR-title producer reads the trusted base `.cz.toml` and applies its authored Unicode grammar without commit-only generated exceptions; local Commitizen and its separate exact exception guard inspect the actual commit message file; these inputs are not interchangeable proof; no historical-range rewrite or extra commit-range grammar producer is introduced (section 2). | PR-title producer; Commitizen; exception guard | none |
 | R4 | Document-link validation | Applies to local and isolated Actions candidates; source and target paths are checked before reads; network destinations are not fetched; Actions presence alone supplies no N/A (section 2). | repository-confined document-link validation | none |
 | R5 | PR verification | Selects changed-impact checks from a validated comparison between the PR base and candidate, including applicable read-only formatting and linting; changed-impact readiness applies per-package Spec rules only to Spec packages the change touches, including on a global-impact fallback; the integrator's final full run and the release profile still check every package (section 2). | PR verification; final full run; `release` profile | none |
-| R6 | The repository's GitHub-hosted execution boundary | Use `windows-2022` for the PR Windows portability job and `ubuntu-24.04` for other jobs, with a new VM per job. Do not expose persistent credentials, trusted workspaces, operator or production host sockets, or production connectivity to PR code. Events and permissions, not the runner label, define the trust boundary. Require actual hosted check evidence for the candidate (section 2). | workflow contract; hosted readback | Actual Actions run for the candidate (section 2) |
+| R6 | The repository's GitHub-hosted execution boundary | Use `windows-2022` for the PR `windows-producer` and `windows-portability` jobs and `ubuntu-24.04` for other jobs, with a new VM per job. Do not expose persistent credentials, trusted workspaces, operator or production host sockets, or production connectivity to PR code. Events and permissions, not the runner label, define the trust boundary. Require actual hosted check evidence for the candidate (section 2). | workflow contract; hosted readback | Actual Actions run for the candidate (section 2) |
 | R7 | Ordinary PR jobs | Have read-only repository permissions and prepare the pinned validation runtime within the isolated job; the CI installer consumes the validated selected-tool plan; unrelated application tools are not a prerequisite for ordinary documents; selected checks fail when their required tool is unavailable or its required version is wrong; PR jobs do not publish releases, mutate branches or acquire deployment secrets (section 2). | CI installer; selected checks | none |
 | R8 | Stage ownership of QA | Implementation regression acceptance belongs to the authoring stage; PR verification checks its declared changed contracts (`pr-scope` 3-tier classification, `pre-commit`, conditional parallel `windows-producer` with single-pass Producer coverage via `scripts/qa/run-producer-tests.py` and `test_reuse_licensing`, and conditional `windows-portability`); integrated `main` push jobs perform operational metadata or authorized release work and do not repeat PR or application QA (section 2). | none | none |
 | R9 | The canonical PR plan | One canonical PR plan owns base/candidate, changed paths, selected leaves, prerequisite tools and active affected application scope; workflows bind and consume that plan rather than reclassifying Markdown paths; actual producer failures/unavailable states reach stable outcome summaries (section 2). | canonical PR plan | Stable outcome summaries (section 2) |
 | R10 | A still-consumed PR check or artifact | Keep it until its consumers and required-check settings have a reviewed migration; a missing downloader alone does not prove it unused (section 2). | manual review | Reviewed migration (section 2) |
-| R11 | Local and release profiles | Workspace identity comes from `.project-template.json`; the complete local current-surface profile is `full` when Git Workflow requires that scope; final handoff does not itself require a new aggregate; the materialized template main skeleton uses `release`, which owns strict distribution verification; a source-tree PASS does not validate generated bytes; Stage 05 owns review and promotion from the `release-prep` preview; derived identity activation remains separately verified when applicable (section 2). | `full` and `release` profiles | none |
+| R11 | Local and release profiles | Workspace identity comes from `.project-template.json`; the complete local current-surface profile is `full` when Git Workflow requires that scope; final handoff does not itself require a new aggregate; in a template workspace only, the materialized main skeleton uses `release`, which owns strict distribution verification and a derived identity refuses; a source-tree PASS does not validate generated bytes; Stage 05 owns review and promotion from the `release-prep` preview; derived identity activation remains separately verified when applicable (section 2). | `full` and `release` profiles | none |
 | R12 | Hosted results and integration exceptions | Preserve actual failed, unavailable, skipped, queued and cancelled hosted results; any permitted integration exception is scoped in its current Task under Approval Boundaries and grants no standing waiver or server bypass (section 2). | manual review | Current Task (section 2) |
 | R13 | Each job | Declares least-privilege job-level `permissions` and a reviewed platform/process upper bound through `timeout-minutes`, which is not a work deadline, reserve or execution reapproval gate; termination preserves partial evidence and follows safe child cleanup (section 3). | `delivery.py workflows` (Verification) | none |
 | R14 | Branch-filtered, scheduled, tag-triggered, `workflow_run`, and write-capable workflows | Declare concurrency; pull-request concurrency identifies the workflow, event, and pull-request number; non-PR lanes use the full ref (section 3). | `delivery.py workflows` (Verification) | none |
@@ -91,7 +77,7 @@ applies.
 | R32 | A real deployment | Uses a protected environment or equivalent explicit human approval and has current release, rollback, and incident procedures (section 4). | protected environment or human approval | none |
 | R33 | Stack-specific jobs | Remain conditional until derived-project intake declares the stack and its toolchain (section 4). | none | none |
 | R34 | Release preparation and publication | One explicitly dispatched producer owns them; Commitizen bump metadata is disabled; version choice follows the reviewed public compatibility decision rather than automatic message-to-version inference; preparation creates a reviewed `main`-target release-preparation PR and commits its versioned `CHANGELOG.md`; publication is a separate dispatch; neither operation approves or merges the PR on its own (section 4). | `scripts/setup/versioned-release.py` | Reviewed release-preparation PR (section 4) |
-| R35 | `CHANGELOG.md` | Canonical only on the template `main` release surface; must be reviewed and merged before publication; do not generate a dev changelog, amend it after release as the normal path, or let tag pushes launch a second changelog/release producer (section 4). | manual review | none |
+| R35 | `CHANGELOG.md` | Canonical only on the `main` release surface of this repository; must be reviewed and merged before publication; do not generate a changelog on another branch, amend it after release as the normal path, or let tag pushes launch a second changelog/release producer (section 4). | manual review | none |
 | R36 | Publication of a tag and Release | Binds one immutable `v<SemVer>` tag and its matching GitHub Release to the exact merged main release candidate; version, changelog, release assets and target must agree; reject an existing tag at another target without moving or deleting it; accept a retry only after verifying the existing target and matching release state; creation races require the same re-read and exact comparison (section 4). | release producer | none |
 | R37 | Release assets | Upload and verify on a draft Release before making it public; a failed preparation, missing asset or conflicting publication state stops publication with recoverable draft state; published assets and version tags are immutable; corrections use a new approved version (section 4). | release producer | Explicit recovery record (section 4) |
 | R38 | Release tagging workflows | Automatic main-SHA tagging is retired prospectively; existing identity tags and historical Task evidence remain unchanged; no integrated push, PR-close, or tag-push workflow creates a competing release tag or Release (section 4). | none | none |
@@ -172,9 +158,9 @@ rewrite or extra commit-range grammar producer is introduced.
 - Workspace identity comes from `.project-template.json`. The complete local
   current-surface profile is `full` when that scope is required by Git Workflow;
   final handoff does not itself require a new aggregate. Meaningful implementation regression belongs
-  to affected authoring acceptance under Git Workflow. The materialized
-  template main skeleton uses `release`, which owns strict distribution
-  verification. A source-tree PASS does
+  to affected authoring acceptance under Git Workflow. In a template
+  workspace only, the materialized main skeleton uses `release`, which owns
+  strict distribution verification and a derived identity refuses. A source-tree PASS does
   not validate generated bytes. `release-prep` materializes its preview at
   `.workspace/repo-support/previews/release-template`; Stage 05 owns review and
   promotion from that registered output. Derived identity activation remains
@@ -299,9 +285,9 @@ rewrite or extra commit-range grammar producer is introduced.
   names its release archive from `.project-template.json` (`<project_name>-<version>.tar.gz`)
   and runs derived governance/licensing checks instead of template-only
   `template-distribution --strict`. Neither operation approves or merges the PR on its own.
-- `CHANGELOG.md` is canonical only on the template `main` release surface.
-  It must be reviewed and merged before publication. Do not generate a dev
-  changelog, amend the changelog after release as the normal path, or let tag
+- `CHANGELOG.md` is canonical only on the `main` release surface of this
+  repository. It must be reviewed and merged before publication. Do not generate
+  a changelog on another branch, amend the changelog after release as the normal path, or let tag
   pushes launch a second changelog/release producer.
 - [Versioning](0009-versioning.md) owns what a version value means and when it
   increases; this policy owns how the tag and release are produced.
@@ -454,23 +440,3 @@ policy's current revision. An amendment updates its affected consumers under the
 - [Approval Boundaries](../04.quality/0001-approval-boundaries.md)
 - [GitHub Repository Governance](0004-github-repository-governance.md)
 - Operations procedures (`docs/05.operations/README.md`)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

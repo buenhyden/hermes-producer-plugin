@@ -1,29 +1,15 @@
 ---
 title: "Common Knowledge Index"
-version: "4.0.1"
+version: "4.0.2"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Common Knowledge Index
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Common Knowledge Index. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Governance Architect. 대상: hermes-producer-plugin agent execution. 책임 계층: `agent`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -96,23 +82,3 @@ project map은 소유자 안내를 맡습니다. 공통 용어 의미의 단일 
 ###### Transition and Exit
 
 이 색인 자체에는 상태 전이가 없습니다. 사실의 승격·정정·삭제는 [Memory and Context](../governance/memory-and-context.md)가 소유하며, 구성원이 바뀌면 Documents 표를 갱신합니다.
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Usage](#usage).
-
-### 확인 기준
-
-확인 기준: [Checks](#checks).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

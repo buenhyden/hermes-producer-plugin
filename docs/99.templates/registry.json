@@ -25412,14 +25412,14 @@
     },
     {
       "contract_id": "WORKSPACE-DOCUMENT-CORE",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "single_authoring_owner": "Docs Governance",
       "approved_by": "User",
-      "approved_at": "2026-12-13",
+      "approved_at": "2026-12-22",
       "state": "adopted",
-      "source_revision": "docs/99.templates/01.contracts/common-document-contract.json: common 1.1.1 authority and profile_payload_owner patch (removing transient D04 dependency while preserving identical 4 H2 / 8 H3 / 32 payload semantics).",
-      "content_digest": "sha256:06557d66f41bcd69ba4523c2dabfe21b897848689259a3a65602546db6b0fc48",
-      "approval_ref": "User instruction of 2026-12-13 adopting A02A-SSOT-CONTRACT common 1.1.1 patch in hermes-producer-plugin (SPEC-0047-TSK-0001), superseding 1.1.0 adoption.",
+      "source_revision": "docs/99.templates/01.contracts/common-document-contract.json: common 1.2.0 keeps the 4 H2 / 8 H3 names, order and payload semantics; only the role payload section stays required, and a section without its own content is omitted.",
+      "content_digest": "sha256:0b14f610a43006e8323755b5d99408e1456e7bc1fd0395f7a4aa90242dbe5be8",
+      "approval_ref": "User instruction of 2026-12-22 to clean up duplicated template sections and headings and carry the result into the documents that use them (SPEC-0070-TSK-0001), superseding the 1.1.1 adoption.",
       "scope": [
         "docs/99.templates/01.contracts/common-document-contract.json",
         "docs/99.templates/01.contracts/common-document-bindings.json",
@@ -25430,8 +25430,8 @@
         "Declared old Spec Package and frozen event/evidence records remain under their original meaning through P05/P17; these records are not newly accepted or relabelled active.",
         "Provider-native outputs and non-Markdown assets retain native grammar; their definitions use the common meaning contract."
       ],
-      "effective_from": "2026-12-13",
-      "migration": "Current non-native documents and Markdown definitions use the common outer; 1.1.1 preserves all 1.1.0 headings and 32 payload semantics.",
+      "effective_from": "2026-12-22",
+      "migration": "Current non-native documents and Markdown definitions use the common outer; 1.2.0 accepts every 1.1.1 document except one whose outer section only links back into the same document.",
       "rollback": "Recover through an ordinary revert commit/PR that restores the affected contract, profile bindings and consumers together; preserve frozen evidence and issued identifiers.",
       "local_adapter": "common-document-bindings.json and common_document.py give each actual profile/target one kind, scope, lifecycle mapping and native payload boundary.",
       "extensions": [
@@ -25528,7 +25528,7 @@
       "ADR": 30,
       "REQ": 2,
       "RUN": 1,
-      "SPEC": 69
+      "SPEC": 70
     },
     "numbering_generations": [
       {

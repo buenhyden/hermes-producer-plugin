@@ -1,6 +1,6 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.3.2"
+version: "3.3.3"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # hermes-producer-plugin
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: hermes-producer-plugin. 목적과 독자: [Purpose](#purpose), [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Project Maintainers. 대상: hermes-producer-plugin. 책임 계층: `product`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Prerequisites](#prerequisites).
 
 ### 본문과 규칙
 
@@ -138,13 +124,14 @@ worktree와 staged 입력을 혼동하지 않습니다. 포맷 수정은 `bash s
 
 고정된 공유 입력을 준비한 Native Windows 환경에서는
 `python scripts/qa/run-producer-tests.py --tier bundle --shared-dir <SHARED> --scratch <SCRATCH>`
-(또는 `tests/application/producer/run_windows_bundle_tests.py`)로 번들 회귀(121건)를 실행하고,
+(또는 `tests/application/producer/run_windows_bundle_tests.py`)로 번들 회귀(123건)를 실행하고,
 `--tier all --coverage --threshold 75`로 단일 패스 Cobertura 커버리지(`>= 75%`)를 검증합니다.
 `pre-push` 훅은 `main` 직접 푸시 차단, Medium+ Bandit(`-ll -ii`), Producer 경로 변경 시 `--tier unit`(70건, ~1.2초; 순수 로직만 필요하면 `--tier pure` 29건, ~0.3초)을 실행합니다.
 단계별 중복 방지 및 소유자는
 [Git Workflow](docs/00.workspace/03.process/0003-git-workflow.md)를,
 호스티드 PR 파이프라인(`pr-scope` 3단계 분류, `pre-commit`·조건부 `windows-producer`·조건부 `windows-portability` 병렬 실행,
-단일 패스 커버리지 `>= 75%`, `producer/`·루트 모듈 보안 스캔, Python·Actions CodeQL)은
+단일 패스 커버리지 `>= 75%`, Gitleaks 시크릿 스캔)과
+예약·수동 실행 보안 검사(`producer/`·루트 모듈 보안 스캔, Python·Actions CodeQL)는
 [CI/CD Workflow](docs/00.workspace/03.process/0001-ci-cd-workflow.md)를 따릅니다.
 
 실제 secret은 환경 또는 secret store에서 관리하고 repository에는 placeholder 이름만 둡니다.
@@ -221,23 +208,3 @@ worktree와 staged 입력을 혼동하지 않습니다. 포맷 수정은 `bash s
 - [Test surface](./tests/README.md)
 - [Evaluation surface](./.agents/evaluations/README.md)
 - [Design system](./DESIGN.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 확인 기준
-
-내용: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-내용: [본문과 규칙](#본문과-규칙).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

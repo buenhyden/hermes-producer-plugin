@@ -1,10 +1,10 @@
 ---
 title: "Research Producer local adoption requirements"
-version: "0.1.1"
+version: "0.1.2"
 type: "sdlc/requirement"
 status: "draft"
 owner: "Product Manager"
-updated: "2026-12-10"
+updated: "2026-12-22"
 layer: "requirements"
 artifact_id: "REQ-0002"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -44,7 +44,7 @@ Maintainers own file and hash review. A owns shared inputs and Attester; B owns 
 
 ##### In Scope
 
-The scope includes 11 Producer-owned files, the separate v3 prompt, the source lock, the builder and offline tests. It covers only local intake and validation on native Windows.
+The scope includes 12 Producer-owned files, the separate v3 prompt, the source lock, the builder and offline tests. It covers only local intake and validation on native Windows.
 
 ##### Constraints and Exclusions
 
@@ -62,7 +62,7 @@ Keep the `REQ-0001` initialization record as a draft. Do not use real reports, r
 | ID | Given | When | Then | Requirement |
 | --- | --- | --- | --- | --- |
 | AC-0001 | Verified synthetic files | Run the Producer submission path | Existing schema, receipts and retry outcomes are unchanged | REQ-0002-FR-0001 |
-| AC-0002 | 11 pinned Producer files and eight shared inputs | Build the bundle twice | All 19 member names and bytes match; A alone owns shared sources | REQ-0002-FR-0002 |
+| AC-0002 | 12 pinned Producer files and eight shared inputs | Build the bundle twice | All 20 member names and bytes match; A alone owns shared sources | REQ-0002-FR-0002 |
 
 ###### Interface References
 
@@ -87,7 +87,7 @@ Inputs: REQ-0001 initialization, Rev 16, t_424c5727 attachments 614 and 615, and
 | Requirement ID | Architecture owners | Verification evidence |
 | --- | --- | --- |
 | REQ-0002-FR-0001 | AD-0001 | Compare schemas, bytes, receipts and failure outcomes using synthetic reports. |
-| REQ-0002-FR-0002 | AD-0001 | Build twice independently and compare all 19 exact members. |
+| REQ-0002-FR-0002 | AD-0001 | Build twice independently and compare all 20 exact members. |
 | REQ-0002-NFR-0001 | AD-0001 | Keep synthetic testing separate from the review of rights and authority. |
 
 

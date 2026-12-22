@@ -45,13 +45,13 @@ repos:
       - id: debug-statements
       - id: end-of-file-fixer
         stages: [manual]
-        exclude: '^docs/98\.archive/(superseded|retired|resolved)/'
+        exclude: '^docs/98\.archive/(01\.superseded|02\.retired|03\.resolved)/'
       - id: mixed-line-ending
         stages: [manual]
-        exclude: '^docs/98\.archive/(superseded|retired|resolved)/'
+        exclude: '^docs/98\.archive/(01\.superseded|02\.retired|03\.resolved)/'
       - id: trailing-whitespace
         stages: [manual]
-        exclude: '^docs/98\.archive/(superseded|retired|resolved)/'
+        exclude: '^docs/98\.archive/(01\.superseded|02\.retired|03\.resolved)/'
 
   # --- 2. Linting (YAML, Markdown, Shell) ---
   - repo: https://github.com/adrienverge/yamllint.git
@@ -84,7 +84,7 @@ repos:
     hooks:
       - id: prettier
         stages: [manual]
-        exclude: '^docs/98\.archive/(superseded|retired|resolved)/'
+        exclude: '^docs/98\.archive/(01\.superseded|02\.retired|03\.resolved)/'
         types_or: [json, javascript, ts]
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
@@ -103,10 +103,10 @@ repos:
       # `ruff check` never executes twice on the same Python commit.
       - id: ruff-format
         stages: [manual]
-        exclude: '^docs/98\.archive/(superseded|retired|resolved)/'
+        exclude: '^docs/98\.archive/(01\.superseded|02\.retired|03\.resolved)/'
       - id: ruff-check
         stages: [manual]
-        exclude: '^docs/98\.archive/(superseded|retired|resolved)/'
+        exclude: '^docs/98\.archive/(01\.superseded|02\.retired|03\.resolved)/'
 
   # --- 4. 보안 감사 (Security) ---
   - repo: local

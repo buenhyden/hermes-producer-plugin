@@ -38,6 +38,9 @@ from tests.template_contract.documents.test_operations_contracts import (  # noq
     postmortem_text,
 )
 from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
+from tests.template_contract.support.diagnostic_emission_support import (  # noqa: E402
+    insert_after_payload,
+)
 
 REGISTRY_PATH = ROOT / "docs/99.templates/registry.json"
 PATH = f"{INCIDENT_DIRECTORY}/postmortem.md"
@@ -59,9 +62,7 @@ def current_document(text: str, profile_id: str, path: str) -> str:
 
 
 def append_payload(text: str, additional: str) -> str:
-    boundary = "\n## 적용과 확인\n"
-    assert boundary in text, "the current form has no payload boundary"
-    return text.replace(boundary, "\n" + additional + boundary, 1)
+    return insert_after_payload(text, "\n" + additional)
 
 
 def codes(text: str, registry) -> list[str]:

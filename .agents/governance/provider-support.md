@@ -1,6 +1,6 @@
 ---
 title: "Provider Support Matrix"
-version: "8.3.3"
+version: "8.3.4"
 type: "governance/provider"
 status: "active"
 owner: "Governance Architect"
@@ -9,21 +9,7 @@ scope: {"subject": "hermes-producer-plugin provider support", "layer": "provider
 ---
 # Provider Support Matrix
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Provider Support Matrix. Purpose and readers: [Purpose](#purpose).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin provider support. Responsibility layer: `provider`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -54,7 +40,7 @@ configuration remains outside this surface and must be preserved.
 | Capability | Claude | Codex/GPT | Common authority |
 | --- | --- | --- | --- |
 | Root instruction | native `CLAUDE.md` imports the common `AGENTS.md` | native `AGENTS.md` hierarchy | Stage 00 bootstrap and policies |
-| Folder instruction | the root `AGENTS.md` routes to the closest folder `AGENTS.md`, read on entry | native `AGENTS.md` hierarchy loads it | ADR-0015 folder routers; links only to owners |
+| Folder instruction | each folder `CLAUDE.md` imports its sibling `AGENTS.md`; the root closest-folder rule is the fallback | the native hierarchy loads root to working directory; the advisory PreToolUse hook delivers routers below it | upstream ADR-0015 folder routers; links only to owners |
 | Role adapter | generated native `.claude/agents/*.md`; static contract checked | generated native `.codex/agents/*.toml`; static contract checked | common role/class manifest, native sources, canonical roles and model policy |
 | Role permission | `tools` allowlist on every role; `code-reviewer` has Read, Grep and Glob | inherits the parent session sandbox and approvals; role files declare no session permissions | canonical `Allowed Changes`, projected through native sources |
 | Hooks | adopted advisory SessionStart, Git delivery guard, session capture and separate native request intake on UserPromptSubmit; folder routers arrive through folder `CLAUDE.md` imports | adopted folder router, session capture, SessionStart analysis notice and separate native request intake on UserPromptSubmit in `.codex/hooks.json`; project and exact hook trust still apply | native events route to the common [handoff procedure](../prompts/agent-handoff.md#native-request-intake); context delivery is not user display or authorization |
@@ -75,7 +61,7 @@ evidence named in Gaps and Fallbacks.
 
 | Provider | Path | Product support | Repository adoption |
 | --- | --- | --- | --- |
-| Claude | `CLAUDE.md` with `@path` imports | managed, user and project files concatenated from broadest to closest | adopted as the thin root shim importing `AGENTS.md`, and as a folder `CLAUDE.md` holding only a heading and `@AGENTS.md` beside each ADR-0015 router (ADR-0018) |
+| Claude | `CLAUDE.md` with `@path` imports | managed, user and project files concatenated from broadest to closest | adopted as the thin root shim importing `AGENTS.md`, and as a folder `CLAUDE.md` holding only a heading and `@AGENTS.md` beside each upstream ADR-0015 router (upstream ADR-0018) |
 | Claude | `.claude/settings.json` | shared project settings: permissions, hooks, env | adopted |
 | Claude | `.claude/settings.local.json` | personal local overrides above project and user settings | ignored by Git; never authored here |
 | Claude | `.claude/rules/*.md` | modular instructions; only the `paths` frontmatter key is read | not adopted |
@@ -85,7 +71,7 @@ evidence named in Gaps and Fallbacks.
 | Claude | hooks in settings | events merge across levels with no strict override order | advisory `SessionStart` (`.claude/hooks/session-start.sh`), the `PreToolUse` Bash guard `.claude/hooks/git-delivery-guard.py`, `scripts/harness/session-capture.py` on `SessionStart`, `UserPromptSubmit`, `Stop`, `StopFailure`, `PostToolUseFailure` (failed tool calls only), `SubagentStop`, `PreCompact` and `SessionEnd`, plus separate `native-request-brief.py hook --provider claude` on `UserPromptSubmit` |
 | Claude | `.claude/output-styles/` | custom response styles chosen by `outputStyle` | not adopted |
 | Claude | `.claude/agent-memory/`, `.claude/agent-memory-local/` | per-subagent memory selected by the `memory` field | not adopted; the shared memory store is the only memory |
-| Codex | `AGENTS.md` hierarchy | `AGENTS.override.md`, then `AGENTS.md`, per directory from root to working directory | adopted as the common entrypoint and the ADR-0015 folder routers; `AGENTS.override.md` not adopted |
+| Codex | `AGENTS.md` hierarchy | `AGENTS.override.md`, then `AGENTS.md`, per directory from root to working directory | adopted as the common entrypoint and the upstream ADR-0015 folder routers; `AGENTS.override.md` not adopted |
 | Codex | `.codex/config.toml` | project config, loaded only in a trusted project | adopted with `[memories]` off only |
 | Codex | `.codex/agents/*.toml` | one subagent per file; `name`, `description`, `developer_instructions` required | generated role adapters |
 | Codex | `.codex/rules/*.rules` | experimental Starlark command rules; most restrictive decision wins | not adopted |
@@ -94,7 +80,7 @@ evidence named in Gaps and Fallbacks.
 | Codex | `.agents/skills/*/SKILL.md` | Skills read from `.agents/skills` up to the repository root | adopted as the common Skill source |
 | Codex | `agents/openai.yaml` in a Skill | display and `allow_implicit_invocation` metadata | generated; implicit invocation off |
 | Antigravity | `AGENTS.md` (workspace root) | workspace root instructions loaded up to repository root; nested `docs/**/AGENTS.md` are not auto-rediscovered on file access | adopted as the common entrypoint; nested folder routing requires explicit root routing |
-| Antigravity | native `hooks.json` under `.agents/` | official events `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` | planned (`A06-HOOKS`); live runtime `NOT_RUN` |
+| Antigravity | native `hooks.json` under `.agents/` | official events `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` | adapter implemented (`scripts/harness/antigravity-hook-adapter.py`, `A06-HOOKS`); no native `hooks.json` is configured under `.agents/`; live runtime `NOT_RUN` |
 | Antigravity | `.agents/rules/*.md` and `.agents/agents/*.md` | provider-native rules (explicit `trigger`) and subagent definitions | planned (`A06-HOOKS`); native-asset syntax preserved without common Markdown envelope |
 | Antigravity | `.agents/skills/*/SKILL.md` | Skills discovered under `.agents/skills/` | shared common Skill source; live Antigravity loading requires separate observation |
 
@@ -127,12 +113,21 @@ Antigravity takes its model from the session, not from a repository file, so
 this table is its class mapping. The identifiers are the ones `agy models`
 listed for the maintainer's account on 2026-12-22:
 
-| Class | Antigravity model | Session command |
-| --- | --- | --- |
-| reasoning | Gemini Carbon (High) | `agy --model gemini-4-carbon-high` |
-| operations | Gemini Neon (Medium) | `agy --model gemini-4-neon-medium` |
-| implementation | Gemini Helium (High) | `agy --model gemini-helium-high` |
-| bounded | Gemini Helium (Medium) | `agy --model gemini-helium-medium` |
+| Class | Tier | Effort | Antigravity model | Session command |
+| --- | --- | --- | --- | --- |
+| reasoning | 1 | high | Gemini Carbon (High) | `agy --model gemini-4-carbon-high` |
+| operations | 2 | medium | Gemini Neon (Medium) | `agy --model gemini-4-neon-medium` |
+| implementation | 2 | high | Gemini Neon (High) | `agy --model gemini-4-neon-high` |
+| bounded | 3 | medium | Gemini Helium (Medium) | `agy --model gemini-helium-medium` |
+
+The tier and effort columns hold for all three providers, as
+[Model Policy](./model-policy.md#role-classes-and-task-profiles) requires:
+
+| Tier | Claude | Codex | Antigravity |
+| --- | --- | --- | --- |
+| 1 | `fable` | `gpt-6.3-astra` | Gemini Carbon |
+| 2 | `opus` | `gpt-6.2-sol` | Gemini Neon |
+| 3 | `sonnet` | `gpt-6.1-terra` | Gemini Helium |
 
 For planning and implementation in one session, use Orchestrator (Carbon):
 `agy --model gemini-pro-orchestrator`. Gemini Carbon, Gemini Neon and Orchestrator
@@ -182,7 +177,7 @@ no multiple-provider review is added to ordinary changes or CI events.
   folder router after a Read. Claude therefore reads each router through a
   folder `CLAUDE.md` holding only a heading and `@AGENTS.md`; nested memory loads on a
   Read, Write, Edit or single-file Bash read in that folder and again after
-  compaction (ADR-0018). Codex runs one advisory `PreToolUse` hook,
+  compaction (upstream ADR-0018). Codex runs one advisory `PreToolUse` hook,
   `scripts/harness/folder-router-context.py`, that returns the nearest tracked
   folder `AGENTS.md` of each touched path as `additionalContext` when first
   seen or when its contents change. Path discovery includes bounded literal
@@ -190,7 +185,7 @@ no multiple-provider review is added to ordinary changes or CI events.
   The hook performs no shell expansion or permission decision. It keeps
   its delivery record under ignored
   `.workspace/diagnostics/hooks/folder-routers/`; a `PostCompact` entry clears
-  that record so routers arrive again after compaction (ADR-0017). Codex runs
+  that record so routers arrive again after compaction (upstream ADR-0017). Codex runs
   these hooks only in a trusted project after the operator trusts them with
   `/hooks`; otherwise the root `AGENTS.md` closest-folder rule is its only
   route. Apart from these, the guards above and the session hooks below
@@ -335,8 +330,10 @@ no multiple-provider review is added to ordinary changes or CI events.
   model path is headless Claude Code with no tools, and both providers' session
   start only reads its one-line notice.
 - On native Windows, `session-capture.py`, `native-request-brief.py`,
-  `memory-store.py` and `session-analysis.py` cannot run: they import `fcntl`,
-  which Windows Python lacks. Their hooks end without blocking, so a native
+  `session-analysis.py`, `correction-loop.py` and `parallel-dispatch.py` cannot
+  run: they import `fcntl`, which Windows Python lacks. `memory-store.py` starts
+  but refuses store operations with `MEMORY_UNAVAILABLE`. The capture and brief
+  hooks end without blocking, so a native
   Windows session records no capture and receives no request brief; use the
   explicit handoff fallback there. The Git delivery guard and the SessionStart
   report do run on native Windows.
@@ -357,9 +354,8 @@ not repository activation or execution evidence.
 
 The selected representative routes below were observed on 2026-11-20 in fresh
 derived public instances with independent Git directories. The owning
-[SPEC0130 Task listed in the Stage 03 index](../../docs/03.specs/README.md)
-retains actual inputs, failures, source hashes, message/order evidence and
-acceptance. These capability observations are not repeated on each CI event.
+Task, SPEC-0130, is not in this repository; it retains actual inputs,
+failures, source hashes, message/order evidence and acceptance. These capability observations are not repeated on each CI event.
 
 | Provider / surface / host / installed version / worktree form | Configuration and trust | Event, intake and context | User display and mutation | Permission boundary and failure disposition |
 | --- | --- | --- | --- | --- |
@@ -390,23 +386,3 @@ readiness, actual display and human acceptance remain different facts.
 - [Model policy](./model-policy.md)
 - [Harness governance](./harness-library.md)
 - Projection manifest schema (`docs/99.templates/01.contracts/provider-role-projections.schema.json`)
-
-## 적용과 확인
-
-### 적용 방법
-
-Content: [본문과 규칙](#본문과-규칙).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

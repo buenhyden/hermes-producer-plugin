@@ -1,30 +1,16 @@
 ---
 title: "Design System Governance"
-version: "3.0.2"
+version: "3.0.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 artifact_id: "WS-QUA-0003"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Design System Governance
 
-## 문서 개요
-
-### 목적과 독자
-
-Document: Design System Governance. Content: [본문과 규칙](#본문과-규칙).
-
-### 책임과 적용 범위
-
-Owner: Governance Architect. Subject: hermes-producer-plugin. Responsibility layer: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Content: [본문과 규칙](#본문과-규칙).
 
 ### 본문과 규칙
 
@@ -177,23 +163,3 @@ policy's current revision. This policy records no separate migration or adoption
 - [Documentation Protocol](../03.process/0002-documentation-protocol.md)
 - [Quality Standards](0005-quality-standards.md)
 - [SDLC Gates](../03.process/0007-sdlc-gates.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-Application: [Rules](#rules).
-
-### 확인 기준
-
-Content: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-Related documents: [Related Documents](#related-documents).
-
-### 외부 근거
-
-Content: [본문과 규칙](#본문과-규칙).

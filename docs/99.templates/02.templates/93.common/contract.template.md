@@ -9,15 +9,7 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 ---
 # {{TITLE}}
 
-## 문서 개요
-
-### 목적과 독자
-
-<!-- 작성 규칙: 이 문서의 목적과 실제 독자를 적습니다. State the Stage 00 SDLC contract, its authority boundary and failure behavior. -->
-
-### 책임과 적용 범위
-
-<!-- 작성 규칙: Owns the contract, its enforcement, exception limits and change ownership. 다른 문서의 승인·인수 책임을 복제하지 않습니다. -->
+<!-- 작성 규칙: `본문과 규칙` 밖의 절은 본문과 front matter에 없는 내용이 있을 때만 남깁니다. 남길 내용이 없으면 제목까지 지웁니다. -->
 
 ## 내용 계약
 

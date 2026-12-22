@@ -8,6 +8,8 @@ import re
 import sys
 import unittest
 
+from scripts.lib.common_document import envelope_findings  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts/lib"))
 from markdown_links import visible_markdown  # noqa: E402
@@ -48,15 +50,6 @@ class CommonDocumentBindingsTests(unittest.TestCase):
 
     def test_markdown_forms_share_outer_and_authoring_instructions(self):
         registry = json.loads((ROOT / "docs/99.templates/registry.json").read_text())
-        core_path = (
-            ROOT / "docs/99.templates/01.contracts/common-document-contract.json"
-        )
-        self.assertTrue(core_path.is_file())
-        core = json.loads(core_path.read_text())
-        expected_h2 = list(core["headings"])
-        expected_h3 = [
-            child for children in core["headings"].values() for child in children
-        ]
         for relative in sorted(
             {
                 p["template"]
@@ -66,9 +59,11 @@ class CommonDocumentBindingsTests(unittest.TestCase):
         ):
             with self.subTest(template=relative):
                 text = (ROOT / relative).read_text()
-                visible = visible_markdown(text)
-                self.assertEqual(expected_h2, re.findall(r"^## (.+)$", visible, re.M))
-                self.assertEqual(expected_h3, re.findall(r"^### (.+)$", visible, re.M))
+                self.assertEqual([], envelope_findings(text))
+                # An optional outer section must not repeat a payload heading.
+                payload = set(re.findall(r"^#### (.+)$", visible_markdown(text), re.M))
+                if payload & {"Related Documents", "References"}:
+                    self.assertNotIn("\n### 관련 문서\n", text)
                 self.assertIn("<!-- 작성 규칙:", text)
 
 

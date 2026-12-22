@@ -1,29 +1,15 @@
 ---
 title: "Transient Support Tree"
-version: "1.1.2"
+version: "1.1.3"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Transient Support Tree
 
-## 문서 개요
-
-### 목적과 독자
-
-문서: Transient Support Tree. 목적과 독자: [Audience](#audience).
-
-### 책임과 적용 범위
-
-소유자: Governance Architect. 대상: hermes-producer-plugin. 책임 계층: `workspace`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-입력과 전제: [Inputs and Outputs](#inputs-and-outputs).
 
 ### 본문과 규칙
 
@@ -62,7 +48,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 | Path | Purpose |
 | --- | --- |
 | `diagnostics/` | `ci`: 검증 실행 후 수집된 실패 진단 정보<br>`hooks`: 훅 실행 출력<br>`validation`: 로컬 검증 출력과 일시적 보정 루프(correction-loop) 상태 (producer: `ci`: `scripts/harness/collect-context.sh`, `.github/workflows/ai-remediation.yml`<br>`hooks`: 프로바이더 훅 런타임<br>`validation`: 검증 프로파일, `scripts/harness/correction-loop.py`) |
-| `repo-support/` | `audit`: SBOM과 의존성 감사 출력<br>`dispatch`: 일시적인 거버넌스 디스패치 패킷<br>`previews`: `release-template` 아래의 릴리스 템플릿 미리보기, `docs-site` 아래의 문서 사이트 미리보기<br>`intelligence`: `intelligence/repository` 아래의 저장소 인텔리전스 아티팩트<br>`analysis`: 작업용 분석 출력<br>`dry-run`: 아무것도 변경하지 않는 리허설 출력 (producer: `audit`: `scripts/qa/generate-sbom.sh`<br>`dispatch`: `scripts/harness/dispatch-subagent.sh`<br>`previews`: `scripts/setup/prepare-release-template.sh`, `.github/workflows/ci-global.yml`, `scripts/docs/build-docs.sh`<br>`intelligence`: `scripts/harness/generate-repo-intelligence.py`<br>`analysis`: ad hoc 분석 명령<br>`dry-run`: dry-run 지원 명령) |
+| `repo-support/` | `audit`: SBOM과 의존성 감사 출력<br>`dispatch`: 일시적인 거버넌스 디스패치 패킷<br>`previews`: `release-template` 아래의 릴리스 템플릿 미리보기, `docs-site` 아래의 문서 사이트 미리보기<br>`intelligence`: `intelligence/repository` 아래의 저장소 인텔리전스 아티팩트<br>`analysis`: 작업용 분석 출력<br>`dry-run`: 아무것도 변경하지 않는 리허설 출력 (producer: `audit`: `scripts/qa/generate-sbom.sh`<br>`dispatch`: `scripts/harness/dispatch-subagent.sh`<br>`previews`: `scripts/setup/prepare-release-template.sh`, `scripts/docs/build-docs.sh`<br>`intelligence`: `scripts/harness/generate-repo-intelligence.py`<br>`analysis`: ad hoc 분석 명령<br>`dry-run`: dry-run 지원 명령) |
 
 ##### Classification
 
@@ -107,7 +93,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ###### Authority Boundary
 
 [Documentation Protocol](../docs/00.workspace/03.process/0002-documentation-protocol.md)
-규칙 6이 이 트리가 무엇이고 무엇이 되어서는 안 되는지를 명시합니다.
+7절이 이 트리가 무엇이고 무엇이 되어서는 안 되는지를 명시합니다.
 [Data Handling](../docs/00.workspace/04.quality/0002-data-handling.md)이 진단 접근, 편집(redaction),
 검토, 삭제를 소유합니다.
 
@@ -132,23 +118,3 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 - [Data Handling](../docs/00.workspace/04.quality/0002-data-handling.md)
 - [Memory and Context](../.agents/governance/memory-and-context.md)
 - [Scripts and Utilities](../scripts/README.md)
-
-## 적용과 확인
-
-### 적용 방법
-
-적용 방법: [Workflow](#workflow).
-
-### 확인 기준
-
-내용: [본문과 규칙](#본문과-규칙).
-
-## 관계와 출처
-
-### 관련 문서
-
-관련 문서: [Related Documents](#related-documents).
-
-### 외부 근거
-
-내용: [본문과 규칙](#본문과-규칙).

@@ -32,7 +32,8 @@ Work outside this folder routes to its own folder router or the root router.
 - One Requirement Package per `####-slug.md` file; `README.md`, this file and
   its `CLAUDE.md` import are the only other members.
 - Functional and quality Requirement IDs (`REQ-####-FR-####`, `-NFR-`) are
-  never reused. Define each once as a `- **REQ-####-XX-####**:` bullet and link
+  never reused. Define each once as a row in its Functional or Quality
+  Requirements table and link
   acceptance to its requirement. Interface needs belong to their FR/NFR through
   the registered `interface_refs` payload. Existing IF spellings remain explicit
   legacy references until the coordinated final display conversion; issue no new

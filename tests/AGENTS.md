@@ -43,6 +43,11 @@ Work outside this folder routes to its own folder router or the root router.
 
 Put a test beside its area as `tests/template_contract/<area>/test_*.py`.
 
+- On Windows, run the contract suite in WSL from a clone on the Linux file
+  system; `python3 scripts/qa/contract-shards.py --jobs 4` runs it in parallel.
+- Run `test_parallel_dispatch` alone on an idle machine: its timing cases fail
+  under load without a defect.
+
 ## Boundaries
 
 ### Authority

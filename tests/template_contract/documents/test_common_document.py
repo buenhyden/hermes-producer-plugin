@@ -159,13 +159,79 @@ class CommonDocumentTests(unittest.TestCase):
         from scripts.lib.common_document import envelope_findings, role_view
 
         for broken in (
-            BODY.replace("### 확인 기준\n", ""),
+            BODY.replace("### 본문과 규칙\n", ""),
+            BODY.replace("### 적용 방법\n", "").replace("### 확인 기준\n", ""),
             BODY.replace("## 적용과 확인", "## Unknown outer"),
             BODY.replace("### 목적과 독자", "### 책임과 적용 범위"),
         ):
             with self.subTest(broken=broken):
                 self.assertTrue(envelope_findings(broken))
                 self.assertEqual(broken, role_view(broken))
+
+    def test_optional_sections_are_omitted_instead_of_pointing_at_the_payload(self):
+        from scripts.lib.common_document import (
+            common_document_findings,
+            envelope_findings,
+            pointer_only_sections,
+            role_view,
+        )
+
+        head, rest = BODY.split("## 문서 개요\n", 1)
+        payload = rest.split("### 본문과 규칙\n", 1)[1].split("## 적용과 확인\n", 1)[0]
+        minimal = head + "## 내용 계약\n### 본문과 규칙\n" + payload
+        self.assertEqual([], envelope_findings(minimal))
+        self.assertIn("## Scope", role_view(minimal))
+        for broken in (
+            minimal + "## 적용과 확인\n### Unknown\nText.\n",
+            minimal + "## 관계와 출처\n### 외부 근거\nA.\n### 관련 문서\nB.\n",
+        ):
+            self.assertTrue(envelope_findings(broken))
+        payload_link = (
+            HEADER + head + "## 내용 계약\n### 본문과 규칙\n[Scope](#scope)\n"
+        )
+        self.assertEqual([], pointer_only_sections(payload_link))
+        authored = "Check the real scope and observations."
+        for pointer, expected in (
+            ("Content: [본문과 규칙](#본문과-규칙).", ["확인 기준"]),
+            ("확인 기준: [Scope](#scope), [Evidence](#evidence).", ["확인 기준"]),
+            ("Document: A. View. Content: [Scope](#scope).", ["확인 기준"]),
+            ("[본문과 규칙](#본문과-규칙).", ["확인 기준"]),
+            ("See [Scope](#scope).", ["확인 기준"]),
+            ("- [Scope](#scope)\n- [Evidence](#evidence)", ["확인 기준"]),
+            ("Confirm that every check exits 0: [Scope](#scope).", []),
+            (
+                "Document: A View. Operators read this first. Details: [Scope](#scope).",
+                [],
+            ),
+            ("After [Scope](#scope):\n\n```bash\nmake setup\n```", []),
+            ("Run each check that [Scope](#scope) names.", []),
+            ("Content: [Owner](../owner.md).", []),
+        ):
+            with self.subTest(pointer=pointer):
+                source = HEADER + BODY.replace(authored, pointer)
+                self.assertEqual(expected, pointer_only_sections(source))
+                findings = common_document_findings(
+                    source,
+                    profile_id="governance:workspace-architecture",
+                    path="view.md",
+                )
+                self.assertEqual(
+                    [
+                        f"omit `{t}`: it only links back into this document"
+                        for t in expected
+                    ],
+                    findings,
+                )
+
+    def test_wrapping_refuses_a_source_without_a_payload(self):
+        from scripts.lib.common_document import wrap_document
+
+        with self.assertRaisesRegex(ValueError, "role payload"):
+            wrap_document(
+                HEADER.split("scope:", 1)[0] + "---\n# Title only\n",
+                kind="architecture-description",
+                scope={"subject": "sample", "layer": "workspace"},
+            )
 
     def test_wrapper_reads_back_without_changing_existing_payload(self):
         from scripts.lib.common_document import role_view, wrap_document
@@ -477,77 +543,23 @@ class CommonDocumentTests(unittest.TestCase):
                 )
             )
 
-    def test_wrapper_obeys_explicit_profile_prose_and_preserves_role_payload(self):
-        from scripts.lib.common_document import wrap_document, role_view
-
-        source = '---\ntitle: "안내"\nversion: "1.0.0"\ntype: "operation/guide"\nstatus: "draft"\nowner: "Technical Writer"\n---\n# 안내\n\n## Purpose\n실제 사용 안내를 유지합니다.\n'
-        wrapped = wrap_document(
-            source,
-            kind="guide",
-            scope={"subject": "Synthetic guidance", "layer": "product"},
-            prose_language="ko-first",
-        )
-        from scripts.validation.docs_prose import korean_first_prose_issues
-
-        self.assertEqual([], korean_first_prose_issues("guide.md", wrapped))
-        self.assertIn("소유자: Technical Writer", wrapped)
-        self.assertNotIn("The named owner maintains", wrapped)
-        self.assertIn("## Purpose\n실제 사용 안내를 유지합니다.", role_view(wrapped))
-        with self.assertRaises(ValueError):
-            wrap_document(
-                source,
-                kind="guide",
-                scope={"subject": "Synthetic", "layer": "product"},
-                prose_language="unregistered",
-            )
-
-    def test_generated_outer_records_actual_facts_and_payload_navigation(self):
-        from scripts.lib.common_document import wrap_document, role_view
-        from scripts.lib.markdown_links import (
-            local_markdown_link_occurrences,
-            anchor_present,
-        )
+    def test_wrapper_writes_an_outer_section_only_for_authored_text(self):
+        from scripts.lib.common_document import role_view, wrap_document
 
         source = (
-            '---\ntitle: "Observed model"\nversion: "1.0.0"\ntype: "sdlc/spec"\n'
-            'status: "draft"\nowner: "System Architect"\n---\n# Observed model\n\n'
-            "## Goal\nOne declared behavior.\n### Consumers\nMaintainers.\n"
-            "## Scope\nOne bounded subject.\n### Inputs and Outputs\nActual data.\n"
-            "## Criteria\nObserved output.\n### Verification Strategy\nA named observation.\n"
-            "## Goal\nA separate recorded goal.\n"
-            "## Normative and Evidence\nOne local authority.\n"
-            "### Historical and Navigation\nA retained source.\n"
+            '---\ntitle: "안내"\nversion: "1.0.0"\ntype: "operation/guide"\n'
+            'status: "draft"\nowner: "Technical Writer"\n---\n# 안내\n\n'
+            "## Purpose\n실제 사용 안내를 유지합니다.\n"
         )
-        for language in ("en-first", "ko-first"):
-            with self.subTest(language=language):
-                wrapped = wrap_document(
-                    source,
-                    kind="spec",
-                    scope={"subject": "Current control plane", "layer": "workspace"},
-                    prose_language=language,
-                )
-                self.assertIn("Observed model", wrapped)
-                self.assertIn("System Architect", wrapped)
-                self.assertIn("Current control plane", wrapped)
-                self.assertIn("](#goal)", wrapped)
-                self.assertIn("](#goal-1)", wrapped)
-                self.assertIn("](#inputs-and-outputs)", wrapped)
-                self.assertIn("](#criteria)", wrapped)
-                self.assertIn("](#normative-and-evidence)", wrapped)
-                for old in (
-                    "Use the actual inputs",
-                    "Apply the purpose",
-                    "Check the applicable claim",
-                    "Follow the related-document",
-                    "아래 본문에 명시된 실제 입력",
-                ):
-                    self.assertNotIn(old, wrapped)
-                links = local_markdown_link_occurrences(wrapped)
-                self.assertTrue(links)
-                for _offset, path, fragment in links:
-                    self.assertEqual("", path)
-                    self.assertTrue(anchor_present(wrapped, fragment), fragment)
-                self.assertIn("## Scope\nOne bounded subject.", role_view(wrapped))
+        scope = {"subject": "Synthetic guidance", "layer": "product"}
+        wrapped = wrap_document(source, kind="guide", scope=scope)
+        self.assertIn("## Purpose\n실제 사용 안내를 유지합니다.", role_view(wrapped))
+        self.assertEqual(1, wrapped.count("\n### "))
+        described = wrap_document(
+            source, kind="guide", scope=scope, overview="운영자가 읽습니다."
+        )
+        self.assertIn("### 목적과 독자\n\n운영자가 읽습니다.\n", described)
+        self.assertEqual(2, described.count("\n### "))
 
     def test_common_plan_task_ids_bind_only_regular_direct_parent_tasks(self):
         from scripts.lib.common_document import wrap_document
@@ -632,7 +644,7 @@ class CommonDocumentTests(unittest.TestCase):
             )
             task_path.write_text(wrapped_task)
             plan_path.write_text(
-                plan_path.read_text().replace("### 확인 기준", "### Broken")
+                plan_path.read_text().replace("### 본문과 규칙", "### Broken")
             )
             self.assertIsNone(
                 bound_work_unit_task(root, plan_path, "SPEC-0126-TSK-0001")
