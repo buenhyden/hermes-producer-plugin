@@ -83,7 +83,7 @@ def allowed_changes_bullets(role_path: Path) -> list[str]:
 
     text = role_path.read_text(encoding="utf-8")
     match = re.search(
-        r"^## Allowed Changes\n(.*?)^## ",
+        r"^#+ Allowed Changes\n(.*?)^#+ ",
         text,
         flags=re.MULTILINE | re.DOTALL,
     )

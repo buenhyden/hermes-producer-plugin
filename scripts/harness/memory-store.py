@@ -510,7 +510,7 @@ def erase(
             if not apply or (outcome["erased"] and not outcome["cleanup_pending"]):
                 return {"workspace_id": workspace_id, **outcome, "applied": apply}
             analysis = lifecycle.owner_module("session-analysis.py")
-            analysis_directory = main_root(cwd) / ".workspace-capture"
+            analysis_directory = path.parent
             try:
                 with (
                     support.fence_backup(

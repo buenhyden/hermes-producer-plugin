@@ -15,6 +15,7 @@ if str(ROOT / "scripts/validation") not in sys.path:
 
 import docs_relations  # noqa: E402
 import importlib.util  # noqa: E402
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -44,6 +45,9 @@ class RequirementDownstreamTests(unittest.TestCase):
     def test_live_tables_agree(self) -> None:
         self.assertEqual([], docs_relations.downstream_findings(ROOT))
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_owner_drift_and_unknown_owner_are_reported_and_rewritten(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy(directory)
@@ -61,6 +65,9 @@ class RequirementDownstreamTests(unittest.TestCase):
             derive_owners.derive(root)
             self.assertEqual([], docs_relations.downstream_findings(root))
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_retired_owner_in_the_ad_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy(directory)
@@ -71,6 +78,9 @@ class RequirementDownstreamTests(unittest.TestCase):
             findings = docs_relations.downstream_findings(root)
             self.assertTrue(any("ADR-0003" in item for item in findings))
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_missing_row_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy(directory)
@@ -83,6 +93,9 @@ class RequirementDownstreamTests(unittest.TestCase):
             req.write_text("".join(lines), encoding="utf-8")
             self.assertTrue(docs_relations.downstream_findings(root))
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_the_pair_comes_from_the_registry_not_fixed_paths(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy(directory)
@@ -98,6 +111,9 @@ class RequirementDownstreamTests(unittest.TestCase):
             self.assertIn("AD-0007", docs_relations.current_owners(root))
             self.assertNotIn("AD-0001", docs_relations.current_owners(root))
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_a_second_requirement_is_checked_against_its_own_rows(self) -> None:
         template = (
             ROOT
@@ -122,6 +138,9 @@ class RequirementDownstreamTests(unittest.TestCase):
             findings = docs_relations.downstream_findings(root)
             self.assertTrue(any("REQ-0001-FR-0002" in f for f in findings), findings)
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_two_architecture_descriptions_with_the_table_fail_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy(directory)
@@ -137,6 +156,9 @@ class RequirementDownstreamTests(unittest.TestCase):
                 any("ambiguous: 2 current" in f for f in findings), findings
             )
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_a_fenced_heading_and_an_unquoted_identity_are_read_correctly(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy(directory)
@@ -155,6 +177,9 @@ class RequirementDownstreamTests(unittest.TestCase):
             pair = docs_relations.relation_pair(root)
             self.assertEqual((REQ, AD, "AD-0001"), pair)
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_a_requirement_without_an_ad_is_silent(self) -> None:
         # A new derived project carries a Requirement before any Architecture
         # Description (the bootstrap writes one); that is not drift.
@@ -163,6 +188,9 @@ class RequirementDownstreamTests(unittest.TestCase):
             (root / AD).unlink()
             self.assertEqual([], docs_relations.downstream_findings(root))
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_disposition_rows_without_a_requirement_fail_closed(self) -> None:
         for name in ("deleted", "renamed off the target glob"):
             with self.subTest(name=name), tempfile.TemporaryDirectory() as d:
@@ -185,6 +213,9 @@ class RequirementDownstreamTests(unittest.TestCase):
             self.assertEqual([], docs_relations.downstream_findings(root))
             derive_owners.derive(root)
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_spec_consumers_are_derived_and_never_written(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -289,6 +320,9 @@ class RequirementDownstreamTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             self.assertEqual([], docs_relations.downstream_findings(Path(directory)))
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_requirement_missing_from_both_tables_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy(directory)
@@ -306,6 +340,9 @@ class RequirementDownstreamTests(unittest.TestCase):
                 any("no row for REQ-0001-IF-0004" in item for item in findings)
             )
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_duplicate_owner_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy(directory)
@@ -321,6 +358,9 @@ class RequirementDownstreamTests(unittest.TestCase):
             findings = docs_relations.downstream_findings(root)
             self.assertTrue(any("twice" in item for item in findings))
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_requirement_in_two_rows_or_undeclared_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy(directory)
@@ -338,6 +378,9 @@ class RequirementDownstreamTests(unittest.TestCase):
             self.assertTrue(any("REQ-0001-FR-0020 in two rows" in f for f in findings))
             self.assertTrue(any("REQ-0001-FR-0099" in f for f in findings))
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_missing_table_and_short_row_are_reported(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = self.copy(directory)

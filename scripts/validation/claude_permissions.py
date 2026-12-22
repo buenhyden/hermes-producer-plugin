@@ -40,16 +40,18 @@ def _bash(*commands: str, suffix: str = ":*") -> tuple[str, ...]:  # + rtk form
 
 
 # The user's list: commit, push, PR create, view and checks, review (approve),
-# merge, tag, release and workflows, run without a prompt.
+# merge and workflows, run without a prompt.
 CLAUDE_ALLOW_BASELINE = _bash(
     *("git commit", "git push", "gh pr create", "gh pr view", "gh pr checks"),
     *("gh pr list", "gh pr status", "gh pr diff", "gh pr review", "gh pr merge"),
-    *("git tag", "gh release", "gh workflow", "gh run"),
+    *("gh workflow", "gh run"),
     "python3 scripts/setup/versioned-release.py",
 )
-# The prompts that existed before the delegation stay as they were.
+# The prompts that existed before the delegation stay as they were. A direct tag
+# or release needs per-action approval by the user's decision of 2026-12-22.
 CLAUDE_ASK_BASELINE = _bash(
-    "git remote", "git reset --hard", "git clean", "gh repo edit"
+    *("git remote", "git reset --hard", "git clean", "gh repo edit"),
+    *("git tag", "gh release"),
 )
 # The two exclusions. Text rules match a prefix or a wildcard pattern only, so
 # the PreToolUse guard and the native pre-push hook carry the enforcement.

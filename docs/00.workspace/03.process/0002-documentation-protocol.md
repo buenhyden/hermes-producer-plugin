@@ -1,6 +1,6 @@
 ---
 title: "Documentation Protocol"
-version: "20.2.3"
+version: "20.3.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -709,7 +709,10 @@ receipt; Spec states acceptance and Tasks link verification evidence to it.
 The active stages carry current authority, not narrative history. A governed
 document that is no longer current leaves its stage. A `move-frozen-body`
 profile (Stages 01, 02 and 05) moves it to the Stage 98 disposition that
-matches what happened; a `git-history-only` profile (Stages 03 and 90) removes
+matches what happened when its owning Task records that the body is needed as
+audit or security evidence, and otherwise removes it from the tree under the
+recovery proof below, as [Template Document Lifecycle](0008-template-document-lifecycle.md)
+R14 admits; a `git-history-only` profile (Stages 03 and 90) removes
 it from the tree; a `retain-in-place` profile (Stages 00) and Stage 99
 documents are edited in place. Disposition requires its own
 authorization and is atomic with inbound-link reconciliation and any required

@@ -1,11 +1,11 @@
 ---
 title: "Skill Package Compatibility Evidence"
-version: "2.0.0"
+version: "2.0.1"
 type: "governance/skill-reference"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Skill Package Compatibility Evidence
 
@@ -17,7 +17,7 @@ Document: Skill Package Compatibility Evidence. Purpose and readers: [Purpose](#
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template agent execution. Responsibility layer: `agent`.
+Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
 
 ## 내용 계약
 

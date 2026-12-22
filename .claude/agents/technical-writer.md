@@ -1,6 +1,8 @@
 ---
 name: technical-writer
 description: Stage 05 specialist for guides, usage documentation, and stable user- or operator-facing technical writing within approved scope.
+model: sonnet
+effort: medium
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 

@@ -27,6 +27,7 @@ from scripts.lib.document_contracts import (  # noqa: E402
     validate_document,
 )
 from scripts.lib.document_identity import resolve_document_identity  # noqa: E402
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 
 REGISTRY_PATH = ROOT / "docs/99.templates/registry.json"
@@ -155,6 +156,9 @@ class OperationsContractTests(unittest.TestCase):
         if cls.registry is None or diagnostics:
             raise AssertionError(diagnostics)
 
+    @needs_template_document(
+        "docs/05.operations/03.runbooks/0003-rollback-procedure.md"
+    )
     def test_protected_branch_recovery_uses_revert_commits_and_reviewed_prs(
         self,
     ) -> None:
@@ -169,6 +173,9 @@ class OperationsContractTests(unittest.TestCase):
         self.assertNotIn("Offending commit is no longer present", rollback)
         self.assertIn("reviewed fix PR targeting `main`", release)
 
+    @needs_template_document(
+        "docs/05.operations/03.runbooks/0003-rollback-procedure.md"
+    )
     def test_rollback_runbook_explains_revert_history_and_merge_mainline(
         self,
     ) -> None:
@@ -598,6 +605,9 @@ class OperationsContractTests(unittest.TestCase):
                     any(target == root or root in target.parents for root in scanned)
                 )
 
+    @needs_template_document(
+        "docs/05.operations/01.guides/0002-ephemeral-pr-runner-setup.md"
+    )
     def test_jit_runner_example_uses_the_verified_group_before_registration(
         self,
     ) -> None:
@@ -829,7 +839,8 @@ sleep() { exit 23; }
         )
         self.assertEqual({}, profile.required_keys_by_status)
         self.assertEqual(
-            ("supersedes", "superseded_by", "scope"), profile.optional_keys
+            ("supersedes", "superseded_by", "archived_at", "archive_reason", "scope"),
+            profile.optional_keys,
         )
         self.assertEqual("operation:postmortem", profile.supersession.target_profile)
         self.assertEqual("artifact_id", profile.supersession.identity_key)

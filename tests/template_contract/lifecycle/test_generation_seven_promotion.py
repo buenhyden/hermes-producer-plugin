@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from tests.template_contract.support.revision_checkers import close_revision_checkers  # noqa: E402
 
 
 PACKAGE = "docs/03.specs/9001-fixture"
@@ -50,6 +51,7 @@ class GenerationSevenPromotionTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        self.addCleanup(close_revision_checkers, self.root)
         self.package = self.root / PACKAGE
         (self.package / "01.tasks").mkdir(parents=True)
         (self.package / "plan.md").write_text(

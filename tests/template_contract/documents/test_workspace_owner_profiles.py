@@ -123,7 +123,9 @@ class WorkspaceOwnerProfileTests(unittest.TestCase):
                     },
                 )
                 identified = text.replace(
-                    'status: "active"', 'status: "active"\nartifact_id: "AD-9999"', 1
+                    'updated: "2026-11-20"',
+                    'updated: "2026-11-20"\nparent_ids: ["REQ-0001"]',
+                    1,
                 )
                 self.assertIn(
                     "DOC_FORBIDDEN_KEY",

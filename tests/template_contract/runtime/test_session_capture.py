@@ -663,6 +663,16 @@ class CaptureTests(unittest.TestCase):
         totals = sc.collect(self.root)
         self.assertEqual((16, 0), (totals["stored"], totals["fragment"]))
 
+    def test_the_archive_uses_the_contract_root_and_reports_a_legacy_one(self) -> None:
+        contract = json.loads(
+            (ROOT / ".agents/governance/shared-memory-contract.json").read_text()
+        )
+        self.assertEqual(contract["canonical_root"], sc.CAPTURE_DIR)
+        self.prompt("s", "p1", "a")
+        self.assertFalse(sc.status(self.root)["legacy_archive"])
+        (self.root / ".workspace-capture").mkdir()
+        self.assertTrue(sc.status(self.root)["legacy_archive"])
+
     def test_archive_files_are_private_and_refuse_symlinks(self) -> None:
         self.prompt("s", "p1", "a")
         sc.collect(self.root)

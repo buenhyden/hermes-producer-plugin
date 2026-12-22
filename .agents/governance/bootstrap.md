@@ -1,11 +1,11 @@
 ---
 title: "Agent Bootstrap Governance"
-version: "6.0.2"
+version: "6.0.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Agent Bootstrap Governance
 
@@ -17,7 +17,7 @@ Document: Agent Bootstrap Governance. Content: [본문과 규칙](#본문과-규
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template agent execution. Responsibility layer: `agent`.
+Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
 
 ## 내용 계약
 

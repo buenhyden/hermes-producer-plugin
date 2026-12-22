@@ -1,11 +1,11 @@
 ---
 title: "Provider Support Matrix"
-version: "8.3.2"
+version: "8.3.3"
 type: "governance/provider"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
-scope: {"subject": "Project-Template provider support", "layer": "provider"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin provider support", "layer": "provider"}
 ---
 # Provider Support Matrix
 
@@ -17,7 +17,7 @@ Document: Provider Support Matrix. Purpose and readers: [Purpose](#purpose).
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template provider support. Responsibility layer: `provider`.
+Owner: Governance Architect. Subject: hermes-producer-plugin provider support. Responsibility layer: `provider`.
 
 ## 내용 계약
 
@@ -67,7 +67,9 @@ configuration remains outside this surface and must be preserved.
 
 Product support below comes from the official
 [Claude Code](https://code.claude.com/docs/en/) and
-[Codex](https://learn.chatgpt.com/docs/) documentation read on 2026-10-27.
+[Codex](https://learn.chatgpt.com/docs/) documentation read on 2026-12-22,
+and the Antigravity rows from its [documentation](https://antigravity.google/docs/)
+read the same day.
 A listed path proves neither loading nor enforcement; those need the native
 evidence named in Gaps and Fallbacks.
 
@@ -113,11 +115,32 @@ combines them through registered Stage 99 forms. Common model policy owns
 selection intent; validation compares source sets and deterministic bytes
 without treating either provider's generated adapter as the other's source.
 
-Maintenance sources are configured. Generated release and derived intake
+This repository's Claude and Codex sources are `configured`. Claude uses family
+aliases, so its adapters follow the newest model the account serves; Codex uses
+exact model identifiers, which a scoped change must update. Generated release and derived intake
 retain native discovery and permission metadata with `model_selection: intake`,
 four empty class mappings and an empty native model policy. Actual runtime
 inheritance and destination account/model selection require separate intake
 evidence; an absent model field proves no concrete model or account access.
+
+Antigravity takes its model from the session, not from a repository file, so
+this table is its class mapping. The identifiers are the ones `agy models`
+listed for the maintainer's account on 2026-12-22:
+
+| Class | Antigravity model | Session command |
+| --- | --- | --- |
+| reasoning | Gemini Carbon (High) | `agy --model gemini-4-carbon-high` |
+| operations | Gemini Neon (Medium) | `agy --model gemini-4-neon-medium` |
+| implementation | Gemini Helium (High) | `agy --model gemini-helium-high` |
+| bounded | Gemini Helium (Medium) | `agy --model gemini-helium-medium` |
+
+For planning and implementation in one session, use Orchestrator (Carbon):
+`agy --model gemini-pro-orchestrator`. Gemini Carbon, Gemini Neon and Orchestrator
+need a paid Google AI Pro or Ultra plan; Gemini Helium is on every plan
+([models](https://antigravity.google/docs/models/)). The App selects the same
+models in its model menu. Run `agy models` again before changing the table.
+Antigravity [subagent files](https://antigravity.google/docs/subagents) cannot
+name a concrete model, so none is generated here.
 
 #### Gaps and Fallbacks
 
@@ -218,9 +241,9 @@ no multiple-provider review is added to ordinary changes or CI events.
   cloud and CLI credentials; the tracked `.env.example` stays readable),
   allows the Git delivery actions on the user's list in
   [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md) (commit, push, PR create,
-  view, checks, list, status, diff, review and merge, tag, release, workflow,
-  run and `versioned-release.py`), asks before remote changes, hard reset,
-  clean and repository edit as it did before the delegation, and denies only
+  view, checks, list, status, diff, review and merge, workflow, run and
+  `versioned-release.py`), asks before a direct tag or release, remote changes,
+  hard reset, clean and repository edit, and denies only
   the two actions the user excluded: an `--admin` merge and a push to `main`
   or `dev`. It disables bypass-permissions mode and sets
   `autoMemoryEnabled: false`, so native auto memory never becomes a second,
@@ -311,6 +334,12 @@ no multiple-provider review is added to ordinary changes or CI events.
   `scripts/harness/session-analysis.py` under Requirements item 12; its one
   model path is headless Claude Code with no tools, and both providers' session
   start only reads its one-line notice.
+- On native Windows, `session-capture.py`, `native-request-brief.py`,
+  `memory-store.py` and `session-analysis.py` cannot run: they import `fcntl`,
+  which Windows Python lacks. Their hooks end without blocking, so a native
+  Windows session records no capture and receives no request brief; use the
+  explicit handoff fallback there. The Git delivery guard and the SessionStart
+  report do run on native Windows.
 - Unsupported or unobserved behavior remains a named gap with owner and resume
   condition. A script approximation is not native parity. Enabling an
   executable integration requires approval and a rollback route; return

@@ -22,6 +22,10 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from tests.template_contract.support.derived_workspace import (
+    absent_in_derived,
+    needs_template_document,
+)  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -103,6 +107,9 @@ def current_authority_documents() -> list[Path]:
 
 
 class DecisionReachabilityTests(unittest.TestCase):
+    @needs_template_document(
+        "docs/02.architecture/02.decisions/0001-registry-profile-authority.md"
+    )
     def test_every_accepted_decision_is_named_by_current_authority(self) -> None:
         decisions = accepted_decisions()
         self.assertTrue(decisions, "no accepted decision resolved; the glob is wrong")
@@ -156,6 +163,8 @@ class CommonRootEnumerationTests(unittest.TestCase):
     def test_every_enumeration_names_every_required_package(self) -> None:
         missing: list[str] = []
         for relative in ROOT_ENUMERATIONS:
+            if absent_in_derived(relative):
+                continue
             text = (ROOT / relative).read_text(encoding="utf-8").casefold()
             for package, terms in ROOT_PACKAGE_VOCABULARY.items():
                 if not any(term in text for term in terms):

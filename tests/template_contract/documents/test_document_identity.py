@@ -12,12 +12,13 @@ import unittest
 
 from tests.template_contract.support.document_identity_support import *  # noqa: F401,F403
 from tests.template_contract.support.document_identity_support import _validate_document  # noqa: F401
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 
 class DocumentIdentityTests(DocumentIdentityTestsBase):
     def test_identity_consumer_reports_the_mismatch(self) -> None:
         malformed_requirement = {
-            "path": "docs/01.requirements/0001-agentic-sdlc-template-governance.md",
+            "path": "docs/01.requirements/0001-project-intake.md",
             "fields": {
                 "type": "sdlc/requirement",
             },
@@ -30,7 +31,7 @@ class DocumentIdentityTests(DocumentIdentityTestsBase):
     def test_resolved_identity_uses_current_registry_values(self) -> None:
         identity, diagnostics = resolve_document_identity(
             self.registry,
-            path="docs/01.requirements/0001-agentic-sdlc-template-governance.md",
+            path="docs/01.requirements/0001-project-intake.md",
             fields={
                 "type": "sdlc/requirement",
                 "artifact_id": "REQ-0001",
@@ -101,7 +102,7 @@ class DocumentIdentityTests(DocumentIdentityTestsBase):
             ),
             (
                 "package",
-                "docs/01.requirements/0001-agentic-sdlc-template-governance.md",
+                "docs/01.requirements/0001-project-intake.md",
                 {
                     "type": "sdlc/requirement",
                     "artifact_id": "REQ-0001",
@@ -279,6 +280,9 @@ class DocumentIdentityTests(DocumentIdentityTestsBase):
                     self.assertIsNone(identity)
                     self.assertEqual("DOC_IDENTITY_MISMATCH", diagnostics[0].code)
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_requirement_prefix_is_shared_by_body_and_document_validation(
         self,
     ) -> None:
@@ -321,6 +325,9 @@ class DocumentIdentityTests(DocumentIdentityTestsBase):
                 [], document_contracts.validate_document(registry, path=path, text=text)
             )
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_document_validation_rejects_inconsistent_requirement_identity(
         self,
     ) -> None:
@@ -417,7 +424,7 @@ class DocumentIdentityTests(DocumentIdentityTestsBase):
     def test_validate_document_consumes_provided_identity_without_reresolving(
         self,
     ) -> None:
-        path = "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+        path = "docs/01.requirements/0001-project-intake.md"
         text = (ROOT / path).read_text(encoding="utf-8")
         parsed, parse_diagnostics = parse_frontmatter(text, path=path)
         self.assertIsNotNone(parsed)
@@ -446,7 +453,7 @@ class DocumentIdentityTests(DocumentIdentityTestsBase):
         self.assertEqual([], diagnostics)
 
     def test_provided_identity_does_not_skip_requirement_body_validation(self) -> None:
-        path = "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+        path = "docs/01.requirements/0001-project-intake.md"
         text = (ROOT / path).read_text(encoding="utf-8")
         parsed, parse_diagnostics = parse_frontmatter(text, path=path)
         self.assertEqual([], parse_diagnostics)

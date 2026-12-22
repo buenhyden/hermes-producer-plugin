@@ -125,9 +125,6 @@ PATH_REQUIREMENTS: dict[str, tuple[str, ...]] = {
         ".workspace/repo-support/previews",
     ),
     "scripts/setup/prepare-release-template.sh": (".workspace/repo-support/previews",),
-    "scripts/lib/release_projection.py": (
-        ".workspace/repo-support/previews/release-template",
-    ),
     ".github/workflows/ai-remediation.yml": (".workspace/diagnostics/ci",),
     "docs/00.workspace/03.process/0001-ci-cd-workflow.md": (
         ".workspace/repo-support/previews/release-template",
@@ -170,9 +167,6 @@ PATH_ALLOWED_PREFIXES: dict[str, tuple[str, ...]] = {
         ".workspace/diagnostics/validation/correction-loop",
     ),
     "scripts/setup/prepare-release-template.sh": (".workspace/repo-support/previews",),
-    "scripts/lib/release_projection.py": (
-        ".workspace/repo-support/previews/release-template",
-    ),
     ".github/workflows/ai-remediation.yml": (".workspace/diagnostics/ci",),
     "docs/00.workspace/03.process/0001-ci-cd-workflow.md": (
         ".workspace/repo-support/previews",

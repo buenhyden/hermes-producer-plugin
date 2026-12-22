@@ -1,10 +1,10 @@
 ---
 title: "Codex Runtime Surface"
-version: "3.2.2"
+version: "3.2.3"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin provider support", "layer": "provider"}
 ---
 # Codex Runtime Surface
@@ -82,7 +82,9 @@ native 기억만 끄는 [config.toml](./config.toml), 폴더 router·세션 수�
 있습니다. 역할의 동작, 승인, 모델 정책, SDLC는 이 어댑터에서 비롯되지 않습니다.
 provider가 생성한 컨텍스트는 일시적(transient)으로 남으며, 소유하는 Spec
 Package가 현재 범위, 승인, 실패, 실행 증거를 보유합니다.
-이 surface에 의해 활성화되는 provider 메모리, MCP 서버, 새 모델 매핑은 없습니다.
+이 surface에 의해 활성화되는 provider 메모리와 MCP 서버는 없습니다. 역할 class별 모델과
+effort는 [role-projections.json](./role-projections.json)에 `configured`로 설정되어 있으며,
+정확한 모델 ID라 새 모델이 나오면 승인된 변경으로 갱신합니다.
 
 #### Workflow
 

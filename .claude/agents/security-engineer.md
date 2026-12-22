@@ -1,6 +1,8 @@
 ---
 name: security-engineer
 description: Cross-stage security specialist for threat modeling, security requirements, trust boundaries, and incident-security analysis within approved scope.
+model: sonnet
+effort: high
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 

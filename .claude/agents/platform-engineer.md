@@ -1,6 +1,8 @@
 ---
 name: platform-engineer
 description: Validation, harness, and quality toolchain owner that makes a declared policy enforceable by an executable check.
+model: sonnet
+effort: high
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 

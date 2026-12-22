@@ -1,11 +1,11 @@
 ---
 title: "Conformance Outcome Vocabulary"
-version: "2.0.1"
+version: "2.0.2"
 type: "governance/skill-reference"
 status: "active"
 owner: "QA Inspector"
-updated: "2026-12-14"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Conformance Outcome Vocabulary
 
@@ -17,7 +17,7 @@ Document: Conformance Outcome Vocabulary. Purpose and readers: [Purpose](#purpos
 
 ### 책임과 적용 범위
 
-Owner: QA Inspector. Subject: Project-Template agent execution. Responsibility layer: `agent`.
+Owner: QA Inspector. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
 
 ## 내용 계약
 

@@ -7,12 +7,14 @@ import unittest
 
 from scripts.lib.document_contracts import load_registry
 from scripts.lib.document_validation import validate_document
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = ROOT / "docs/05.operations/01.guides/0001-workspace-onboarding.md"
 PATH = "docs/05.operations/01.guides/0001-workspace-onboarding.md"
 
 
+@needs_template_document("docs/05.operations/01.guides/0001-workspace-onboarding.md")
 class OperationGuideReviewTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:

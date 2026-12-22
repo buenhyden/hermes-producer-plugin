@@ -466,9 +466,14 @@ class NativeProviderBoundaryTests(unittest.TestCase):
         permissions = settings["permissions"]
         for rule in ("Read(.env)", "Read(~/.ssh/**)", "Edit(.env)"):
             self.assertIn(rule, permissions["deny"])
-        for rule in ("Bash(git push:*)", "Bash(gh pr merge:*)", "Bash(git tag:*)"):
+        for rule in ("Bash(git push:*)", "Bash(gh pr merge:*)"):
             self.assertIn(rule, permissions["allow"])
-        for rule in ("Bash(git reset --hard:*)", "Bash(gh repo edit:*)"):
+        for rule in (
+            "Bash(git reset --hard:*)",
+            "Bash(gh repo edit:*)",
+            "Bash(git tag:*)",
+            "Bash(gh release:*)",
+        ):
             self.assertIn(rule, permissions["ask"])
         for rule in (
             "Bash(gh pr merge --admin:*)",

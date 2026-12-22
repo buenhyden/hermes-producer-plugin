@@ -158,7 +158,8 @@ class GenerationSevenReadmeIndexTests(unittest.TestCase):
             self.assertTrue(is_enveloped(updated))
             self.assertIn("###### Documents\n", updated)
             self.assertIn(
-                "[workspace-maintenance.md](./workspace-maintenance.md)", updated
+                "[0001-workspace-maintenance.md](./0001-workspace-maintenance.md)",
+                updated,
             )
             path.write_text(
                 updated.replace(

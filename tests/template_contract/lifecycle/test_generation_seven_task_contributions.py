@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tests.template_contract.lifecycle.test_generation_seven_task_rows import TASK
+from tests.template_contract.support.revision_checkers import close_revision_checkers  # noqa: E402
 
 
 class GenerationSevenTaskContributionTests(unittest.TestCase):
@@ -322,6 +323,7 @@ class GenerationSevenTaskContributionTests(unittest.TestCase):
             self.assertIsNotNone(decisions)
             assert decisions is not None
             self.assertEqual(["AC-0180-05"], [row.criterion for row in decisions])
+            close_revision_checkers(root)
 
 
 if __name__ == "__main__":

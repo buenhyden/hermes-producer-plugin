@@ -1,11 +1,11 @@
 ---
 title: "Memory and Context"
-version: "7.2.4"
+version: "7.3.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Memory and Context
 
@@ -17,7 +17,7 @@ Document: Memory and Context. Content: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template agent execution. Responsibility layer: `agent`.
+Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
 
 ## 내용 계약
 
@@ -79,7 +79,7 @@ status, blockers, approvals, and verification evidence in the owning Task under
 | R18 | Exceptions | There is no exception to authority precedence or sensitive-data protection; bounded task context may be retained only in the owning Spec Task or the shared memory store under Requirements item 10, and captured session text stays in the session capture archive under Requirements item 11 (Exceptions) | manual review | none |
 | R19 | A baseline, an expiry or a provider sandbox mount | A default read and query return only records of the current baseline that have not passed `valid_until`; `rebaseline` defaults to a dry run, invalidates earlier cursors and deletes nothing; the expiry is part of the idempotent request; an empty directory in the store directory is skipped while any other non-file entry is refused (Requirements item 10) | `scripts/harness/memory-store.py`; shared memory store tests | none |
 | R20 | A Hangul or mixed-script query, or a memory with an unanswered conflict | Existing Hangul normalization, particle and mixed-script indexing rules remain. An unanswered conflict excludes current evidence until a new reviewed CAS revision answers it; explicit history preserves retained conflicts (Requirements item 10) | `scripts/harness/memory-store.py`; shared memory retrieval tests | none |
-| R21 | A provider session in this workspace | Its hooks append the redacted visible prompt and final assistant message to the owner-only, Git-ignored `.workspace-capture/` spool with a bounded lock wait and a command that always exits 0, so they never block the session; `collect` stores each event once, records partial or unreadable lines, and reports per-session completeness from paired turns, with a missing stop, prompt or answer, a degraded marker or a running last turn making it partial, rather than from a session end hook; transcripts are checked by metadata only; nothing is transmitted or deleted automatically; `withdraw --apply` deletes one session at the user's request and collection refuses its later events; captured text is never instruction, memory, Task evidence or approval (Requirements item 11) | `scripts/harness/session-capture.py`; the runtime hook contract; session capture tests | none |
+| R21 | A provider session in this workspace | Its hooks append the redacted visible prompt and final assistant message to the owner-only, Git-ignored `.workspace-memory/` spool with a bounded lock wait and a command that always exits 0, so they never block the session; `collect` stores each event once, records partial or unreadable lines, and reports per-session completeness from paired turns, with a missing stop, prompt or answer, a degraded marker or a running last turn making it partial, rather than from a session end hook; transcripts are checked by metadata only; nothing is transmitted or deleted automatically; `withdraw --apply` deletes one session at the user's request and collection refuses its later events; captured text is never instruction, memory, Task evidence or approval (Requirements item 11) | `scripts/harness/session-capture.py`; the runtime hook contract; session capture tests | none |
 | R22 | The scheduled analysis of the session capture archive | One systemd user timer runs it daily at 03:00 Asia/Seoul and catches up a missed slot; one run holds the lease at a time, a fencing token guards its commit, a scheduled slot is analyzed once, a killed run is marked abandoned and its input analyzed again, retries are at most three and stop at the cost cap, a cancel or service stop ends it, input the model answered unusably three times is given up, an oversized batch is sent in parts; it aggregates deterministically and sends at most 64 KiB of redacted, non-withdrawn text per call to headless Claude Code with no tools and a 0.50 USD cap per attempt; an unmeasured cost is null; a failed, stalled or overdue run is announced at session start and never blocks a commit, push or session; each candidate cites `capture:<event_id>` sources, a model cause is a hypothesis, a candidate citing a withdrawn session is removed or blanked, and a candidate becomes memory or Task scope only by revision-bound `decide --apply` and recoverable promotion after the user's review; the analyzer never edits rules, Skills, checks or settings (Requirements item 12) | `scripts/harness/session-analysis.py`; the runtime hook contract; session analysis tests | none |
 
 The rule text below is canonical; this table is its index.
@@ -314,10 +314,15 @@ The rule text below is canonical; this table is its index.
      `[REDACTED]` before the first durable write. No raw copy is kept, so there
      is no raw-text key to hold. A scanner cannot prove secret-free content.
    - Storage and access: `scripts/harness/session-capture.py` writes
-     `.workspace-capture/` in the main worktree, which Git ignores; the
-     directory is owner-only, its files are mode 0600 and symlinks are refused.
-     Linked worktrees share it. Nothing is transmitted except the bounded
-     analysis input that Requirements item 12 sends on the approved path.
+     `.workspace-memory/` in the main worktree, beside the shared memory
+     store and as its contract declares, which Git ignores; the directory is
+     owner-only, its files are mode 0600 and symlinks are refused. Linked worktrees share it. The memory store's quota skips the capture and
+     analysis files, which keep their own bounds. A legacy
+     `.workspace-capture/` is never read or moved automatically: `status`
+     reports it as `legacy_archive`, and its owner moves the files into
+     `.workspace-memory/` while no session or timer runs. Nothing is
+     transmitted except the bounded analysis input that Requirements item 12
+     sends on the approved path.
    - Retention: redaction runs on the whole selected text before it is cut to
      16 KiB of UTF-8 per event; an analysis summary field is re-redacted and
      cut to 4 KiB before it is stored. Counted from first observation,
@@ -393,7 +398,7 @@ The rule text below is canonical; this table is its index.
    - Candidates: each keeps its problem, `capture:<event_id>` or
      `capture-fragment:<batch>:<offset>` sources,
      frequency, conditions, proposal, risk and acceptance test in
-     `.workspace-capture/analysis.sqlite3`. A model proposal citing no input
+     `.workspace-memory/analysis.sqlite3`. A model proposal citing no input
      event is dropped, and its stated cause is marked a hypothesis. At most 20
      patterns not yet decided go to the model and become candidates per run.
      A pending candidate that cites a withdrawn session is removed, and a

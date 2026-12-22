@@ -1,10 +1,10 @@
 ---
 title: "Environment Readiness"
-version: "4.5.1"
+version: "4.5.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-19"
+updated: "2026-12-22"
 artifact_id: "WS-ENV-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -372,7 +372,7 @@ Use the smallest applicable check:
 | Parallel contract pre-check | `python3 scripts/qa/contract-shards.py [--jobs <n>]` | Runs the test set of the `regression` profile's `contract-tests` leaf in disjoint module groups, and runs alone after them every module that declares `MUTATES_LIVE_TREE = True`. A failing or killed group, a module that cannot be imported, an empty discovery or a count different from discovery fails it. Groups do not share one interpreter, so the leaf stays the authoritative gate. |
 | Scoped security evidence | `bash scripts/qa/validate-security.sh` | Runs separately when security-sensitive scope requires it; scans workspace tooling (`scripts/`), `producer/`, and root Producer Python modules for hardcoded secrets and Bandit SAST. It is not silently inserted into `ws validate`. |
 | Derived project after bootstrap | `bash scripts/ws.sh validate-derived` | Adds strict derived-project placeholder and metadata validation. |
-| Release-template skeleton | `bash scripts/ws.sh validate-distribution` | Must pass on prepared `main` release skeleton; branch-aware raw `dev` may report maintenance history as dev-only exclusions; the empty catalog router remains required. |
+| Release-template skeleton | `bash scripts/ws.sh validate-distribution` | Must pass on prepared `main` release skeleton; an unprepared checkout may report maintenance history as exclusions; the empty catalog router remains required. |
 | Workspace validation environment | `bash scripts/ws.sh env doctor`, then `bash scripts/ws.sh validate` | `doctor` only reports. Validation runs in the current workspace and is not isolated. |
 | Release-template reusable checks | `bash scripts/ws.sh validate --profile release` | Runs existing document, runtime, delivery, lint, and security leaves against the skeleton without maintenance contract tests. Requires complete Git history for issued-identity checks. |
 

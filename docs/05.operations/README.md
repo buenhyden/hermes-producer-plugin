@@ -1,6 +1,6 @@
 ---
 title: "Operations Hub"
-version: "4.0.3"
+version: "4.0.4"
 type: "common/readme"
 status: "active"
 owner: "Ops Manager"
@@ -31,7 +31,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Purpose
 
-Stage 05는 템플릿 워크스페이스 또는 파생 프로젝트의 실제 운영 조건에 적용하는 가이드, 정책, 절차와 사건 기록의 현재 위치입니다. 기본 템플릿에는 배포된 애플리케이션이 없으므로 이곳의 실행 절차는 저장소·CI·러너·릴리스 템플릿 운영에 한정됩니다. 독자는 운영자와 서비스 소유자, 목표 지향 guidance를 따르는 사용자, incident 대응자, 보안 소유자와 배포 maintainer입니다.
+Stage 05는 이 저장소의 실제 운영 조건에 적용하는 가이드, 정책, 절차와 사건 기록의 현재 위치입니다. 현재 있는 절차는 Producer 릴리스와 복귀 runbook 초안 하나이며, 가이드·정책·사건 기록은 아직 없습니다. 독자는 운영자와 서비스 소유자, 목표 지향 guidance를 따르는 사용자, incident 대응자, 보안 소유자와 배포 maintainer입니다.
 
 ###### Inputs and Outputs
 

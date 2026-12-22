@@ -2,16 +2,28 @@
   "$schema": "../docs/99.templates/01.contracts/claude-role-projections.schema.json",
   "schema_version": "1.0.0",
   "provider": "claude",
-  "model_selection": "intake",
+  "model_selection": "configured",
   "templates": {
     "role": "docs/99.templates/02.templates/92.runtime/claude-agent.template.md",
     "skill": "docs/99.templates/02.templates/92.runtime/claude-skill.template.md"
   },
   "classes": {
-    "reasoning": {},
-    "operations": {},
-    "implementation": {},
-    "bounded": {}
+    "reasoning": {
+      "model": "fable",
+      "effort": "high"
+    },
+    "operations": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "implementation": {
+      "model": "sonnet",
+      "effort": "high"
+    },
+    "bounded": {
+      "model": "sonnet",
+      "effort": "medium"
+    }
   },
   "role_overrides": {
     "agent-evaluator": {
@@ -72,5 +84,17 @@
   "skill_policy": {
     "disable_model_invocation": true
   },
-  "model_policy": {}
+  "model_policy": {
+    "eligible_alternatives": {
+      "reasoning": ["opus"],
+      "operations": ["sonnet"],
+      "implementation": ["opus"],
+      "bounded": ["haiku"]
+    },
+    "excluded_models": [],
+    "usage_restrictions": {
+      "fable": "Needs a Max or Ultra plan, where it can use up to half of the weekly limit; on Pro it bills usage credits. Use opus when that limit is reached.",
+      "haiku": "Use only for narrow, checkable output that needs no policy judgment."
+    }
+  }
 }

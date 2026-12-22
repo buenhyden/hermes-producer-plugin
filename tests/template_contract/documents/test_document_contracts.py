@@ -32,14 +32,10 @@ class RegistryContractTests(unittest.TestCase):
     def load_mutation(self, mutate) -> tuple[object | None, list[contracts.Diagnostic]]:
         data = deepcopy(self.registry_data)
         mutate(data)
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            suffix=".json",
-            encoding="utf-8",
-        ) as stream:
-            json.dump(data, stream)
-            stream.flush()
-            return contracts.load_registry(Path(stream.name), repo_root=ROOT)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "registry.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            return contracts.load_registry(path, repo_root=ROOT)
 
     def assert_mutated_registry_error(self, mutate, code: str) -> None:
         registry, diagnostics = self.load_mutation(mutate)

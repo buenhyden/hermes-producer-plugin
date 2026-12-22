@@ -1,10 +1,10 @@
 ---
 title: "Application Test Surface"
-version: "1.1.0"
+version: "1.1.1"
 type: "common/readme"
 status: "active"
 owner: "QA Inspector"
-updated: "2026-12-19"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Application Test Surface
@@ -31,9 +31,8 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 
 ##### Purpose and Readers
 
-이 디렉터리는 파생 프로젝트가 선언한 애플리케이션 스택이 소유하는 테스트를 위해
-예약되어 있습니다. 베이스 템플릿은 스택과 그 테스트 프레임워크가 존재하기 전부터
-애플리케이션 경계를 명시하기 위해 이 색인을 갖추고 있습니다.
+이 디렉터리는 이 저장소의 애플리케이션 스택인 Windows Native Producer의 테스트를
+보관합니다. 저장소 계약 테스트와 섞이지 않도록 애플리케이션 경계를 명시합니다.
 
 ###### Audience
 애플리케이션 동작을 추가하는 파생 프로젝트 관리자, 그리고 어떤 테스트가 재사용 가능한

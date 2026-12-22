@@ -3,11 +3,11 @@ name: "ci-quality-check"
 description: "Diagnose workspace quality failures and specify the owning check change without creating a second workflow or hook inventory. Use when a CI failure must be traced to its contract or a proposed check needs reproducible evidence; executable changes go to Platform Engineer and workflow changes to Infra DevOps."
 metadata:
   title: "CI Quality Check"
-  version: "6.0.4"
+  version: "6.0.5"
   type: "governance/skill"
   status: "active"
   owner: "QA Inspector"
-  updated: "2026-11-19"
+  updated: "2026-12-22"
 ---
 
 # CI Quality Check
@@ -43,7 +43,7 @@ to Infra DevOps, and independent regression tests to QA Inspector.
    timeout and branch-filter changes to Infra DevOps, and independent tests to
    QA Inspector. Each owner changes its own paths under the approved Task;
    this diagnosis never grants the caller those write permissions.
-5. Preserve the template's language neutrality. A stack check is not applicable
+5. Keep the inherited workspace checks language-neutral. A stack check is not applicable
    only when current stack discovery proves the stack absent; missing required
    tooling on an active stack is incomplete, not a successful skip.
 6. Read [Git Workflow](../../../docs/00.workspace/03.process/0003-git-workflow.md) for the current phase's
@@ -182,8 +182,8 @@ the profile registry's current membership before executing it; a remembered
 profile name does not establish the required phase scope.
 
 The stack-absent question is the one most often handed to judgement when a
-command already answers it. This template declares no stack, so the aggregate
-runs on a stack-absent checkout by construction: read its stack lines,
+command already answers it. The root Producer is Python run by its own
+runner and declares no stack manifest, so confirm the reported state: read its stack lines,
 which report each language check as not required rather than failed. A new
 check that fails here has not skipped cleanly, whatever it does on a checkout
 that has a stack.

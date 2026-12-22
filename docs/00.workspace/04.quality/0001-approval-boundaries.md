@@ -1,10 +1,10 @@
 ---
 title: "Approval Boundaries"
-version: "5.0.4"
+version: "5.1.0"
 type: "governance/control"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-19"
+updated: "2026-12-22"
 artifact_id: "WS-QUA-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -66,7 +66,7 @@ boundary with other owners: real protected values remain subject to
 | R4 | Dependencies and executable AI components | Default inspect; approval is required before adding, enabling, upgrading, or repointing a dependency, model, MCP server, Skill, or agent runtime [Requirements] | the executing owner's comparison (Enforcement) | the owning Spec Task record (Evidence) |
 | R5 | Destructive local action | Default diagnose; approval is required before deleting, overwriting, or irreversibly transforming material data [Requirements] | the executing owner's comparison (Enforcement) | the owning Spec Task record (Evidence) |
 | R6 | Secrets, credentials, and private data | Default do not access or expose; approval is required before any read, write, copy, transmission, or commit unless the user explicitly authorizes a necessary secure workflow [Requirements] | the executing owner's comparison (Enforcement) | the owning Spec Task record (Evidence) |
-| R7 | Git delivery by agents working under an owning Task in this repository | The user's instruction of 2026-11-14, not this record, an allow rule or a passing check, is the approval; it covers commit and the staging for it, push to a work branch, PR create and view, review (including an approving review of another author's PR), merge under Git Workflow section 4, and dispatch of the release producer and workflows with observation of their runs; where the settings allow more than this scope, the scope governs [Requirements] | none (agent conduct; the settings are a permission surface, not the scope) | the Evidence record (the owning Task or PR body) for each action |
+| R7 | Git delivery by agents working under an owning Task in this repository | The user's instruction of 2026-11-14, not this record, an allow rule or a passing check, is the approval; it covers commit and the staging for it, push to a work branch, PR create and view, review (including an approving review of another author's PR), merge under Git Workflow section 4, and dispatch of the release producer and workflows with observation of their runs; it does not cover creating a tag or publishing a release directly, which needs per-action approval; where the settings allow more than this scope, the scope governs [Requirements] | none (agent conduct; the settings are a permission surface, not the scope) | the Evidence record (the owning Task or PR body) for each action |
 | R8 | Withdrawal or narrowing of the Git delegation | The agent stops and asks at once, and this record and the settings are corrected in the same change [Requirements] | none | none |
 | R9 | A derived project's shipped allow list | It is a default permission surface, not consent; that project's user confirms or narrows it at intake [Requirements] | none | none |
 | R10 | A forced merge (`gh pr merge --admin`) or a direct push to `main` (the sole protected branch in this derived repository's `main`-only GitHub Flow) | The user excluded both; both fall under the no-exception rule for protected-branch bypass [Requirements] | PreToolUse guard and Claude settings (plain forms); native pre-push hook, once linked (pushes to `main`) | none |
@@ -102,8 +102,11 @@ an owning Task in this repository for these Git-row actions: commit and the
 staging for it, push to a work branch, PR create and view, review (including
 an approving review of another author's PR), merge under
 [Git Workflow](../03.process/0003-git-workflow.md) section 4, and dispatch of the release
-producer and workflows with observation of their runs. Where the settings
-allow more than this scope, the scope governs. The Evidence record below
+producer and workflows with observation of their runs. By the user's decision
+of 2026-12-22, creating a tag or publishing a release directly, outside that
+workflow, is not delegated and needs per-action approval, although the quoted
+list names both. Where the settings allow more than this scope, the scope
+governs. The Evidence record below
 (the owning Task or PR body) still applies to each action. On withdrawal or
 narrowing, the agent stops and asks at once, and this record and the settings
 are corrected in the same change. In a derived project the shipped allow

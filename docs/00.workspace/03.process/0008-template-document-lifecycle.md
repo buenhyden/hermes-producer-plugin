@@ -1,6 +1,6 @@
 ---
 title: "Template Document Lifecycle and Ownership"
-version: "11.1.3"
+version: "11.2.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -74,7 +74,7 @@ document's lifecycle states and transitions, and the
 | R11 | Derived-project bootstrap | It creates only the smallest current seed required by intake; template-maintenance Stage 90 bodies are omitted from the release projection and are not copied into a derived project [Requirements] | strict distribution checks | none |
 | R12 | Completed Stage 03 packages | They stay only for a reason a Task records and leave only by explicitly authorized removal to Git history [Verification] | none | the Task-recorded reason |
 | R13 | A standing Incident or Postmortem | It may remain when law, audit, or operations policy defines a current retention need; the owning Operations policy must name that need; no exception creates a redirect or SHA-based recovery contract [Exceptions] | none | the owning Operations policy naming the need |
-| R14 | Stage 98 archive admission and reset | `docs/98.archive/` retains only formally `deprecated` persistent documents that need audit or security evidence, carrying `archived_at`, `archive_reason`, and `superseded_by` when superseded; promoted Stage 02 artifacts, completed Stage 03 packages, and one-off `.workspace/**` outputs are removed at P17 rather than archived; archived bodies are read-only and never normative targets for active persistent documents; P17 resets `docs/98.archive/` to `README.md` [Requirements] | `scripts/lib/architecture_archive.py` | archive metadata and P17 reset state |
+| R14 | Stage 98 archive admission and reset | `docs/98.archive/` retains only superseded, retired or deprecated persistent documents (all `deprecated` in the common lifecycle) that need audit or security evidence, carrying `archived_at`, `archive_reason`, and `superseded_by` when superseded; promoted Stage 02 artifacts, completed Stage 03 packages, and one-off `.workspace/**` outputs are removed at P17 rather than archived; archived bodies are read-only and never normative targets for active persistent documents; P17 resets `docs/98.archive/` to `README.md` [Requirements] | `scripts/lib/architecture_archive.py` | archive metadata and P17 reset state |
 | R15 | Stage 90 reference reset | After P17, `docs/90.references/` retains only `README.md`, `01.research/README.md`, `02.audits/README.md`, `03.data/README.md`, and its folder routers; any durable findings are promoted to Stage 00 or Stage 05 before P17 removal [Requirements] | `scripts/lib/architecture_archive.py` | `architecture-archive-contract.json` reference disposition |
 
 The rule text below is canonical; this table is its index.
@@ -114,8 +114,10 @@ The rule text below is canonical; this table is its index.
 9. Runtime caches, diagnostics, previews, auth material, personal notes, and
    provider memory are never document authority. Hosted or live outcomes are
    not inferred from repository-static validation.
-10. `docs/98.archive/` retains only formally `deprecated` persistent documents
-    requiring audit or security evidence, with `archived_at`, `archive_reason`,
+10. `docs/98.archive/` retains only superseded, retired or deprecated
+    persistent documents (all `deprecated` in the common lifecycle) requiring
+    audit or security evidence; any other non-current body leaves through Git
+    history. An admitted document has `archived_at`, `archive_reason`,
     and `superseded_by` (when superseded) recorded before freeze. Promoted
     `docs/02.architecture/` artifacts, completed `docs/03.specs/` packages, and
     one-off `.workspace/**` outputs are discarded at P17 rather than archived to

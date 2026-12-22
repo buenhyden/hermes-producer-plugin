@@ -665,7 +665,7 @@ status: "approved"
 owner: "Governance Architect"
 updated: "2026-11-19"
 layer: "specs"
-artifact_id: "SPEC-0095"
+artifact_id: "SPEC-0001"
 ---
 
 # Sample
@@ -678,8 +678,8 @@ status: "approved"
 owner: "Governance Architect"
 updated: "2026-11-19"
 layer: "specs"
-artifact_id: "SPEC-0095-PLAN-0001"
-parent_ids: ["SPEC-0095"]
+artifact_id: "SPEC-0001-PLAN-0001"
+parent_ids: ["SPEC-0001"]
 ---
 
 # Sample Plan
@@ -690,16 +690,16 @@ parent_ids: ["SPEC-0095"]
 
 {table}
 """
-# SPEC-0095 is an issued identifier whose package Stage 03 no longer holds.
+# SPEC-0001 is an issued identifier whose package Stage 03 no longer holds.
 _FORM_TABLES = {
     "8.0.0": "| Promotion ID | Target Owner | Acceptance | Evidence |\n"
     "| --- | --- | --- | --- |\n"
-    "| PRM-0095-01 | Governance Architect | AC-0095-01 | EVD-0001 |",
+    "| PRM-0001-01 | Governance Architect | AC-0001-01 | EVD-0001 |",
     "9.0.0": "| Promotion ID | Origin | Target Owner | Target Document "
     "| Consumer Update | Verification | Receipt Task |\n"
     "| --- | --- | --- | --- | --- | --- | --- |\n"
-    "| PRM-0095-01 | AC-0095-01 | Governance Architect | x | x | V-0095-01 "
-    "| SPEC-0095-TSK-0001 |",
+    "| PRM-0001-01 | AC-0001-01 | Governance Architect | x | x | V-0001-01 "
+    "| SPEC-0001-TSK-0001 |",
 }
 
 
@@ -708,7 +708,7 @@ class ExecutionFormTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "workspace"
             copy_workspace(root)
-            package = root / "docs/03.specs/0095-form-sample"
+            package = root / "docs/03.specs/0001-form-sample"
             package.mkdir(parents=True)
             (package / "spec.md").write_text(_FORM_SPEC, encoding="utf-8")
             for form, table in _FORM_TABLES.items():
@@ -720,7 +720,7 @@ class ExecutionFormTests(unittest.TestCase):
                         root,
                         "execution",
                         "--spec",
-                        "docs/03.specs/0095-form-sample/spec.md",
+                        "docs/03.specs/0001-form-sample/spec.md",
                     )
                     self.assertIn(f"form={form}", result.stdout, result.stderr)
 

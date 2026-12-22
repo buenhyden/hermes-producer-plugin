@@ -61,6 +61,10 @@ from tests.template_contract.support.transition_support import (
 from tests.template_contract.support.workspace_support import (
     validation_profile_members,
 )
+from tests.template_contract.support.derived_workspace import (
+    is_derived,
+    needs_template_document,
+)  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -106,7 +110,12 @@ class RetiredAdmissionTests(unittest.TestCase):
             retained_migration_row,
         )
 
-        source_revision = retained_migration_row()["source_revision"]
+        try:
+            source_revision = retained_migration_row()["source_revision"]
+        except RuntimeError as error:
+            if not is_derived():
+                raise
+            self.skipTest(f"template history not held here: {error}")
         path = ".github/repository-surface.md"
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -168,6 +177,9 @@ class TransitionCheckTests(unittest.TestCase):
             for item in changed_transition_diagnostics(self.registry, self.root)
         ]
 
+    @needs_template_document(
+        "docs/05.operations/02.policies/0003-self-hosted-pr-runner.md"
+    )
     def test_unchanged_incoming_active_document_is_not_a_new_status(self) -> None:
         """A pending merge preserves the incoming parent's existing lifecycle."""
         with tempfile.TemporaryDirectory() as directory:

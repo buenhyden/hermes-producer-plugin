@@ -1,10 +1,10 @@
 ---
 title: "References Hub"
-version: "5.1.1"
+version: "5.1.2"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin reference evidence", "layer": "reference"}
 ---
 # References Hub
@@ -69,11 +69,11 @@ Stage 00은 정책을, Stage 01은 요구사항을, Stage 02는 Architecture Des
 
 ```text
 90.references/
-├── audits/
+├── 01.research/
 │   └── README.md
-├── data/
+├── 02.audits/
 │   └── README.md
-├── research/
+├── 03.data/
 │   └── README.md
 └── README.md
 ```

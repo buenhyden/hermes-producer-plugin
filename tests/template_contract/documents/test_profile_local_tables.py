@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
 from scripts.lib.document_contracts import load_registry  # noqa: E402
 from scripts.lib.document_validation import validate_document  # noqa: E402
 from scripts.lib.registry_profile_parsing import Rejection, profile_from_data  # noqa: E402
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 REGISTRY_PATH = ROOT / "docs/99.templates/registry.json"
 
@@ -91,6 +92,9 @@ class ProfileLocalTableTests(unittest.TestCase):
                 data["template_definition"]["tables"] = [table]
                 self.assertIsInstance(profile_from_data(data), Rejection)
 
+    @needs_template_document(
+        "docs/90.references/02.audits/0002-artifact-traceability/m0001-artifact-traceability.md"
+    )
     def test_live_audit_record_passes_and_a_changed_column_fails(self) -> None:
         path = "docs/90.references/02.audits/0002-artifact-traceability/m0001-artifact-traceability.md"
         # The core findings table is the first table under Findings.

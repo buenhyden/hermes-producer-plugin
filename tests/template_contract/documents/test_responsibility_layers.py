@@ -91,7 +91,8 @@ def layer_findings(rows: list[tuple[str, str]], paths: list[str]) -> list[str]:
         findings.append("a policy path is claimed by two policy profiles")
     by_name: dict[str, list[str]] = {}
     for path in paths:
-        by_name.setdefault(PurePosixPath(path).name, []).append(path)
+        name = re.sub(r"^\d{4}-", "", PurePosixPath(path).name)
+        by_name.setdefault(name, []).append(path)
     for name, owners in sorted(by_name.items()):
         if len(owners) > 1:
             findings.append(f"{name}: two policy owners {sorted(owners)}")
