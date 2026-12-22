@@ -9,7 +9,7 @@
 Stage 03 holds open Spec Packages; a completed one stays only while a reason
 recorded in a Task keeps it, under Documentation Protocol section 5. Each
 package is one bounded change: `spec.md` states the contract, `plan.md` the
-work units, and `tasks/` the execution, evidence and acceptance. Agents open,
+work units, and `01.tasks/` the execution, evidence and acceptance. Agents open,
 execute, verify and close packages here. The owning roles are named under
 Instruction Precedence.
 

@@ -1,10 +1,10 @@
 ---
 title: "Reconcile derived governance baseline (A01-RECONCILE)"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 layer: "specs"
 artifact_id: "SPEC-0045-TSK-0001"
 parent_ids: ["SPEC-0045-PLAN-0001"]
@@ -81,6 +81,14 @@ Governance Architect executes WU1 under the user's explicit 2026-12-13 instructi
 5. **Ordered Next-Stage Queue (Derived-Applicable Sequence):**
    - `A02-DOCUMENTS` (2/19) -> `A02A-SSOT-CONTRACT` (3/19) -> `T02-PORTABLE-RUNTIME` (5/19) -> `A03-NATIVE` (6/19) -> `A04-MEMORY-SESSIONS` (7/19) -> `A04A-MEMORY-LAYOUT` (8/19) -> `A05-PARALLEL-ROLES` (9/19) -> `A06-HOOKS` (10/19) -> `A07-SKILLS` (11/19) -> `A08-QUALITY-GIT` (12/19) -> `A09-RUNNERS-BOTS` (13/19) -> `A10-FORECAST-OBSERVABILITY` (15/19) -> `A12-PREPARE-CUTOVER` (17/19, derived-adapted) -> `A13-ACCEPT` (18/19) -> `P17-FINAL-CUTOVER` (19/19, derived cleanup without Git history reset).
 
+6. **Reference Package Relocated (`2026-12-22`):**
+   - Reason: `workspace.py paths` reported 18 findings inside the package (15 `SECRET_CONTENT`, 3 `UNINSPECTABLE_CONTENT`), and its evidence files are kept unedited.
+   - Authorization: user instruction 2026-12-22 to move the package under `D:/projects/_archive/`, verify its checksums, record the location here and rerun the standard validation.
+   - Before: the package directory sat directly under the ignored `.workspace/**` tree (untracked, 392 files). Earlier the same day `manifest.json` gained a `package` key and its `FILE-CHECKSUMS.sha256` line was refreshed; both originals are in `D:/projects/_archive/workspace-governance-precutover-6.1.0-20261211-manifest-backup-20261222/`.
+   - Current location: `D:/projects/_archive/workspace-governance-precutover-6.1.0-20261211/`. Documents that cite the package by name resolve to this location, which replaces the in-repository path in item 4.
+   - Result: all 392 files are byte-identical before and after the move, and `sha256sum -c FILE-CHECKSUMS.sha256` passes at the new location.
+   - Rollback: move the directory back under the ignored `.workspace/**` tree with its name unchanged.
+
 ##### Blockers and Decisions
 
 No blocking conflicts. Unobserved local DB, Antigravity/Codex/Claude live provider registrations, macOS/Linux host runtimes, and self-hosted runner states remain explicitly unverified until their owning stages observe them.
@@ -149,4 +157,4 @@ Every required local check and hosted PR check must exit 0 before merge.
 
 ### 외부 근거
 
-- Reference package `workspace-governance-precutover-6.1.0-20261211` (`A01-RECONCILE.md`, `D01`, `D13`, `D15`, `D16`)
+- Reference package `workspace-governance-precutover-6.1.0-20261211`, stored at `D:/projects/_archive/workspace-governance-precutover-6.1.0-20261211/` (`A01-RECONCILE.md`, `D01`, `D13`, `D15`, `D16`)

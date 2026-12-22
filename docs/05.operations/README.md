@@ -1,10 +1,10 @@
 ---
 title: "Operations Hub"
-version: "4.0.2"
+version: "4.0.3"
 type: "common/readme"
 status: "active"
 owner: "Ops Manager"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # Operations Hub
@@ -64,11 +64,11 @@ Guide·Runbook과 이 README는 Ops Manager가, Policy와 Incident는 SRE Ops가
 
 | Family | Owns | Does not own |
 | --- | --- | --- |
-| Guide (`guides/`) | 독자와 주 독자 의도(tutorial 또는 how-to), 사전 요구사항, 개념, 기대 결과가 있는 수행 경로, 한계와 문제 해결 | binding policy 또는 canonical emergency command sequence |
-| Policy (`policies/`) | 의무와 금지사항, 결정·승인 주체, 예외, 시행 검사 | 순서가 정해진 실행 명령이나 Stage 00 agent governance |
-| Runbook (`runbooks/`) | 트리거, 대상과 접근 권한, 명령과 기대 결과, 검증, 중단 조건, 복구와 escalation | 제품 근거나 상시 policy 산문 |
-| Incident (`incidents/`) | 사건 진행 중의 확인된 사실, 영향, 시각 기록, 대응 역할과 완화, 해소 증거, 후속 조치 | 미확인 근본 원인이나 사후 판단 |
-| Postmortem (`incidents/` 사건 폴더) | 안정화 이후의 blameless 원인 분석, 증거 한계, 추적되는 시정 조치, 학습 | 실시간 incident command나 미소유 checklist 항목 |
+| Guide (`01.guides/`) | 독자와 주 독자 의도(tutorial 또는 how-to), 사전 요구사항, 개념, 기대 결과가 있는 수행 경로, 한계와 문제 해결 | binding policy 또는 canonical emergency command sequence |
+| Policy (`02.policies/`) | 의무와 금지사항, 결정·승인 주체, 예외, 시행 검사 | 순서가 정해진 실행 명령이나 Stage 00 agent governance |
+| Runbook (`03.runbooks/`) | 트리거, 대상과 접근 권한, 명령과 기대 결과, 검증, 중단 조건, 복구와 escalation | 제품 근거나 상시 policy 산문 |
+| Incident (`04.incidents/`) | 사건 진행 중의 확인된 사실, 영향, 시각 기록, 대응 역할과 완화, 해소 증거, 후속 조치 | 미확인 근본 원인이나 사후 판단 |
+| Postmortem (`04.incidents/` 사건 폴더) | 안정화 이후의 blameless 원인 분석, 증거 한계, 추적되는 시정 조치, 학습 | 실시간 incident command나 미소유 checklist 항목 |
 
 #### Usage
 

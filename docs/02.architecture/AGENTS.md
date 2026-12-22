@@ -6,8 +6,8 @@
 
 ### Allowed Scope
 
-Stage 02 holds the Architecture Description (`descriptions/`) and the
-Architecture Decision Records (`decisions/`). Agents record structure, quality
+Stage 02 holds the Architecture Description (`01.descriptions/`) and the
+Architecture Decision Records (`02.decisions/`). Agents record structure, quality
 attributes and each architecturally significant decision that Stage 01
 requirements need. The owning role is named under Instruction Precedence.
 

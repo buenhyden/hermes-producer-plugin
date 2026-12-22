@@ -1,10 +1,10 @@
 ---
 title: "Spec Packages"
-version: "8.0.32"
+version: "8.0.33"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-19"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Spec Packages
@@ -41,7 +41,7 @@ Stage 03은 현재 governed된 구현 단위인 Spec Package를 담습니다. �
 
 ###### Inputs and Outputs
 
-Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan.md`, `tasks/`와 선택적 native contract를 포함합니다. Plan은 직접 Spec을, Task는 직접 Plan을 `parent_ids`로 명명합니다. 현재 상태와 완료 증거는 [SDLC](../00.workspace/03.process/0006-sdlc.md)가 정의합니다.
+Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan.md`, `01.tasks/`와 선택적 native contract를 포함합니다. Plan은 직접 Spec을, Task는 직접 Plan을 `parent_ids`로 명명합니다. 현재 상태와 완료 증거는 [SDLC](../00.workspace/03.process/0006-sdlc.md)가 정의합니다.
 
 ##### Excluded Responsibilities
 
