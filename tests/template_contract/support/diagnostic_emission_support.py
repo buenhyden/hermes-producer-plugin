@@ -24,6 +24,9 @@ from scripts.lib import document_contracts as contracts  # noqa: E402
 from scripts.lib import form_generations  # noqa: E402
 from scripts.lib import document_lifecycle as lifecycle  # noqa: E402, F401
 from scripts.validation import root_router_contracts as routers  # noqa: E402
+from tests.template_contract.support.derived_workspace import (  # noqa: E402
+    absent_in_derived,
+)
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ("scripts/lib", "scripts/validation")
@@ -337,6 +340,8 @@ def document(relative: str) -> str:
             scope={"subject": "Synthetic diagnostic package", "layer": "product"},
             lifecycle="draft" if kind == "task" else None,
         )
+    if absent_in_derived(relative):
+        raise unittest.SkipTest(f"template document not held here: {relative}")
     return (ROOT / relative).read_text(encoding="utf-8")
 
 

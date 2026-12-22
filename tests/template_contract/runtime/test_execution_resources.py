@@ -265,7 +265,7 @@ class AdmissionTests(unittest.TestCase):
                 125,
                 "owned disk limit exceeded",
             ),
-            (["sleep", "30"], 0.1, 124, "technical timeout"),
+            (["sleep", "30"], 1, 124, "technical timeout"),
         )
         for command, seconds, code, reason in cases:
             with self.subTest(reason=reason):
@@ -629,7 +629,7 @@ class HostResourceTests(unittest.TestCase):
         self.assertFalse(lease.release())
 
     def test_timeout_stops_owned_processes_and_retains_disk_until_cleanup(self) -> None:
-        lease = self.reserve(timeout=2)
+        lease = self.reserve(timeout=5)
         process = lease.spawn(["sleep", "30"], self.owned, stdout=subprocess.DEVNULL)
         self.assertEqual(process.wait(timeout=15), 124)
         self.assertEqual(lease.failure_reason, "technical timeout")

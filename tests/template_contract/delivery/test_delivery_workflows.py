@@ -17,6 +17,7 @@ from io import StringIO
 from unittest.mock import patch
 
 from tests.template_contract.support.workspace_support import *  # noqa: F401,F403
+from tests.template_contract.support.derived_workspace import template_workspace_only
 from tests.template_contract.support.workspace_support import (  # noqa: F401
     WorkspacePathTestCase,
     _build_workspace,
@@ -309,6 +310,7 @@ class ReleaseTemplatePullRequestBodyTests(unittest.TestCase):
             rollback=("Close the pull request or delete the generated branch.",),
         )
 
+    @template_workspace_only
     def test_generated_body_tracks_pull_request_template_contract(self) -> None:
         template = (ROOT / ".github/PULL_REQUEST_TEMPLATE.md").read_text(
             encoding="utf-8"
@@ -327,6 +329,7 @@ class ReleaseTemplatePullRequestBodyTests(unittest.TestCase):
         ):
             self.assertIn(item, body)
 
+    @template_workspace_only
     def test_generated_body_excludes_unobserved_outcome_claims(self) -> None:
         template = (ROOT / ".github/PULL_REQUEST_TEMPLATE.md").read_text(
             encoding="utf-8"
@@ -343,6 +346,7 @@ class ReleaseTemplatePullRequestBodyTests(unittest.TestCase):
             with self.subTest(literal=literal):
                 self.assertNotIn(literal.casefold(), body.casefold())
 
+    @template_workspace_only
     def test_explicit_context_is_the_only_source_of_outcome_claims(self) -> None:
         template = (ROOT / ".github/PULL_REQUEST_TEMPLATE.md").read_text(
             encoding="utf-8"
@@ -398,7 +402,7 @@ class ReleaseTemplatePullRequestBodyTests(unittest.TestCase):
 
     def test_release_workflow_rejects_inline_body(self) -> None:
         shape = load_module(WORKFLOW_SHAPE, "workflow_shape_inline_body_under_test")
-        path = Path(".github/workflows/release-template-pr.yml")
+        path = Path(".github/workflows/release.yml")
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / path
             target.parent.mkdir(parents=True)
@@ -416,6 +420,7 @@ class ReleaseTemplatePullRequestBodyTests(unittest.TestCase):
             errors,
         )
 
+    @template_workspace_only
     def test_output_command_writes_only_the_selected_body_path(self) -> None:
         template = ROOT / ".github/PULL_REQUEST_TEMPLATE.md"
         before = template.read_bytes()

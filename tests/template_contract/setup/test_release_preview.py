@@ -11,6 +11,7 @@ import shutil
 import unittest
 
 from tests.template_contract.support.workspace_support import *
+from tests.template_contract.support.derived_workspace import template_workspace_only
 from tests.template_contract.support.workspace_support import (  # noqa: F401
     WorkspacePathTestCase,
     _build_workspace,
@@ -32,6 +33,7 @@ def _without_audit_packages(root: Path) -> None:
 
 
 class ReleasePreviewTests(unittest.TestCase):
+    @template_workspace_only
     def test_retained_path_owners_drop_only_omitted_task_authorization(self) -> None:
         from tests.template_contract.support.transition_support import (
             COMPLETED_PACKAGE,
@@ -117,6 +119,7 @@ class ReleasePreviewTests(unittest.TestCase):
             self.assertNotEqual(0, rejected.returncode)
             self.assertIn("authorization", rejected.stdout + rejected.stderr)
 
+    @template_workspace_only
     def test_changelog_ref_must_equal_actual_origin_main_commit(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "fixture"
@@ -169,6 +172,7 @@ class ReleasePreviewTests(unittest.TestCase):
             self.assertNotEqual(0, result.returncode, result.stdout + result.stderr)
             self.assertIn("origin/main", result.stdout + result.stderr)
 
+    @template_workspace_only
     def test_strict_distribution_validates_native_versioned_changelog(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             preview = Path(directory) / "release"
@@ -253,6 +257,7 @@ class ReleasePreviewTests(unittest.TestCase):
         )
         return run(command, cwd=root)
 
+    @template_workspace_only
     def test_strict_release_leaf_rejects_forbidden_materialized_file(self) -> None:
         from scripts.validation import profiles
 
@@ -293,6 +298,7 @@ class ReleasePreviewTests(unittest.TestCase):
                     self.assertIn(relative, checked.stdout)
                     path.unlink()
 
+    @template_workspace_only
     def test_production_release_preview_and_distribution_contract_pass(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "fixture"
@@ -466,6 +472,7 @@ class ReleasePreviewTests(unittest.TestCase):
             self.assertNotEqual(0, broken_link.returncode)
             self.assertIn("missing.md", broken_link.stdout + broken_link.stderr)
 
+    @template_workspace_only
     def test_release_prep_rejects_retired_namespace_before_copy(self) -> None:
         for tracked in (False, True):
             with (
@@ -670,6 +677,7 @@ class ReleasePreviewTests(unittest.TestCase):
                 [line for line in documents.splitlines() if line.startswith("|")],
             )
 
+    @template_workspace_only
     def test_release_restarts_renumbered_identity_allocators(self) -> None:
         """main predates the renumber, so its history floors do not apply."""
         import json
@@ -705,6 +713,7 @@ class ReleasePreviewTests(unittest.TestCase):
         self.assertIn("--reset-history", source)
         self.assertNotIn("03.changes", source)
 
+    @template_workspace_only
     def test_release_preflight_checks_example_admissions_once(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "fixture"
@@ -744,6 +753,7 @@ class ReleasePreviewTests(unittest.TestCase):
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
             self.assertEqual(["call"], trace.read_text().splitlines())
 
+    @template_workspace_only
     def test_distribution_rejects_empty_retired_namespace(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "fixture"
@@ -765,6 +775,7 @@ class ReleasePreviewTests(unittest.TestCase):
             self.assertEqual(1, result.returncode, result.stdout + result.stderr)
             self.assertIn("DISTRIBUTION_RETIRED", result.stdout)
 
+    @template_workspace_only
     def test_release_preview_uses_only_tracked_working_tree_inventory(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "fixture"
@@ -796,6 +807,7 @@ class ReleasePreviewTests(unittest.TestCase):
             )
             self.assertFalse((preview / untracked.relative_to(root)).exists())
 
+    @template_workspace_only
     def test_release_prep_rejects_an_arbitrary_tracked_symlink_in_all_modes(
         self,
     ) -> None:
@@ -833,6 +845,7 @@ class ReleasePreviewTests(unittest.TestCase):
                     ).exists()
                 )
 
+    @template_workspace_only
     def test_release_prep_rejects_a_symlinked_inventory_ancestor_in_all_modes(
         self,
     ) -> None:
@@ -873,6 +886,7 @@ class ReleasePreviewTests(unittest.TestCase):
                     ).exists()
                 )
 
+    @template_workspace_only
     def test_release_prep_rejects_symlinked_executable_validators_before_execution(
         self,
     ) -> None:
@@ -926,6 +940,7 @@ class ReleasePreviewTests(unittest.TestCase):
                         ).exists()
                     )
 
+    @template_workspace_only
     def test_distribution_rejects_missing_selected_profile_dependency(self) -> None:
         relative = (
             "docs/99.templates/02.templates/93.common/readme-docs-stage.template.md"
@@ -1028,6 +1043,7 @@ class ReleasePreviewTests(unittest.TestCase):
             )
             self.assertNotEqual(0, result.returncode, result.stdout + result.stderr)
 
+    @template_workspace_only
     def test_release_prep_rejects_noncanonical_preview_identity(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "fixture"
@@ -1097,6 +1113,7 @@ class ReleasePreviewTests(unittest.TestCase):
                 result.stdout + result.stderr,
             )
 
+    @template_workspace_only
     def test_release_preview_carries_valid_template_identity(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "fixture"

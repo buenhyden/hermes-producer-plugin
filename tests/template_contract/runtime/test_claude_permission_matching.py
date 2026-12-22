@@ -96,13 +96,14 @@ ALLOWED = (
     "gh pr merge 12 --auto",
     "gh pr view 12",
     "gh pr review 12 --approve",
-    "git tag v1.2.3",
-    "gh release create v1.2.3",
-    "gh release delete v1",
     "gh workflow disable ci.yml",
     "gh run rerun 5",
 )
+# The user's 2026-12-22 decision keeps direct tags and releases per-action.
 ASKED = (
+    "git tag v1.2.3",
+    "gh release create v1.2.3",
+    "gh release delete v1",
     "git remote add x y",
     "git reset --hard HEAD~1",
     "git clean -fd",

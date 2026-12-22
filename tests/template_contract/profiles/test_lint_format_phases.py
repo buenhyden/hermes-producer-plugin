@@ -38,6 +38,7 @@ LINT_FORMAT = {
     "shell-lint",
     "code-style",
     "python-format-check",
+    "python-lint-check",
     "prettier-format-check",
 }
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -49,6 +50,7 @@ class GitleaksTempIsolationTests(unittest.TestCase):
             check=False,
         )
 
+    @unittest.skipUnless(shutil.which("node"), "node is not installed here")
     def test_two_jobs_get_distinct_node_temp_dirs_without_touching_stale_file(
         self,
     ) -> None:

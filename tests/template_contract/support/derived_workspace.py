@@ -17,6 +17,12 @@ def absent_in_derived(relative: str) -> bool:
     return is_derived() and not (ROOT / relative).exists()
 
 
+template_workspace_only = unittest.skipIf(
+    is_derived(),
+    "exercises release preparation or bootstrap, which refuse a derived workspace",
+)
+
+
 def needs_template_document(relative: str):
     return unittest.skipIf(
         absent_in_derived(relative), f"template document not held here: {relative}"

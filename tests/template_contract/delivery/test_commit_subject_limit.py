@@ -120,7 +120,7 @@ class CommitConsumerBindingTests(unittest.TestCase):
             source,
             r"- id: commit-message-exceptions\n"
             r"(?:[ \t]+[^\n]*\n)*?"
-            r"[ \t]+entry: python3 scripts/validation/commit_message_exceptions\.py",
+            r"[ \t]+entry: python3? scripts/validation/commit_message_exceptions\.py",
         )
         self.assertIn("stages: [commit-msg]", source)
 

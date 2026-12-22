@@ -11,6 +11,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[3]))
 import unittest
 
 from tests.template_contract.support.workspace_support import *  # noqa: F401,F403
+from tests.template_contract.support.derived_workspace import is_derived
 from tests.template_contract.support.workspace_support import (  # noqa: F401
     WorkspacePathTestCase,
     _build_workspace,
@@ -527,6 +528,8 @@ class ShellTokenTests(WorkspacePathTestCase):
                 self.subTest(relative=relative),
                 tempfile.TemporaryDirectory() as directory,
             ):
+                if is_derived() and relative.endswith("release-template-pr.yml"):
+                    self.skipTest("a derived workspace retires this workflow's output")
                 root = Path(directory)
                 path = root / relative
                 path.parent.mkdir(parents=True)

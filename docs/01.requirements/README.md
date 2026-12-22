@@ -1,10 +1,10 @@
 ---
 title: "Requirements Hub"
-version: "5.0.2"
+version: "5.0.3"
 type: "common/readme"
 status: "active"
 owner: "Product Manager"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Requirements Hub
@@ -51,8 +51,8 @@ Architecture 선택, Spec 범위의 설계와 Task, 운영 절차와 과거 이�
 
 | Path | Purpose |
 | --- | --- |
-| [0002-producer-local-adoption.md](./0002-producer-local-adoption.md) | 요구사항 검토 초안 |
 | [0001-project-intake.md](./0001-project-intake.md) | Project Initialization Intake |
+| [0002-producer-local-adoption.md](./0002-producer-local-adoption.md) | 요구사항 검토 초안 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

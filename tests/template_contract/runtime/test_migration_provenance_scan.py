@@ -12,6 +12,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
+from tests.template_contract.support.derived_workspace import is_derived  # noqa: E402
 from tests.template_contract.support.profile_migration_support import (
     retained_migration_row,
 )
@@ -39,7 +40,12 @@ class MigrationProvenanceScanTests(unittest.TestCase):
             return result.returncode
 
     def values(self):
-        row = retained_migration_row()
+        try:
+            row = retained_migration_row()
+        except RuntimeError as error:
+            if not is_derived():
+                raise
+            self.skipTest(f"template history not held here: {error}")
         return {key: row[key] for key in ("source_revision", "source_profile_hash")}
 
     def test_exact_verified_public_provenance_is_admitted(self):
