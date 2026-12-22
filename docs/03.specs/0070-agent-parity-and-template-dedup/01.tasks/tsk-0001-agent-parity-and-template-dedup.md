@@ -1,6 +1,6 @@
 ---
 title: "Execute agent parity and template deduplication"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -64,6 +64,7 @@ On 2026-12-22 the user instructed a prompt audit of this repository with edits, 
 - One agent carried out the five work units in turn, each under the owning role that the Plan names. The review was done by a separate read-only agent.
 - Named-file assignment to Governance Architect for the text corrections of WU1, for this change only and with no concurrent writer: `docs/01.requirements/0002-producer-local-adoption.md`, `docs/02.architecture/01.descriptions/0001-producer-ingest-boundary.md`, `docs/02.architecture/02.decisions/0030-pinned-shared-inputs.md`, `.github/repository-surface.md`, `CONTRIBUTING.md`, the READMEs under `.workspace/**` and `docs/90.references`, and the READMEs and `AGENTS.md` files under `docs/01.requirements`, `docs/02.architecture` and `docs/05.operations`.
 - Implementation is tier 2 because the tier 3 Codex model is restricted from code changes. Claude implementation roles therefore move from `sonnet` to `opus`, which uses more of the plan's limit.
+- **Approved exception (Approval Boundaries R22):** on 2026-12-22, before the merge of PR #40, the repository owner approved a merge without a pass of `test_a_failure_blocks_only_its_dependents`, `test_a_worker_that_cannot_start_fails_alone` and `test_independent_units_overlap_and_integrate_once`. Governing rule: V-002 of this package. Owner: Governance Architect. Rationale: they need two free places in the shared host pool, and the owner decided that the leftover reservation must not be deleted. Compensating control: `main` `18c2c22` fails the same three in the same state, and this change does not touch the dispatcher. Expiry and return condition: when the pool is empty, run the module alone and record the result here.
 - **Open blocker:** three tests of `test_parallel_dispatch` need two free places in the shared host pool, and a leftover reservation holds one. The remaining one, `3072f9ff594dd38dc09a8e74`, comes from another run, and the user decided on 2026-12-22 that it must not be deleted. Trigger: the pool is empty and the machine is idle; then run the module alone.
 - With the user's approval of 2026-12-22, the repository function `recover` removed these leftover reservations, whose processes and paths no longer existed: `8ca59935b7473cf9ea49fa3b`, `cd497f279bb366e416f40f32`, `2eedc50b8b173b0a250b6be5` and `9ae4a4a4d45508b1e97884ab`. Before the first approval it also removed `68c892a75492f7313409a864`, which a run of this Task had left.
 - SPEC-0068 and SPEC-0069 stay `in-progress`: their merges are done, but their acceptance decisions belong to the user.
@@ -83,6 +84,8 @@ On 2026-12-22 the user instructed a prompt audit of this repository with edits, 
 | EVD-0007 | AC-0002 | WU5 | automated | The parallel dispatch module on commit `560b1df`, run alone | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_parallel_dispatch` | 1 | FAIL | 30 of 34 tests passed at load 10 with one leftover reservation of another run in the pool. The three tests of EVD-0006 failed, and `test_an_expired_lease_rejects_the_late_result` failed | true | none |
 | EVD-0008 | AC-0002 | WU5 | automated | `test_an_expired_lease_rejects_the_late_result` on commit `560b1df`, run alone | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_parallel_dispatch.DispatchTests.test_an_expired_lease_rejects_the_late_result` | 0 | PASS | Passed three times in a row at load 4 | true | none |
 | EVD-0009 | AC-0001 | WU1 | automated | Staged input of commit `560b1df` | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | The pre-commit hook ran it. The first attempt stopped because one temporary file could not be read, and the second passed | true | none |
+| EVD-0010 | AC-0001 | WU1 | review | The change of PR #40 before its merge | Independent code reviewer, read-only | review | n/a | PASS | The review and its two rechecks left no finding on this criterion. Their open blocker concerns AC-0002 only | true | none |
+| EVD-0011 | AC-0003 | WU3 | review | The change of PR #40 before its merge | Independent code reviewer, read-only | review | n/a | PASS | The review and its two rechecks left no finding on this criterion. Their open blocker concerns AC-0002 only | true | none |
 
 ##### Resolution Links
 
@@ -94,13 +97,13 @@ EVD-0005 covers every failure of EVD-0004 except `test_parallel_dispatch`. EVD-0
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | Pending review | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0003; EVD-0009; EVD-0010 | The profile members and the commit hook passed | Repository owner | Governance Architect | none |
 | AC-0002 | undecided | pending | none | Pending review | none | Governance Architect | none |
-| AC-0003 | undecided | pending | none | Pending review | none | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0001; EVD-0002; EVD-0011 | Tier and effort match, and the generated agents match their sources | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-Hosted PR checks, the merge, and a pass of `test_parallel_dispatch` after the leftover reservation is recovered.
+The PR checks passed, and PR #40 merged as `564699430c9a16a4e76c8120406589115439b81e`. On 2026-12-22 the user approved a merge exception for three tests of `test_parallel_dispatch`. The same day the user instructed the review and approval of this package. AC-0002 stays pending, because its required failure EVD-0007 is open and an exception for the merge is not a pass. It can be accepted after the module passes alone with an empty pool on an idle machine.
 
 #### Handoff
 
@@ -108,12 +111,12 @@ Hosted PR checks, the merge, and a pass of `test_parallel_dispatch` after the le
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | One tier and effort per class in every provider | `.agents/governance/model-policy.md` | Role classes and task profiles | pending PR merge | yes | Pending | none | Review |
-| PROM-0002 | Outer sections only with their own content | `docs/99.templates/README.md` | Common document outer | pending PR merge | yes | Pending | none | Review |
+| PROM-0001 | One tier and effort per class in every provider | `.agents/governance/model-policy.md` | Role classes and task profiles | `564699430c9a16a4e76c8120406589115439b81e` | yes | PASS | Repository owner | none |
+| PROM-0002 | Outer sections only with their own content | `docs/99.templates/README.md` | Common document outer | `564699430c9a16a4e76c8120406589115439b81e` | yes | Pending | none | AC-0002 |
 
 ##### Next Owner
 
-The user decides acceptance.
+Governance Architect reruns `test_parallel_dispatch` when the pool is empty, and then asks the user to decide AC-0002.
 
 ## 관계와 출처
 

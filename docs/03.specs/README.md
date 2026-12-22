@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.36"
+version: "8.0.37"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -71,6 +71,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0068-policy-conflicts-and-derived-tests](./0068-policy-conflicts-and-derived-tests/) | 정책 충돌 4건(아카이브 보관, 세션 기록 위치, 릴리스 예외, 태그·릴리스 위임) 정리와 파생 저장소 계약 테스트 복구 Spec 패키지 |
 | [0069-derived-contract-suite-and-agent-template](./0069-derived-contract-suite-and-agent-template/) | 파생 저장소 계약 테스트 복구와 Claude 에이전트 템플릿의 역할 지시 추가 |
 | [0070-agent-parity-and-template-dedup](./0070-agent-parity-and-template-dedup/) | 세 provider의 모델 등급·effort 통일, 문서 공통 외곽의 중복 절 제거(WORKSPACE-DOCUMENT-CORE 1.2.0), 에이전트 표면의 오래된 서술 정정 |
+| [0071-product-version-policy](./0071-product-version-policy/) | Producer 제품 버전 정책 정의, 없는 SLO 정책 인용 정리, SPEC-0068~0070 승인 기록 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 
