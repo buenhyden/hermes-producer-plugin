@@ -39,7 +39,7 @@ class EnvironmentReadinessTests(unittest.TestCase):
         )
         validate_case = workspace_cli.index("  validate)\n")
         profile_dispatch = workspace_cli.index(
-            '    python3 "$REPO_ROOT/scripts/validation/cli.py" "${@:2}"',
+            '"$WS_PYTHON" "$REPO_ROOT/scripts/validation/cli.py" "${@:2}"',
             validate_case,
         )
         self.assertNotIn(

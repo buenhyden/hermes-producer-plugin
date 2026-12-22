@@ -10,6 +10,11 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[3]))
 
 import unittest
 
+from scripts.lib.common_document import (
+    native_payload,
+    profile_binding,
+    wrap_document,
+)
 from tests.template_contract.support.document_contract_support import *  # noqa: F401,F403
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
@@ -127,6 +132,9 @@ class RegisteredProfileSynthesisTests(unittest.TestCase):
             "layer": layer_value,
             "status": profile.allowed_statuses[0],
             "updated": "2026-09-02",
+            "archived_at": "2026-09-02",
+            "created": "2026-09-02",
+            "archive_reason": "Synthetic reason",
             "type": profile.authored_type
             or f"{profile.document_type}/{profile.profile}",
             **fields,
@@ -177,9 +185,9 @@ class RegisteredProfileSynthesisTests(unittest.TestCase):
                 local_tables.setdefault(tuple(declared["heading_path"]), []).append(
                     declared["columns"]
                 )
-            elif declared.get("condition") != "multiple_items":
-                # The synthetic Task has one item, so its work-item table, whose
-                # condition is multiple items, is absent.
+            elif declared.get("condition") not in {"multiple_items", "interface_refs"}:
+                # The synthetic Task has one item and the synthetic Requirement
+                # references no interface, so those conditional tables are absent.
                 tables.setdefault(declared["section_id"], []).append(
                     declared["columns"]
                 )
@@ -301,7 +309,19 @@ class RegisteredProfileSynthesisTests(unittest.TestCase):
                 "| NOT_RUN | draft synthetic work |",
                 "| PASS | synthetic retained terminal shape, not authorization |",
             )
-        return path, f"---\n{frontmatter}\n---\n\n# Synthetic Document\n\n{body}\n"
+        text = f"---\n{frontmatter}\n---\n\n# Synthetic Document\n\n{body}\n"
+        binding = profile_binding(ROOT, profile.id, path)
+        if not binding["native_payload"]:
+            text = wrap_document(
+                text,
+                kind=binding["kind"],
+                scope={
+                    "subject": "Synthetic document",
+                    "layer": binding["scope_layer"],
+                },
+                lifecycle=None if binding["status_mapping"] else "draft",
+            )
+        return path, text
 
     # A profile that serves one stage pins its layer. Decision D4 merged the
     # three Stage 01-03 stage-README profiles into one, whose targets sit in
@@ -348,6 +368,13 @@ class RegisteredProfileSynthesisTests(unittest.TestCase):
             for profile in self.registry.profiles
             if any(
                 contracts._posix_glob_match(target, path) for target in profile.targets
+            )
+            # Two profiles may share a path; the authored type decides, as in
+            # `resolve_profile`.
+            and (
+                profile.frontmatter_mode == "agent-skill"
+                or f'type: "{profile.authored_type or f"{profile.document_type}/{profile.profile}"}"'
+                in text
             )
         ]
         self.assertEqual(1, len(profiles), path)
@@ -439,7 +466,7 @@ class RegisteredNativeFormTests(unittest.TestCase):
     def test_every_native_form_validates_at_its_target(self) -> None:
         self.assertTrue(self.native)
         for profile in self.native:
-            text = (ROOT / profile.template).read_text(encoding="utf-8")
+            text = native_payload((ROOT / profile.template).read_text(encoding="utf-8"))
             for target in profile.targets:
                 path = RegisteredProfileSynthesisTests.concrete_path(target)
                 if profile.id in {"governance:claude-skill", "governance:codex-skill"}:

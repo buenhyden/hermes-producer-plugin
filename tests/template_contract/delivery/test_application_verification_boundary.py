@@ -269,8 +269,8 @@ class ApplicationVerificationBoundaryTests(unittest.TestCase):
         jobs = workflow["jobs"]
         self.assertIn("test-coverage", jobs)
         self.assertEqual(
-            "${{ always() && (needs.pre-commit.result != 'success' || "
-            "needs.pre-commit.outputs.application_required != 'false') }}",
+            "${{ needs.pre-commit.result == 'success' && "
+            "needs.pre-commit.outputs.application_required == 'true' }}",
             jobs["test-coverage"]["if"],
         )
         steps = jobs["test-coverage"]["steps"]

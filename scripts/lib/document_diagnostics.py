@@ -29,6 +29,10 @@ def _document_identity_module() -> object:
         return _identity_module
     except ModuleNotFoundError:
         pass
+    if __package__:
+        # A module loaded by file path has no package for its relative imports.
+        _identity_module = importlib.import_module(f"{__package__}.document_identity")
+        return _identity_module
     module = sys.modules.get(_IDENTITY_MODULE_NAME)
     if module is None:
         module_path = Path(__file__).with_name("document_identity.py")

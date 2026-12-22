@@ -13,6 +13,7 @@ import re
 import unittest
 
 from tests.template_contract.support.workspace_support import *  # noqa: F401,F403
+from tests.template_contract.support.derived_workspace import template_workspace_only
 from tests.template_contract.support.workspace_support import (  # noqa: F401
     WorkspacePathTestCase,
     _build_workspace,
@@ -1062,6 +1063,7 @@ def _retain_archive_record(root: Path) -> None:
 
 
 class MainOnlyDerivationTests(unittest.TestCase):
+    @template_workspace_only
     def test_maintenance_history_is_refused_before_any_write(self) -> None:
         for mode in (("--dry-run",), ()):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:

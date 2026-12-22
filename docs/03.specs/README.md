@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.34"
+version: "8.0.35"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -83,6 +83,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0066-code-review-strategy-optimization](./0066-code-review-strategy-optimization/) | 코드 리뷰 전략 통합(`CODEOWNERS` 제품·잠금 계층, PR 템플릿·라벨, `pr-scope` 리뷰 트리아지 요약, `CONTRIBUTING.md` 리뷰 가이드) Spec 패키지 |
 | [0067-devops-qa-release-review-optimization](./0067-devops-qa-release-review-optimization/) | DevOps·QA·릴리스·리뷰 통합 최적화(`ruff-check` 중복 제거, Bandit 정책 정렬, `pure`/`fs` 테스트 계층, `pr-scope` 경로·코드 LOC·고위험 수정, 파생 `release.yml`/`versioned-release.py`/`CHANGELOG.md` 정상화, 잔존 `dev`/`windows-validation` 문서 정리) Spec 패키지 |
 | [0068-policy-conflicts-and-derived-tests](./0068-policy-conflicts-and-derived-tests/) | 정책 충돌 4건(아카이브 보관, 세션 기록 위치, 릴리스 예외, 태그·릴리스 위임) 정리와 파생 저장소 계약 테스트 복구 Spec 패키지 |
+| [0069-derived-contract-suite-and-agent-template](./0069-derived-contract-suite-and-agent-template/) | 파생 저장소 계약 테스트 복구와 Claude 에이전트 템플릿의 역할 지시 추가 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

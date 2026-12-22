@@ -118,9 +118,10 @@ class FinalIndexStyleTests(unittest.TestCase):
             self.assertEqual(0, status)
             self.assertEqual(before, (root / ".git/index").read_bytes())
             invocations = calls.read_text().splitlines()
-            self.assertEqual(2, len(invocations))
+            self.assertEqual(3, len(invocations), invocations)
             self.assertIn("format --check -- app.py", invocations[0])
-            self.assertIn("--check -- data.json", invocations[1])
+            self.assertIn("check -- app.py", invocations[1])
+            self.assertIn("--check -- data.json", invocations[2])
 
     def test_prepared_verification_rejects_links_before_outside_read(self) -> None:
         """A tampered candidate cannot make verification read outside its clone."""

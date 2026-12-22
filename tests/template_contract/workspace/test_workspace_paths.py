@@ -13,6 +13,10 @@ from unittest.mock import patch
 
 from tests.template_contract.support.workspace_support import *  # noqa: F401,F403
 import workspace_constants  # noqa: E402
+from tests.template_contract.support.derived_workspace import (
+    is_derived,
+    template_workspace_only,
+)
 from tests.template_contract.support.workspace_support import (  # noqa: F401
     WorkspacePathTestCase,
     _build_workspace,
@@ -293,6 +297,8 @@ class ProducerPathTests(WorkspacePathTestCase):
                 self.subTest(relative=relative),
                 tempfile.TemporaryDirectory() as directory,
             ):
+                if is_derived() and not valid:
+                    self.skipTest("a derived workspace retires this workflow's output")
                 root = Path(directory)
                 target = root / relative
                 target.parent.mkdir(parents=True)
@@ -810,6 +816,7 @@ class ProducerPathTests(WorkspacePathTestCase):
         self.assertNotEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertIn("repo-support/previews", result.stdout + result.stderr)
 
+    @template_workspace_only
     def test_release_preview_registered_path_is_accepted_in_dry_run(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "fixture"

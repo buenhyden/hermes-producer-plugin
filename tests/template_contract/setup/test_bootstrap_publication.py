@@ -11,6 +11,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[3]))
 import unittest
 
 from tests.template_contract.support.workspace_support import *  # noqa: F401,F403
+from tests.template_contract.support.derived_workspace import template_workspace_only
 from tests.template_contract.support.workspace_support import (  # noqa: F401
     WorkspacePathTestCase,
     _build_workspace,
@@ -192,6 +193,7 @@ class BootstrapTransformPublicationTests(unittest.TestCase):
             )
             self.assertEqual([], list(root.rglob(".*.bootstrap-*.tmp")))
 
+    @template_workspace_only
     def test_shipped_design_carries_the_exact_lines_bootstrap_initializes(
         self,
     ) -> None:

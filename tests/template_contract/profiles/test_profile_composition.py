@@ -9,8 +9,16 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[3]))
 
 import unittest
+from types import SimpleNamespace
 
 from tests.template_contract.support.profile_support import *  # noqa: F401,F403
+
+
+def template_profile_owner():
+    """The profiles module as a template workspace sees it, wherever this runs."""
+    owner = profile_owner()
+    owner.load_identity = lambda _root: SimpleNamespace(workspace_mode="template")
+    return owner
 
 
 class ProfileCompositionTests(unittest.TestCase):
@@ -22,7 +30,7 @@ class ProfileCompositionTests(unittest.TestCase):
                     owner.ValidationLeaf(**arguments)
 
     def test_profile_prerequisites_are_derived_from_selected_leaves(self) -> None:
-        owner = profile_owner()
+        owner = template_profile_owner()
         self.assertEqual((), owner.required_binaries("fast"))
         self.assertEqual(("detect-secrets-hook",), owner.required_binaries("task"))
         self.assertEqual(
@@ -37,7 +45,7 @@ class ProfileCompositionTests(unittest.TestCase):
     def test_regression_prerequisites_report_missing_rsync_before_execution(
         self,
     ) -> None:
-        owner = profile_owner()
+        owner = template_profile_owner()
         available = {
             "detect-secrets-hook": "/fixture/detect-secrets-hook",
             "prettier": "/fixture/prettier",
@@ -111,7 +119,7 @@ class ProfileCompositionTests(unittest.TestCase):
     def test_template_regression_rejects_missing_jsonschema_before_contract_tests(
         self,
     ) -> None:
-        owner = profile_owner()
+        owner = template_profile_owner()
         available = {
             "detect-secrets-hook": "/fixture/detect-secrets-hook",
             "rsync": "/fixture/rsync",
@@ -130,7 +138,7 @@ class ProfileCompositionTests(unittest.TestCase):
         self.assertIn("jsonschema 4.10.3 is required", errors.getvalue())
 
     def test_template_regression_rejects_other_jsonschema_version(self) -> None:
-        owner = profile_owner()
+        owner = template_profile_owner()
         available = {
             "detect-secrets-hook": "/fixture/detect-secrets-hook",
             "rsync": "/fixture/rsync",

@@ -46,6 +46,13 @@ Work outside this folder routes to its own folder router or the root router.
   Skill: start from `scripts/README.md`, `scripts/ws.sh`, workflow references
   and `.claude/**` hook consumers, and search active references before removing,
   moving or merging a tracked script.
+- On Windows, `ws.sh validate` needs `shellcheck` on PATH and can take over 10
+  minutes; run it in the background.
+- Do not export `MSYS_NO_PATHCONV=1` in a shell that runs Windows Python tests;
+  set it only on a `wsl.exe` call.
+- Scripts that import `fcntl`, such as session capture, need Linux or WSL.
+- When `source-lock.json` or `producer/hermes-plugin/tools.py` changes, refresh
+  its pins in `scripts/lib/detect_secrets_policy.py`.
 
 ## Boundaries
 

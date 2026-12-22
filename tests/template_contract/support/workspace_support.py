@@ -27,6 +27,8 @@ from unittest import mock
 
 import yaml
 
+from tests.template_contract.support.derived_workspace import is_derived
+
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ("scripts", "tests")
 
@@ -573,6 +575,10 @@ def _release_fixture_snapshot() -> Path:
     and no maintenance history.
     """
 
+    if is_derived():
+        raise unittest.SkipTest(
+            "release preparation refuses a derived workspace, so no release fixture"
+        )
     source = Path(tempfile.mkdtemp(prefix="release-source-"))
     snapshot = Path(tempfile.mkdtemp(prefix="release-snapshot-"))
     atexit.register(shutil.rmtree, source, True)
