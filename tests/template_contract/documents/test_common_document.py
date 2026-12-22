@@ -11,6 +11,7 @@ import unittest
 
 from scripts.lib.document_content import _section_map
 from scripts.lib.frontmatter_parsing import parse_frontmatter
+from tests.template_contract.support.derived_workspace import is_derived  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE_TREES = ("scripts/lib", "scripts/validation")
@@ -446,11 +447,10 @@ class CommonDocumentTests(unittest.TestCase):
                 if row.id == "governance:workspace-glossary"
             )
             source = (root / relative).read_text()
-            task_id = (
-                parse_frontmatter(source, path=relative)[0]
-                .fields["initial_authorization"]
-                .value
-            )
+            fields = parse_frontmatter(source, path=relative)[0].fields
+            if is_derived() and "initial_authorization" not in fields:
+                self.skipTest("no initial authorization is recorded here")
+            task_id = fields["initial_authorization"].value
             self.assertIsNone(
                 _authorized_initial_evidence(
                     registry, root, profile, relative, None, "active", task_id

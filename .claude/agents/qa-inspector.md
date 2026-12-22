@@ -1,6 +1,8 @@
 ---
 name: qa-inspector
 description: Change verification specialist for integration boundaries, regression control, and acceptance validation within approved scope.
+model: sonnet
+effort: high
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 

@@ -21,8 +21,8 @@ SOURCE_TREES = ()
 
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = "docs/99.templates/registry.json"
-GUIDE = "docs/05.operations/01.guides/0001-workspace-onboarding.md"
-RENAMED = "docs/05.operations/01.guides/0001-workspace-onboarding-guide.md"
+GUIDE = "docs/02.architecture/02.decisions/0030-pinned-shared-inputs.md"
+RENAMED = "docs/02.architecture/02.decisions/0030-pinned-inputs.md"
 
 
 def git(root: Path, *args: str) -> str:
@@ -63,7 +63,7 @@ class RenameEventTests(unittest.TestCase):
         git(self.root, "mv", GUIDE, RENAMED)
         path = self.root / RENAMED
         text = path.read_text(encoding="utf-8").replace(
-            'status: "active"', 'status: "deprecated"', 1
+            'status: "proposed"', 'status: "rejected"', 1
         )
         if owner_change:
             # A raised version, so only the event check can object.

@@ -417,8 +417,10 @@ class ConfirmationReviewFormsTests(RepoCase):
         )
 
     def test_cd_and_git_dir_are_followed(self):
-        other = self.repo.parent / "other"
-        git(self.repo.parent, "init", "-q", "-b", "main", str(other))
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        other = Path(tmp.name).as_posix()  # Bash text; a backslash would escape
+        git(other, "init", "-q", "-b", "main")
         git(other, "config", "user.email", "t@example.com")
         git(other, "config", "user.name", "t")
         git(other, "commit", "-q", "--allow-empty", "-m", "init")

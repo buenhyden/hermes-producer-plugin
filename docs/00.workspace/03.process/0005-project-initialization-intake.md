@@ -1,10 +1,10 @@
 ---
 title: "Project Initialization Intake"
-version: "4.0.3"
+version: "4.0.4"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 artifact_id: "WS-PRC-0005"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -67,7 +67,7 @@ without an application stack. Model and account selection follows
 | R4 | Bootstrap identity transition | Bootstrap accepts only a valid schema-v1 identity with `workspace_mode: template`; a dry run leaves it unchanged; a successful non-dry run atomically changes the mode to `derived` and sets the project name; failure restores the prior state [2. Template-to-derived transition] | Bootstrap | a dry run leaves `.project-template.json` byte-identical and a successful bootstrap produces `workspace_mode: derived` |
 | R5 | Bootstrap seed creation | Bootstrap may create the first draft Stage 01 Requirement seed; it must not create Architecture, Spec Package, Operations, Reference, or Archive instances before their applicable SDLC transition and Registry contract are satisfied [2. Template-to-derived transition] | `bash scripts/ws.sh validate-derived`; `bash scripts/ws.sh validate` | no undeclared stack or stage artifact appears |
 | R6 | Generated TODOs | They are draft intake prompts, not approved requirements [2. Template-to-derived transition] | none | none |
-| R7 | Template maintenance artifacts | They remain on `dev` and are not copied into a derived project; Stage 98 keeps only its empty catalog router [3. Release-template boundary] | distribution validator | none |
+| R7 | Template maintenance artifacts | They remain in the upstream template repository and are not copied into a derived project; Stage 98 keeps only its empty catalog router [3. Release-template boundary] | distribution validator | none |
 | R8 | Deriving a project | Derive only from a history without the maintenance surface: create the repository from `main` with "Use this template", or clone it with `git clone --single-branch --branch main` [3. Release-template boundary] | Bootstrap refuses a history in which any ref retained Archive records, before it changes a file | none |
 | R9 | Release process | It uses the Stage 05 release runbook and strict distribution verification; do not retain compatibility documents, redirects, historical packages, or migration ledgers to explain the transition [3. Release-template boundary] | strict distribution verification | none |
 | R10 | Model and account selection at intake | It follows Model Policy; generated intake carries no upstream configured model or effort; record destination provider, authorized model/effort choice, available account access evidence and permission constraints before configuring its native source [3. Release-template boundary] | none | the recorded provider, choice, access evidence and constraints |
@@ -118,8 +118,8 @@ Generated TODOs are draft intake prompts, not approved requirements.
 
 `main` is the clean template-consumption surface. In the base release skeleton,
 The distribution validator selects the required empty README and folder `AGENTS.md` routing structure. Template
-maintenance artifacts remain on `dev` and are not copied into a derived
-project. Stage 98 keeps only its empty catalog router.
+maintenance artifacts remain in the upstream template repository and are not copied into a
+derived project. Stage 98 keeps only its empty catalog router.
 
 Derive a project only from a history without the maintenance surface: create
 the repository from `main` with "Use this template", or clone it with

@@ -13,13 +13,13 @@
     "claude": {
       "discovery_root": ".claude/skills",
       "reuse_canonical": false,
-      "projection_source": ".agents/roles/role-projections.json",
+      "projection_source": ".claude/role-projections.json",
       "observed_live": false
     },
     "codex": {
-      "discovery_root": ".codex/skills",
-      "reuse_canonical": false,
-      "projection_source": ".agents/roles/role-projections.json",
+      "discovery_root": ".agents/skills",
+      "reuse_canonical": true,
+      "projection_source": ".codex/role-projections.json",
       "observed_live": false
     }
   },

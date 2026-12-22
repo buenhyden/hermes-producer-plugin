@@ -11,9 +11,13 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[3]))
 import unittest
 
 from tests.template_contract.support.document_identity_support import *  # noqa: F401,F403
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 
 class IdentityConsumerParityTests(DocumentIdentityTestsBase):
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_malformed_requirement_candidates_reach_every_consumer(self) -> None:
         path = "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
         text = (ROOT / path).read_text(encoding="utf-8")
@@ -113,7 +117,7 @@ class IdentityConsumerParityTests(DocumentIdentityTestsBase):
         ):
             identity, diagnostics = resolve_document_identity(
                 self.registry,
-                path="docs/01.requirements/0001-agentic-sdlc-template-governance.md",
+                path="docs/01.requirements/0001-project-intake.md",
                 fields={},
             )
 

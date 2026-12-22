@@ -1,11 +1,11 @@
 ---
 title: "Project Map"
-version: "2.0.2"
+version: "2.0.3"
 type: "governance/knowledge"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Project Map
 
@@ -17,7 +17,7 @@ Document: Project Map. Purpose and readers: [Purpose](#purpose).
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template agent execution. Responsibility layer: `agent`.
+Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
 
 ## 내용 계약
 
@@ -43,10 +43,10 @@ about the state of current work.
 
 ##### What this repository is
 
-A language-agnostic template for governed agent work. Its product is the
-governance system and its checks, not an application. The maintenance toolchain
-is Python and Bash; that is what maintains the template and is not a declared
-application stack for a project derived from it.
+A native Windows Hermes research-report Producer, whose product code is in
+`producer/`. It is derived from a workspace template, so it also carries the
+governance system and its checks, which support development and validation. The
+Python and Bash toolchain under `scripts/` maintains that inherited workspace.
 
 ##### Where a concern is answered
 

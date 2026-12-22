@@ -37,9 +37,9 @@ import json
 import os
 import re
 import shlex
-import signal
 import subprocess
 import sys
+import threading
 
 DOC = "docs/00.workspace/03.process/0003-git-workflow.md"
 DEADLINE = 10  # seconds; past it the guard asks on a risky line
@@ -88,8 +88,6 @@ def git_out(cwd, gopts, *args):
             text=True,
             timeout=5,
         )
-    except TimeoutError:
-        raise  # the deadline alarm, not git
     except (OSError, subprocess.SubprocessError) as e:
         raise Ask(f"git cannot answer ({e.__class__.__name__})") from None
     return r.returncode, r.stdout.strip()
@@ -492,23 +490,27 @@ def main():
     cwd = data.get("cwd") or os.getcwd()
     risky = RISKY.search(command) is not None
 
-    def deadline(_signum, _frame):
-        raise TimeoutError("guard deadline passed")
+    results = []
 
-    try:
-        signal.signal(signal.SIGALRM, deadline)
-        signal.alarm(DEADLINE)
-        found = check(command, cwd)
-    except Ask as e:
-        found = ("ask", str(e))
-    except TimeoutError:
+    def judge():
+        try:
+            found = check(command, cwd)
+        except Ask as e:
+            found = ("ask", str(e))
+        except ValueError:
+            found = ("ask", "the command cannot be parsed") if risky else None
+        except Exception as e:  # noqa: BLE001 - fail safe on a guard defect
+            found = ("ask", f"guard error {e!r}") if risky else None
+        results.append(found)
+
+    # A daemon thread bounds the check on every platform; Windows has no SIGALRM.
+    worker = threading.Thread(target=judge, daemon=True)
+    worker.start()
+    worker.join(DEADLINE)
+    if results:
+        found = results[0]
+    else:
         found = ("ask", "the guard deadline passed") if risky else None
-    except ValueError:
-        found = ("ask", "the command cannot be parsed") if risky else None
-    except Exception as e:  # noqa: BLE001 - fail safe on a guard defect
-        found = ("ask", f"guard error {e!r}") if risky else None
-    finally:
-        signal.alarm(0)
     if found:
         emit(*found)
     return 0

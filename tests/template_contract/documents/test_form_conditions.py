@@ -19,6 +19,7 @@ from scripts.lib.document_contracts import load_registry  # noqa: E402
 from tests.template_contract.documents.test_form_contract import current_document  # noqa: E402
 from scripts.lib.document_validation import validate_document  # noqa: E402
 from scripts.lib.registry_profile_parsing import Rejection, profile_from_data  # noqa: E402
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 REGISTRY = ROOT / "docs/99.templates/registry.json"
 ADR = "docs/02.architecture/02.decisions/0022-form-generation-8-and-generation-7-projection.md"
@@ -50,6 +51,9 @@ def conditional_decision(data: dict) -> dict:
     return profile
 
 
+@needs_template_document(
+    "docs/02.architecture/02.decisions/0022-form-generation-8-and-generation-7-projection.md"
+)
 class FormConditionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:

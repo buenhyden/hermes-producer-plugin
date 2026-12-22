@@ -280,7 +280,7 @@ def migrate_analysis(
     """Upgrade a legacy analysis DB only by explicit request, with verified recovery."""
     directory_fd = database_fd = lock_fd = None
     with ExitStack() as stack:
-        memory_dir = directory.parent / ".workspace-memory"
+        memory_dir = directory  # the three stores share one directory
         if apply and (memory_dir.exists() or memory_dir.is_symlink()):
             stack.enter_context(memory_support.mutation_lock(memory_dir, AnalysisError))
             _require_no_pending_erasure(memory_dir)

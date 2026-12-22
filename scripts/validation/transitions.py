@@ -20,7 +20,6 @@ from lifecycle_transitions import (  # noqa: E402
     changed_transition_diagnostics,
     has_comparable_history,
 )
-from release_projection import prove_release_projection  # noqa: E402
 
 SCRIPT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REGISTRY = "docs/99.templates/registry.json"
@@ -39,18 +38,6 @@ def validate_transitions(root: Path | None = None, *, base: str | None = None) -
     if registry is None:
         for item in diagnostics:
             print(f"  ERROR: {item.code}: {item.path}")
-        return 1
-    source_oid = os.environ.get("PROJECT_TEMPLATE_RELEASE_SOURCE")
-    if source_oid is not None:
-        proof = prove_release_projection(resolved_root, source_oid)
-        if proof.valid:
-            print(
-                "lifecycle-transitions: proven release projection "
-                f"source={proof.source_oid} main={proof.main_oid} "
-                f"entries={proof.index_entries}"
-            )
-            return 0
-        print(f"  ERROR: {proof.code}: {proof.message}")
         return 1
     if base is not None:
         findings = range_findings(resolved_root, base, replay=True, registry=registry)

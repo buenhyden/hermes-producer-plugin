@@ -37,6 +37,11 @@ if os.name == "posix" and POSIX_TEST_TEMP_ROOT.is_dir():
 
 ROOT = Path(__file__).resolve().parents[3]
 
+# Modules loaded by file location resolve their siblings from these directories.
+for _entry in ("scripts/validation", "scripts/lib"):
+    if str(ROOT / _entry) not in sys.path:
+        sys.path.insert(0, str(ROOT / _entry))
+
 IDENTITY_MODULE = ROOT / "scripts/lib/project_template_identity.py"
 
 IDENTITY_CLI = ROOT / "scripts/setup/project-template-identity.py"

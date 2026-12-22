@@ -13,6 +13,7 @@ import re
 import unittest
 
 from tests.template_contract.support.document_contract_support import *  # noqa: F401,F403
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -49,6 +50,9 @@ class ProseContractBoundaryTests(unittest.TestCase):
         )
         cls.statuses = tuple(profile["allowed_statuses"])
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_the_requirement_names_the_registry_lifecycle_states(self) -> None:
         text = (ROOT / REQUIREMENT_AUTHORITY).read_text(encoding="utf-8")
         requirement = text.split("**REQ-0001-FR-0005**:", 1)[1].split("- **REQ-", 1)[0]

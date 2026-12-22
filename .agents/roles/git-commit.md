@@ -1,11 +1,11 @@
 ---
 title: "Git Commit"
-version: "4.0.0"
+version: "4.0.1"
 type: "governance/role"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Git Commit
 
@@ -17,7 +17,7 @@ Document: Git Commit. Content: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template agent execution. Responsibility layer: `agent`.
+Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
 
 ## 내용 계약
 

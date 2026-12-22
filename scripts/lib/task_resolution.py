@@ -107,7 +107,7 @@ def _history_rows(
     )
     if (
         top is None
-        or top.strip() != str(base).encode()
+        or top.strip() != base.as_posix().encode()
         or shallow is None
         or shallow.strip() != b"false"
         or horizon is None
@@ -223,7 +223,7 @@ def _history_state(
     lines = context.splitlines()
     if (
         len(lines) != 3
-        or lines[0] != str(base).encode()
+        or lines[0] != base.as_posix().encode()
         or lines[1] != b"false"
         or re.fullmatch(rb"[0-9a-f]{40}", lines[2]) is None
         or re.fullmatch(rb"[0-9a-f]{40}", horizon.strip()) is None

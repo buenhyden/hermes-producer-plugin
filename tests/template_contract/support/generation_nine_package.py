@@ -7,7 +7,9 @@ real package rather than a single Task body.
 
 import re
 import subprocess
+import unittest
 from pathlib import Path
+from tests.template_contract.support.derived_workspace import absent_in_derived
 
 
 def git(root, *args):
@@ -25,6 +27,8 @@ def build(
 ) -> Path:
     final = final or git(root, "rev-parse", "HEAD")
     src = root / "docs/03.specs/0097-w04-generation-nine"
+    if absent_in_derived(src.relative_to(root).as_posix()):
+        raise unittest.SkipTest("template package SPEC-0097 not held here")
     pkg = root / "docs/03.specs/0990-synthetic-generation-nine"
     (pkg / "01.tasks").mkdir(parents=True, exist_ok=True)
 

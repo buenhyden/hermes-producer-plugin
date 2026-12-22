@@ -1,11 +1,11 @@
 ---
 title: "Agent Handoff Contract"
-version: "7.1.2"
+version: "7.1.3"
 type: "governance/prompt"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Agent Handoff Contract
 
@@ -17,7 +17,7 @@ Document: Agent Handoff Contract. Purpose and readers: [Purpose](#purpose).
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template agent execution. Responsibility layer: `agent`.
+Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
 
 ## 내용 계약
 

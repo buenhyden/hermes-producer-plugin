@@ -1,10 +1,10 @@
 ---
 title: "Claude Runtime Surface"
-version: "2.2.2"
+version: "2.2.3"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin provider support", "layer": "provider"}
 ---
 # Claude Runtime Surface
@@ -81,7 +81,9 @@ projected(투영) 됩니다. Skill은 명시적인 사용자 invocation을 요�
 있습니다. 역할의 동작, 승인, 모델 정책, SDLC는 이 어댑터에서 비롯되지 않습니다.
 provider가 생성한 컨텍스트는 일시적(transient)으로 남으며, 소유하는 Spec
 Package가 현재 범위, 승인, 실패, 실행 증거를 보유합니다.
-이 surface에 의해 활성화되는 provider 메모리, MCP 서버, 새 모델 매핑은 없습니다.
+이 surface에 의해 활성화되는 provider 메모리와 MCP 서버는 없습니다. 역할 class별 모델과
+effort는 [role-projections.json](./role-projections.json)에 `configured`로 설정되어 있으며,
+계열 별칭(`fable`, `opus`, `sonnet`)이라 계정이 제공하는 최신 모델을 따릅니다.
 
 #### Workflow
 

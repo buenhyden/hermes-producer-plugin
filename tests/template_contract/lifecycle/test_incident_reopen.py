@@ -9,6 +9,7 @@ from pathlib import Path
 
 from scripts.lib.document_contracts import load_registry_structure, validate_document
 from scripts.lib.lifecycle_transitions import _evaluate_movement
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 PATH = "docs/05.operations/04.incidents/2026/inc-2026-0001-outage/incident.md"
@@ -68,6 +69,9 @@ class IncidentReopenTests(unittest.TestCase):
         reopened_open = CLOSED.replace('status: "resolved"', 'status: "open"')
         self.assertIsNotNone(self.movement(reopened_open, "open"))
 
+    @needs_template_document(
+        "docs/05.operations/04.incidents/2026/inc-0001-pr-runner-isolation/incident.md"
+    )
     def test_resolved_and_closed_incident_require_both_closure_fields(self) -> None:
         relative = "docs/05.operations/04.incidents/2026/inc-0001-pr-runner-isolation/incident.md"
         source = (ROOT / relative).read_text(encoding="utf-8")

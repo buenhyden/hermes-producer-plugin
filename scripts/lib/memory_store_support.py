@@ -216,8 +216,21 @@ def rebuild_index(db: sqlite3.Connection) -> int:
     return len(rows)
 
 
+# Session capture and analysis keep their own files, quotas and locks in the same
+# directory; they come and go under those locks, so they are skipped before stat.
+SIBLING_STORE_FILES = (
+    "capture.",
+    "analysis.",
+    ".analysis-migrate-",
+    "spool.",
+    "spool-",
+    "unsafe-spool-",
+    "collect.lock",
+)
+
+
 def physical_bytes(path: Path, error_type: type[Exception]) -> tuple[int, int]:
-    """Count every regular file; refuse other entries and symlink swaps.
+    """Count the memory store's regular files; refuse other entries and symlink swaps.
 
     An empty directory holds no bytes and is skipped: a provider sandbox such
     as Codex workspace-write mounts empty read-only directories (`.git`,
@@ -229,6 +242,8 @@ def physical_bytes(path: Path, error_type: type[Exception]) -> tuple[int, int]:
         try:
             entries = []
             for name in os.listdir(directory):
+                if name.startswith(SIBLING_STORE_FILES):
+                    continue
                 entry = os.stat(name, dir_fd=directory, follow_symlinks=False)
                 if stat.S_ISDIR(entry.st_mode) and _empty_directory(directory, name):
                     continue

@@ -1,11 +1,11 @@
 ---
 title: "Commit Message Draft Contract"
-version: "2.0.1"
+version: "2.0.2"
 type: "governance/prompt"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Commit Message Draft Contract
 
@@ -17,7 +17,7 @@ Document: Commit Message Draft Contract. Purpose and readers: [Purpose](#purpose
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template agent execution. Responsibility layer: `agent`.
+Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
 
 ## 내용 계약
 

@@ -1,10 +1,10 @@
 ---
 title: "Scripts & Utilities"
-version: "3.4.0"
+version: "3.4.1"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-19"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Scripts & Utilities
@@ -312,7 +312,6 @@ bash scripts/ws.sh format
 | active-ws     | `lib/lifecycle_task_transitions.py`            | Basis: ws consumer. 변경된 Task가 `HEAD` 대비 발급한 Execution Item, 종료 상태, 완료 수용 기준을 바꾸지 않았는지 판정합니다. |
 | active-ws     | `lib/lifecycle_events.py`                      | Basis: ws consumer. 상태 이동이 Registry 전이 사건이 선언한 front matter 키만 바꾸고 그 증거를 남겼는지, 내용이 바뀐 거버넌스 문서가 `version`을 올렸는지 판정합니다. |
 | active-ws     | `lib/registry_transition_events.py`            | Basis: ws consumer. 프로필 `transition_events`의 간선이 `transitions`와 같고 각 사건이 행위자·선행 조건·변경 키·증거를 갖는지 읽으며, 행위자가 `.agents/roles/`의 역할인지 확인합니다. |
-| active-ws     | `lib/release_projection.py`                  | Basis: ws consumer. `PROJECT_TEMPLATE_RELEASE_SOURCE`가 명시된 릴리스 브랜치에서 정확한 `origin/dev` 커밋의 엄격한 릴리스 미리보기를 임시 로컬 복제본에 재생성하고, 전체 결과를 `origin/main` 기반 후보 인덱스의 경로·바이트·모드·심볼릭 링크와 비교합니다. 원본 저장소의 문서·인덱스·참조를 변경하지 않으며 승인이나 소스 QA를 증명하지 않습니다. |
 | active-ws     | `lib/document_identity.py`                     | Basis: ws consumer. 문서 계약 검증과 라이프사이클 검증이 소비하는, 레지스트리 기반의 공유 문서 아이덴티티 리졸버와 결정적 아이덴티티 진단입니다. |
 | active-ws     | `lib/project-template-identity.sh`             | Basis: ws consumer. `DESIGN.md` 플레이스홀더나 체크아웃 디렉터리 이름에 의존하지 않고 재사용 가능한 베이스 템플릿과 파생 프로젝트를 구분하는 매니페스트 기반 셸 어댑터입니다. |
 | active-ws     | `lib/project_template_identity.py`             | Basis: ws consumer. setup, 릴리스, 검증 호출자가 사용하는 import 전용의 엄격한 schema-v1 워크스페이스 아이덴티티 로더이자 원자적 비교 후 교체(compare-and-swap) 전환 API입니다. |

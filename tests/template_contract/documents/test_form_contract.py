@@ -37,6 +37,7 @@ from tests.template_contract.documents.test_operations_contracts import (  # noq
     INCIDENT_DIRECTORY,
     postmortem_text,
 )
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 REGISTRY_PATH = ROOT / "docs/99.templates/registry.json"
 PATH = f"{INCIDENT_DIRECTORY}/postmortem.md"
@@ -92,6 +93,7 @@ class FormSubsectionTests(unittest.TestCase):
         text = append_payload(self.text, "\n  #### Causes\n\nOther cause.\n")
         self.assertIn("DOC_DUPLICATE_SECTION", codes(text, self.registry))
 
+    @needs_template_document("docs/90.references/02.audits/0001-cr-judgment/README.md")
     def test_flat_h2_cannot_claim_a_registered_h3_from_another_section(self) -> None:
         path = "docs/90.references/02.audits/0001-cr-judgment/README.md"
         text = current_document(
@@ -213,6 +215,7 @@ class FormSubsectionTests(unittest.TestCase):
                 )
                 self.assertIn("DOC_NONSUBSTANTIVE_SECTION", codes(text, self.registry))
 
+    @needs_template_document("docs/90.references/02.audits/0001-cr-judgment/README.md")
     def test_profile_local_pack_h3s_are_enforced(self) -> None:
         path = "docs/90.references/02.audits/0001-cr-judgment/README.md"
         text = current_document(
@@ -237,6 +240,9 @@ class FormSubsectionTests(unittest.TestCase):
         )
         self.assertTrue(pack_codes(moved))
 
+    @needs_template_document(
+        "docs/90.references/03.data/0001-workspace-facts/m0001-template-workspace-facts.md"
+    )
     def test_profile_local_reference_requires_explained_purpose(self) -> None:
         path = (
             "docs/90.references/03.data/0001-workspace-facts/"
@@ -491,6 +497,9 @@ class FormTableTests(unittest.TestCase):
                 )
                 self.assertEqual(["DOC_TABLE_ROWS"], found)
 
+    @needs_template_document(
+        "docs/90.references/03.data/0001-workspace-facts/m0001-template-workspace-facts.md"
+    )
     def test_authored_table_requires_registered_minimum_rows(self) -> None:
         path = (
             "docs/90.references/03.data/0001-workspace-facts/"

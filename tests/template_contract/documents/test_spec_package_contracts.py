@@ -32,6 +32,7 @@ from scripts.validation import spec_evidence  # noqa: E402
 from scripts.validation.documents import lifecycle_snapshot  # noqa: E402
 from tests.template_contract.support.current_registry import current_registry
 from tests.template_contract.support.workspace_support import copy_workspace
+from tests.template_contract.support.revision_checkers import close_revision_checkers  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -403,8 +404,8 @@ class SpecTraceabilityCoherenceTests(unittest.TestCase):
     def test_declared_identifier_set_is_read_from_current_documents(self) -> None:
         declared = spec_evidence.stage12_declared_identifiers()
 
-        self.assertIn("REQ-0001-FR-0019", declared)
-        self.assertIn("ADR-0024", declared)
+        self.assertIn("REQ-0001-FR-0001", declared)
+        self.assertIn("ADR-0030", declared)
         self.assertNotIn("ADR-9999", declared)
         self.assertNotIn("REQ-0001-FR-0404", declared)
 
@@ -474,6 +475,7 @@ class ExecutionPlanSourceTests(unittest.TestCase):
     def setUp(self) -> None:
         directory = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.root = directory / "repository"
+        self.addCleanup(close_revision_checkers, self.root)  # Windows locks its cwd
         copy_workspace(self.root)
         self.spec = self.root / "docs/03.specs/0001-synthetic/spec.md"
         self.spec.parent.mkdir(parents=True)

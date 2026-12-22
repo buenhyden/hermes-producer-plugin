@@ -1,10 +1,10 @@
 ---
 title: "Evaluation Surface"
-version: "2.0.2"
+version: "2.0.3"
 type: "common/readme"
 status: "active"
 owner: "Agent Evaluator"
-updated: "2026-12-14"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Evaluation Surface
@@ -35,8 +35,8 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 프로바이더 어댑터 — 이 선언한 대로 동작하는지 판단하는 데 쓰이는 루브릭, 데이터셋, 실행
 기록을 보관합니다. 템플릿 자체의 에이전트 계약 평가가 여기의 첫 소비자이며, 파생 프로젝트는
 자신이 출시하는 모델 또는 에이전트 동작의 평가를 같은 서페이스에 추가합니다. 템플릿
-자체의 평가 기록은 유지보수 인스턴스이므로 dev 유지보수 표면에만 두고, 릴리스 템플릿은
-이 README만 배포합니다.
+자체의 평가 기록은 상위 템플릿 저장소에만 두며, 이 파생 저장소에는 아직 평가 기록이
+없습니다.
 
 ###### Audience
 이 서페이스를 소유하는 Agent Evaluator, 이 서페이스가 채점하는 역할들, 평가 자료를 추가하는

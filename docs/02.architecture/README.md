@@ -1,6 +1,6 @@
 ---
 title: "Architecture Hub"
-version: "4.0.6"
+version: "4.1.0"
 type: "common/readme"
 status: "active"
 owner: "System Architect"
@@ -97,7 +97,7 @@ Architecture Description에서 소유 Requirement를 인용할 때는 현재 문
 
 ###### Transition and Exit
 
-superseded된 ADR 본문은 `superseded_by`로 후속 decision을 가리키고 [Stage 98](../98.archive/README.md)의 `01.superseded/` 디렉터리로 이동하므로 active decision log에 남지 않습니다.
+superseded된 ADR 본문은 `superseded_by`로 후속 decision을 가리키고 active decision log에 남지 않습니다. 감사·보안 근거로 필요한 본문만 [Stage 98](../98.archive/README.md)의 `01.superseded/` 디렉터리로 옮기고, 나머지는 Git 이력이 보관합니다.
 
 ## 적용과 확인
 

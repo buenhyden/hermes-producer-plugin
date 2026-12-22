@@ -21,6 +21,7 @@ from scripts.lib.document_contracts import (  # noqa: E402
     parse_frontmatter,
 )
 from scripts.lib.document_identity import resolve_document_identity  # noqa: E402
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -163,7 +164,7 @@ class ArchitectureContractTests(unittest.TestCase):
 
     def test_missing_supersession_target_is_still_rejected(self) -> None:
         current = lifecycle_document(
-            STAGE02 / "02.decisions/0001-registry-profile-authority.md",
+            STAGE02 / "02.decisions/0030-pinned-shared-inputs.md",
             self.registry,
         )
         mutated = replace(
@@ -181,6 +182,9 @@ class ArchitectureContractTests(unittest.TestCase):
             {item.code for item in diagnostics},
         )
 
+    @needs_template_document(
+        "docs/02.architecture/01.descriptions/0001-agentic-sdlc-documentation-architecture.md"
+    )
     def test_architecture_maps_retained_completion_and_relocation(
         self,
     ) -> None:

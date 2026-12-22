@@ -1,6 +1,6 @@
 ---
 title: "Central Archive Index"
-version: "10.1.3"
+version: "10.2.0"
 type: "archive/catalog"
 status: "active"
 owner: "Docs Governance"
@@ -31,13 +31,14 @@ scope: {"subject": "hermes-producer-plugin reference evidence", "layer": "refere
 #### Overview
 
 Stage 98은 활성 stage가 더 이상 다루지 않는 문서를 보관합니다. 더 이상 현재가
-아닌 Stage 01, 02, 05 문서는 일어난 일에 맞는 디렉터리로 옮겨집니다. Stage
+아닌 Stage 01, 02, 05 문서 중 감사·보안 근거로 필요한 것만 일어난 일에 맞는
+디렉터리로 옮기고, 나머지는 트리에서 제거해 Git 이력이 보관합니다. Stage
 03 Spec Package와 Stage 90 reference는 Stage 98로 옮기지 않고 트리에서 제거하며
 Git 이력이 보관합니다. 각 디렉터리는 그것을 처음 사용하는 변경이 만듭니다.
 
 보관 본문은 당시의 증거이며 현재 실행을 승인하지 않습니다. 현재 규칙은 현재
-소유자 문서에서 확인합니다. `docs/98.archive/`는 감사·보안 근거가 필요한 공식
-폐기(`deprecated`) 지속 문서만 보관하며, 보관 문서(`README.md` 제외)는
+소유자 문서에서 확인합니다. `docs/98.archive/`는 감사·보안 근거가 필요한
+대체(superseded)·철회(retired)·폐기(deprecated) 지속 문서만 보관하며, 보관 문서(`README.md` 제외)는
 `deprecated` 수명주기와 `archived_at`, `archive_reason`, 대체 문서가 있는 경우
 `superseded_by` 메타데이터를 갖추어야 합니다. 구현 완료 후 승격된
 `docs/02.architecture/`와 완료된 `docs/03.specs/`, 일회성 `.workspace/**` 산출물은

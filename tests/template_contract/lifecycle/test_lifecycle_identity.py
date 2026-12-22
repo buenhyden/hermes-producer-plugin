@@ -59,14 +59,10 @@ class LifecycleIdentityTests(LifecycleContractTestsBase):
     def test_retired_memory_registry_extension_is_rejected(self) -> None:
         payload = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
         payload["memory_controls"] = {}
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            suffix=".json",
-            encoding="utf-8",
-        ) as stream:
-            json.dump(payload, stream)
-            stream.flush()
-            registry, diagnostics = contracts.load_registry_structure(Path(stream.name))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "registry.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            registry, diagnostics = contracts.load_registry_structure(path)
 
         self.assertIsNone(registry)
         self.assertIn("REG_UNKNOWN_FIELD", {item.code for item in diagnostics})

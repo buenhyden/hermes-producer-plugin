@@ -147,7 +147,7 @@ class ClonedTreeTests(unittest.TestCase):
         cls._tmp.cleanup()
 
     def test_orphan_task_named_by_no_work_unit_is_rejected(self) -> None:
-        # Any live single-Task package; none is named, so removing one is safe.
+        # Any approved single-Task package; none is named, so removing one is safe.
         package = next(
             (
                 p.parent.parent
@@ -155,6 +155,9 @@ class ClonedTreeTests(unittest.TestCase):
                     (self.clone / "docs/03.specs").glob("*/01.tasks/tsk-0001-*.md")
                 )
                 if not list(p.parent.glob("tsk-0002-*.md"))
+                and spec_evidence.current_execution_spec(
+                    self.clone, p.parent.parent / "spec.md"
+                )[0]
             ),
             None,
         )

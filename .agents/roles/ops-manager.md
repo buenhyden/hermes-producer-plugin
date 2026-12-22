@@ -1,11 +1,11 @@
 ---
 title: "Ops Manager"
-version: "3.0.0"
+version: "3.0.1"
 type: "governance/role"
 status: "active"
 owner: "Project Maintainers"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Ops Manager
 
@@ -17,7 +17,7 @@ Document: Ops Manager. Content: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
-Owner: Project Maintainers. Subject: Project-Template agent execution. Responsibility layer: `agent`.
+Owner: Project Maintainers. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
 
 ## 내용 계약
 
@@ -43,8 +43,8 @@ Own repeatable operating procedures, first-response protocols, and operator-read
 
 #### Allowed Changes
 
-- `docs/00.workspace/06.maintenance/**`, as the author of local workspace
-  maintenance procedures and bindings; common operating rules stay at their
+- `docs/00.workspace/06.maintenance/**`, as the author of operations-owned
+  local workspace maintenance procedures and bindings; common operating rules stay at their
   existing policy owners.
 - `docs/05.operations/01.guides/**`, `docs/05.operations/03.runbooks/**`, and
   `docs/05.operations/README.md`, as the author of the procedure.

@@ -14,12 +14,12 @@
         "PreCompact",
         "SessionEnd"
       ],
-      "timeout_seconds": 10,
+      "timeout_seconds": 15,
       "observed_live": false
     },
     "codex": {
       "surface_config": ".codex/hooks.json",
-      "blocking_guard_events": ["PreToolUse"],
+      "blocking_guard_events": [],
       "capture_events": [
         "SessionStart",
         "UserPromptSubmit",
@@ -29,7 +29,7 @@
         "PostCompact",
         "SessionEnd"
       ],
-      "timeout_seconds": 10,
+      "timeout_seconds": 15,
       "observed_live": false
     },
     "antigravity": {

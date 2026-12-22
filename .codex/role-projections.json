@@ -2,19 +2,57 @@
   "$schema": "../docs/99.templates/01.contracts/codex-role-projections.schema.json",
   "schema_version": "2.0.0",
   "provider": "codex",
-  "model_selection": "intake",
+  "model_selection": "configured",
   "templates": {
     "role": "docs/99.templates/02.templates/92.runtime/codex-agent.template.toml",
     "skill": "docs/99.templates/02.templates/92.runtime/codex-skill.template.yaml"
   },
   "classes": {
-    "reasoning": {},
-    "operations": {},
-    "implementation": {},
-    "bounded": {}
+    "reasoning": {
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "high"
+    },
+    "operations": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high"
+    },
+    "implementation": {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium"
+    },
+    "bounded": {
+      "model": "gpt-6.1-terra",
+      "reasoning_effort": "medium"
+    }
   },
   "skill_policy": {
     "allow_implicit_invocation": false
   },
-  "model_policy": {}
+  "model_policy": {
+    "eligible_alternatives": {
+      "reasoning": ["gpt-6.2-sol"],
+      "operations": ["gpt-6.3-astra"],
+      "implementation": ["gpt-6.3-astra"],
+      "bounded": ["gpt-6-luna"]
+    },
+    "excluded_models": [
+      "gpt-6.2-astra",
+      "gpt-6-astra",
+      "gpt-6.1-sol",
+      "gpt-6-sol",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-5.6-luna",
+      "gpt-5.5",
+      "gpt-5.4",
+      "gpt-5.4-mini",
+      "gpt-5.3-codex-spark",
+      "gpt-5.3-codex",
+      "gpt-5.2"
+    ],
+    "usage_restrictions": {
+      "gpt-6.1-terra": "Use for writing and visual work, not for code changes.",
+      "gpt-6-luna": "Use for extraction, classification and other repeatable tasks with a checkable result."
+    }
+  }
 }

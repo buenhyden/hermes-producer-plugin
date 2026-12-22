@@ -10,7 +10,7 @@ token guards its commit; a scheduled slot is analyzed once; a run killed
 midway is marked abandoned by the next one; retries are bounded; a cancel
 stops the model call. A candidate is never policy, memory or acceptance until
 `decide --apply` records the user's review. The analyzer writes only its own
-database under `.workspace-capture/` and never edits rules, Skills, checks or
+database under `.workspace-memory/` and never edits rules, Skills, checks or
 settings. `install-timer` writes the systemd user timer the user approved.
 """
 

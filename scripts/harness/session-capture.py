@@ -2,9 +2,8 @@
 """Workspace session capture: a bounded hook spool, a collector and status.
 
 Commands:
-  hook --provider P   read one provider hook payload on stdin, append one
-                      redacted line to the spool and return; it never writes
-                      stdout and always exits 0, reporting failure on stderr
+  hook --provider P   append one redacted line from a stdin payload to the spool;
+                      never writes stdout, always exits 0, fails to stderr
   collect             move the spool aside, store each event once, record
                       broken lines, and recheck transcript files by stat only
   status              per-session completeness: complete, partial, unavailable
@@ -37,7 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 from diagnostic_secrets import redact_credential_assignments
 
-CAPTURE_DIR = ".workspace-capture"
+CAPTURE_DIR = ".workspace-memory"  # shared-memory-contract.json canonical_root
 SPOOL = "spool.jsonl"
 LOCK = "spool.lock"
 COLLECT_LOCK = "collect.lock"
@@ -694,6 +693,7 @@ def status(cwd: Path) -> dict:
         "fragments": dict(fragments),
         "uncollected_bytes": spool.stat().st_size if spool.exists() else 0,
         "pending_batches": pending,
+        "legacy_archive": os.path.lexists(directory.with_name(".workspace-capture")),
         # A session end hook is advisory: completeness comes from paired turns.
         "capture_degraded": bool(fragments) or any(s["gaps"] for s in sessions),
     }

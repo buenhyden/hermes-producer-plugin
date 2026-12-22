@@ -1,11 +1,11 @@
 ---
 title: "Model Policy & Reasoning Effort"
-version: "5.0.1"
+version: "5.0.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-14"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Model Policy & Reasoning Effort
 
@@ -17,7 +17,7 @@ Document: Model Policy & Reasoning Effort. Content: [본문과 규칙](#본문�
 
 ### 책임과 적용 범위
 
-Owner: Governance Architect. Subject: Project-Template agent execution. Responsibility layer: `agent`.
+Owner: Governance Architect. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
 
 ## 내용 계약
 
@@ -51,7 +51,9 @@ assigns each canonical role one abstract class.
 
 Native mappings live in the
 [Claude source](../../.claude/role-projections.json) and
-[Codex source](../../.codex/role-projections.json). Those files are the single
+[Codex source](../../.codex/role-projections.json). Antigravity reads no model
+from a repository file, so its class table lives in
+[Provider Support](./provider-support.md#native-file-support). Those files are the single
 native authors; generated adapters and native notes do not own another catalog.
 
 #### Rules

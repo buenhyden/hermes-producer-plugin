@@ -47,15 +47,19 @@ class ProviderNeutralBoundaryTests(unittest.TestCase):
         )
         baseline = self.renderer.render_all(self.root, common, providers)
         path = self.root / ".codex/agents/code-reviewer.toml"
-        self.assertIn('model = "gpt-6-astra"', baseline[path])
+        source = json.loads(
+            (self.root / ".codex/role-projections.json").read_text(encoding="utf-8")
+        )
+        configured = source["classes"]["reasoning"]["model"]
+        self.assertIn(f'model = "{configured}"', baseline[path])
 
         native = self.root / ".codex/role-projections.json"
         changed = json.loads(native.read_text(encoding="utf-8"))
-        changed["classes"]["reasoning"]["model"] = "gpt-5.6-sol"
+        changed["classes"]["reasoning"]["model"] = "synthetic-model"
         native.write_text(json.dumps(changed), encoding="utf-8")
         common, providers = self.load()
         updated = self.renderer.render_all(self.root, common, providers)
-        self.assertIn('model = "gpt-5.6-sol"', updated[path])
+        self.assertIn('model = "synthetic-model"', updated[path])
         self.assertNotEqual(baseline[path], updated[path])
 
     def test_intake_omits_upstream_model_and_effort_but_keeps_permissions(self) -> None:
@@ -86,7 +90,7 @@ class ProviderNeutralBoundaryTests(unittest.TestCase):
         self.assertNotIn("sandbox_mode", intake[codex_role])
         self.assertIn("tools:", intake[claude_role])
         self.assertIn("Canonical role:", intake[claude_role])
-        skill_paths = [path for path in configured if "/skills/" in str(path)]
+        skill_paths = [path for path in configured if "skills" in path.parts]
         self.assertTrue(skill_paths)
         self.assertEqual(
             {path: configured[path] for path in skill_paths},

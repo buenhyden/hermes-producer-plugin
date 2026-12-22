@@ -1,10 +1,10 @@
 ---
 title: "Project Test Surface"
-version: "1.2.1"
+version: "1.2.2"
 type: "common/readme"
 status: "active"
 owner: "QA Inspector"
-updated: "2026-12-19"
+updated: "2026-12-22"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Project Test Surface
@@ -45,8 +45,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 
 - `template_contract/`: 저장소가 소유하는 거버넌스, 문서, 런타임, 딜리버리(delivery),
   설정, 참조, 프로파일, 워크스페이스 계약 테스트와 그 한정된 픽스처(fixture).
-- `application/`: 스택이 선언된 뒤 파생 프로젝트의 단위, 통합, 컴포넌트, 엔드투엔드
-  테스트.
+- `application/`: 이 저장소의 Windows Native Producer 애플리케이션 테스트.
 
 두 트리는 서로 다른 이유로 실패하며 서로 바꿔 쓸 수 없습니다. 프로덕션 코드는 어느
 테스트 트리도 임포트해서는 안 됩니다.
@@ -120,7 +119,7 @@ python3 -m unittest discover \
 
 ##### Change and Retirement
 
-`application/`은 파생 프로젝트가 스택 매니페스트를 선언하면 예약 상태에서 활성 상태로 전환됩니다. 그 전까지는 이 디렉터리에서 전이할 항목이 없습니다.
+두 트리는 모두 활성 상태입니다. 테스트의 추가·분리·은퇴는 해당 Spec Package의 검증 기준을 따릅니다.
 
 #### Related Documents
 

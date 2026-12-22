@@ -1,11 +1,11 @@
 ---
 title: "Agent Evaluator"
-version: "2.0.0"
+version: "2.0.1"
 type: "governance/role"
 status: "active"
 owner: "Project Maintainers"
-updated: "2026-11-20"
-scope: {"subject": "Project-Template agent execution", "layer": "agent"}
+updated: "2026-12-22"
+scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Agent Evaluator
 
@@ -17,7 +17,7 @@ Document: Agent Evaluator. Content: [본문과 규칙](#본문과-규칙).
 
 ### 책임과 적용 범위
 
-Owner: Project Maintainers. Subject: Project-Template agent execution. Responsibility layer: `agent`.
+Owner: Project Maintainers. Subject: hermes-producer-plugin agent execution. Responsibility layer: `agent`.
 
 ## 내용 계약
 

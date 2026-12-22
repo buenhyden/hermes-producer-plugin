@@ -22,10 +22,6 @@
       "Bash(rtk gh pr review:*)",
       "Bash(gh pr merge:*)",
       "Bash(rtk gh pr merge:*)",
-      "Bash(git tag:*)",
-      "Bash(rtk git tag:*)",
-      "Bash(gh release:*)",
-      "Bash(rtk gh release:*)",
       "Bash(gh workflow:*)",
       "Bash(rtk gh workflow:*)",
       "Bash(gh run:*)",
@@ -41,7 +37,11 @@
       "Bash(git clean:*)",
       "Bash(rtk git clean:*)",
       "Bash(gh repo edit:*)",
-      "Bash(rtk gh repo edit:*)"
+      "Bash(rtk gh repo edit:*)",
+      "Bash(git tag:*)",
+      "Bash(rtk git tag:*)",
+      "Bash(gh release:*)",
+      "Bash(rtk gh release:*)"
     ],
     "deny": [
       "Bash(rm -rf:*)",

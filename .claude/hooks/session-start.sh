@@ -11,6 +11,8 @@ SCRIPT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)" || fa
 PROJECT_DIR="$(cd -- "${CLAUDE_PROJECT_DIR:-$SCRIPT_ROOT}" 2>/dev/null && pwd -P)" || fail 'invalid project root'
 [[ "$PROJECT_DIR" == "$SCRIPT_ROOT" ]] || fail 'project root does not own this hook'
 GIT_ROOT="$(git -C "$PROJECT_DIR" rev-parse --show-toplevel 2>/dev/null)" || fail 'cannot inspect repository root'
+# Git for Windows prints D:/x where pwd prints /d/x; compare one form.
+GIT_ROOT="$(cd -- "$GIT_ROOT" 2>/dev/null && pwd -P)" || fail 'cannot resolve repository root'
 [[ "$GIT_ROOT" == "$PROJECT_DIR" ]] || fail 'project directory is not the repository root'
 
 BRANCH="$(git -C "$PROJECT_DIR" branch --show-current 2>/dev/null)" || fail 'cannot inspect branch'

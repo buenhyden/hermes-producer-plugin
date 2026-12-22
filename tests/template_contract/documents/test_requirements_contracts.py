@@ -20,10 +20,12 @@ from scripts.lib.document_contracts import parse_frontmatter
 from scripts.lib.document_identity import resolve_document_identity
 from scripts.lib.document_contracts import load_registry
 from scripts.validation import docs_topology
+from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
 
 
-PACKAGE_PATH = "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+PACKAGE_PATH = "docs/01.requirements/0001-project-intake.md"
 PACKAGE = ROOT / PACKAGE_PATH
+TEMPLATE_PACKAGE = "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
 REGISTRY_PATH = ROOT / "docs/99.templates/registry.json"
 FULL_ID = re.compile(r"REQ-0001-(?:FR|NFR|IF)-[0-9]{4}")
 BARE_ID = re.compile(r"(?<![A-Z])(?<!REQ-0001-)(?:FR|NFR|IF)-[0-9]{4}")
@@ -66,10 +68,13 @@ class RequirementPackageContractTests(unittest.TestCase):
         self.assertEqual((), internal_id_violations(text))
         self.assertTrue(FULL_ID.search(text))
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_provider_validation_archive_and_integration_contracts_are_current(
         self,
     ) -> None:
-        text = PACKAGE.read_text(encoding="utf-8")
+        text = (ROOT / TEMPLATE_PACKAGE).read_text(encoding="utf-8")
         for retired in (
             ".agents/" + "**",
             "bounded hook replay",
@@ -85,8 +90,11 @@ class RequirementPackageContractTests(unittest.TestCase):
             with self.subTest(required=required):
                 self.assertIn(required, text)
 
+    @needs_template_document(
+        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
+    )
     def test_completion_routes_disposition_to_the_policy_authority(self) -> None:
-        text = PACKAGE.read_text(encoding="utf-8")
+        text = (ROOT / TEMPLATE_PACKAGE).read_text(encoding="utf-8")
         # Lifecycle completion and prospective Archive authorization are tested
         # at their executable callers; this checks retained REQ routing only.
         for required in (

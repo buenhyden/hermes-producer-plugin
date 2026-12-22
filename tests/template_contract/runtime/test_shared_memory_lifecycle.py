@@ -231,25 +231,27 @@ class MemoryLifecycleTests(StoreCase):
             ],
         )
 
-    def test_erase_refuses_symlinked_analysis_parent_even_without_a_database(self):
+    def test_erase_refuses_a_symlinked_store_directory(self):
         self.put("victim")
-        foreign = self.root.parent / "empty-foreign-analysis"
-        foreign.mkdir()
-        link = self.root / ".workspace-capture"
-        link.symlink_to(foreign, target_is_directory=True)
+        store = ms.store_path(self.root).parent
+        foreign = self.root.parent / "foreign-store"
         before = ms.store_path(self.root).read_bytes()
+        store.rename(foreign)
+        store.symlink_to(foreign, target_is_directory=True)
+        entries = sorted(path.name for path in foreign.iterdir())
         code = None
         try:
             ms.erase(self.root, "victim", expected_revision=1, apply=True)
         except ms.StoreError as error:
             code = error.code
         finally:
-            link.unlink()
+            self.assertEqual(entries, sorted(path.name for path in foreign.iterdir()))
+            store.unlink()
+            foreign.rename(store)
         self.assertIsNotNone(code)
         self.assertNotEqual("MEMORY_ERASE_PENDING", code)
         self.assertTrue(before == ms.store_path(self.root).read_bytes())
         self.assertEqual(1, len(self.history("victim")))
-        self.assertEqual([], list(foreign.iterdir()))
         self.assertFalse(
             ms.erase(self.root, "victim", expected_revision=1, apply=True)[
                 "cleanup_pending"

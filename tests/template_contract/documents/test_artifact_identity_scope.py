@@ -852,7 +852,9 @@ class IssuedIdentityHistoryTests(unittest.TestCase):
                 "registry history",
             )
             self._git(root, "checkout", "-q", "main")
-            (root / ".git/objects" / blob[:2] / blob[2:]).unlink()
+            stored = root / ".git/objects" / blob[:2] / blob[2:]
+            stored.chmod(0o600)  # Git stores objects read-only; Windows needs this.
+            stored.unlink()
 
             snapshot = self._fallback_snapshot(root)
 

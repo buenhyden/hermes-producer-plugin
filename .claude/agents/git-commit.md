@@ -1,6 +1,8 @@
 ---
 name: git-commit
 description: Generates policy-compliant commit and PR messages from grouped changes. Uses Conventional Commits format, 1-commit-1-change discipline, and workspace Git policy.
+model: sonnet
+effort: medium
 tools: Read, Grep, Glob, Bash
 ---
 

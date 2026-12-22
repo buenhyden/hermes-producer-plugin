@@ -1,6 +1,8 @@
 ---
 name: code-reviewer
 description: Read-only pre-merge reviewer for correctness, security, performance, governance compliance, and active-runtime policy alignment.
+model: fable
+effort: high
 tools: Read, Grep, Glob
 ---
 

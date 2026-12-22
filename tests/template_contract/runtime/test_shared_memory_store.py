@@ -797,6 +797,21 @@ class SharedMemoryStoreTests(unittest.TestCase):
         self.assertTrue(report["physical_limit_enforced"])
         self.assertLessEqual(report["runtime_files"], ms.MAX_RUNTIME_FILES)
 
+    def test_usage_skips_sibling_store_files_but_refuses_unknown_entries(self) -> None:
+        self.put()
+        before = ms.usage(self.root)
+        store = ms.store_path(self.root).parent
+        for name in ("capture.sqlite3", "analysis.lock", "spool.jsonl", "collect.lock"):
+            (store / name).write_bytes(b"x" * 4096)
+        (store / "unsafe-spool-1.jsonl").symlink_to(store / "missing")
+        after = ms.usage(self.root)
+        self.assertEqual(before["physical_bytes"], after["physical_bytes"])
+        self.assertEqual(before["runtime_files"], after["runtime_files"])
+        (store / "stranger").symlink_to(store / "missing")
+        with self.assertRaises(ms.StoreError) as raised:
+            ms.usage(self.root)
+        self.assertEqual("MEMORY_UNAVAILABLE", raised.exception.code)
+
 
 if __name__ == "__main__":
     unittest.main()
