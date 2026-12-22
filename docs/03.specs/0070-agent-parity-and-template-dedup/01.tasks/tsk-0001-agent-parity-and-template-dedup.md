@@ -1,6 +1,6 @@
 ---
 title: "Execute agent parity and template deduplication"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -62,7 +62,7 @@ On 2026-12-22 the user instructed a prompt audit of this repository with edits, 
 ##### Blockers and Decisions
 
 - One agent carried out the five work units in turn, each under the owning role that the Plan names. The review was done by a separate read-only agent.
-- Named-file assignment to Governance Architect for the text corrections of WU1, for this change only and with no concurrent writer: `docs/01.requirements/0002-producer-local-adoption.md`, `docs/02.architecture/01.descriptions/0001-producer-ingest-boundary.md`, `docs/02.architecture/02.decisions/0030-pinned-shared-inputs.md`, `.github/repository-surface.md`, `CONTRIBUTING.md`, the READMEs under `.workspace` and `docs/90.references`, and the READMEs and `AGENTS.md` files under `docs/01.requirements`, `docs/02.architecture` and `docs/05.operations`.
+- Named-file assignment to Governance Architect for the text corrections of WU1, for this change only and with no concurrent writer: `docs/01.requirements/0002-producer-local-adoption.md`, `docs/02.architecture/01.descriptions/0001-producer-ingest-boundary.md`, `docs/02.architecture/02.decisions/0030-pinned-shared-inputs.md`, `.github/repository-surface.md`, `CONTRIBUTING.md`, the READMEs under `.workspace/**` and `docs/90.references`, and the READMEs and `AGENTS.md` files under `docs/01.requirements`, `docs/02.architecture` and `docs/05.operations`.
 - Implementation is tier 2 because the tier 3 Codex model is restricted from code changes. Claude implementation roles therefore move from `sonnet` to `opus`, which uses more of the plan's limit.
 - **Open blocker:** three tests of `test_parallel_dispatch` need two free places in the shared host pool, and a leftover reservation holds one. The remaining one, `3072f9ff594dd38dc09a8e74`, comes from another run, and the user decided on 2026-12-22 that it must not be deleted. Trigger: the pool is empty and the machine is idle; then run the module alone.
 - With the user's approval of 2026-12-22, the repository function `recover` removed these leftover reservations, whose processes and paths no longer existed: `8ca59935b7473cf9ea49fa3b`, `cd497f279bb366e416f40f32`, `2eedc50b8b173b0a250b6be5` and `9ae4a4a4d45508b1e97884ab`. Before the first approval it also removed `68c892a75492f7313409a864`, which a run of this Task had left.
