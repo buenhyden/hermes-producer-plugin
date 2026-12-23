@@ -1,8 +1,8 @@
 ---
 title: "Execute outer section deduplication"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Docs Governance"
 updated: "2026-12-23"
 layer: "specs"
@@ -81,6 +81,7 @@ User instruction received on 2026-12-23: clean up duplicated sections, titles an
 | EVD-0007 | AC-0001 | WU1 | automated | The staged change of commit `d882855`, run by the pre-commit hook | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every member of the changed profile passed | true | none |
 | EVD-0008 | AC-0002 | WU2 | review | The test, EVD-0001, EVD-0002 and the new promotion target | Independent code reviewer, read-only | review | n/a | PASS | Approve. The test supports the criterion for its fixed title map, both rows observe the same guarantee, and Documentation Protocol is the right target | true | none |
 | EVD-0009 | AC-0002 | WU2 | automated | The 46 document contract modules that read the policy, the Registry or the Spec Packages, with rule R83 in place | WSL Ubuntu, Python 3.12 | `python3 -m unittest <module>` | 0 | PASS | All 46 modules exited 0 | true | none |
+| EVD-0010 | AC-0001 | WU1 | automated | The staged change of commit `69518f7`, which adds R83, run by the pre-commit hook | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every selected member passed | true | none |
 
 ##### Resolution Links
 
@@ -92,12 +93,12 @@ EVD-0002 resolves EVD-0001. The independent review in EVD-0008 covers both.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | accept | accepted | EVD-0006; EVD-0007 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Docs Governance | none |
-| AC-0002 | accept | accepted | EVD-0002; EVD-0003; EVD-0004; EVD-0008 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Docs Governance | none |
+| AC-0001 | accept | accepted | EVD-0006; EVD-0007; EVD-0010 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Docs Governance | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0003; EVD-0004; EVD-0008; EVD-0009 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Docs Governance | none |
 
 ##### Remaining Conditions
 
-The criteria have none. The PR checks passed, and PR #44 merged as `b4895ec5f63941ccbb55341f57b4f04702657759`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. The Task stays `in-progress` until the pull request that adds R83 is merged, because the promotion receipt names its merge commit.
+None. The PR checks passed, and PR #44 merged as `b4895ec5f63941ccbb55341f57b4f04702657759`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. On the user instruction of 2026-12-23, PR #50 added R83 and merged as `858e267801eb7c09a57cc206dc98d53d4e7fface`.
 
 #### Handoff
 
@@ -105,11 +106,11 @@ The criteria have none. The PR checks passed, and PR #44 merged as `b4895ec5f639
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | An outer section never repeats a body section | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Section 4, R83 | pending PR merge | yes | Pending | none | Review |
+| PROM-0001 | An outer section never repeats a body section | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Section 4, R83 | `858e267801eb7c09a57cc206dc98d53d4e7fface` | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Docs Governance records the merge commit and completes the Task.
+None. New work gets a new Task.
 
 ## 관계와 출처
 
