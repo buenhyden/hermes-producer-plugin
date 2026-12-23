@@ -1,10 +1,10 @@
 ---
 title: "Execute Stage 00 A02B artifact_id and numbered filename migration"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0063-TSK-0001"
 parent_ids: ["SPEC-0063-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Execute Stage 00 A02B artifact_id and numbered filename migration
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the Stage 00 A02B migration of all 19 `docs/00.workspace/` documents, contract/validator updates, reference updates, and verification evidence for [SPEC-0063](../spec.md).
-
-### 책임과 적용 범위
-
-Governance Architect owns this task record.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/stage00-a02b-prefix` on branch `feat/stage00-a02b-prefix-migration` from `main` (`b853579`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/stage00-a02b-prefix` on branch `feat/stage00-a02b-prefi
 Deliver WU1 of [SPEC-0063-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/stage00-a02b-prefix` on branch `feat/stage00-a02b-prefix-migration` from `main` (`b853579`).
 
 ###### Ownership
 
@@ -107,16 +95,6 @@ Hosted CI on the PR must pass before squash-merge and worktree cleanup.
 ##### Next Owner
 
 Governance Architect merges PR after hosted CI passes and cleans up `.worktrees/stage00-a02b-prefix`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all Stage 00 A02B migration verification evidence in this Task.
-
-### 확인 기준
-
-Every required local check and hosted PR check must exit 0 before merge.
 
 ## 관계와 출처
 

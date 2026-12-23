@@ -1,10 +1,10 @@
 ---
 title: "T02 portable runtime and 3-OS scheduler adapters"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0048"
 initial_authorization: "SPEC-0048-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # T02 portable runtime and 3-OS scheduler adapters
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the T02-PORTABLE-RUNTIME (5/19) implementation in `hermes-producer-plugin` (`main`): OS-neutral capability probes, portable file locking, UTF-8/LF atomic writes, canonical path confinement, Windows-safe imports for `execution_resources.py` and `validation_env_support.py`, and the 3-OS declarative scheduler adapter (`platform_scheduler.py`).
-
-### 책임과 적용 범위
-
-The Platform Engineer owns `scripts/lib/workspace_platform.py`, `scripts/lib/platform_scheduler.py`, Windows-safe import updates in `execution_resources.py` and `validation_env_support.py`, and unit tests in `tests/template_contract/runtime/test_portable_runtime.py`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0047` (`A02A-SSOT-CONTRACT`, `dec6ecb`), skipping Template-only `T01-MAIN-CONTRACT` (4/19) per user decision. Native Windows host execution is observed locally; Linux and macOS host scheduler registration remain explicitly unobserved (`NOT_RUN` outside CI).
 
 ### 본문과 규칙
 
@@ -58,6 +44,8 @@ Excludes Template-only `T01-MAIN-CONTRACT` export gating, live host scheduler in
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0047` (`A02A-SSOT-CONTRACT`, `dec6ecb`), skipping Template-only `T01-MAIN-CONTRACT` (4/19) per user decision. Native Windows host execution is observed locally; Linux and macOS host scheduler registration remain explicitly unobserved (`NOT_RUN` outside CI).
 
 `workspace_platform.py` provides OS capability probing, portable advisory locking (`fcntl` on POSIX, `msvcrt` on Windows), `sys.executable` / Node entrypoint resolution, CRLF->LF UTF-8 atomic writes, canonical path confinement, and portable process termination. `platform_scheduler.py` renders declarative plans for `systemd-user`, `launchd-agent`, and `windows-task-scheduler` with explicit ownership markers and `auto_registered: false`.
 
@@ -102,16 +90,6 @@ Reject drive/UNC/traversal/root-escaping paths, raise `BlockingIOError` on lock 
 ###### Historical and Navigation
 
 This package records the T02-PORTABLE-RUNTIME (5/19) implementation in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [T02 portable runtime plan](plan.md) inside `.worktrees/t02-portable-runtime` and record observed evidence in [SPEC-0048-TSK-0001](01.tasks/tsk-0001-t02-portable-runtime.md).
-
-### 확인 기준
-
-All selective unit tests, inventory, formatting, readiness, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

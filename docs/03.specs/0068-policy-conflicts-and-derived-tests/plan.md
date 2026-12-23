@@ -1,10 +1,10 @@
 ---
 title: "Policy conflicts and derived tests plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0068-PLAN-0001"
 parent_ids: ["SPEC-0068"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Policy conflicts and derived tests plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan orders the work that delivers [SPEC-0068](spec.md).
-
-### 책임과 적용 범위
-
-Governance Architect, Platform Engineer and QA Inspector carry out WU1 to WU4.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `fix/policy-conflicts-and-derived-tests` from `main` (`051baf4`).
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Stop and report a failing check or a change that needs a new policy decision.
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs on branch `fix/policy-conflicts-and-derived-tests` from `main` (`051baf4`).
 
 The user's four decisions of 2026-12-22, and the instruction of the same day to update the agent settings, hooks, Skills, roles, governance and READMEs.
 
@@ -123,16 +111,6 @@ The policies above hold the lasting rules; this package holds only the change re
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Resolve policy conflicts and derived-workspace contract tests](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 to WU4 in [SPEC-0068-TSK-0001](01.tasks/tsk-0001-policy-conflicts-and-derived-tests.md).
-
-### 확인 기준
-
-CHK-001 to CHK-004 pass.
 
 ## 관계와 출처
 

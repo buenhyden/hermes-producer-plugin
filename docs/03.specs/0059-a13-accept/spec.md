@@ -1,10 +1,10 @@
 ---
 title: "A13 consolidated derived-workspace governance acceptance"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0059"
 initial_authorization: "SPEC-0059-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A13 consolidated derived-workspace governance acceptance
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec consolidates the A13-ACCEPT (18/19) acceptance evidence across all derived-applicable governance stages (`SPEC-0044` through `SPEC-0058`, PR #7 through PR #21) in `hermes-producer-plugin` (`main`), explicitly separating locally verified tests, hosted CI results, Template-only exclusions, and unobserved (`NOT_RUN`) boundaries.
-
-### 책임과 적용 범위
-
-Platform Engineer owns this consolidated acceptance record and the derived `P17` readiness determination.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0058` (`A12-PREPARE-CUTOVER`, `4f0a28e`). Preserves the user's explicit scope decision excluding Template-only `T01`, `T03`, `A11`, and `P17` Git commit/tag history reset (`Q01`).
 
 ### 본문과 규칙
 
@@ -36,6 +22,8 @@ Follows `SPEC-0058` (`A12-PREPARE-CUTOVER`, `4f0a28e`). Preserves the user's exp
 ##### Goal
 
 Verify zero regressions across all governance contract tests (`SPEC-0044` through `SPEC-0058`), confirm governance ownership, skill discovery, dependency cooldown, cutover readiness, script inventory, workspace paths, and document readiness, and issue an honest `P17_READY` verdict distinguishing non-destructive derived finalization from excluded Git history reset.
+
+This Spec consolidates the A13-ACCEPT (18/19) acceptance evidence across all derived-applicable governance stages (`SPEC-0044` through `SPEC-0058`, PR #7 through PR #21) in `hermes-producer-plugin` (`main`), explicitly separating locally verified tests, hosted CI results, Template-only exclusions, and unobserved (`NOT_RUN`) boundaries.
 
 ###### Owning Requirements
 
@@ -58,6 +46,8 @@ Excludes claiming live Antigravity host hook/skill execution (`observed_live: fa
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0058` (`A12-PREPARE-CUTOVER`, `4f0a28e`). Preserves the user's explicit scope decision excluding Template-only `T01`, `T03`, `A11`, and `P17` Git commit/tag history reset (`Q01`).
 
 Consolidated test suite and governance validators exit 0 on the current `main` tree (`4f0a28e` + `SPEC-0059`). Unobserved runtime environments remain explicitly marked `NOT_RUN` / `observed_live: false`.
 
@@ -102,16 +92,6 @@ Any test failure, ownership diagnostic, path violation, or readiness failure blo
 ###### Historical and Navigation
 
 This package records the A13-ACCEPT (18/19) consolidated acceptance in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A13 accept plan](plan.md) inside `.worktrees/a13-accept` and record consolidated evidence in [SPEC-0059-TSK-0001](01.tasks/tsk-0001-a13-accept.md).
-
-### 확인 기준
-
-All consolidated tests, validators, readiness checks, and hosted CI checks must exit 0.
 
 ## 관계와 출처
 

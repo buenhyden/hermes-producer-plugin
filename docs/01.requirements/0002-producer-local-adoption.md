@@ -1,10 +1,10 @@
 ---
 title: "Research Producer local adoption requirements"
-version: "0.1.2"
+version: "0.1.3"
 type: "sdlc/requirement"
 status: "draft"
 owner: "Product Manager"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "requirements"
 artifact_id: "REQ-0002"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -12,21 +12,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Research Producer local adoption requirements
 
-## 문서 개요
-
-### 목적과 독자
-
-This document helps maintainers and reviewers distinguish evidence about the local Producer candidate from the approvals required for production.
-
-### 책임과 적용 범위
-
-The Product Manager owns the listed review scope for the local hermes-producer-plugin candidate. This document does not grant operational authority.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Use the pinned Rev 16 inputs and existing evidence. Read the linked records alongside the execution evidence.
 
 ### 본문과 규칙
 
@@ -49,6 +35,8 @@ The scope includes 12 Producer-owned files, the separate v3 prompt, the source l
 ##### Constraints and Exclusions
 
 Keep the `REQ-0001` initialization record as a draft. Do not use real reports, recipients, credentials, accounts or scheduled jobs in tests. Publication and MIT licensing require separate decisions.
+
+This draft records the local review scope. Independent verification and the relevant owners’ approvals are required at the applicable gates; local import does not authorize publication, source-of-truth changes or production operation. Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
 
 #### Requirements
 
@@ -90,17 +78,6 @@ Inputs: REQ-0001 initialization, Rev 16, t_424c5727 attachments 614 and 615, and
 | REQ-0002-FR-0002 | AD-0001 | Build twice independently and compare all 20 exact members. |
 | REQ-0002-NFR-0001 | AD-0001 | Keep synthetic testing separate from the review of rights and authority. |
 
-
-## 적용과 확인
-
-### 적용 방법
-
-This draft records the local review scope. Independent verification and the relevant owners’ approvals are required at the applicable gates; local import does not authorize publication, source-of-truth changes or production operation.
-
-### 확인 기준
-
-Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
-
 ## 관계와 출처
 
 ### 관련 문서
@@ -108,8 +85,3 @@ Verify the exact target, rights and available evidence. Partial and unexecuted c
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Research Producer local adoption contract](../03.specs/0043-producer-local-adoption/spec.md) | Review the product boundary and supporting evidence together. |
-
-### 외부 근거
-
-- [GitHub Security Advisories](https://github.com/buenhyden/hermes-producer-plugin/security/advisories)
-- [GitHub private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)

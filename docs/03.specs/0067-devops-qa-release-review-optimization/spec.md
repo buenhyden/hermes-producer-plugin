@@ -1,10 +1,10 @@
 ---
 title: "Optimize DevOps, QA deduplication, derived release pipeline, and PR triage"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0067"
 initial_authorization: "SPEC-0067-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Optimize DevOps, QA deduplication, derived release pipeline, and PR triage
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the end-to-end DevOps, QA, Code Review, and derived Release optimization approved on 2026-12-19 for `hermes-producer-plugin`: eliminating duplicate `ruff check` execution on Python commits, aligning `pre-push` Bandit severity/confidence (`-ll -ii`) with `validate-security.sh`, adding `pure` and `fs` tiers to `scripts/qa/run-producer-tests.py` while keeping `--tier unit` backward compatible, fixing `ci-global.yml` `pr-scope` path classification, code-only LOC sizing, and high-risk lists, fixing broken `test_native_push_guard.py` and wiring its cross-platform suites into `windows-portability`, repairing `release.yml` (`prepare` `PyYAML`) and `scripts/setup/versioned-release.py` (`derived` archive naming and distribution check), resetting `CHANGELOG.md` from upstream template history to the derived baseline, and syncing all remaining Stage 00/repository docs (`dev` and `windows-validation` leftovers).
-
-### 책임과 적용 범위
-
-Infra DevOps owns CI/CD, hooks, test runner, and release producer repairs; QA Inspector owns test tiering and contract coverage; Governance Architect owns synchronized Stage 00 policy and documentation updates under explicit 2026-12-19 user approval.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0066` (`10f71d1`). Preserves all locked `producer/` files, `source-lock.json` hashes, `prompt/research-submission-prompt.txt`, and the active `release/0.4.10` branch without modifying locked product inputs.
 
 ### 본문과 규칙
 
@@ -35,7 +21,11 @@ Follows `SPEC-0066` (`10f71d1`). Preserves all locked `producer/` files, `source
 
 ##### Goal
 
+This Spec defines the end-to-end DevOps, QA, Code Review, and derived Release optimization approved on 2026-12-19 for `hermes-producer-plugin`: eliminating duplicate `ruff check` execution on Python commits, aligning `pre-push` Bandit severity/confidence (`-ll -ii`) with `validate-security.sh`, adding `pure` and `fs` tiers to `scripts/qa/run-producer-tests.py` while keeping `--tier unit` backward compatible, fixing `ci-global.yml` `pr-scope` path classification, code-only LOC sizing, and high-risk lists, fixing broken `test_native_push_guard.py` and wiring its cross-platform suites into `windows-portability`, repairing `release.yml` (`prepare` `PyYAML`) and `scripts/setup/versioned-release.py` (`derived` archive naming and distribution check), resetting `CHANGELOG.md` from upstream template history to the derived baseline, and syncing all remaining Stage 00/repository docs (`dev` and `windows-validation` leftovers).
+
 Remove remaining hook/CI duplication, eliminate false-positive Windows CI triggers and LOC miscounts in `pr-scope`, make `release.yml` (`prepare` and `publish`) genuinely executable in this `derived` repository, repair broken `main`-only push-guard tests, and eliminate residual `dev`/`windows-validation` documentation drift.
+
+Infra DevOps owns CI/CD, hooks, test runner, and release producer repairs; QA Inspector owns test tiering and contract coverage; Governance Architect owns synchronized Stage 00 policy and documentation updates under explicit 2026-12-19 user approval.
 
 ###### Owning Requirements
 
@@ -58,6 +48,8 @@ Excludes modifying locked `producer/` files or `source-lock.json`, touching `rel
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0066` (`10f71d1`). Preserves all locked `producer/` files, `source-lock.json` hashes, `prompt/research-submission-prompt.txt`, and the active `release/0.4.10` branch without modifying locked product inputs.
 
 - `.pre-commit-config.yaml` keeps `ruff-check` in `stages: [manual]` so `validate-docs-schema` (`final-index-style`) runs `ruff check` once per Python commit, and pins `bandit` to `['-c', 'bandit.yaml', '-ll', '-ii']`.
 - `scripts/qa/run-producer-tests.py` exposes `--tier pure` (29 pure Python tests) and `--tier fs` (41 fast Win32 filesystem tests) in addition to `--tier unit|ntfs|sacl|all|bundle`.
@@ -105,16 +97,6 @@ Any broken workflow, metadata, document, license, push-guard, runner, or derived
 ###### Historical and Navigation
 
 Builds on `SPEC-0064`, `SPEC-0065`, and `SPEC-0066` to close remaining QA duplication, PR scope/triage defects, broken push-guard tests, derived release failures, and Stage 00 doc drift.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1–WU3 in [DevOps, QA, release, and review optimization plan](plan.md) on branch `ci/devops-qa-release-review-optimization` from `main` and record verification evidence in [SPEC-0067-TSK-0001](01.tasks/tsk-0001-devops-qa-release-review-optimization.md).
-
-### 확인 기준
-
-All local validation checks, lint/format checks, unit/contract tests, and topic-branch PR creation must succeed.
 
 ## 관계와 출처
 

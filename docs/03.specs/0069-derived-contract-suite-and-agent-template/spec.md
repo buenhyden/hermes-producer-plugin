@@ -1,10 +1,10 @@
 ---
 title: "Repair the derived contract suite and the Claude agent template"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0069"
 initial_authorization: "SPEC-0069-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Repair the derived contract suite and the Claude agent template
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec makes the contract suite of this derived repository pass or skip with a stated reason, and makes each generated Claude agent read its role file.
-
-### 책임과 적용 범위
-
-Governance Architect owns the template, Platform Engineer the scripts, and QA Inspector the contract tests, under the user's instructions of 2026-12-22.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows PR #38 (`0c0ed11`), which left about 28 contract modules failing. Locked `producer/` files and `source-lock.json` stay unchanged.
 
 ### 본문과 규칙
 
@@ -36,6 +22,8 @@ Follows PR #38 (`0c0ed11`), which left about 28 contract modules failing. Locked
 ##### Goal
 
 Make every failure of the contract suite in this repository mean a real defect, and give each Claude subagent an explicit instruction to follow its canonical role.
+
+Governance Architect owns the template, Platform Engineer the scripts, and QA Inspector the contract tests, under the user's instructions of 2026-12-22.
 
 ###### Owning Requirements
 
@@ -61,6 +49,8 @@ Project Maintainers, AI agents, and users of the documentation build.
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows PR #38 (`0c0ed11`), which left about 28 contract modules failing. Locked `producer/` files and `source-lock.json` stay unchanged.
 
 - Each generated Claude agent tells its reader to read and follow the linked role file.
 - `ws.sh docs` validates documents without failing on the shared identity module's relative import.
@@ -108,16 +98,6 @@ A skip applies only when `.project-template.json` declares a derived workspace, 
 ###### Historical and Navigation
 
 Continues the test repair of SPEC-0068, merged in PR #38.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 to WU3 of the [plan](plan.md) and record evidence in [SPEC-0069-TSK-0001](01.tasks/tsk-0001-derived-contract-suite-and-agent-template.md).
-
-### 확인 기준
-
-CHK-001 to CHK-003 pass.
 
 ## 관계와 출처
 

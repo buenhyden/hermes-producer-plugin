@@ -1,10 +1,10 @@
 ---
 title: "Stage 00 A02B migration plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0063-PLAN-0001"
 parent_ids: ["SPEC-0063"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Stage 00 A02B migration plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan sequences renaming all 19 `docs/00.workspace/` documents to numbered filenames (`0001-<slug>.md`), adding canonical A02B `artifact_id` values, retiring `unprefixed_documents`, updating `policy_paths.py`, `registry.json`, and all active references for [SPEC-0063](spec.md).
-
-### 책임과 적용 범위
-
-Governance Architect owns the migration, validator alignment, and verification under this plan.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/stage00-a02b-prefix` on branch `feat/stage00-a02b-prefix-migration` from `main` (`b853579`).
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Escalate any unexpected check failure to the user.
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs in `.worktrees/stage00-a02b-prefix` on branch `feat/stage00-a02b-prefix-migration` from `main` (`b853579`).
 
 PR #25 (`SPEC-0062`, `b853579`) merged into `main`.
 
@@ -113,16 +101,6 @@ Stage 00 documents uniformly follow 4-digit numbered filenames without prefix (`
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Migrate all Stage 00 workspace documents to A02B artifact_id prefixes and numbered filenames](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [SPEC-0063-TSK-0001](01.tasks/tsk-0001-stage00-a02b-prefix-migration.md) and verify with the selected checks above.
-
-### 확인 기준
-
-Every check in Verification Plan must exit 0 and be recorded in the owning Task.
 
 ## 관계와 출처
 

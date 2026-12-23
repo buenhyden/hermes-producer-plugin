@@ -1,10 +1,10 @@
 ---
 title: "Architecture and archive document contract plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0044-PLAN-0001"
 parent_ids: ["SPEC-0044"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Architecture and archive document contract plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan sequences the contract, template, policy, validator, and test changes required to deliver [SPEC-0044](spec.md).
-
-### 책임과 적용 범위
-
-The Governance Architect and Docs Governance own the Stage 00 and Stage 99 surfaces named in the Work Breakdown.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a02b-architecture-archive-contract` on branch `feat/a02b-architecture-archive-contract` under the user's 2026-12-13 approval.
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Escalate any conflicting Stage 00 authority or unexpected check failure to the u
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs in `.worktrees/a02b-architecture-archive-contract` on branch `feat/a02b-architecture-archive-contract` under the user's 2026-12-13 approval.
 
 Dedicated worktree created from `main` (`bce9661`) and user approval of answers 1 through 4.
 
@@ -114,16 +102,6 @@ Stage 00 owns the archive and reference-reset policy; Stage 99 owns the machine-
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Architecture and archive document contract](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [SPEC-0044-TSK-0001](01.tasks/tsk-0001-implement-a02b-contract.md) and verify with the selected checks above.
-
-### 확인 기준
-
-Every check in Verification Plan must pass and be recorded in the owning Task.
 
 ## 관계와 출처
 

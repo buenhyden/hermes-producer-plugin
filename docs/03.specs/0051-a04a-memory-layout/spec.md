@@ -1,10 +1,10 @@
 ---
 title: "A04A shared memory 3-DB layout contract and collision guard"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0051"
 initial_authorization: "SPEC-0051-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A04A shared memory 3-DB layout contract and collision guard
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the A04A-MEMORY-LAYOUT (8/19) implementation in `hermes-producer-plugin` (`main`): adopting `.agents/governance/shared-memory-contract.json` (`2.0.0`), implementing the canonical 3-DB layout resolver and collision/state-transition guard (`scripts/lib/memory_layout.py`), and binding `SHARED-MEMORY-LAYOUT` in `governance-ownership.json`.
-
-### 책임과 적용 범위
-
-Platform Engineer owns `.agents/governance/shared-memory-contract.json`, `scripts/lib/memory_layout.py`, and `tests/template_contract/runtime/test_memory_layout.py`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0050` (`A04-MEMORY-SESSIONS`, `6632fea`). Local `.workspace-memory/` has not yet been initialized on disk; no existing data is deleted and `_workspace/**` remains intact until final package consumption.
 
 ### 본문과 규칙
 
@@ -58,6 +44,8 @@ Excludes deleting `_workspace/**` before final package consumption, executing P1
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0050` (`A04-MEMORY-SESSIONS`, `6632fea`). Local `.workspace-memory/` has not yet been initialized on disk; no existing data is deleted and `_workspace/**` remains intact until final package consumption.
 
 `shared-memory-contract.json` (`2.0.0`) declares the 3 canonical DB paths under `.workspace-memory/`, `identity.json`, `temporary_root = ".workspace/**"`, `worktree_root = ".worktrees"`, 5 lowercase states, allowed transitions, 3 providers (`codex`, `claude`, `antigravity`), and single `generation` field. `memory_layout.py` resolves paths, validates transitions, rejects `TARGET_COLLISION` on mismatched existing DBs, and produces non-mutating generation rotation plans.
 
@@ -102,16 +90,6 @@ Reject invalid contract versions, duplicate runtime epoch fields, disallowed sta
 ###### Historical and Navigation
 
 This package records the A04A-MEMORY-LAYOUT (8/19) implementation in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A04A memory layout plan](plan.md) inside `.worktrees/a04a-memory-layout` and record observed evidence in [SPEC-0051-TSK-0001](01.tasks/tsk-0001-a04a-memory-layout.md).
-
-### 확인 기준
-
-All selective unit, ownership, inventory, contract, formatting, readiness, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

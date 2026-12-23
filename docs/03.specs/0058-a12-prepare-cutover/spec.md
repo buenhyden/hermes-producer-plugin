@@ -1,10 +1,10 @@
 ---
 title: "A12 derived-workspace cutover readiness and rehearsal guard"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0058"
 initial_authorization: "SPEC-0058-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A12 derived-workspace cutover readiness and rehearsal guard
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the A12-PREPARE-CUTOVER (17/19) implementation in `hermes-producer-plugin` (`main`): implementing `scripts/lib/cutover_readiness.py` and unit tests to prepare non-destructive derived-workspace cutover readiness while explicitly excluding Git commit/tag history reset (`Q01`) per user decision.
-
-### 책임과 적용 범위
-
-Platform Engineer owns `scripts/lib/cutover_readiness.py` and its unit tests under `tests/template_contract/runtime/`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0057` (`A10-FORECAST-OBSERVABILITY`, `e4d5a0d`; Template-only `16/19 A11-PRODUCT` excluded per user decision). Performs zero destructive mutations, zero renumbering, and zero Git history rewrites.
 
 ### 본문과 규칙
 
@@ -58,6 +44,8 @@ Excludes Git commit/tag history reset (`Q01` excluded for derived workspace), de
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0057` (`A10-FORECAST-OBSERVABILITY`, `e4d5a0d`; Template-only `16/19 A11-PRODUCT` excluded per user decision). Performs zero destructive mutations, zero renumbering, and zero Git history rewrites.
 
 `cutover_readiness.py` exposes `validate_cutover_plan(plan)` returning structured `CutoverFinding` diagnostics.
 
@@ -102,16 +90,6 @@ Reports `DERIVED_HISTORY_RESET_FORBIDDEN`, `PREMATURE_MUTATION_FLAG`, `DIRTY_WOR
 ###### Historical and Navigation
 
 This package records the A12-PREPARE-CUTOVER (17/19) implementation in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A12 prepare cutover plan](plan.md) inside `.worktrees/a12-cutover` and record observed evidence in [SPEC-0058-TSK-0001](01.tasks/tsk-0001-a12-prepare-cutover.md).
-
-### 확인 기준
-
-All selective unit, inventory, contract, formatting, readiness, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

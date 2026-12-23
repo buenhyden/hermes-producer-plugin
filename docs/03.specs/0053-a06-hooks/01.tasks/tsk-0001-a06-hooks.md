@@ -1,10 +1,10 @@
 ---
 title: "Implement A06-HOOKS Antigravity adapter and capability registry"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0053-TSK-0001"
 parent_ids: ["SPEC-0053-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Implement A06-HOOKS Antigravity adapter and capability registry
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the A06-HOOKS (10/19) implementation changes, selective verification evidence, and handoff to `A07-SKILLS` (11/19) for [SPEC-0053](../spec.md).
-
-### 책임과 적용 범위
-
-Platform Engineer owns this task record and handoff.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a06-hooks` on branch `feat/a06-hooks` from `main` (`1f18778`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/a06-hooks` on branch `feat/a06-hooks` from `main` (`1f1
 Deliver WU1 of [SPEC-0053-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/a06-hooks` on branch `feat/a06-hooks` from `main` (`1f18778`).
 
 ###### Ownership
 
@@ -106,16 +94,6 @@ Hosted CI on the PR must pass before squash-merge and worktree cleanup.
 ##### Next Owner
 
 Platform Engineer merges A06-HOOKS after hosted CI passes and hands off to `A07-SKILLS` (11/19).
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all A06-HOOKS verification evidence and handoff conditions in this Task.
-
-### 확인 기준
-
-Every required local check and hosted PR check must exit 0 before merge.
 
 ## 관계와 출처
 

@@ -1,10 +1,10 @@
 ---
 title: "A02A common core 1.1.1 and governance ownership 1.0.1"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Docs Governance"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0047"
 initial_authorization: "SPEC-0047-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A02A common core 1.1.1 and governance ownership 1.0.1
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the A02A-SSOT-CONTRACT (3/19) adoption in `hermes-producer-plugin` (`main`): patching `common-document-contract.json` from `1.1.0` to `1.1.1`, adopting `WORKSPACE-GOVERNANCE-OWNERSHIP` `1.0.1` (`governance-ownership.schema.json` and `governance-ownership.json`), and enforcing workspace-relative path boundaries in `scripts/validation/docs_ownership.py`.
-
-### 책임과 적용 범위
-
-Docs Governance owns the Stage 99 contracts, Registry adoption records, ownership validator, and unit tests under this package.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0046` (`A02-DOCUMENTS`, `ae505b2`). Preserves identical 4 H2 / 8 H3 / 32 payload semantics in `WORKSPACE-DOCUMENT-CORE` `1.1.1` while removing the transient `D04` dependency from `authority` and `profile_payload_owner`.
 
 ### 본문과 규칙
 
@@ -35,7 +21,11 @@ Follows `SPEC-0046` (`A02-DOCUMENTS`, `ae505b2`). Preserves identical 4 H2 / 8 H
 
 ##### Goal
 
+This Spec defines the A02A-SSOT-CONTRACT (3/19) adoption in `hermes-producer-plugin` (`main`): patching `common-document-contract.json` from `1.1.0` to `1.1.1`, adopting `WORKSPACE-GOVERNANCE-OWNERSHIP` `1.0.1` (`governance-ownership.schema.json` and `governance-ownership.json`), and enforcing workspace-relative path boundaries in `scripts/validation/docs_ownership.py`.
+
 Adopt `WORKSPACE-DOCUMENT-CORE` `1.1.1` (semantic SHA-256 `06557d66f41bcd69ba4523c2dabfe21b897848689259a3a65602546db6b0fc48`), adopt `WORKSPACE-GOVERNANCE-OWNERSHIP` `1.0.1` with 8 active entries and 1 planned `PROVIDER-ANTIGRAVITY` entry, and enforce `1.0.0`/`1.0.1` schema and strict `workspaceRelativePath` + canonical root containment checks via `scripts/validation/docs_ownership.py` wired into `readiness.py`.
+
+Docs Governance owns the Stage 99 contracts, Registry adoption records, ownership validator, and unit tests under this package.
 
 ###### Owning Requirements
 
@@ -58,6 +48,8 @@ Excludes `T01-MAIN-CONTRACT` (Template-only), modifying 4 H2 / 8 H3 / 32 payload
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0046` (`A02-DOCUMENTS`, `ae505b2`). Preserves identical 4 H2 / 8 H3 / 32 payload semantics in `WORKSPACE-DOCUMENT-CORE` `1.1.1` while removing the transient `D04` dependency from `authority` and `profile_payload_owner`.
 
 `common-document-contract.json` `1.1.1` updates `/version`, `/authority`, and `/profile_payload_owner` only while keeping `state: "designed-for-local-adoption"`. `docs_ownership.py` reads `1.0.0` and `1.0.1` ownership instances, validates closed schema structure, enforces `workspaceRelativePath` on every source/consumer/projection/generator field, verifies canonical root containment, and resolves active files and JSON Pointers.
 
@@ -102,16 +94,6 @@ Reject absolute paths, Windows drive/UNC/URI paths, `..` traversal, backslashes,
 ###### Historical and Navigation
 
 This package records the A02A-SSOT-CONTRACT (3/19) adoption in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A02A SSOT contract plan](plan.md) inside `.worktrees/a02a-ssot-contract` and record observed evidence in [SPEC-0047-TSK-0001](01.tasks/tsk-0001-a02a-ssot-contract.md).
-
-### 확인 기준
-
-All selective contract, unit test, readiness, formatting, inventory, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

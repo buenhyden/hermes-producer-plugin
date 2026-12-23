@@ -47,6 +47,8 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "{{SCOPE_LAYER}}"}
 
 <!-- 작성 안내: 하위 유형, 정본과 비권위 기록의 경계를 적습니다. 해당 사항이 없으면 그 이유와 무엇이 바뀌면 생기는지 적고, N/A만 쓰지 않습니다. -->
 
+<!-- 작성 규칙: When readers could take this index for authority, state its limit under an H6 `Authority Boundary`. -->
+
 #### Workflow
 
 <!-- 작성 안내: 작성부터 종료까지의 흐름을 적습니다. -->
@@ -70,15 +72,3 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "{{SCOPE_LAYER}}"}
 ##### Policy and Templates
 
 <!-- 작성 안내: 현재 규범과 공통 템플릿 참조를 적습니다. 해당 사항이 없으면 그 이유와 무엇이 바뀌면 생기는지 적고, N/A만 쓰지 않습니다. -->
-
-## 적용과 확인
-
-### 확인 기준
-
-<!-- 작성 규칙: 본문의 목적에 해당하는 확인만 적고 구현·검증·사용자 인수를 구분합니다. 모든 문서에 코드 시험이나 사용자 인수를 강요하지 않습니다. -->
-
-## 관계와 출처
-
-### 외부 근거
-
-<!-- 작성 규칙: 출처와 적용·제외 이유를 적습니다. 외부 권고나 링크 존재가 실행·승인 권한을 부여하지 않습니다. -->

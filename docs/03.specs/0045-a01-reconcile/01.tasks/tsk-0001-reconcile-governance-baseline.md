@@ -1,10 +1,10 @@
 ---
 title: "Reconcile derived governance baseline (A01-RECONCILE)"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0045-TSK-0001"
 parent_ids: ["SPEC-0045-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Reconcile derived governance baseline (A01-RECONCILE)
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the A01-RECONCILE (1/19) reconciliation findings, preserved-completion exclusions, derived-repository scope boundaries, `_workspace/**` consumer handoff inventory for `A04A`, next-stage input order, and selective verification evidence for [SPEC-0045](../spec.md).
-
-### 책임과 적용 범위
-
-The Governance Architect owns this reconciliation record for `hermes-producer-plugin` (`main`).
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a01-reconcile` on branch `docs/a01-reconcile` from `main` (`886fef8`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/a01-reconcile` on branch `docs/a01-reconcile` from `mai
 Deliver WU1 of [SPEC-0045-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/a01-reconcile` on branch `docs/a01-reconcile` from `main` (`886fef8`).
 
 ###### Ownership
 
@@ -136,16 +124,6 @@ Hosted CI on the PR must pass before squash-merge and worktree cleanup; `P17_REA
 ##### Next Owner
 
 Governance Architect merges A01-RECONCILE after hosted CI passes and hands off to `A02-DOCUMENTS` (2/19).
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all A01-RECONCILE baseline evidence and next-stage handoff conditions in this Task.
-
-### 확인 기준
-
-Every required local check and hosted PR check must exit 0 before merge.
 
 ## 관계와 출처
 

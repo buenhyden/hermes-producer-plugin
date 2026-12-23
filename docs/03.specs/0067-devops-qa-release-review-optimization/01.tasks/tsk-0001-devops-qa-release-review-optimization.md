@@ -1,10 +1,10 @@
 ---
 title: "Execute DevOps, QA deduplication, derived release repair, and PR triage alignment"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0067-TSK-0001"
 parent_ids: ["SPEC-0067-PLAN-0001"]
@@ -15,21 +15,7 @@ lifecycle: "active"
 
 # Execute DevOps, QA deduplication, derived release repair, and PR triage alignment
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records execution, verification evidence, review disposition, and handoff for WU1–WU3 of [SPEC-0067](../spec.md): `ruff-check` deduplication, Bandit `-ll -ii` alignment, `pure`/`fs` Producer test tiers, `pr-scope` path/code-LOC/high-risk fixes, `test_native_push_guard` repair and CI wiring, derived `release.yml`/`versioned-release.py` and `CHANGELOG.md` repair, and Stage 00/repository doc synchronization.
-
-### 책임과 적용 범위
-
-Infra DevOps owns execution and verification of this Task record under explicit 2026-12-19 user approval.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `ci/devops-qa-release-review-optimization` created from `main` (`10f71d1`).
 
 ### 본문과 규칙
 
@@ -40,6 +26,8 @@ Work runs on branch `ci/devops-qa-release-review-optimization` created from `mai
 Deliver WU1, WU2, and WU3 of [SPEC-0067-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs on branch `ci/devops-qa-release-review-optimization` created from `main` (`10f71d1`).
 
 ###### Ownership
 
@@ -113,16 +101,6 @@ Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secr
 ##### Next Owner
 
 Project Maintainer reviews the opened PR and hosted CI run before squash-merging into `main`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track local verification, hosted PR CI checks, and merge completion for SPEC-0067 in this Task.
-
-### 확인 기준
-
-All local validators, lint/format checks, tests, hooks, and hosted PR CI checks must exit 0.
 
 ## 관계와 출처
 

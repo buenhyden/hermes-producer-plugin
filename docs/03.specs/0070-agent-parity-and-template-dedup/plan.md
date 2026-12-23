@@ -1,10 +1,10 @@
 ---
 title: "Agent parity and template deduplication plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0070-PLAN-0001"
 parent_ids: ["SPEC-0070"]
@@ -15,10 +15,6 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 # Agent parity and template deduplication plan
 
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `fix/agent-parity-and-template-dedup` from `main` (`18c2c22`).
 
 ### 본문과 규칙
 
@@ -43,6 +39,8 @@ Stop and report a failing check or a change that touches a prohibition, an appro
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs on branch `fix/agent-parity-and-template-dedup` from `main` (`18c2c22`).
 
 The user's instruction of 2026-12-22 to audit and update the agent surface, align the models and clean up duplicated template sections.
 

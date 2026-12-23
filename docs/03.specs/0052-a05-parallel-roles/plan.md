@@ -1,10 +1,10 @@
 ---
 title: "A05 parallel roles plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0052-PLAN-0001"
 parent_ids: ["SPEC-0052"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A05 parallel roles plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan sequences `scripts/lib/native_parallel_coordinator.py`, unit tests, and registration for [SPEC-0052](spec.md).
-
-### 책임과 적용 범위
-
-Platform Engineer owns the coordinator and tests under this plan.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a05-parallel-roles` on branch `feat/a05-parallel-roles` from `main` (`6392082`).
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Escalate any unexpected check failure to the user.
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs in `.worktrees/a05-parallel-roles` on branch `feat/a05-parallel-roles` from `main` (`6392082`).
 
 PR #14 (`SPEC-0051`, `6392082`) merged into `main`.
 
@@ -113,16 +101,6 @@ Record every executed command, exit code, and result in [SPEC-0052-TSK-0001](01.
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [A05 native parallel WBS coordinator, write leases, and generation guard](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [SPEC-0052-TSK-0001](01.tasks/tsk-0001-a05-parallel-roles.md) and verify with the selected checks above.
-
-### 확인 기준
-
-Every check in Verification Plan must exit 0 and be recorded in the owning Task.
 
 ## 관계와 출처
 

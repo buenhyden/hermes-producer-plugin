@@ -1,10 +1,10 @@
 ---
 title: "Implement A09-RUNNERS-BOTS dependency cooldown policy and guard"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0056-TSK-0001"
 parent_ids: ["SPEC-0056-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Implement A09-RUNNERS-BOTS dependency cooldown policy and guard
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the A09-RUNNERS-BOTS (13/19) implementation changes, selective verification evidence, and handoff to `A10-FORECAST-OBSERVABILITY` (15/19; `T03-PROJECT-INTAKE` 14/19 is excluded as Template-only) for [SPEC-0056](../spec.md).
-
-### 책임과 적용 범위
-
-Platform Engineer owns this task record and handoff.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a09-runners-bots` on branch `feat/a09-runners-bots` from `main` (`5afca02`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/a09-runners-bots` on branch `feat/a09-runners-bots` fro
 Deliver WU1 of [SPEC-0056-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/a09-runners-bots` on branch `feat/a09-runners-bots` from `main` (`5afca02`).
 
 ###### Ownership
 
@@ -106,16 +94,6 @@ Hosted CI on the PR must pass before squash-merge and worktree cleanup.
 ##### Next Owner
 
 Platform Engineer merges A09-RUNNERS-BOTS after hosted CI passes and hands off to `A10-FORECAST-OBSERVABILITY` (15/19).
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all A09-RUNNERS-BOTS verification evidence and handoff conditions in this Task.
-
-### 확인 기준
-
-Every required local check and hosted PR check must exit 0 before merge.
 
 ## 관계와 출처
 

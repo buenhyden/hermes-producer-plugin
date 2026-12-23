@@ -1,10 +1,10 @@
 ---
 title: "Qualify the pinned Producer local import"
-version: "0.2.7"
+version: "0.2.8"
 type: "sdlc/task"
 status: "draft"
 owner: "Developer"
-updated: "2026-12-11"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0043-TSK-0001"
 parent_ids: ["SPEC-0043-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "draft"
 
 # Qualify the pinned Producer local import
 
-## 문서 개요
-
-### 목적과 독자
-
-This document helps maintainers and reviewers distinguish evidence about the local Producer candidate from the approvals required for production.
-
-### 책임과 적용 범위
-
-The Developer owns the listed review scope for the local hermes-producer-plugin candidate. This document does not grant operational authority.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Use the pinned Rev 16 inputs and existing evidence. Read the linked records alongside the execution evidence.
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Use the pinned Rev 16 inputs and existing evidence. Read the linked records alon
 Bind the governing documents, bytes and verification for the pinned Producer local intake. Production execution is separate.
 
 ##### Inputs and Authority
+
+Use the pinned Rev 16 inputs and existing evidence. Read the linked records alongside the execution evidence.
 
 | Input | Required state | Source |
 | --- | --- | --- |
@@ -980,16 +968,6 @@ not as passes. Its other completed members do not erase that failure.
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Research Producer release and rollback](../../../05.operations/03.runbooks/0001-producer-release-and-rollback.md) | Review the prerequisites and rollback procedure before operations handover. |
-
-## 적용과 확인
-
-### 적용 방법
-
-This is an internal review draft. Do not repeat a verified local import. Publication, cutover and production execution require separate authorization.
-
-### 확인 기준
-
-Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
 
 ## 관계와 출처
 

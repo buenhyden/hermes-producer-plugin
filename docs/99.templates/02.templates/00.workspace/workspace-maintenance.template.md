@@ -11,16 +11,6 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 
 <!-- 작성 규칙: `본문과 규칙` 밖의 절은 본문과 front matter에 없는 내용이 있을 때만 남깁니다. 남길 내용이 없으면 제목까지 지웁니다. -->
 
-## 문서 개요
-
-### 목적과 독자
-
-<!-- 작성 규칙: 이 문서의 목적과 실제 독자를 적습니다. Provide the single registered workspace maintenance owner without another policy or product allocation source. -->
-
-### 책임과 적용 범위
-
-<!-- 작성 규칙: Owns this bounded workspace view; canonical operating rules remain with their existing policy owners. 다른 문서의 승인·인수 책임을 복제하지 않습니다. -->
-
 ## 내용 계약
 
 ### 본문과 규칙
@@ -62,9 +52,3 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 #### References
 
 <!-- 작성 규칙: State the references for the registered owner; distinguish actual observations, current responsibilities and limitations. -->
-
-## 관계와 출처
-
-### 외부 근거
-
-<!-- 작성 규칙: 출처와 적용·제외 이유를 적습니다. 외부 권고나 링크 존재가 실행·승인 권한을 부여하지 않습니다. -->

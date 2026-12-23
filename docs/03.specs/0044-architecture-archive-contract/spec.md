@@ -1,10 +1,10 @@
 ---
 title: "Architecture and archive document contract"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0044"
 initial_authorization: "SPEC-0044-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Architecture and archive document contract
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the observable contract for adopting A02B architecture dual-track templates, folder-prefix identity rules, archive metadata, reference-direction checks, and Stage 90/98 reset policies in `hermes-producer-plugin`.
-
-### 책임과 적용 범위
-
-The Governance Architect owns the Stage 00 policy boundary and Docs Governance owns the Stage 99 Registry, forms, and contract tests under this package. Product runtime code is out of scope.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Use the existing flat single-line Frontmatter grammar, the existing template paths under `docs/99.templates/02.templates/`, and the user's 2026-12-13 approval to implement A02B in a dedicated worktree.
 
 ### 본문과 규칙
 
@@ -36,6 +22,8 @@ Use the existing flat single-line Frontmatter grammar, the existing template pat
 ##### Goal
 
 Implement the A02B architecture, template-kind, archive, and reference-reset contract while preserving existing flat Frontmatter syntax, existing template paths, and explicit pre-P17 migration exceptions.
+
+The Governance Architect owns the Stage 00 policy boundary and Docs Governance owns the Stage 99 Registry, forms, and contract tests under this package. Product runtime code is out of scope.
 
 ###### Owning Requirements
 
@@ -58,6 +46,8 @@ Excludes Producer product runtime code, bulk rewriting of pre-P17 unnumbered Sta
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Use the existing flat single-line Frontmatter grammar, the existing template paths under `docs/99.templates/02.templates/`, and the user's 2026-12-13 approval to implement A02B in a dedicated worktree.
 
 The contract `docs/99.templates/01.contracts/architecture-archive-contract.json` declares the 10 template kinds, folder-to-prefix bindings, Stage 98 archive metadata requirements, persistent-document reference restrictions, Stage 90 reset rules, and explicit pre-P17 migration exceptions. `scripts/lib/architecture_archive.py` verifies every rule deterministically and fails closed with a nonzero exit on any violation or stale exception.
 
@@ -102,16 +92,6 @@ Reject folder-prefix mismatches, missing kind-required H4 sections, missing Stag
 ###### Historical and Navigation
 
 This governance package records the approved A02B contract adoption in the derived workspace.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute the work units in [Architecture and archive document contract plan](plan.md) inside the dedicated worktree and record observed evidence in [SPEC-0044-TSK-0001](01.tasks/tsk-0001-implement-a02b-contract.md).
-
-### 확인 기준
-
-All selective contract, readiness, inventory, and 4 negative counterexample checks must exit with their expected status and be recorded in the owning Task.
 
 ## 관계와 출처
 

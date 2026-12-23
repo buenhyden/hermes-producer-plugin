@@ -1,10 +1,10 @@
 ---
 title: "DevOps, QA, release, and review optimization plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0067-PLAN-0001"
 parent_ids: ["SPEC-0067"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # DevOps, QA, release, and review optimization plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan sequences WU1–WU3 delivering [SPEC-0067](spec.md): hook deduplication and Bandit alignment, `pure`/`fs` Producer test tiers, `pr-scope` path/LOC/risk fixes, derived `release.yml`/`versioned-release.py` and `CHANGELOG.md` repair, contract test updates, and Stage 00/repository doc synchronization.
-
-### 책임과 적용 범위
-
-Infra DevOps, QA Inspector, and Governance Architect coordinate execution and verification under this Plan.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `ci/devops-qa-release-review-optimization` created from `main` (`10f71d1`).
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Stop and report any failing check, hook error, or remote PR blocker to the user.
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs on branch `ci/devops-qa-release-review-optimization` created from `main` (`10f71d1`).
 
 User explicit 2026-12-19 approval of Phase 2 plan, `CHANGELOG.md` baseline reset, and `SPEC-0067` topic branch commit and PR creation.
 
@@ -119,16 +107,6 @@ Record executed commands, observed outputs, and review disposition in [SPEC-0067
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Optimize DevOps, QA deduplication, derived release pipeline, and PR triage](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1–WU3 in [SPEC-0067-TSK-0001](01.tasks/tsk-0001-devops-qa-release-review-optimization.md) and verify with the selected checks above.
-
-### 확인 기준
-
-All local checks, lint/format checks, unit/contract tests, and PR creation must pass.
 
 ## 관계와 출처
 

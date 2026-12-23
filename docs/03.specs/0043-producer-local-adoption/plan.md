@@ -1,10 +1,10 @@
 ---
 title: "Research Producer local adoption plan"
-version: "0.2.0"
+version: "0.2.1"
 type: "sdlc/plan"
 status: "draft"
 owner: "Delivery Lead"
-updated: "2026-12-11"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0043-PLAN-0001"
 parent_ids: ["SPEC-0043"]
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Research Producer local adoption plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This document helps maintainers and reviewers distinguish evidence about the local Producer candidate from the approvals required for production.
-
-### 책임과 적용 범위
-
-The Delivery Lead owns the listed review scope for the local hermes-producer-plugin candidate. This document does not grant operational authority.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Use the pinned Rev 16 inputs and existing evidence. Read the linked records alongside the execution evidence.
 
 ### 본문과 규칙
 
@@ -52,6 +38,8 @@ Route document and repository scope to the Delivery Lead, licensing decisions to
 #### Dependencies
 
 ##### Prerequisites
+
+Use the pinned Rev 16 inputs and existing evidence. Read the linked records alongside the execution evidence.
 
 Reuse initialization evidence 630, candidate 634, preflight 632 and the partial run 454 evidence in 637 and 638. Recheck the target immediately before any intake.
 
@@ -119,16 +107,6 @@ The Spec owns the product contract, the ADR owns the decision, and the Task owns
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Research Producer local adoption contract](spec.md) | Require a reviewed Spec before proceeding. |
-
-## 적용과 확인
-
-### 적용 방법
-
-This is an internal review draft. The owning Task defines the authority for pinned local intake and product regression. Check publication, cutover and operational requirements separately.
-
-### 확인 기준
-
-Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
 
 ## 관계와 출처
 

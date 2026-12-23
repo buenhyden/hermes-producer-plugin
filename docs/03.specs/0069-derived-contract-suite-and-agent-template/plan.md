@@ -1,10 +1,10 @@
 ---
 title: "Derived contract suite and agent template plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0069-PLAN-0001"
 parent_ids: ["SPEC-0069"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Derived contract suite and agent template plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan orders the work that delivers [SPEC-0069](spec.md).
-
-### 책임과 적용 범위
-
-Governance Architect, Platform Engineer and QA Inspector carry out WU1 to WU3.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `fix/derived-contract-tests-and-agent-template` from `main` (`0c0ed11`).
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Stop and report a failing check or a change that needs a new policy decision.
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs on branch `fix/derived-contract-tests-and-agent-template` from `main` (`0c0ed11`).
 
 The user's instructions of 2026-12-22 to add the four `scripts/AGENTS.md` notes and to handle the Linux tests and the Claude agent template.
 
@@ -117,16 +105,6 @@ The template and `scripts/AGENTS.md` hold the lasting text; this package holds o
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Repair the derived contract suite and the Claude agent template](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 to WU3 in [SPEC-0069-TSK-0001](01.tasks/tsk-0001-derived-contract-suite-and-agent-template.md).
-
-### 확인 기준
-
-CHK-001 to CHK-003 pass.
 
 ## 관계와 출처
 

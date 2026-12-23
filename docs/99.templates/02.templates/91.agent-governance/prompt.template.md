@@ -46,19 +46,3 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "agent"}
 #### Related Documents
 
 <!-- 작성 규칙: Link the owning index, the governing rules, and the surfaces that read this contract, relative to the generated target. -->
-
-## 적용과 확인
-
-### 적용 방법
-
-<!-- 작성 규칙: 이 종류의 문서를 실제로 사용하는 방법과 해당 소비자를 적습니다. -->
-
-### 확인 기준
-
-<!-- 작성 규칙: 본문의 목적에 해당하는 확인만 적고 구현·검증·사용자 인수를 구분합니다. 모든 문서에 코드 시험이나 사용자 인수를 강요하지 않습니다. -->
-
-## 관계와 출처
-
-### 외부 근거
-
-<!-- 작성 규칙: 출처와 적용·제외 이유를 적습니다. 외부 권고나 링크 존재가 실행·승인 권한을 부여하지 않습니다. -->

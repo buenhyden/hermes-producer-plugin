@@ -1,6 +1,6 @@
 ---
 title: "Extend the delivery guard and repair the release body"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Extend the delivery guard and repair the release body
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec closes the gaps that the check of the agent surface found: a Git delivery guard that some sessions never run, and a release preparation that always fails.
-
-### 책임과 적용 범위
-
-Platform Engineer owns the scripts and their checks, and Governance Architect the policy text and the Claude hook settings, under the user's instruction received on 2026-12-22.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows PR #41 (`8ab7076`). Locked `producer/` files, `source-lock.json`, permission rules and existing tags stay unchanged.
 
 ### 본문과 규칙
 
@@ -36,6 +22,8 @@ Follows PR #41 (`8ab7076`). Locked `producer/` files, `source-lock.json`, permis
 ##### Goal
 
 Apply the two Git delivery limits in every shell tool that Claude can use and in the Antigravity adapter, and let the release workflow build its PR body again.
+
+Platform Engineer owns the scripts and their checks, and Governance Architect the policy text and the Claude hook settings, under the user's instruction received on 2026-12-22.
 
 ###### Owning Requirements
 
@@ -64,6 +52,8 @@ Project Maintainers, AI agents, and the release producer.
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows PR #41 (`8ab7076`). Locked `producer/` files, `source-lock.json`, permission rules and existing tags stay unchanged.
 
 - A push that reaches `main` or `dev`, or a forced merge, is denied when it arrives in a plain form through the Bash or the PowerShell tool, also as `git.exe` or `gh.exe`. Provider Support lists the forms that the guard does not read.
 - The Antigravity adapter gives the same answer as the Claude guard, and still denies a force push.
@@ -110,16 +100,6 @@ A guard failure on a line that holds a push or a merge asks. A PR template witho
 ###### Historical and Navigation
 
 Repairs the defect that the review of SPEC-0069 found in its AC-0002.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 to WU3 of the [plan](plan.md) and record evidence in [SPEC-0072-TSK-0001](01.tasks/tsk-0001-agent-surface-hooks-and-release-body.md).
-
-### 확인 기준
-
-CHK-001 to CHK-003 pass.
 
 ## 관계와 출처
 

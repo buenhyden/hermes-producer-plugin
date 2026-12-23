@@ -1,10 +1,10 @@
 ---
 title: "Template Catalog"
-version: "7.2.5"
+version: "7.2.6"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope: {"subject": "hermes-producer-plugin document templates", "layer": "template"}
 ---
 # Template Catalog
@@ -92,7 +92,8 @@ Stage 00은 policy의 의미를 소유하며, validator는 두 번째 document-c
 
 WORKSPACE-DOCUMENT-CORE의 네 H2와 여덟 H3가 현재 비-native 문서와 Markdown
 정의의 물리적 외피입니다. 필수 절은 `본문과 규칙` 하나이며, 나머지 절은 본문과
-front matter에 없는 내용이 있을 때만 등록된 순서로 둡니다. 같은 문서의 본문을
+front matter에 없는 내용이 있을 때만 등록된 순서로 둡니다. 본문에 같은
+역할의 절이 있으면 바깥 절을 두지 않으며 `test_outer_section_twins`가 이를 검사합니다. 같은 문서의 본문을
 가리키기만 하는 절, 곧 링크 외에 세 단어 이하의 라벨만 남는 절은
 `DOC_COMMON_DOCUMENT`로 거절됩니다. 역할별 section ID·표·조건은 `내용 계약 > 본문과 규칙`
 안의 payload에서 유지합니다. 아래의 기존 영어 H2/H3 명칭은 그 역할 payload의

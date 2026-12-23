@@ -1,10 +1,10 @@
 ---
 title: "Implement A03-NATIVE provider matrix and question budget"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0049-TSK-0001"
 parent_ids: ["SPEC-0049-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Implement A03-NATIVE provider matrix and question budget
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the A03-NATIVE (6/19) implementation changes, selective verification evidence, and handoff to `A04-MEMORY-SESSIONS` (7/19) for [SPEC-0049](../spec.md).
-
-### 책임과 적용 범위
-
-Governance Architect owns this task record and handoff.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a03-native` on branch `feat/a03-native` from `main` (`50c825d`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/a03-native` on branch `feat/a03-native` from `main` (`5
 Deliver WU1 of [SPEC-0049-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/a03-native` on branch `feat/a03-native` from `main` (`50c825d`).
 
 ###### Ownership
 
@@ -109,16 +97,6 @@ Hosted CI on the PR must pass before squash-merge and worktree cleanup; live Ant
 ##### Next Owner
 
 Governance Architect merges A03-NATIVE after hosted CI passes and hands off to `A04-MEMORY-SESSIONS` (7/19).
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all A03-NATIVE verification evidence and handoff conditions in this Task.
-
-### 확인 기준
-
-Every required local check and hosted PR check must exit 0 before merge.
 
 ## 관계와 출처
 

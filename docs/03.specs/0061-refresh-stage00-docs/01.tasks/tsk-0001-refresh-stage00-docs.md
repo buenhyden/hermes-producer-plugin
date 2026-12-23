@@ -1,10 +1,10 @@
 ---
 title: "Execute Stage 00 docs/00.workspace refresh and alignment"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0061-TSK-0001"
 parent_ids: ["SPEC-0061-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Execute Stage 00 docs/00.workspace refresh and alignment
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the Stage 00 (`docs/00.workspace/`) review, cleanup, and verification evidence for [SPEC-0061](../spec.md).
-
-### 책임과 적용 범위
-
-Governance Architect owns this task record.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/refresh-stage00-docs` on branch `docs/refresh-stage00-docs` from `main` (`c6551ec`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/refresh-stage00-docs` on branch `docs/refresh-stage00-d
 Deliver WU1 of [SPEC-0061-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/refresh-stage00-docs` on branch `docs/refresh-stage00-docs` from `main` (`c6551ec`).
 
 ###### Ownership
 
@@ -109,16 +97,6 @@ Hosted CI on the PR must pass before squash-merge and worktree cleanup.
 ##### Next Owner
 
 Governance Architect merges PR after hosted CI passes and cleans up `.worktrees/refresh-stage00-docs`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all Stage 00 refresh verification evidence in this Task.
-
-### 확인 기준
-
-Every required local check and hosted PR check must exit 0 before merge.
 
 ## 관계와 출처
 

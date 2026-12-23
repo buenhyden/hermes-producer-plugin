@@ -1,10 +1,10 @@
 ---
 title: "Apply A02-DOCUMENTS boundaries and Antigravity separation"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0046-TSK-0001"
 parent_ids: ["SPEC-0046-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Apply A02-DOCUMENTS boundaries and Antigravity separation
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the A02-DOCUMENTS (2/19) implementation delta, preserved boundaries, selective verification evidence, and handoff to `A02A-SSOT-CONTRACT` for [SPEC-0046](../spec.md).
-
-### 책임과 적용 범위
-
-The Governance Architect owns this Stage 00 update and handoff record for `hermes-producer-plugin` (`main`).
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a02-documents` on branch `docs/a02-documents` from `main` (`9ac8967`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/a02-documents` on branch `docs/a02-documents` from `mai
 Deliver WU1 of [SPEC-0046-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/a02-documents` on branch `docs/a02-documents` from `main` (`9ac8967`).
 
 ###### Ownership
 
@@ -115,16 +103,6 @@ Hosted CI on the PR must pass before squash-merge and worktree cleanup.
 ##### Next Owner
 
 Governance Architect merges A02-DOCUMENTS after hosted CI passes and hands off `common-document-contract.json` `1.1.1` and `governance-ownership.json` `1.0.1` to `A02A-SSOT-CONTRACT` (3/19).
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all A02-DOCUMENTS verification evidence and handoff conditions in this Task.
-
-### 확인 기준
-
-Every required local check and hosted PR check must exit 0 before merge.
 
 ## 관계와 출처
 

@@ -1,10 +1,10 @@
 ---
 title: "Execute test placement, Windows CI split, DX, legacy cleanup, and GitHub protection alignment"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0065-TSK-0001"
 parent_ids: ["SPEC-0065-PLAN-0001"]
@@ -15,21 +15,7 @@ lifecycle: "active"
 
 # Execute test placement, Windows CI split, DX, legacy cleanup, and GitHub protection alignment
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records execution, verification evidence, review disposition, and handoff for WU1–WU3 of [SPEC-0065](../spec.md): unified Producer test runner, local Windows DX fixes, derived-mode contract test guards, 3-tier `pr-scope` + parallel `windows-producer`/`windows-portability` CI split, `pre-push` unit test hook, unused legacy root config removal, doc/runbook sync, GitHub server settings, and stale branch cleanup.
-
-### 책임과 적용 범위
-
-Infra DevOps owns execution and verification of this Task record under explicit 2026-12-19 user approval.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `ci/test-placement-ci-dx-optimization` created from `main` (`5736c1a`).
 
 ### 본문과 규칙
 
@@ -40,6 +26,8 @@ Work runs on branch `ci/test-placement-ci-dx-optimization` created from `main` (
 Deliver WU1, WU2, and WU3 of [SPEC-0065-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs on branch `ci/test-placement-ci-dx-optimization` created from `main` (`5736c1a`).
 
 ###### Ownership
 
@@ -113,16 +101,6 @@ Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secr
 ##### Next Owner
 
 Infra DevOps commits WU1–WU3 with local hooks, opens PR to `main`, verifies hosted CI, squash-merges, applies GitHub `main` protection and merge settings via `gh api`, and prunes approved stale branches.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all verification evidence, hosted CI results, and GitHub settings alignment for SPEC-0065 in this Task.
-
-### 확인 기준
-
-All local checks, hosted PR CI checks, and `gh api` server settings readback must pass.
 
 ## 관계와 출처
 

@@ -1,10 +1,10 @@
 ---
 title: "Refresh root README.md and all folder README.md indexes"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0062"
 initial_authorization: "SPEC-0062-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Refresh root README.md and all folder README.md indexes
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the repository-wide review and refresh of root `README.md` and all 40 folder `README.md` files in `hermes-producer-plugin` (`main`): normalizing stale `Project-Template` scope subjects to `hermes-producer-plugin`, adding `docs/00.workspace/` and 3-provider Antigravity boundaries to root `README.md` and `.agents/README.md`, and preserving every `common/readme` and `archive/catalog` template contract.
-
-### 책임과 적용 범위
-
-Governance Architect owns the governance README updates; Project Maintainers own root `README.md`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0061` (`docs/00.workspace/` refresh, `97e5197`). Preserves each folder's single responsibility without duplicating policy prose or breaking `root_router_contracts.py` or Stage 99 `common/readme` profiles.
 
 ### 본문과 규칙
 
@@ -36,6 +22,8 @@ Follows `SPEC-0061` (`docs/00.workspace/` refresh, `97e5197`). Preserves each fo
 ##### Goal
 
 Align all 41 tracked `README.md` files with the derived `hermes-producer-plugin` identity, the 3-provider (`Claude`, `Codex`, `Antigravity` with `observed_live: false`) governance model, and `.workspace/**` / `.github/dependency-policy.json` boundaries.
+
+Governance Architect owns the governance README updates; Project Maintainers own root `README.md`.
 
 ###### Owning Requirements
 
@@ -58,6 +46,8 @@ Excludes fabricating live Antigravity host observations (`observed_live: false`)
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0061` (`docs/00.workspace/` refresh, `97e5197`). Preserves each folder's single responsibility without duplicating policy prose or breaking `root_router_contracts.py` or Stage 99 `common/readme` profiles.
 
 All 41 tracked `README.md` files conform to their Stage 99 Registry profiles (`common/readme`, `archive/catalog`), keep accurate `Documents` navigation tables, and use `hermes-producer-plugin` scope identity.
 
@@ -102,16 +92,6 @@ Any broken cross-link, template violation, or unbumped document version fails `c
 ###### Historical and Navigation
 
 This package refreshes root `README.md` and all folder `README.md` indexes in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [Refresh READMEs plan](plan.md) inside `.worktrees/refresh-readmes` and record evidence in [SPEC-0062-TSK-0001](01.tasks/tsk-0001-refresh-readmes.md).
-
-### 확인 기준
-
-All contract, link, governance, readiness, formatting, and lifecycle checks must exit 0.
 
 ## 관계와 출처
 

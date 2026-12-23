@@ -1,6 +1,6 @@
 ---
 title: "Execute policy conflict resolution and derived test repair"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -15,21 +15,7 @@ lifecycle: "active"
 
 # Execute policy conflict resolution and derived test repair
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the execution and evidence of WU1 to WU4 of [SPEC-0068](../spec.md).
-
-### 책임과 적용 범위
-
-Governance Architect owns this record.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `fix/policy-conflicts-and-derived-tests` from `main` (`051baf4`).
 
 ### 본문과 규칙
 
@@ -40,6 +26,8 @@ Work runs on branch `fix/policy-conflicts-and-derived-tests` from `main` (`051ba
 Deliver WU1 to WU4 of [SPEC-0068-PLAN-0001](../plan.md).
 
 ##### Inputs and Authority
+
+Work runs on branch `fix/policy-conflicts-and-derived-tests` from `main` (`051baf4`).
 
 ###### Ownership
 
@@ -123,16 +111,6 @@ The PR checks passed, and PR #38 merged as `0c0ed11fb73e75e02e068d36acb16eed2f1d
 ##### Next Owner
 
 Governance Architect keeps the Task until a RED disposition is approved.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track the review, commit and PR of SPEC-0068 in this Task.
-
-### 확인 기준
-
-CHK-001 to CHK-004 pass.
 
 ## 관계와 출처
 

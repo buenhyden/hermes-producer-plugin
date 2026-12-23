@@ -1,10 +1,10 @@
 ---
 title: "Test placement, Windows CI split, and DX optimization plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0065-PLAN-0001"
 parent_ids: ["SPEC-0065"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Test placement, Windows CI split, and DX optimization plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan sequences the work units delivering [SPEC-0065](spec.md): unified tiered Producer test runner, Windows DX optimizations, derived-mode contract test alignment, 3-tier `pr-scope` + parallel `windows-producer`/`windows-portability` CI split, legacy root config cleanup, documentation/runbook sync, GitHub server-side branch protection, and approved stale branch cleanup.
-
-### 책임과 적용 범위
-
-Infra DevOps, QA Inspector, Ops Manager, and Governance Architect coordinate implementation and verification under this Plan.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `ci/test-placement-ci-dx-optimization` created from `main` (`5736c1a`), keeping `release/0.4.10` and untracked `.workspace/**` files untouched.
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Stop and escalate to the user if hosted CI fails or if GitHub API rejects branch
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs on branch `ci/test-placement-ci-dx-optimization` created from `main` (`5736c1a`), keeping `release/0.4.10` and untracked `.workspace/**` files untouched.
 
 User explicit 2026-12-19 approval of Phase 2 plan, conditional `pre-push` unit test hook, `gh api` GitHub server settings, stale branch cleanup, and unused legacy root config removal.
 
@@ -119,16 +107,6 @@ Record all executed commands, observed results, and review disposition in [SPEC-
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Optimize test placement, Windows CI split, local DX, and legacy config hygiene](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1–WU3 in [SPEC-0065-TSK-0001](01.tasks/tsk-0001-test-placement-ci-dx-optimization.md) and verify with the selected checks above.
-
-### 확인 기준
-
-Every local check, hosted PR CI check, and GitHub API readback must pass.
 
 ## 관계와 출처
 

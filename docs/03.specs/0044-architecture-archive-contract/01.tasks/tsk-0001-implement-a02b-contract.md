@@ -1,10 +1,10 @@
 ---
 title: "Implement A02B architecture and archive contract"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Docs Governance"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0044-TSK-0001"
 parent_ids: ["SPEC-0044-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Implement A02B architecture and archive contract
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records authorization, implementation changes, selective verification evidence, and promotion receipts for [SPEC-0044](../spec.md).
-
-### 책임과 적용 범위
-
-Docs Governance owns the Stage 99 contract, templates, and validator evidence under [SPEC-0044-PLAN-0001](../plan.md).
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a02b-architecture-archive-contract` on branch `feat/a02b-architecture-archive-contract` based on `main` (`bce9661`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/a02b-architecture-archive-contract` on branch `feat/a02
 Deliver WU1 of [SPEC-0044-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/a02b-architecture-archive-contract` on branch `feat/a02b-architecture-archive-contract` based on `main` (`bce9661`).
 
 ###### Ownership
 
@@ -112,16 +100,6 @@ Full-history `contracts --mode all` and `lifecycle` checks need a non-offline Gi
 ##### Next Owner
 
 Docs Governance completes selective verification and hands off to the user for review and commit/PR decision.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all A02B implementation evidence and acceptance decisions in this Task.
-
-### 확인 기준
-
-Every required check must pass with observed exit 0, and all 4 negative counterexample tests must fail closed with nonzero exit.
 
 ## 관계와 출처
 

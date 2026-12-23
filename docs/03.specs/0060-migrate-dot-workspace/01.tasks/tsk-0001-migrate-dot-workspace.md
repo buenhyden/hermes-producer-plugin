@@ -1,10 +1,10 @@
 ---
 title: "Execute _workspace to .workspace/** migration"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0060-TSK-0001"
 parent_ids: ["SPEC-0060-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Execute _workspace to .workspace/** migration
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the Q12 `_workspace` to `.workspace/**` migration changes and verification evidence for [SPEC-0060](../spec.md).
-
-### 책임과 적용 범위
-
-Platform Engineer owns this task record.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/migrate-dot-workspace` on branch `feat/migrate-dot-workspace` from `main` (`4a86768`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/migrate-dot-workspace` on branch `feat/migrate-dot-work
 Deliver WU1 of [SPEC-0060-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/migrate-dot-workspace` on branch `feat/migrate-dot-workspace` from `main` (`4a86768`).
 
 ###### Ownership
 
@@ -106,16 +94,6 @@ Hosted CI on PR #23 must pass before squash-merge and local `_workspace` directo
 ##### Next Owner
 
 Platform Engineer merges PR #23 after hosted CI passes and moves the untracked local reference package into `.workspace/**`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all `.workspace/**` migration verification evidence in this Task.
-
-### 확인 기준
-
-Every required local check and hosted PR check must exit 0 before merge.
 
 ## 관계와 출처
 

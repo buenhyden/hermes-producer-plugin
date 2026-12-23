@@ -1,14 +1,14 @@
-# Pull Request / 제출된 변경 사항
+# Pull Request
 
 > **Note**: Formatting, static lint (`ruff`, `yamllint`, `markdownlint-cli2`, `shellcheck`, `prettier`), Conventional Commit title (`pr-lint`), secret scanning, and automated tests/coverage run in hooks and CI. Use this form to focus human/agent review on **design, logic, security, lock boundaries, and rollback**.
 
-## Related Spec Package / 관련 Spec 패키지
+## Related Spec Package
 
 - **Spec Package (Spec 패키지):** [Link to `docs/03.specs/####-*/spec.md`]
 - **Reduced-Package Rationale (if applicable / 해당 시):** N/A — ordinary docs-only; evidence: [link to change evidence]
 - **Issue (optional when known/available / 이슈, 확인 가능한 경우):** Resolves #
 
-## Change Type / 변경 유형
+## Change Type
 
 - [ ] Feature (기능 추가)
 - [ ] Bug fix (버그 수정)
@@ -19,18 +19,18 @@
 - [ ] Chore (정리 및 유지보수)
 - [ ] Operations / Runbook (운영 및 런북)
 
-## Description / 변경 상세
+## Description
 
 [Summarize the problem, design choice, and scope boundary / 변경 목적, 설계 선택 및 범위를 설명해 주세요]
 
-## Breaking Changes / 주요 변경 및 영향
+## Breaking Changes
 
 - [ ] No breaking changes (준거성 유지)
 - [ ] Breaking changes included (호환성 변경 포함)
 
 [If breaking, describe migration path and impact / 호환성 변경 시 마이그레이션 경로와 영향을 기재해 주세요]
 
-## Code Review Focus / 코드 리뷰 집중 항목
+## Code Review Focus
 
 > Reviewers classify findings as **Blocking**, **Advisory**, or **Informational** and return **approve**, **request-changes**, or **reject** per `.agents/skills/change-review/SKILL.md`. Do not repeat automated style/lint checks in manual review.
 
@@ -39,7 +39,7 @@
 - [ ] **Producer Lock & License Integrity:** Locked files under `producer/` and `source-lock.json` are untouched unless explicitly authorized; `REUSE.toml` MIT scope separation is preserved.
 - [ ] **Security & Dependency Policy:** No secrets, untrusted external network calls, or unreviewed dependency cooldown bypasses (`.github/dependency-policy.json`).
 
-## Validation Evidence / 검증 증거
+## Validation Evidence
 
 List exact commands used and outcome. (실행한 명령어와 결과물을 기재해 주세요).
 Classify evidence as local command output, hosted workflow run, repository settings/API evidence, derived-project activation evidence, or human approval evidence. Do not cite local validation as proof of branch protection, required checks, CODEOWNERS enforcement, or GitHub environments. (증거 유형을 구분하고, 로컬 검증을 GitHub 서버 측 설정 증거로 대체하지 마세요.)
@@ -51,7 +51,7 @@ For an active implementation stack, state the declared coverage threshold, produ
 # bash scripts/ws.sh validate --profile changed --base HEAD --stage author
 ```
 
-## Harness Impact / 하네스 영향
+## Harness Impact
 
 - [ ] No agent runtime or harness surface changed
 - [ ] `.agents/governance/harness-library.md` changed
@@ -66,12 +66,12 @@ results, and the review its Review risk requires. An observed `full` run already
 contracts; cite that leaf instead of running it again on the same input. Refresh
 affected evidence when source, index, history, configuration, or trust changes.
 
-## Risk Assessment / 리스크 평가
+## Risk Assessment
 
 - **Review Risk (리뷰 위험 등급)**: [Low / Medium / High]
 - **Rollback Plan (롤백 계획)**: [Describe rollback or mitigation / 장애 시 복구 계획]
 
-## Validations / 필수 체크리스트
+## Validations
 
 - [ ] I have followed `AGENTS.md` and `docs/00.workspace/03.process/0003-git-workflow.md`. (에이전트/PR 거버넌스를 읽고 준수함)
 - [ ] My code strictly follows the governing Spec Package or Reduced-Package Rationale. (적용 Spec 패키지 또는 경량 근거를 준수함)

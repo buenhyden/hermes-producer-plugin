@@ -1,10 +1,10 @@
 ---
 title: "QA, CI/CD, and governance documentation optimization plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0064-PLAN-0001"
 parent_ids: ["SPEC-0064"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # QA, CI/CD, and governance documentation optimization plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan sequences the work units to align CI/CD workflows, local Git hooks, static linting (`ruff check`), single-pass Producer code coverage, security scanning, validation contracts, and Stage 00/repository documentation to `main`-only GitHub Flow for [SPEC-0064](spec.md).
-
-### 책임과 적용 범위
-
-Infra DevOps and Governance Architect coordinate workflow, validator, hook, and documentation updates under this plan.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `ci/qa-cicd-github-flow-optimization` created from `main` (`3a92fd4`), keeping `release/0.4.10` untouched.
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Stop and escalate to the user if any hosted CI check fails or if server-side Git
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs on branch `ci/qa-cicd-github-flow-optimization` created from `main` (`3a92fd4`), keeping `release/0.4.10` untouched.
 
 User explicit approval (`2026-12-19`) for `main`-only GitHub Flow, deleting `release-template-pr.yml`, enabling `ruff check` and product coverage, updating Stage 00 docs/validators, and installing local Git hooks.
 
@@ -119,16 +107,6 @@ Record all actual executed commands, outputs, exit codes, and review disposition
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Align QA, CI/CD, and governance documentation to main-only GitHub Flow](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1–WU3 in [SPEC-0064-TSK-0001](01.tasks/tsk-0001-qa-cicd-github-flow-optimization.md) and verify with the selected checks above.
-
-### 확인 기준
-
-Every check in Verification Plan must exit 0 and be recorded in the owning Task before PR merge.
 
 ## 관계와 출처
 

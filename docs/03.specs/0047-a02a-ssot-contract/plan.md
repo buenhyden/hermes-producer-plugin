@@ -1,10 +1,10 @@
 ---
 title: "A02A SSOT contract plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Docs Governance"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0047-PLAN-0001"
 parent_ids: ["SPEC-0047"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A02A SSOT contract plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan sequences the core `1.1.1` patch, `WORKSPACE-GOVERNANCE-OWNERSHIP` `1.0.1` schema/instance, `docs_ownership.py` validator, and unit tests for [SPEC-0047](spec.md).
-
-### 책임과 적용 범위
-
-Docs Governance owns the Stage 99 contracts, adoption ledger, validator, and tests under this plan.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a02a-ssot-contract` on branch `feat/a02a-ssot-contract` from `main` (`ae505b2`).
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Escalate any unexpected Registry or CI failure to the user.
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs in `.worktrees/a02a-ssot-contract` on branch `feat/a02a-ssot-contract` from `main` (`ae505b2`).
 
 PR #9 (`SPEC-0046`, `ae505b2`) merged into `main`.
 
@@ -113,16 +101,6 @@ Stage 99 owns `common-document-contract.json` (`1.1.1`), `governance-ownership.s
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [A02A common core 1.1.1 and governance ownership 1.0.1](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [SPEC-0047-TSK-0001](01.tasks/tsk-0001-a02a-ssot-contract.md) and verify with the selected checks above.
-
-### 확인 기준
-
-Every check in Verification Plan must exit 0 and be recorded in the owning Task.
 
 ## 관계와 출처
 

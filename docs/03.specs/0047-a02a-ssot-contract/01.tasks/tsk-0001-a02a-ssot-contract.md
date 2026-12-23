@@ -1,10 +1,10 @@
 ---
 title: "Adopt core 1.1.1 and governance ownership 1.0.1 (A02A)"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Docs Governance"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0047-TSK-0001"
 parent_ids: ["SPEC-0047-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Adopt core 1.1.1 and governance ownership 1.0.1 (A02A)
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the A02A-SSOT-CONTRACT (3/19) implementation changes, selective verification evidence, and handoff to `T02-PORTABLE-RUNTIME` (5/19; skipping Template-only `T01-MAIN-CONTRACT`) for [SPEC-0047](../spec.md).
-
-### 책임과 적용 범위
-
-Docs Governance owns the Stage 99 contracts, ownership validator, and test evidence under [SPEC-0047-PLAN-0001](../plan.md).
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a02a-ssot-contract` on branch `feat/a02a-ssot-contract` from `main` (`ae505b2`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/a02a-ssot-contract` on branch `feat/a02a-ssot-contract`
 Deliver WU1 of [SPEC-0047-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/a02a-ssot-contract` on branch `feat/a02a-ssot-contract` from `main` (`ae505b2`).
 
 ###### Ownership
 
@@ -111,16 +99,6 @@ Hosted CI on the PR must pass before squash-merge and worktree cleanup; `PROVIDE
 ##### Next Owner
 
 Docs Governance merges A02A-SSOT-CONTRACT after hosted CI passes and hands off to `T02-PORTABLE-RUNTIME` (5/19; skipping Template-only `T01-MAIN-CONTRACT`).
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all A02A-SSOT-CONTRACT verification evidence and handoff conditions in this Task.
-
-### 확인 기준
-
-Every required local check and hosted PR check must exit 0 before merge.
 
 ## 관계와 출처
 
