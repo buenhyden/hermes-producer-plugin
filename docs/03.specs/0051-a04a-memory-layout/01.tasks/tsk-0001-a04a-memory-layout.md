@@ -1,6 +1,6 @@
 ---
 title: "Implement A04A-MEMORY-LAYOUT 3-DB contract and resolver"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
@@ -34,7 +34,8 @@ Platform Engineer executes WU1 under the user's explicit 2026-12-13 instruction 
 
 | Input | Required state | Source |
 | --- | --- | --- |
-| Change kind | behavior | [Quality Standards](../../../00.workspace/04.quality/quality-standards.md) |
+| Change kind | behavior | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
+| Review risk | high | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
 | Plan authority and execution scope | User approved sequential execution of common governance stages on `hermes-producer-plugin` (`main`) | [SPEC-0051-PLAN-0001](../plan.md) |
 
 ###### Lifecycle Authorizations
@@ -56,6 +57,13 @@ Platform Engineer executes WU1 under the user's explicit 2026-12-13 instruction 
 
 No blocking conflicts. Legacy `_workspace/**` remains untouched until final stage consumption.
 
+**Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
+
+- **Promotion.** The former target is an index and states no rule. The Workspace Control Plane description has stated the three-store layout since PR #24. The state transitions are only in `shared-memory-contract.json`.
+- **Correction.** The commit set `temporary_root` to the folder name without the wildcard. SPEC-0060 changed the contract value to `.workspace/**` and also changed this record and the Spec. They keep that form, because the path check rejects the bare folder name in a document.
+- **Open finding.** `scripts/lib/memory_layout.py` has no caller outside its test.
+- **Limit of the first evidence.** EVD-0002 ran no script inventory, and EVD-0003 ran neither ruff nor Prettier, although the decisions name them. No row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
+
 #### Verification Evidence
 
 ##### Results
@@ -65,10 +73,16 @@ No blocking conflicts. Legacy `_workspace/**` remains untouched until final stag
 | EVD-0001 | AC-0001 | WU1 | automated | Layout resolver, state transitions, and collision tests | Local Windows Python 3.13 `unittest` | `python -X utf8 -m unittest -v tests/template_contract/runtime/test_memory_layout.py` | 0 | PASS | 3/3 tests OK | true | none |
 | EVD-0002 | AC-0002 | WU1 | automated | Governance ownership and script inventory | Local Windows Python 3.13 | `python -X utf8 scripts/validation/docs_ownership.py` | 0 | PASS | `diagnostics=0` | true | none |
 | EVD-0003 | AC-0003 | WU1 | automated | Contracts, paths, ruff, Prettier, and doc-readiness | Local Windows Python 3.13 | `python -X utf8 scripts/validation/readiness.py doc-readiness` | 0 | PASS | Template readiness validation passed | true | none |
+| EVD-0004 | AC-0001 | WU1 | automated | RED, observed on 2026-12-23 after the change: the parent of `639208263f08b20902cba9fc72adb9c35cd1e750` with the tests of that commit | Windows, Python 3.12 | `python -m unittest tests/template_contract/runtime/test_memory_layout.py` | 1 | FAIL | The module under test does not exist | true | none |
+| EVD-0005 | AC-0001 | WU1 | automated | GREEN, observed on 2026-12-23: the same tests on `639208263f08b20902cba9fc72adb9c35cd1e750` | Windows, Python 3.12 | `python -m unittest tests/template_contract/runtime/test_memory_layout.py` | 0 | PASS | All 3 tests passed | true | EVD-0004 |
+| EVD-0006 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-23 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | none |
+| EVD-0007 | AC-0001; AC-0002 | WU1 | review | The commit of PR #14 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve: the missing caller does not block | true | none |
 
 ##### Resolution Links
 
-EVD-0001 through EVD-0003 verify all changed files locally; hosted CI will confirm full-history and Linux/Windows portability checks on the PR.
+EVD-0001 through EVD-0003 verify all changed files locally. GitHub shows 7 successful checks on PR #14. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
+
+EVD-0005 resolves EVD-0004. The independent review in EVD-0007 covers EVD-0004 and EVD-0005.
 
 #### Acceptance Decision
 
@@ -76,13 +90,13 @@ EVD-0001 through EVD-0003 verify all changed files locally; hosted CI will confi
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | accept | accepted | EVD-0001 | 3-DB layout contract (`2.0.0`), resolver, transitions, and `TARGET_COLLISION` passed | Platform Engineer | Platform Engineer | none |
-| AC-0002 | accept | accepted | EVD-0002 | Ownership and script inventory passed | Platform Engineer | Platform Engineer | none |
-| AC-0003 | accept | accepted | EVD-0003 | Readiness, ruff, and Prettier passed | Platform Engineer | Platform Engineer | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0005; EVD-0007 | 3-DB layout contract (`2.0.0`), resolver, transitions, and `TARGET_COLLISION` passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0002 | undecided | pending | EVD-0002; EVD-0007 | Ownership and script inventory passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0003 | undecided | pending | EVD-0003; EVD-0006 | Readiness, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-Hosted CI on the PR must pass before squash-merge and worktree cleanup.
+The final approval of the user, and a decision on each open finding in Blockers and Decisions. PR #14 merged this package.
 
 #### Handoff
 
@@ -90,11 +104,11 @@ Hosted CI on the PR must pass before squash-merge and worktree cleanup.
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Shared memory 3-DB layout contract (`2.0.0`) | .agents/governance/README.md | Documents index (`4.0.2`) | pending PR commit | yes | PASS | Platform Engineer | Pending PR merge |
+| PROM-0001 | Shared memory 3-DB layout contract (`2.0.0`) | `docs/00.workspace/02.architecture/01.descriptions/0001-workspace-control-plane.md` | Data and state table | 97e51979603984f97bdc9e1fcd62a21a2c051973 | yes | PASS | none | Final approval of the user |
 
 ##### Next Owner
 
-Platform Engineer merges A04A-MEMORY-LAYOUT after hosted CI passes and hands off to `A05-PARALLEL-ROLES` (9/19).
+Platform Engineer completes this Task after the final approval.
 
 ## 관계와 출처
 

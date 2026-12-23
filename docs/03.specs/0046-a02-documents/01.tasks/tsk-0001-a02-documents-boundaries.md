@@ -1,6 +1,6 @@
 ---
 title: "Apply A02-DOCUMENTS boundaries and Antigravity separation"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -34,7 +34,8 @@ Governance Architect executes WU1 under the user's explicit 2026-12-13 instructi
 
 | Input | Required state | Source |
 | --- | --- | --- |
-| Change kind | documentation | [Quality Standards](../../../00.workspace/04.quality/quality-standards.md) |
+| Change kind | documentation | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
+| Review risk | medium | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
 | Plan authority and execution scope | User approved sequential execution of common governance stages on `hermes-producer-plugin` (`main`) | [SPEC-0046-PLAN-0001](../plan.md) |
 
 ###### Lifecycle Authorizations
@@ -60,6 +61,11 @@ Governance Architect executes WU1 under the user's explicit 2026-12-13 instructi
 
 No blocking conflicts. Live Antigravity loading and hook execution remain unobserved until `A03-NATIVE` / `A06-HOOKS`.
 
+**Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
+
+- **Limit of EVD-0003 and EVD-0004.** They do not test the version or the glossary rule. AC-0002 rests on the diff, which changes no validator.
+- **Limit of the first evidence.** No row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
+
 #### Verification Evidence
 
 ##### Results
@@ -73,10 +79,12 @@ No blocking conflicts. Live Antigravity loading and hook execution remain unobse
 | EVD-0005 | AC-0003 | WU1 | automated | Workspace paths check (after staging tracked files) | Local Windows Python 3.13 | `python -X utf8 scripts/validation/workspace.py paths` | 0 | PASS | Workspace path validation passed | true | none |
 | EVD-0006 | AC-0003 | WU1 | automated | Pinned Prettier check on `registry.json` | Local pinned Prettier | `prettier --check docs/99.templates/registry.json` | 0 | PASS | All matched files use Prettier code style | true | none |
 | EVD-0007 | AC-0003 | WU1 | automated | Template readiness checks | Local Windows Python 3.13 | `python -X utf8 scripts/validation/readiness.py doc-readiness` | 0 | PASS | Template readiness validation passed | true | none |
+| EVD-0008 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-23 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | none |
+| EVD-0009 | AC-0001; AC-0002 | WU1 | review | The commit of PR #9 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve: the policy text is sound | true | none |
 
 ##### Resolution Links
 
-EVD-0001 through EVD-0007 verify all changed files locally; hosted CI checks on the PR will confirm full-history `contracts --mode all`, `lifecycle-transitions`, and Windows portability.
+EVD-0001 through EVD-0007 verify all changed files locally. GitHub shows 7 successful checks on PR #9. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
 #### Acceptance Decision
 
@@ -84,13 +92,13 @@ EVD-0001 through EVD-0007 verify all changed files locally; hosted CI checks on 
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | accept | accepted | EVD-0001; EVD-0002 | `documentation-protocol.md` `20.2.0` (`R82`) and `SPEC-0046` validated cleanly | Governance Architect | Governance Architect | none |
-| AC-0002 | accept | accepted | EVD-0003; EVD-0004 | A02B link-direction, versioning, and glossary boundaries preserved | Governance Architect | Governance Architect | none |
-| AC-0003 | accept | accepted | EVD-0005; EVD-0006; EVD-0007 | Workspace paths, Prettier, and doc-readiness passed locally | Governance Architect | Governance Architect | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0009 | `documentation-protocol.md` `20.2.0` (`R82`) and `SPEC-0046` validated cleanly. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
+| AC-0002 | undecided | pending | EVD-0003; EVD-0004; EVD-0009 | A02B link-direction, versioning, and glossary boundaries preserved. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
+| AC-0003 | undecided | pending | EVD-0005; EVD-0006; EVD-0007; EVD-0008 | Workspace paths, Prettier, and doc-readiness passed locally. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
 
 ##### Remaining Conditions
 
-Hosted CI on the PR must pass before squash-merge and worktree cleanup.
+The final approval of the user, and a decision on each open finding in Blockers and Decisions. PR #9 merged this package.
 
 #### Handoff
 
@@ -98,11 +106,11 @@ Hosted CI on the PR must pass before squash-merge and worktree cleanup.
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Antigravity `.agents/` file-level separation (`R82`) and `/.workspace/**` transient note | docs/00.workspace/03.process/documentation-protocol.md | Rules table (`R82`), section 4, and section 7 | pending PR commit | yes | PASS | Governance Architect | Pending PR merge |
+| PROM-0001 | Antigravity `.agents/` file-level separation (`R82`) and `/.workspace/**` transient note | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Rules table (`R82`), section 4, and section 7 | ae505b260adf39dd62b31143768056791f1d7bda | yes | PASS | none | Final approval of the user |
 
 ##### Next Owner
 
-Governance Architect merges A02-DOCUMENTS after hosted CI passes and hands off `common-document-contract.json` `1.1.1` and `governance-ownership.json` `1.0.1` to `A02A-SSOT-CONTRACT` (3/19).
+Governance Architect completes this Task after the final approval.
 
 ## 관계와 출처
 

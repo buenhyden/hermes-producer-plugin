@@ -1,6 +1,6 @@
 ---
 title: "T02 portable runtime plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
@@ -90,7 +90,7 @@ Record every executed command, exit code, and result in [SPEC-0048-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0001 | Docs Governance | [Scripts & Utilities](../../../scripts/README.md) | Register `lib/workspace_platform.py` and `lib/platform_scheduler.py` (`3.2.9`) | V-002 | [SPEC-0048-TSK-0001](01.tasks/tsk-0001-t02-portable-runtime.md) |
+| PROM-0001 | AC-0001 | Governance Architect | [Environment Readiness](../../00.workspace/05.environment/0001-environment-readiness.md) | Name both helpers and their boundary | V-002 | [SPEC-0048-TSK-0001](01.tasks/tsk-0001-t02-portable-runtime.md) |
 
 ###### Durable Meaning
 

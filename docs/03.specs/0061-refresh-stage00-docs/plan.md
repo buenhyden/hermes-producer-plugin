@@ -1,6 +1,6 @@
 ---
 title: "Refresh Stage 00 docs plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
@@ -90,7 +90,7 @@ Record every executed command, exit code, and result in [SPEC-0061-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0001 | Ops Manager | [Workspace Maintenance](../../00.workspace/06.maintenance/workspace-maintenance.md) | Add all 4 required SRE/A02B subsections and retire `missing_sections` exception | V-001 | [SPEC-0061-TSK-0001](01.tasks/tsk-0001-refresh-stage00-docs.md) |
+| PROM-0001 | AC-0001 | Ops Manager | [Workspace Maintenance](../../00.workspace/06.maintenance/0001-workspace-maintenance.md) | Add all 4 required SRE/A02B subsections and retire `missing_sections` exception | V-001 | [SPEC-0061-TSK-0001](01.tasks/tsk-0001-refresh-stage00-docs.md) |
 
 ###### Durable Meaning
 

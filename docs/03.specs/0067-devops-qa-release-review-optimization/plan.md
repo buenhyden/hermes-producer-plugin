@@ -1,6 +1,6 @@
 ---
 title: "DevOps, QA, release, and review optimization plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Infra DevOps"
@@ -96,7 +96,7 @@ Record executed commands, observed outputs, and review disposition in [SPEC-0067
 | --- | --- | --- | --- | --- | --- | --- |
 | PROM-0001 | AC-0001 | Governance Architect | [Git Workflow Governance](../../00.workspace/03.process/0003-git-workflow.md) | Aligned §4/§6 to `main`-only, Bandit `-ll -ii`, and split Windows jobs | V-001 | [SPEC-0067-TSK-0001](01.tasks/tsk-0001-devops-qa-release-review-optimization.md) |
 | PROM-0002 | AC-0001 | Governance Architect | [CI/CD Workflow Governance](../../00.workspace/03.process/0001-ci-cd-workflow.md) | Documented derived `versioned-release.py` archive/validation behavior | V-001 | [SPEC-0067-TSK-0001](01.tasks/tsk-0001-devops-qa-release-review-optimization.md) |
-| PROM-0003 | AC-0002 | Infra DevOps | [GitHub Repository Surface](../../../.github/repository-surface.md) | Synced `ci-global.yml` triage/portability and derived `release.yml` inventory | V-002 | [SPEC-0067-TSK-0001](01.tasks/tsk-0001-devops-qa-release-review-optimization.md) |
+| PROM-0003 | AC-0002 | Governance Architect | [Git Workflow Governance](../../00.workspace/03.process/0003-git-workflow.md) | State the `pr-scope` triage in the stage table | V-002 | [SPEC-0067-TSK-0001](01.tasks/tsk-0001-devops-qa-release-review-optimization.md) |
 
 ###### Durable Meaning
 

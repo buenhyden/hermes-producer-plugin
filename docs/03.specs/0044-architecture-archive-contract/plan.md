@@ -1,6 +1,6 @@
 ---
 title: "Architecture and archive document contract plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
@@ -90,8 +90,7 @@ Record every executed command, exit code, and result in [SPEC-0044-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0001 | Docs Governance | [Template Catalog](../../99.templates/README.md) | Derive Adopted Contracts view and update Artifact Identifier Grammar table | V-001 | [SPEC-0044-TSK-0001](01.tasks/tsk-0001-implement-a02b-contract.md) |
-| PROM-0002 | AC-0003 | Governance Architect | [Template Document Lifecycle and Ownership](../../00.workspace/03.process/template-document-lifecycle.md) | Record A02B archive and Stage 90 reset rules alongside Stage 98/90 READMEs | V-003 | [SPEC-0044-TSK-0001](01.tasks/tsk-0001-implement-a02b-contract.md) |
+| PROM-0002 | AC-0003 | Governance Architect | [Template Document Lifecycle and Ownership](../../00.workspace/03.process/0008-template-document-lifecycle.md) | Record A02B archive and Stage 90 reset rules alongside Stage 98/90 READMEs | V-003 | [SPEC-0044-TSK-0001](01.tasks/tsk-0001-implement-a02b-contract.md) |
 
 ###### Durable Meaning
 

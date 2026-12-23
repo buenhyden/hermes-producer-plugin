@@ -1,6 +1,6 @@
 ---
 title: "T02 portable runtime and 3-OS scheduler adapters"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
@@ -98,7 +98,7 @@ This package records the T02-PORTABLE-RUNTIME (5/19) implementation in `hermes-p
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Project Initialization Intake](../../01.requirements/0001-project-intake.md) | Owning requirement for portable runtime boundaries. |
-| implements | [Environment Readiness](../../00.workspace/05.environment/environment-readiness.md) | Stage 00 environment readiness authority. |
+| implements | [Environment Readiness](../../00.workspace/05.environment/0001-environment-readiness.md) | Stage 00 environment readiness authority. |
 
 ### 외부 근거
 

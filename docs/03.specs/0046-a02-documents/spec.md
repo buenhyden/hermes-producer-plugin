@@ -1,6 +1,6 @@
 ---
 title: "A02 document boundaries and Antigravity native separation"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
@@ -100,7 +100,7 @@ This package records the A02-DOCUMENTS (2/19) derived-workspace delta for `herme
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Project Initialization Intake](../../01.requirements/0001-project-intake.md) | Owning requirement for registered document profiles. |
-| implements | [Documentation Protocol](../../00.workspace/03.process/documentation-protocol.md) | Stage 00 documentation authority amended by this package. |
+| implements | [Documentation Protocol](../../00.workspace/03.process/0002-documentation-protocol.md) | Stage 00 documentation authority amended by this package. |
 
 ### 외부 근거
 

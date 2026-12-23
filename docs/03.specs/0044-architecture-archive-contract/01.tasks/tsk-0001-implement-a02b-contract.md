@@ -1,6 +1,6 @@
 ---
 title: "Implement A02B architecture and archive contract"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Docs Governance"
@@ -34,7 +34,8 @@ Docs Governance executes WU1 under the user's explicit 2026-12-13 approval.
 
 | Input | Required state | Source |
 | --- | --- | --- |
-| Change kind | behavior | [Quality Standards](../../../00.workspace/04.quality/quality-standards.md) |
+| Change kind | behavior | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
+| Review risk | high | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
 | Plan authority and execution scope | User approved A02B implementation, existing flat Frontmatter syntax, existing template paths, and dedicated worktree + Spec Package on 2026-12-13 | [SPEC-0044-PLAN-0001](../plan.md) |
 
 ###### Lifecycle Authorizations
@@ -54,6 +55,13 @@ Created worktree `.worktrees/a02b-architecture-archive-contract` on branch `feat
 
 User confirmed on 2026-12-13: (1) implement A02B in `hermes-producer-plugin`, (2) preserve and extend the existing flat single-line Frontmatter grammar, (3) keep existing `docs/99.templates/02.templates/` paths and pre-P17 migration exceptions, and (4) approve dedicated worktree and Spec Package.
 
+**Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
+
+- **Promotion.** PROM-0001 is withdrawn. Its target was a Stage 99 index, which the promotion rule does not allow. Documentation Protocol already states the rule for the adoption view, and the identifier grammar stays in Stage 99.
+- **Open finding.** Row R15 of the target policy says that `scripts/lib/architecture_archive.py` enforces the Stage 90 reset. The script runs four checks, and none of them reads `reference_reset`. The policy owner decides whether to correct the row or add the check. The Spec also says that the script verifies every rule.
+- **Limit of the evidence.** EVD-0009 failed, because the offline clone could not fetch history. On PR #7, 7 hosted checks succeeded; none is shown to have run this command.
+- **Limit of the first evidence.** No row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
+
 #### Verification Evidence
 
 ##### Results
@@ -69,10 +77,16 @@ User confirmed on 2026-12-13: (1) implement A02B in `hermes-producer-plugin`, (2
 | EVD-0007 | AC-0003 | WU1 | automated | Template readiness checks including `architecture_archive.findings()` | Local Windows Python 3.12 | `python -X utf8 scripts/validation/readiness.py doc-readiness` | 0 | PASS | Template readiness validation passed | true | none |
 | EVD-0008 | AC-0003 | WU1 | automated | Script inventory and 800-line limits | Local Windows Python 3.12 | `python scripts/validation/workspace.py script-inventory` | 0 | PASS | Script inventory validation passed | true | none |
 | EVD-0009 | AC-0001 | WU1 | automated | Full-history identity check in offline sandbox | Local Windows Python 3.12 (partial clone without network) | `python -X utf8 scripts/validation/documents.py contracts --mode all` | 1 | FAIL | Offline sandbox blocked promisor fetch (`DOC_IDENTITY_HISTORY_UNAVAILABLE`); 0 document-content findings | false | none |
+| EVD-0010 | AC-0002 | WU1 | automated | RED, observed on 2026-12-23 after the change: the parent of `886fef89df3a7c201eeef5e0d4ea71de070dae82` with the tests of that commit | Windows, Python 3.12 | `python -m unittest tests/template_contract/documents/test_architecture_archive_contract.py` | 1 | FAIL | The module under test does not exist | true | none |
+| EVD-0011 | AC-0002 | WU1 | automated | GREEN, observed on 2026-12-23: the same tests on `886fef89df3a7c201eeef5e0d4ea71de070dae82` | Windows, Python 3.12 | `python -m unittest tests/template_contract/documents/test_architecture_archive_contract.py` | 0 | PASS | All 5 tests passed | true | EVD-0010 |
+| EVD-0012 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-23 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | none |
+| EVD-0013 | AC-0001; AC-0002; AC-0003 | WU1 | review | The commit of PR #7 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | FAIL | Request-changes: row R15 of the policy names an enforcement that the script lacks | true | none |
 
 ##### Resolution Links
 
-EVD-0001 through EVD-0008 verify all changed Stage 99 contracts, templates, policies, links, readiness, script inventory, and all 4 A02B negative counterexamples. EVD-0009 records the offline sandbox promisor-clone limit on full Git history queries without treating it as a pass.
+EVD-0001 through EVD-0008 verify all changed Stage 99 contracts, templates, policies, links, readiness, script inventory, and all 4 A02B negative counterexamples. EVD-0009 records the offline sandbox promisor-clone limit on full Git history queries without treating it as a pass. GitHub shows 7 successful checks on PR #7. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
+
+EVD-0011 resolves EVD-0010.
 
 #### Acceptance Decision
 
@@ -80,13 +94,13 @@ EVD-0001 through EVD-0008 verify all changed Stage 99 contracts, templates, poli
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | accept | accepted | EVD-0001; EVD-0002; EVD-0003 | Registry, 60 templates, and TemplateDefinition projection passed; full Git history check requires online promisor fetch | Docs Governance | Docs Governance | none |
-| AC-0002 | accept | accepted | EVD-0004; EVD-0005 | Live architecture-archive check exited 0 and all 4 negative counterexample tests failed closed nonzero | Docs Governance | Docs Governance | none |
-| AC-0003 | accept | accepted | EVD-0006; EVD-0007; EVD-0008 | Cross-links, doc-readiness, and script-inventory all exited 0 | Docs Governance | Docs Governance | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0003 | Registry, 60 templates, and TemplateDefinition projection passed; full Git history check requires online promisor fetch. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
+| AC-0002 | undecided | pending | EVD-0004; EVD-0005; EVD-0011 | Live architecture-archive check exited 0 and all 4 negative counterexample tests failed closed nonzero. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
+| AC-0003 | undecided | pending | EVD-0006; EVD-0007; EVD-0008; EVD-0012 | Cross-links, doc-readiness, and script-inventory all exited 0. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
 
 ##### Remaining Conditions
 
-Full-history `contracts --mode all` and `lifecycle` checks need a non-offline Git fetch for promisor objects before merge; user review and commit/PR decision remain open.
+The final approval of the user, and a decision on each open finding in Blockers and Decisions. The review does not approve the implementation, so the package cannot be completed before the defects are resolved or the user decides otherwise. PR #7 merged this package.
 
 #### Handoff
 
@@ -94,12 +108,11 @@ Full-history `contracts --mode all` and `lifecycle` checks need a non-offline Gi
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | A02B Registry adoption view and identifier grammar | docs/99.templates/README.md | Adopted Contracts and Artifact Identifier Grammar | pending commit | yes | PASS | Docs Governance | Pending user review and commit |
-| PROM-0002 | A02B archive and Stage 90 reference reset rules | docs/00.workspace/03.process/template-document-lifecycle.md | Rules and Stage 98/90 READMEs | pending commit | yes | PASS | Governance Architect | Pending user review and commit |
+| PROM-0002 | A02B archive and Stage 90 reference reset rules | `docs/00.workspace/03.process/0008-template-document-lifecycle.md` | Rules and Stage 98/90 READMEs | 886fef89df3a7c201eeef5e0d4ea71de070dae82 | yes | Pending | none | Open finding on the target text; final approval of the user |
 
 ##### Next Owner
 
-Docs Governance completes selective verification and hands off to the user for review and commit/PR decision.
+Docs Governance completes this Task after the final approval.
 
 ## 관계와 출처
 

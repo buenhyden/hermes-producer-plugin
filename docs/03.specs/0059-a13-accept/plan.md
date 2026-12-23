@@ -1,6 +1,6 @@
 ---
 title: "A13 accept plan"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
@@ -90,7 +90,7 @@ Record every executed command, exit code, and result in [SPEC-0059-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0002 | Governance Architect | [Spec Packages](../README.md) | Register `0059-a13-accept` (`8.0.24`) | V-002 | [SPEC-0059-TSK-0001](01.tasks/tsk-0001-a13-accept.md) |
+| none | none | none | none | none | none | none |
 
 ###### Durable Meaning
 

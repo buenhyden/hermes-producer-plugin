@@ -1,6 +1,6 @@
 ---
 title: "A01 derived workspace governance reconciliation plan"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
@@ -90,7 +90,7 @@ Record every executed command, exit code, and result in [SPEC-0045-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0001 | Governance Architect | [Spec Packages](../README.md) | Register `0045-a01-reconcile` and bump version to `8.0.10` | V-001 | [SPEC-0045-TSK-0001](01.tasks/tsk-0001-reconcile-governance-baseline.md) |
+| none | none | none | none | none | none | none |
 
 ###### Durable Meaning
 
