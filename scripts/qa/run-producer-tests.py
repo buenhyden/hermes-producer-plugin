@@ -53,6 +53,9 @@ ALL_ROOT_MODULES: tuple[str, ...] = (
     "test_reuse_licensing",
 )
 
+# Linux only; needs the packages of producer/attester/requirements.lock.
+ATTESTER_SUITE = "tests/application/attester/run_linux_tests.py"
+
 COVERAGE_INCLUDE_MODULES: tuple[str, ...] = (
     "build_review_bundle.py",
     "verify_review_bundle.py",
@@ -122,7 +125,6 @@ def build_unittest_command(
 
 def build_bundle_command(
     *,
-    shared_dir: Path,
     scratch: Path,
     git_usr_bin: Path,
     python_exe: str = sys.executable,
@@ -134,13 +136,15 @@ def build_bundle_command(
         "-X",
         "utf8",
         str(ROOT / "tests/application/producer/run_windows_bundle_tests.py"),
-        "--shared-dir",
-        str(shared_dir),
         "--scratch",
         str(scratch),
         "--git-usr-bin",
         str(git_usr_bin),
     ]
+
+
+def build_attester_command(python_exe: str = sys.executable) -> list[str]:
+    return [python_exe, "-B", ATTESTER_SUITE]
 
 
 def _run(cmd: list[str], *, env: dict[str, str], dry_run: bool) -> int:
@@ -154,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--tier",
-        choices=("pure", "fs", "unit", "ntfs", "sacl", "all", "bundle"),
+        choices=("pure", "fs", "unit", "ntfs", "sacl", "all", "bundle", "attester"),
         default="unit",
         help="Test tier to execute (default: unit; use pure for zero-NTFS logic tests)",
     )
@@ -179,9 +183,6 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional coverage percentage threshold enforced via .github/checks/check-coverage.sh",
     )
     parser.add_argument(
-        "--shared-dir", type=Path, help="Shared inputs dir (--tier bundle)"
-    )
-    parser.add_argument(
         "--scratch", type=Path, help="Disposable scratch dir (--tier bundle)"
     )
     parser.add_argument(
@@ -200,14 +201,16 @@ def main(argv: list[str] | None = None) -> int:
         env["HERMES_REQUIRE_PRIVILEGED_NTFS"] = "1"
 
     if args.tier == "bundle":
-        if not args.shared_dir or not args.scratch:
-            parser.error("--tier bundle requires --shared-dir and --scratch")
+        if not args.scratch:
+            parser.error("--tier bundle requires --scratch")
         cmd = build_bundle_command(
-            shared_dir=args.shared_dir,
             scratch=args.scratch,
             git_usr_bin=args.git_usr_bin,
         )
         return _run(cmd, env=env, dry_run=args.dry_run)
+
+    if args.tier == "attester":
+        return _run(build_attester_command(), env=env, dry_run=args.dry_run)
 
     cmd = build_unittest_command(
         args.tier,

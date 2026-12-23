@@ -1,0 +1,2 @@
+# Input of requirements.lock. install.py reads only the lock.
+cryptography>=50.0.2,<51

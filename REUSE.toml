@@ -4,24 +4,22 @@ SPDX-PackageSupplier = "buenhyden"
 SPDX-PackageDownloadLocation = "https://github.com/buenhyden/hermes-producer-plugin"
 
 # Scope separation (Rev 16 §3):
-# MIT applies strictly to the verified Producer-owned code and tests below,
-# where sole authorship by buenhyden and publishing rights have been confirmed.
+# MIT applies strictly to the verified Producer and Attester code, its tests and
+# the research prompt below, where sole authorship by buenhyden and publishing
+# rights have been confirmed.
 # Template-derived files (scripts/, tests/template_contract/, .github/, docs/,
-# etc.) and prompt/research-submission-prompt.txt are intentionally excluded
-# from these annotations until their separate disposition is confirmed.
-# Legacy notice (owner decision D1, 2026-12-17): prompt/research-submission-prompt.txt
-# is kept unchanged as a legacy input pinned by SHA-256. It is not MIT-licensed,
-# and its historical wording about sending directly does not describe the
-# current submission path (installed producer -> reviewed n8n webhook).
-# The eight locked shared inputs from buenhyden/hy-home.docker are not stored
-# in this repository; they are pinned by SHA-256 in source-lock.json and
-# owner-confirmed MIT for assembly and redistribution (ADR-0030, PR #3).
+# etc.) are intentionally excluded from these annotations until their separate
+# disposition is confirmed.
+# The files that came from buenhyden/hy-home.docker, with the prompt, the candidate
+# validator and the contract fixtures, are MIT by owner decision (ADR-0031,
+# 2026-12-23).
 
 [[annotations]]
 path = [
     "producer/hermes-plugin/**",
     "producer/publisher/**",
-    "producer/patches/winfs_local_admin.py",
+    "producer/attester/**",
+    "prompt/**",
     "source-lock.json",
 ]
 precedence = "aggregate"
@@ -53,6 +51,7 @@ path = [
     "test_producer_transaction_recovery.py",
     "test_reuse_licensing.py",
     "tests/application/producer/**",
+    "tests/application/attester/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 buenhyden"

@@ -21,7 +21,7 @@ windows_producer_filesystem.py     @buenhyden
 producer_transaction_journal.py    @buenhyden
 producer_transaction_recovery.py   @buenhyden
 test_*.py                          @buenhyden
-tests/application/producer/**      @buenhyden
+tests/application/**               @buenhyden
 
 # Governance layer — requires architect/governance owner review
 .agents/** @buenhyden

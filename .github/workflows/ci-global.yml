@@ -62,7 +62,7 @@ jobs:
 
           def is_producer_path(path: str) -> bool:
               return (
-                  path.startswith(("producer/", "prompt/", "LICENSES/", "tests/application/producer/"))
+                  path.startswith(("producer/", "prompt/", "LICENSES/", "tests/application/"))
                   or path in {
                       "source-lock.json",
                       "REUSE.toml",
@@ -108,7 +108,7 @@ jobs:
                   }
               )
 
-          # Fail closed: require both Windows lanes if diff is empty or contains unclassified non-docs paths.
+          # Fail closed: require the Producer and portability lanes if diff is empty or contains unclassified non-docs paths.
           if not changed:
               producer_required = True
               portability_required = True
@@ -212,7 +212,7 @@ jobs:
                   "### PR Review Triage Summary",
                   f"- **Changed files:** `{len(changed)}` | **Estimated size:** `{size_tier}`",
                   f"- **Inferred Review Risk (`0005-quality-standards.md` §4):** `{review_risk}`",
-                  f"- **Windows CI selection:** `producer_required={producer_required}`, `portability_required={portability_required}`",
+                  f"- **Producer CI selection:** `producer_required={producer_required}`, `portability_required={portability_required}`",
               ]
               if locked_touched:
                   lines.append(
@@ -261,14 +261,38 @@ jobs:
           --tier all --sacl --coverage
           --xml coverage/producer-coverage.xml
           --threshold "$env:COVERAGE_THRESHOLD"
-      - name: Verify pinned shared inputs
-        run: python tests/application/producer/prepare_ci_shared.py "$env:RUNNER_TEMP/producer-ci"
       - name: Run native Producer regression on Python 3.12
         run: >-
           python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py
-          --shared-dir "$env:RUNNER_TEMP/producer-ci/shared"
           --scratch "$env:RUNNER_TEMP"
           --git-usr-bin "$env:ProgramFiles/Git/usr/bin"
+
+  linux-attester:
+    name: Linux Attester tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: pr-scope
+    if: ${{ needs.pr-scope.result == 'success' && needs.pr-scope.outputs.producer_required == 'true' }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the locked Attester dependencies
+        run: >-
+          python -m pip install --require-hashes --no-deps --only-binary :all:
+          -r producer/attester/requirements.lock
+      - name: Install the pinned schema checker
+        run: python -m pip install jsonschema==4.10.3
+      - name: Run the Attester and Linux plugin tests
+        run: python scripts/qa/run-producer-tests.py --tier attester
 
   windows-portability:
     name: Windows portability checks
@@ -314,7 +338,6 @@ jobs:
           tests.template_contract.delivery.test_native_push_guard.StdinAuthorityTests
           tests.template_contract.delivery.test_native_push_guard.StdinValidationTests
           tests.template_contract.delivery.test_ci_quality_declarations
-          tests.template_contract.delivery.test_prepare_ci_shared
           tests.template_contract.delivery.test_run_producer_tests
 
   pre-commit:
@@ -483,7 +506,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
-    needs: [pr-scope, pre-commit, test-coverage, windows-producer, windows-portability]
+    needs: [pr-scope, pre-commit, test-coverage, windows-producer, linux-attester, windows-portability]
     if: ${{ always() }}
     steps:
       - name: Aggregate selected results
@@ -495,11 +518,13 @@ jobs:
           APPLICATION_REQUIRED: ${{ needs.pre-commit.outputs.application_required }}
           COVERAGE_RESULT: ${{ needs.test-coverage.result }}
           WINDOWS_PRODUCER_RESULT: ${{ needs.windows-producer.result }}
+          LINUX_ATTESTER_RESULT: ${{ needs.linux-attester.result }}
           WINDOWS_PORTABILITY_RESULT: ${{ needs.windows-portability.result }}
         run: |
           set -euo pipefail
-          printf 'Scope classifier: %s\nSelected validation: %s\nWindows Producer: %s (required=%s)\nWindows Portability: %s (required=%s)\nCoverage job: %s\n' \
+          printf 'Scope classifier: %s\nSelected validation: %s\nWindows Producer: %s (required=%s)\nLinux Attester: %s (required=%s)\nWindows Portability: %s (required=%s)\nCoverage job: %s\n' \
             "$SCOPE_RESULT" "$PR_RESULT" "$WINDOWS_PRODUCER_RESULT" "$PRODUCER_REQUIRED" \
+            "$LINUX_ATTESTER_RESULT" "$PRODUCER_REQUIRED" \
             "$WINDOWS_PORTABILITY_RESULT" "$PORTABILITY_REQUIRED" "$COVERAGE_RESULT" >> "$GITHUB_STEP_SUMMARY"
           [[ "$SCOPE_RESULT" == success ]] || exit 1
           [[ "$PR_RESULT" == success ]] || exit 1
@@ -510,6 +535,14 @@ jobs:
               printf 'Windows Producer: NOT_APPLICABLE (no Producer paths changed)\n' >> "$GITHUB_STEP_SUMMARY"
               ;;
             *) echo 'Windows Producer applicability is unavailable.' >&2; exit 1 ;;
+          esac
+          case "$PRODUCER_REQUIRED" in
+            true) [[ "$LINUX_ATTESTER_RESULT" == success ]] || exit 1 ;;
+            false)
+              [[ "$LINUX_ATTESTER_RESULT" == skipped ]] || exit 1
+              printf 'Linux Attester: NOT_APPLICABLE (no Producer paths changed)\n' >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            *) echo 'Linux Attester applicability is unavailable.' >&2; exit 1 ;;
           esac
           case "$PORTABILITY_REQUIRED" in
             true) [[ "$WINDOWS_PORTABILITY_RESULT" == success ]] || exit 1 ;;

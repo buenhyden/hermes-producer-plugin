@@ -66,6 +66,16 @@ class RunProducerTestsContractTests(unittest.TestCase):
         self.assertIn("build_review_bundle.py", cmd[4])
         self.assertIn("test_reuse_licensing", cmd)
 
+    def test_attester_tier_discovers_the_whole_linux_suite(self) -> None:
+        runner = _load_runner()
+        self.assertEqual(
+            ["python", "-B", runner.ATTESTER_SUITE],
+            runner.build_attester_command("python"),
+        )
+        suite = (ROOT / runner.ATTESTER_SUITE).parent
+        self.assertTrue((suite / "test_attester.py").is_file())
+        self.assertEqual(0, runner.main(["--tier", "attester", "--dry-run"]))
+
     def test_dry_run_unit_and_all_coverage_succeed(self) -> None:
         runner = _load_runner()
         self.assertEqual(0, runner.main(["--tier", "pure", "--dry-run"]))

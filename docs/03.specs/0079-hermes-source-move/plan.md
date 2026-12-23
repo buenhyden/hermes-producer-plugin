@@ -1,6 +1,6 @@
 ---
 title: "Hermes source move plan"
-version: "1.1.1"
+version: "1.2.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "System Architect"
@@ -78,20 +78,21 @@ The user approved the matching package in A, SPEC-0005, on the same day. Its Tas
 
 ###### Move scope
 
-Target layout: the shared, Attester and Publisher modules join `producer/publisher/`; `install.py` and `requirements.lock` go to `producer/attester/`, with a `requirements.in` that takes the dependency range of the `pyproject.toml` of A; the Linux tests, their fixtures and the candidate validator go to `tests/application/attester/`. The plugin and its Windows tests stay where they are. No `pyproject.toml` arrives, because `scripts/lib/stack_discovery.py` would read it as an active application and start that lane.
+Target layout: the shared, Attester and Publisher modules join `producer/publisher/`, without their README; `install.py` and `requirements.lock` go to `producer/attester/`, with a `requirements.in` that takes the dependency range of the `pyproject.toml` of A; the Linux tests, their fixtures and the candidate validator go to `tests/application/attester/`. The plugin and its Windows tests stay where they are. No `pyproject.toml` arrives, because `scripts/lib/stack_discovery.py` would read it as an active application and start that lane.
 
 | Paths | Change |
 | --- | --- |
 | `producer/**`, `prompt/**`, `tests/application/**` | The files arrive. The newer prompt replaces the present one, and the `winfs` patch is folded into its module |
 | `source-lock.json`, `build_review_bundle.py`, `verify_review_bundle.py`, `verify_installed_producer.py`, `install_producer_windows.py`, the root `test_*.py` | No source from A; a fixed list of the 20 members |
 | `tests/application/producer/prepare_ci_shared.py`, `scripts/validation/workflow_phase.py`, `.github/workflows/**`, `scripts/qa/**` | The fetch from A and its fixed workflow step end. A Linux job joins `pr-scope`, and the `needs` and the result check of `ci-result` |
-| `scripts/lib/detect_secrets_policy.py`, `.secrets.baseline`, `.gitleaks.toml`, `.ruff.toml` | Pins that follow the changed lock; an exception bound to the hash of the synthetic vector and of the validator, not to a path |
+| `scripts/lib/detect_secrets_policy.py`, `.ruff.toml` | Pins that follow the changed lock; exceptions bound to the hash, line and value of five files, not to a path |
+| `scripts/validation/workflow_shape.py`, `scripts/validation/validation_impact.py`, `scripts/validation/profiles.py`, `scripts/AGENTS.md`, `scripts/README.md`, `tests/README.md` | The new test folder and job, and the way to refresh the lock |
 | `REUSE.toml`, `test_reuse_licensing.py` | MIT marks for what moves, and the end of the statement that the prompt is not MIT-licensed |
-| `.github/CODEOWNERS`, `.github/labeler.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/dependabot.yml`, `.github/dependency-policy.json` | The new paths and the three dependencies of the Attester |
-| `docs/00.workspace/03.process/0009-versioning.md`, `docs/99.templates/01.contracts/architecture-archive-contract.json` | The version rule for two components in R15 to R17, the object table and section 6; the end of the exception that names ADR-0030 |
+| `.github/CODEOWNERS`, `.github/labeler.yml`, `.github/PULL_REQUEST_TEMPLATE.md` | The new paths and the new rule for product files |
+| `docs/00.workspace/03.process/0009-versioning.md`, `docs/99.templates/01.contracts/architecture-archive-contract.json`, `docs/99.templates/registry.json`, `scripts/lib/registry_role_graphs.py` | The version rule for two components in R15 to R17, the object table and section 6; edition 1.0.1 of the contract without the exception that names ADR-0030, its adoption record, the derived view in `docs/99.templates/README.md` and its pin in `scripts/lib/registry_role_graphs.py` |
 | `README.md`, `CONTRIBUTING.md`, `.github/repository-surface.md`, `docs/02.architecture/**`, `docs/01.requirements/0002-producer-local-adoption.md`, `docs/05.operations/03.runbooks/0001-producer-release-and-rollback.md`, `tests/template_contract/**` | Text and tests that name the pin, ADR-0030 or A as the source |
 
-Changing the two files under `docs/00.workspace/` and `docs/99.templates/` and adding the dependencies need approval under [Approval Boundaries](../../00.workspace/04.quality/0001-approval-boundaries.md) R1 and R4. This plan does not give it.
+Changing the two files under `docs/00.workspace/` and `docs/99.templates/` and adding the dependencies need approval under [Approval Boundaries](../../00.workspace/04.quality/0001-approval-boundaries.md) R1 and R4. The user gave it on 2026-12-23; the Task holds the instruction.
 
 ##### Dependency Edges
 

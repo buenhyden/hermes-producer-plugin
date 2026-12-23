@@ -575,7 +575,7 @@ with (
                 inspect_prepared_transaction(
                     self.parent, "journal", journal_identity, digest, b"{}"
                 )
-            with (self.parent / self.name / "producer_0.py").open("r+b"):
+            with (self.parent / self.name / "tools.py").open("r+b"):
                 with self.assertRaises(OSError):
                     inspect()
             with self.assertRaises(ValueError):
@@ -726,7 +726,7 @@ with (
             self.assertEqual(inspect(), "candidate_installed")
             self.assertEqual(execute("rollback"), "original_present")
             self.assertEqual(execute("install"), "candidate_installed")
-            with (target / "producer_0.py").open("r+b"):
+            with (target / "tools.py").open("r+b"):
                 with self.assertRaises(OSError):
                     execute("rollback")
             (external / "file.py").write_bytes(b"modified")
@@ -734,7 +734,7 @@ with (
                 inspect()
             with self.assertRaises(OSError):
                 execute("rollback")
-            self.assertTrue((target / "producer_0.py").is_file())
+            self.assertTrue((target / "tools.py").is_file())
 
     def test_cli_requires_maintenance_and_rejects_conflict(self):
         args = [

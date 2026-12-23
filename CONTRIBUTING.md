@@ -7,7 +7,7 @@
 1. **워크스페이스 규칙 숙지**: [`AGENTS.md`](./AGENTS.md) 와 [`.agents/governance/bootstrap.md`](.agents/governance/bootstrap.md) 를 먼저 읽으세요.
 2. **브랜치 생성**: `main` 브랜치에서 [Git Workflow](docs/00.workspace/03.process/0003-git-workflow.md)가 정한 접두사(`feat/`, `fix/`, `docs/`, `chore/`, `ci/`, `release/` 등)로 브랜치를 만듭니다.
 3. **변경 구현**: 비사소한 변경은 `docs/03.specs/####-*/` package에서 Spec, Plan, Task와 선택적 native contract를 함께 관리합니다.
-4. **검증**: 개발 중에는 `python scripts/qa/run-producer-tests.py --tier pure`(순수 로직 29건, ~0.3초) 또는 `--tier unit`(경량 70건, ~1.2초) 및 `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` 로 영향받는 검사를 실행합니다. 커밋 시에는 설치된 `pre-commit` 훅이 정적 린트·거버넌스(`final-index-style`이 `ruff format`/`ruff check` 단일 소유)를, 푸시 시에는 `pre-push` 훅이 `main` 보호·Bandit(`-ll -ii`) 및 Producer 경량 단위 테스트를 자동 실행합니다([Quality Standards](docs/00.workspace/04.quality/0005-quality-standards.md)).
+4. **검증**: 개발 중에는 `python scripts/qa/run-producer-tests.py --tier pure`(순수 로직 31건, ~0.3초) 또는 `--tier unit`(경량 72건, ~1.2초) 및 `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` 로 영향받는 검사를 실행합니다. 커밋 시에는 설치된 `pre-commit` 훅이 정적 린트·거버넌스(`final-index-style`이 `ruff format`/`ruff check` 단일 소유)를, 푸시 시에는 `pre-push` 훅이 `main` 보호·Bandit(`-ll -ii`) 및 Producer 경량 단위 테스트를 자동 실행합니다([Quality Standards](docs/00.workspace/04.quality/0005-quality-standards.md)).
 5. **PR 제출**: `.github/PULL_REQUEST_TEMPLATE.md` 의 모든 항목을 채워 PR을 엽니다.
 
 ## Branch Strategy
@@ -70,7 +70,7 @@ main          ← integration & release line (PR-only Squash merge, protected, G
 
 ### 3. 소유권(`CODEOWNERS`) 및 병합 조건
 
-- `.github/CODEOWNERS`는 **Product & Lock Layer**(`producer/**`, `source-lock.json`, `REUSE.toml`, 루트 Producer 모듈, `tests/application/producer/**`), **Governance Layer**, **Infrastructure & Operations Layer**로 분리되어 있습니다.
+- `.github/CODEOWNERS`는 **Product & Lock Layer**(`producer/**`, `source-lock.json`, `REUSE.toml`, 루트 Producer 모듈, `tests/application/**`), **Governance Layer**, **Infrastructure & Operations Layer**로 분리되어 있습니다.
 - **현재 1인 소유자(`@buenhyden`) 병합 조건:** 필수 체크 3종(`CI Result / selected checks`, `lint-pr`, `Local security and secret checks`) 통과 + 대화 스레드 해결(`required_conversation_resolution`) + `solo_owner_review=performed` 기록 + Squash Merge.
 - **2인 이상 팀 확장 시:** GitHub `Settings → Branches → main`에서 `Required approvals >= 1`과 `Require review from Code Owners`를 활성화하고 `.github/CODEOWNERS`의 계층별 소유자를 팀/리뷰어 핸들로 교체합니다.
 

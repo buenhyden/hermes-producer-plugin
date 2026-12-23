@@ -1,6 +1,6 @@
 ---
 title: "Research Producer local adoption requirements"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/requirement"
 status: "approved"
 owner: "Product Manager"
@@ -30,7 +30,7 @@ Maintainers own file and hash review. A owns the operation of the Attester, and 
 
 ##### In Scope
 
-The scope includes 12 Producer-owned files, the separate v3 prompt, the source lock, the builder and offline tests. It covers local intake and validation on native Windows. The source and the release of the Attester and the unused Publisher are also in scope, validated on Linux.
+The scope includes the 9 own files of the plugin, the 11 shared modules, the separate v3 prompt, the source lock, the builder and offline tests. It covers local intake and validation on native Windows. The source and the release of the Attester and the unused Publisher are also in scope, validated on Linux.
 
 ##### Constraints and Exclusions
 

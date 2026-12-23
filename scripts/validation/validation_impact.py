@@ -767,7 +767,7 @@ def _select_impact(
             and paths
             and all(
                 path.split("/", 1)[0] in producer_roots
-                or path.startswith("tests/application/producer/")
+                or path.startswith("tests/application/")
                 for path in paths
             )
         ):

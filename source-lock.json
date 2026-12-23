@@ -1,143 +1,107 @@
 {
-  "schema": 1,
+  "schema": 2,
   "status": "local_review_only",
-  "target_repository": "https://github.com/buenhyden/hermes-producer-plugin.git",
-  "source_repository": "https://github.com/buenhyden/hy-home.docker.git",
-  "source_commit": "f71c6a7d7271984c659ccec75efc9fc119aa027c",
-  "source_workload": "infra/07-workflow/n8n/workloads/hermes-blog-ingestion",
   "bundle_members": 20,
   "files": [
     {
-      "kind": "producer",
-      "canonical_path": "hermes-plugin/__init__.py",
+      "path": "producer/hermes-plugin/__init__.py",
       "bytes": 507,
       "sha256": "10eca700ce1f6dcea99d56f38603687912b4033bebea3bcd5c14a6c7b2b4e8c8"
     },
     {
-      "kind": "producer",
-      "canonical_path": "hermes-plugin/operator_file.py",
+      "path": "producer/hermes-plugin/operator_file.py",
       "bytes": 1353,
       "sha256": "b1000091caa291ed36d36968198b56b83ffdc10d2170e8cc4ea313d722b95e9c"
     },
     {
-      "kind": "producer",
-      "canonical_path": "hermes-plugin/plugin.yaml",
+      "path": "producer/hermes-plugin/plugin.yaml",
       "bytes": 205,
       "sha256": "de11b5dc1c39643f0d066eb93eb657b1c271407145d02399b6729d1a4d881b99"
     },
     {
-      "kind": "producer",
-      "canonical_path": "hermes-plugin/report_file.py",
+      "path": "producer/hermes-plugin/report_file.py",
       "bytes": 4999,
       "sha256": "69847ef28d98e818a23762a2bcc08d41e760365a8169e9013428ea044a139d02"
     },
     {
-      "kind": "producer",
-      "canonical_path": "hermes-plugin/run_layout.py",
+      "path": "producer/hermes-plugin/run_layout.py",
       "bytes": 330,
       "sha256": "410da50c07e26b87efd8b16035d44df9b99e22321053afc9e2752712e3d0eef4"
     },
     {
-      "kind": "producer",
-      "canonical_path": "hermes-plugin/source_transport.py",
+      "path": "producer/hermes-plugin/source_transport.py",
       "bytes": 10910,
       "sha256": "cc08ec5907291698853c186373093441bd3d6e9484688334973d63b0c938d9e4"
     },
     {
-      "kind": "producer",
-      "canonical_path": "hermes-plugin/tools.py",
-      "bytes": 75974,
-      "sha256": "bd6230e3a8721adb27ebce1897bf52abc5ae6ec2e3e00aa541ba71a904a1afab",
-      "local_bytes": 77402,
-      "local_sha256": "1ec94a4f76fa7bcb6d87d5481a719b511137fc61bb2e11b336a490fee428b298"
+      "path": "producer/hermes-plugin/tools.py",
+      "bytes": 77402,
+      "sha256": "1ec94a4f76fa7bcb6d87d5481a719b511137fc61bb2e11b336a490fee428b298"
     },
     {
-      "kind": "producer",
-      "canonical_path": "hermes-plugin/webhook_transport.py",
+      "path": "producer/hermes-plugin/webhook_transport.py",
       "bytes": 20464,
       "sha256": "bb3239cf717caea1c1183e4aab6ac0236bd8c13dbf036576c7be665928938466"
     },
     {
-      "kind": "producer",
-      "canonical_path": "hermes-plugin/winproc.py",
+      "path": "producer/hermes-plugin/winproc.py",
       "bytes": 5299,
       "sha256": "4b25a662afccfde3995efea860defe21c15ba988153a6a1c64335722bcd7bb65"
     },
     {
-      "kind": "producer",
-      "canonical_path": "publisher/home.py",
-      "bytes": 1997,
-      "sha256": "556edfa8b32531f6339816dbf1334aa78106c27f9dda3af9fa135f4da265812c"
-    },
-    {
-      "kind": "producer",
-      "canonical_path": "publisher/secret_file.py",
-      "bytes": 2449,
-      "sha256": "532aa3a6522ef9c84083450ef43fe88faf8d251430a340c0db463c050c44d7b0"
-    },
-    {
-      "kind": "producer",
-      "canonical_path": "publisher/source_collection.py",
-      "bytes": 18432,
-      "sha256": "2ffbd853c400def70bac347594607e1c2228830b946e5ed0043596b41bb0f116"
-    },
-    {
-      "kind": "shared",
-      "canonical_path": "publisher/_private_records_nt.py",
+      "path": "producer/publisher/_private_records_nt.py",
       "bytes": 12862,
       "sha256": "f51379e612c77fdf7cccf9f92e6d682337fbca2bb1f42ba0cdb1e36831e3781f"
     },
     {
-      "kind": "shared",
-      "canonical_path": "publisher/_private_records_posix.py",
+      "path": "producer/publisher/_private_records_posix.py",
       "bytes": 9487,
       "sha256": "ad6f8618905ea9b7aa447417229e54bceb6d1a190025edfc50972bf36024e62e"
     },
     {
-      "kind": "shared",
-      "canonical_path": "publisher/acl_policy.py",
+      "path": "producer/publisher/acl_policy.py",
       "bytes": 11375,
       "sha256": "b7cd1b29f5832b2b85c9cc58fcea065f229f07156f48e264e1e000b64289e3b1"
     },
     {
-      "kind": "shared",
-      "canonical_path": "publisher/gateway_receipt.py",
+      "path": "producer/publisher/gateway_receipt.py",
       "bytes": 2165,
       "sha256": "65c71aa46b408eb13f33aba9e832e245e0a6e6767061a567c50b1da685bd3ba3"
     },
     {
-      "kind": "shared",
-      "canonical_path": "publisher/private_records.py",
+      "path": "producer/publisher/home.py",
+      "bytes": 1997,
+      "sha256": "556edfa8b32531f6339816dbf1334aa78106c27f9dda3af9fa135f4da265812c"
+    },
+    {
+      "path": "producer/publisher/private_records.py",
       "bytes": 578,
       "sha256": "844155a723788354fe083e52266278526d2ca6a5652f70385dcb72c0ce02633b"
     },
     {
-      "kind": "shared",
-      "canonical_path": "publisher/source_check.py",
+      "path": "producer/publisher/secret_file.py",
+      "bytes": 2449,
+      "sha256": "532aa3a6522ef9c84083450ef43fe88faf8d251430a340c0db463c050c44d7b0"
+    },
+    {
+      "path": "producer/publisher/source_check.py",
       "bytes": 7756,
       "sha256": "e77138141f70b90fa48532580397567327e8763e928a57794a8b60ea2b9d0679"
     },
     {
-      "kind": "shared",
-      "canonical_path": "publisher/source_fetch.py",
+      "path": "producer/publisher/source_collection.py",
+      "bytes": 18432,
+      "sha256": "2ffbd853c400def70bac347594607e1c2228830b946e5ed0043596b41bb0f116"
+    },
+    {
+      "path": "producer/publisher/source_fetch.py",
       "bytes": 10753,
       "sha256": "f25f1c1bf2af9e869313e42e0233f119d29a63f66740102df2af4d999114eb98"
     },
     {
-      "kind": "shared",
-      "canonical_path": "publisher/winfs.py",
-      "bytes": 15876,
-      "sha256": "7467c4eaa982a606338e628c661503acad85eb27f85bb7a4d94271952ca22c44",
-      "patch_bytes": 1363,
-      "patch_sha256": "a88fb060fbe8545d89f215b638c0925e5a1967795639ccf83596b2190cc306df",
-      "assembled_bytes": 17239,
-      "assembled_sha256": "696228fbcfb099b04bcaca27214f5fb345d4998f6b797a66bbe03227e4baafda"
-    },
-    {
-      "kind": "review_prompt",
-      "canonical_path": "deploy/research-submission-prompt.txt",
-      "bytes": 6822,
-      "sha256": "44dba65f9332312a3cbc543a3ef095c385b561c7ebb8412138fef18d3fe77211"
+      "path": "producer/publisher/winfs.py",
+      "bytes": 17131,
+      "sha256": "b36d7d3021733f9a054f8482b729d04a96dcb4ee9eaff28f7302e5c1cdce3569"
     }
   ]
 }

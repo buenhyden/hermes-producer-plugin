@@ -1,10 +1,10 @@
 ---
 title: "GitHub Repository Surface"
-version: "1.3.2"
+version: "1.4.0"
 type: "common/readme"
 status: "active"
 owner: "Infra DevOps"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # GitHub Repository Surface
@@ -97,7 +97,7 @@ evidence와 조건부 application coverage를 소유합니다. validation profil
 
 | Workflow | Classification | Purpose |
 | :--- | :--- | :--- |
-| `ci-global.yml` | CI/CD workflow | `main` 대상 PR에서 `pr-scope` 3단계 분류(`docs_only` / `producer_required` / `portability_required`, 루트 거버넌스 문서·워크스페이스 설정 정확 매핑) 및 PR 리뷰 트리아지 요약(문서·잠금 제외 코드 LOC 기준 `XS/S/M/L`, 추정 Review Risk, `producer/`·`source-lock.json` 잠금 경보) 후 `pre-commit`(canonical `changed --stage pr` + `ruff check`/format), 조건부 `windows-producer`(`scripts/qa/run-producer-tests.py` 단일 패스 커버리지 `>=75%` + 특권 SACL + `test_reuse_licensing` + 네이티브 번들 회귀), 조건부 `windows-portability`(관리형 도구셋 + Windows 이식성 및 `test_native_push_guard` 포함 파생 배송 계약 테스트)를 병렬 실행하고 `ci-result`로 fail-closed 집계합니다. |
+| `ci-global.yml` | CI/CD workflow | `main` 대상 PR에서 `pr-scope` 3단계 분류(`docs_only` / `producer_required` / `portability_required`, 루트 거버넌스 문서·워크스페이스 설정 정확 매핑) 및 PR 리뷰 트리아지 요약(문서·잠금 제외 코드 LOC 기준 `XS/S/M/L`, 추정 Review Risk, `producer/`·`source-lock.json` 잠금 경보) 후 `pre-commit`(canonical `changed --stage pr` + `ruff check`/format), 조건부 `windows-producer`(`scripts/qa/run-producer-tests.py` 단일 패스 커버리지 `>=75%` + 특권 SACL + `test_reuse_licensing` + 네이티브 번들 회귀), 같은 조건의 `linux-attester`(해시로 고정한 패키지 설치 후 `--tier attester`로 Attester·Linux 플러그인 시험, 비밀 값 없음), 조건부 `windows-portability`(관리형 도구셋 + Windows 이식성 및 `test_native_push_guard` 포함 파생 배송 계약 테스트)를 병렬 실행하고 `ci-result`로 fail-closed 집계합니다. |
 | `ci-security.yml` | Security workflow | `main` 대상 PR에서 독립 Gitleaks secret scan을 실행하고 redacted SARIF를 하루 동안 보존합니다. schedule/manual에서는 trusted `main`의 전체 `validate-security.sh`(Bandit SAST·시크릿 스캔에 `producer/`·루트 `.py`·`scripts/` 포함)와 CodeQL `actions, python` 분석을 실행합니다. |
 | `pr-lint.yml` | CI/CD workflow | `main` 대상 PR에서 base revision의 `.cz.toml` commit schema로 Pull Request 제목 형식을 검증합니다. |
 | `release.yml` | Release automation | 신뢰된 `main`의 고정 SHA와 명시적 SemVer로 `prepare`(`PyYAML==6.0.1` 포함 훅 검증 후 changelog PR 준비) 또는 `publish`(파생 저장소 `hermes-producer-plugin-<version>.tar.gz`·`SHA256SUMS` 생성 및 파생 거버넌스·라이선스 검증 후 버전 release 게시)를 수행합니다. 기존 tag와 공개 asset은 바꾸지 않습니다. |
@@ -112,7 +112,7 @@ evidence와 조건부 application coverage를 소유합니다. validation profil
 - derived project의 엄격한 검사는 placeholder가 교체되고 `DERIVED_PROJECT_REQUIRED=true`나 활성 stack manifest 같은 활성화 설정이 갖춰진 뒤에만 시작됩니다.
 - 활성 stack의 coverage 기준은 프로젝트가 위험·baseline·측정 환경에 맞게 `COVERAGE_THRESHOLD`로 선언합니다. workflow의 `vars.COVERAGE_THRESHOLD` 참조는 구성 경로일 뿐 GitHub 변수 설정이나 hosted 실행의 증거가 아닙니다.
 - coverage 자동 탐색은 예제·템플릿·빌드 출력 경로를 제외합니다. 그 위치의 보고서를 의도적으로 사용할 때는 `COVERAGE_FILE`을 명시하며, producer가 이번 실행에서 생성한 보고서여야 합니다.
-- PR의 Windows 호환성 및 Producer 회귀 검사는 GitHub-hosted `windows-2022`에서 실행하고, 나머지 job은 `ubuntu-24.04`를 사용합니다. Producer 검사는 공개 원본의 고정 커밋에서 공유 입력을 가져와 해시를 확인합니다. PR 실행에는 운영망 접근, 운영 호스트 소켓, 영구 자격 증명 또는 신뢰 작업 공간을 연결하지 않습니다.
+- PR의 Windows 호환성 및 Producer 회귀 검사는 GitHub-hosted `windows-2022`에서 실행하고, 나머지 job은 `ubuntu-24.04`를 사용합니다. PR 실행에는 운영망 접근, 운영 호스트 소켓, 영구 자격 증명 또는 신뢰 작업 공간을 연결하지 않습니다.
 - 릴리스·예약·수동 작업은 같은 이미지 라벨을 사용하지만, 기존 이벤트·참조·권한 제한은 별도로 유지합니다. 라벨은 실제 실행 증거가 아닙니다. 적용 후 해당 PR과 정확한 후보 SHA의 실행 결과 및 required-check 설정을 소유 Spec Task에 기록합니다.
 - `hermes-producer-plugin`은 `main`-only GitHub Flow 파생 저장소이며, 상위 템플릿 전용 스켈레톤 PR 워크플로우(`release-template-pr.yml`)는 제거되었습니다. `release.yml`의 publication `lint-format`이 병합된 정확한 `main` candidate를 최종 검증합니다.
 

@@ -1,6 +1,6 @@
 ---
 title: "Research Producer release and rollback"
-version: "0.2.4"
+version: "0.3.0"
 type: "operation/runbook"
 status: "draft"
 owner: "Ops Manager"
@@ -24,7 +24,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Targets
 
-정확한 Windows Producer 설치 대상과 A의 배포/소스 소비자만입니다. A Attester/공유, B Receiver/Vault, Cron, n8n 및 운영자 Telegram은 이 작업에서 변경하지 않습니다.
+정확한 Windows Producer 설치 대상만입니다. A의 Attester 설치, B Receiver/Vault, Cron, n8n 및 운영자 Telegram은 이 작업에서 변경하지 않습니다.
 
 #### Preflight
 
@@ -32,8 +32,8 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 A의 `SPEC-0276-TSK-0053` C가 전환 계약입니다. A `RUN-0053`은 n8n 참조이며 Producer 설치 명령을 소유하지 않습니다.
 
-TSK-0053의 plugin과 publisher import 관계 설명은 현재 소스와 다릅니다.
-실제 관계와 Docker 측 정정 의뢰 범위는 [공유 입력 결정](../../02.architecture/02.decisions/0030-pinned-shared-inputs.md)을 따릅니다.
+제품 소스의 정본은 이 저장소이며, 버전과 tag는 [Versioning](../../00.workspace/03.process/0009-versioning.md) 6절을 따릅니다.
+Attester의 설치와 복귀는 A의 runbook이 소유합니다.
 
 이 초안은 내부 검토용입니다. 실제 파일 반입, 게시, 정본 변경 또는 운영 실행 전에는 독립 확인과 각 소유자의 승인이 필요합니다. 정확한 대상과 권리, 가용한 현재 증거를 대조합니다. 미실행 및 부분시험은 전체 통과가 아닙니다.
 
@@ -61,7 +61,7 @@ LocalMachine 범위로 변경하지 않습니다. 계정, ACL, CA/DNS 및 단일
 | 2 | 단일 작성자와 유휴 확인 후 검증 백업 | 원본·권한·복원 증거 마련 | 중단 |
 | 3 | 승인된 대상에만 설치하고 파일 대조 | 디스크 상태만 검증 | 조건부 복귀 판정 |
 | 4 | 다음 승인된 로드와 자연 실행 관측 | 설치와 실로드 별개 검증 | NO-GO 유지 |
-| 5 | A/B와 증거 인수 및 정본 전환 기록 | 정본 한 곳과 승인 기록 | A 유지 |
+| 5 | A/B와 증거 인수 기록 | 설치한 tag·커밋·해시와 승인 기록 | 이전 릴리스 유지 |
 
 승인된 유지보수 시간에는 Hermes와 관련 작성자를 먼저 중지합니다. 같은
 Windows 계정으로 제품을 실행할 수 있는지, 유지보수 프로세스에 감사·백업·복원
@@ -93,7 +93,7 @@ Windows 계정으로 제품을 실행할 수 있는지, 유지보수 프로세�
 작성자를 중지하는 협조적 유지보수 조건이 필수입니다. 이미 열린 쓰기 핸들은
 검사에서 거부하며 불일치나 중단 시 남은 트리와 저널을 보존합니다.
 구현 후보는 기존 lock을 읽어 20개
-파일과 별도 프롬프트를 검증하고, 대상과 독립된 백업에 이전 파일·상태·권한을
+파일을 검증하고, 대상과 독립된 백업에 이전 파일·상태·권한을
 보존해야 합니다. 스테이징과 교체, 실패 중 복구, 이미 변경된 대상의 충돌
 처리, 복구 후 해시와 권한 확인을 격리된 Windows NTFS에서 검증해야 합니다.
 백업 디렉터리의 이름 변경과 새 디렉터리의 배치는 서로 다른 단계이므로,
@@ -125,7 +125,7 @@ Windows 계정으로 제품을 실행할 수 있는지, 유지보수 프로세�
 
 ##### Unverified Conditions
 
-과거 비교의 공식 ZIP SHA-256은 `671a59205baa5ca6ff6ae2e9dd5b0281c1dc18b0207d7f004ad0e97dbad06037`, manifest SHA-256은 `1621c16cb1405a22f5c039a48bdf62ed17e6480b111d3de6ff069ed517cb308d`입니다. 현재 검토 후보에는 별도로 고정한 `tools.py` 수정과 공유 `winfs.py` 패치가 있으므로 공식 0.4.8과 멤버 바이트가 동일하다고 볼 수 없습니다. 원본·수정·조립 해시는 `source-lock.json`을 따릅니다. 복귀 비교용 0.4.7 커밋 `560b612402043b9213e710c86ee666d114603fbd`와 실제 사용 가능한 아티팩트는 별개입니다. 소유자는 `source-lock.json`의 공유 파일 8개에 대한 수정·재배포 허락과 MIT 라이선스, 운영 인수 완료를 확인했습니다. 이 확인은 원본의 저작권 고지 내용이나 실제 설치·로드·RTO·A/B ACK의 관측을 대신하지 않습니다.
+과거 비교의 공식 ZIP SHA-256은 `671a59205baa5ca6ff6ae2e9dd5b0281c1dc18b0207d7f004ad0e97dbad06037`, manifest SHA-256은 `1621c16cb1405a22f5c039a48bdf62ed17e6480b111d3de6ff069ed517cb308d`입니다. 현재 소스에는 `tools.py`와 `winfs.py` 수정이 있으므로 공식 0.4.8과 멤버 바이트가 동일하다고 볼 수 없습니다. 묶음 20개 파일의 해시는 `source-lock.json`을 따릅니다. `source-lock.json`은 schema 2이며, `v0.4.11`까지의 릴리스는 schema 1을 쓰므로 그 tag의 도구와 lock으로 확인하고 복원합니다. 설치 도구를 바꾸기 전에 진행 중인 저널을 모두 끝내거나 되돌리고, `v0.4.11` checkout을 보관합니다. 복귀 비교용 0.4.7 커밋 `560b612402043b9213e710c86ee666d114603fbd`와 실제 사용 가능한 아티팩트는 별개입니다. 소유자는 옮겨 온 파일의 MIT 라이선스와 운영 인수 완료를 확인했습니다. 이 확인은 원본의 저작권 고지 내용이나 실제 설치·로드·RTO·A/B ACK의 관측을 대신하지 않습니다.
 
 #### Escalation
 

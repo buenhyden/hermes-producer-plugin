@@ -1,6 +1,6 @@
 ---
 title: "Keep the canonical Hermes source here"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/architecture-decision"
 status: "accepted"
 owner: "System Architect"
@@ -61,21 +61,21 @@ This repository becomes the canonical source of the plugin, the shared modules, 
 
 The user decided this on 2026-12-23 as the owner of both repositories. The matching decision in A is [PROD-ADR-0026](https://github.com/buenhyden/hy-home.docker/blob/8de84e1/docs/02.architecture/02.decisions/0026-hermes-source-home.md). The user accepted this record on the same day, with the approval of [REQ-0002](../../01.requirements/0002-producer-local-adoption.md), which adopts it.
 
-The handover is one moment for all files: the merge of the change that brings them, WU3 of [SPEC-0079](../../03.specs/0079-hermes-source-move/spec.md). Until then `source-lock.json` and [ADR-0030](0030-pinned-shared-inputs.md) state who owns each file. After it this repository is canonical, and the files that remain in A are a frozen copy for rollback: a fix is applied in both places and recorded, until A removes them. This record approves no tag, release, installation or removal in A.
+The handover is one moment for all files: the merge of the change that brings them, WU3 of [SPEC-0079](../../03.specs/0079-hermes-source-move/spec.md). Before it, a pin in `source-lock.json` and the proposal ADR-0030 stated who owned each file. After it this repository is canonical, and the files that remain in A are a frozen copy for rollback: a fix is applied in both places and recorded, until A removes them. This record approves no tag, release, installation or removal in A.
 
 #### Consequences
 
 ##### Impacts
 
-- The build reads its shared modules from this repository, and `source-lock.json` no longer names A as a source.
+- The build reads its shared modules from this repository. `source-lock.json` lists the bytes of the 20 bundle members and names no other source.
 - The hosted checks must run the Attester tests on Linux beside the Windows tests.
-- [Versioning](../../00.workspace/03.process/0009-versioning.md) changes with the handover: this repository then judges the product version, and the policy must say what a change to the Attester alone does to it, because today a tag follows `plugin.yaml` only.
+- [Versioning](../../00.workspace/03.process/0009-versioning.md) section 6 changes with the handover: this repository judges the product version, and a release that changes only the Attester raises it too.
 - The Attester brings its first third-party dependencies, `cryptography`, `cffi` and `pycparser`. They stay out of the plugin build and its tests, and their adoption needs approval.
 - A release of this repository becomes code that A installs as root. A must pin the commit and the archive hash, and must not follow a tag name alone.
 
 ##### Follow-up
 
-ADR-0030 was never accepted. The change that brings the files records its rejection and removes it, because it describes the pin until then. Reconsider this decision when the two components no longer share a module, when another person needs access to only one of them, or when the hosted checks can no longer cover both systems.
+ADR-0030, "Pin shared inputs instead of forking", was never accepted. It was rejected on 2026-12-23, because the pin it proposed produced the drift, and it left this folder with the handover. Git history keeps it. Reconsider this decision when the two components no longer share a module, when another person needs access to only one of them, or when the hosted checks can no longer cover both systems.
 
 ## 관계와 출처
 

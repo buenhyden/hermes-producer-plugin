@@ -164,7 +164,7 @@ class ArchitectureContractTests(unittest.TestCase):
 
     def test_missing_supersession_target_is_still_rejected(self) -> None:
         current = lifecycle_document(
-            STAGE02 / "02.decisions/0030-pinned-shared-inputs.md",
+            STAGE02 / "02.decisions/0031-canonical-hermes-source.md",
             self.registry,
         )
         mutated = replace(

@@ -5,84 +5,14 @@ import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
-import re
 import stat
 from zipfile import BadZipFile, ZIP_STORED, ZipFile
 
-from build_review_bundle import RELEASE_PATH, read_regular, strict_object
+from build_review_bundle import PREFIX, lock_rows, read_regular, strict_object
 
 
 def expected_members(lock):
-    if (
-        type(lock.get("schema")) is not int
-        or lock.get("schema") != 1
-        or lock.get("status") != "local_review_only"
-        or not isinstance(lock.get("source_commit"), str)
-        or not re.fullmatch(r"[0-9a-f]{40}", lock["source_commit"])
-        or lock.get("bundle_members") != 20
-        or not isinstance(lock.get("files"), list)
-    ):
-        raise ValueError("invalid_review_lock")
-    expected = {}
-    kinds = {"producer": 0, "shared": 0, "review_prompt": 0}
-    for row in lock["files"]:
-        if not isinstance(row, dict):
-            raise ValueError("invalid_lock_row")
-        kind = row.get("kind")
-        canonical = row.get("canonical_path")
-        if (
-            not isinstance(kind, str)
-            or kind not in kinds
-            or not isinstance(canonical, str)
-        ):
-            raise ValueError("invalid_lock_row")
-        kinds[kind] += 1
-        if kind == "review_prompt":
-            if canonical != "deploy/research-submission-prompt.txt":
-                raise ValueError("invalid_prompt")
-            continue
-        match = RELEASE_PATH.fullmatch(canonical)
-        if not match or (kind == "shared" and match.group("origin") != "publisher"):
-            raise ValueError("invalid_member_path")
-        local_fields = {"local_bytes", "local_sha256"}
-        assembled_fields = {"assembled_bytes", "assembled_sha256"}
-        if (
-            local_fields.intersection(row)
-            and (kind != "producer" or not local_fields.issubset(row))
-        ) or (
-            assembled_fields.intersection(row)
-            and (kind != "shared" or not assembled_fields.issubset(row))
-        ):
-            raise ValueError("invalid_member_pin")
-        if (
-            canonical == "publisher/winfs.py"
-            and kind == "shared"
-            and not assembled_fields.issubset(row)
-        ):
-            raise ValueError("invalid_member_pin")
-        name = "research-report/" + match.group("leaf")
-        if name.casefold() in (item.casefold() for item in expected):
-            raise ValueError("duplicate_lock_member")
-        prefix = (
-            "assembled"
-            if kind == "shared" and "assembled_sha256" in row
-            else "local"
-            if kind == "producer" and "local_sha256" in row
-            else None
-        )
-        digest = row.get(f"{prefix}_sha256" if prefix else "sha256")
-        size = row.get(f"{prefix}_bytes" if prefix else "bytes")
-        if (
-            not isinstance(digest, str)
-            or not re.fullmatch(r"[0-9a-f]{64}", digest)
-            or type(size) is not int
-            or not 0 <= size <= 1_100_000
-        ):
-            raise ValueError("invalid_member_pin")
-        expected[name] = (size, digest)
-    if kinds != {"producer": 12, "shared": 8, "review_prompt": 1}:
-        raise ValueError("invalid_member_count")
-    return expected
+    return {PREFIX + leaf: pin for leaf, pin in lock_rows(lock).items()}
 
 
 def verify_bundle(payload, lock):

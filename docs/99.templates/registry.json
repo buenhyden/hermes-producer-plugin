@@ -25467,14 +25467,14 @@
     },
     {
       "contract_id": "ARCHITECTURE-ARCHIVE-CONTRACT",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "single_authoring_owner": "Docs Governance",
       "approved_by": "User",
-      "approved_at": "2026-12-13",
+      "approved_at": "2026-12-23",
       "state": "adopted",
       "source_revision": "docs/99.templates/01.contracts/architecture-archive-contract.json: the A02B architecture, template-kind and archive contract authored under SPEC-0044.",
-      "content_digest": "sha256:33722cfe98ddc8095267d0bf454b5b5e5eda7d391211d95a6da19a0052b79964",
-      "approval_ref": "User instruction of 2026-12-13 approving A02B implementation with the existing flat grammar and existing template paths (SPEC-0044-TSK-0001).",
+      "content_digest": "sha256:2248e9e4da2b10fd9f3c87881ea132bb8c2eb261b917e049f142e87dfbf032e3",
+      "approval_ref": "User instruction of 2026-12-13 approving A02B implementation with the existing flat grammar and existing template paths (SPEC-0044-TSK-0001). Edition 1.0.1: user instruction of 2026-12-23 approving the removal of the runbook reference exception (SPEC-0079-TSK-0001).",
       "scope": [
         "docs/99.templates/01.contracts/architecture-archive-contract.json",
         "scripts/lib/architecture_archive.py",
@@ -25482,10 +25482,10 @@
         "scripts/validation/readiness.py"
       ],
       "exceptions": [
-        "Existing unprefixed Stage 00 documents, the recorded missing maintenance sections and the recorded runbook reference remain explicit migration exceptions until P17.",
+        "Existing unprefixed Stage 00 documents and the recorded missing maintenance sections remain explicit migration exceptions until P17. Edition 1.0.1 dropped the runbook reference, because its target ADR-0030 left the tree.",
         "Stage 02 keeps the registered AD/ADR grammar as its legacy prefix until a P17 numbering generation issues PROD-AD/PROD-ADR."
       ],
-      "effective_from": "2026-12-13",
+      "effective_from": "2026-12-23",
       "migration": "New A02B workspace kinds are registered; existing documents migrate at P17 under the recorded exceptions.",
       "rollback": "Revert the adopting change; the contract, profiles, templates, validator and tests return together.",
       "local_adapter": "architecture_archive.py reads the contract and the Registry; documents.py architecture-archive and readiness run it.",

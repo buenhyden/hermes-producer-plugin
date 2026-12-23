@@ -538,6 +538,7 @@ def validate_workflow(path: Path) -> list[str]:
         if path.name == "ci-global.yml" and job_id in {
             "pr-scope",
             "windows-producer",
+            "linux-attester",
         }:
             try:
                 derived = (
@@ -548,9 +549,8 @@ def validate_workflow(path: Path) -> list[str]:
                 derived = False
             if derived:
                 for script in (
-                    "tests/application/producer/prepare_ci_shared.py",
                     "tests/application/producer/run_windows_bundle_tests.py",
-                    "tests/application/producer/",
+                    "tests/application/",
                     "tests/application/README.md",
                     "tests/README.md",
                     "tests/template_contract/",
