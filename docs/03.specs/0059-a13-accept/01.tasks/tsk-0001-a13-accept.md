@@ -1,6 +1,6 @@
 ---
 title: "Execute A13-ACCEPT consolidated verification and readiness verdict"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
@@ -35,6 +35,7 @@ Platform Engineer executes WU1 under the user's explicit sequential derived gove
 | Input | Required state | Source |
 | --- | --- | --- |
 | Change kind | documentation | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
+| Review risk | high | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
 | Plan authority and execution scope | User approved sequential execution of common governance stages on `hermes-producer-plugin` (`main`) | [SPEC-0059-PLAN-0001](../plan.md) |
 
 ###### Lifecycle Authorizations
@@ -58,6 +59,13 @@ Platform Engineer executes WU1 under the user's explicit sequential derived gove
 - **Explicitly Unobserved (`NOT_RUN`):** Live Antigravity host hook/skill execution (`observed_live: false`), `anthropic-skills:skill-creator` & `ecc:skill-create` (`installed: false`), macOS host runtime, and self-hosted runners (`self_hosted_registered: false`).
 - **Readiness Verdict:** `P17_GIT_HISTORY_RESET_READY = false` (excluded); `P17_DERIVED_NON_DESTRUCTIVE_FINALIZATION_READY = true`.
 
+**Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
+
+- **Promotion.** The former target was the Stage 03 index, which the promotion rule does not allow.
+- **Readiness verdict.** `P17_DERIVED_NON_DESTRUCTIVE_FINALIZATION_READY = true` is the verdict of the performing role at PR #22. It is not an acceptance, and all criteria wait for the user.
+- **Limit of EVD-0003.** It ran document readiness on the tree before PR #54. It shows neither the path check nor Prettier.
+- **Limit of the first evidence.** Some decisions name more checks than their rows ran, and no row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
+
 #### Verification Evidence
 
 ##### Results
@@ -74,10 +82,12 @@ Platform Engineer executes WU1 under the user's explicit sequential derived gove
 | EVD-0008 | AC-0002 | WU1 | automated | Script inventory after SPEC-0078 | Local Windows Python 3.13 | `python -X utf8 scripts/validation/workspace.py script-inventory` | 0 | PASS | Validation passed | true | none |
 | EVD-0009 | AC-0002 | WU1 | automated | Runtime contracts after SPEC-0078 | Local Windows Python 3.13 | `python -X utf8 scripts/validation/runtime.py contracts` | 0 | PASS | Validation passed | true | none |
 | EVD-0010 | AC-0002 | WU1 | automated | Document contracts after SPEC-0078 | Local Windows Python 3.13 | `python -X utf8 scripts/validation/documents.py contracts --mode all` | 0 | PASS | No diagnostic | true | none |
+| EVD-0011 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-23 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | none |
+| EVD-0012 | AC-0001; AC-0002; AC-0003 | WU1 | review | The commit of PR #22 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | No implementation verdict: the package has no code. The record is accurate after the corrections of the reviewer, and the readiness verdict stays unaccepted | true | none |
 
 ##### Resolution Links
 
-EVD-0001 through EVD-0003 confirm zero regressions across the consolidated derived governance surface; hosted CI will confirm PR #22 before derived P17 final cleanup.
+EVD-0001 through EVD-0003 record the run at PR #22. GitHub shows 7 successful checks on PR #22. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
 #### Acceptance Decision
 
@@ -85,27 +95,27 @@ EVD-0001 through EVD-0003 confirm zero regressions across the consolidated deriv
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0004 | The scope change of 2026-12-23 needs a new acceptance | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0005; EVD-0006; EVD-0007; EVD-0008; EVD-0009; EVD-0010 | The scope change of 2026-12-23 needs a new acceptance | none | Platform Engineer | none |
-| AC-0003 | accept | accepted | EVD-0003 | Paths, Prettier, and doc-readiness passed | Platform Engineer | Platform Engineer | none |
+| AC-0001 | undecided | pending | EVD-0004; EVD-0012 | The scope change of 2026-12-23 needs a new acceptance | none | Platform Engineer | none |
+| AC-0002 | undecided | pending | EVD-0005; EVD-0006; EVD-0007; EVD-0008; EVD-0009; EVD-0010; EVD-0012 | The scope change of 2026-12-23 needs a new acceptance | none | Platform Engineer | none |
+| AC-0003 | undecided | pending | EVD-0003; EVD-0011; EVD-0012 | Paths, Prettier, and doc-readiness passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-AC-0001 and AC-0002 wait for the acceptance of the user after the scope change of 2026-12-23. The rest of this section is the earlier record.
-
-Hosted CI on PR #22 must pass before squash-merge and derived non-destructive `P17-FINAL-CUTOVER` cleanup.
+The final approval of the user, and a decision on each open finding in Blockers and Decisions. PR #22 merged this package.
 
 #### Handoff
 
 ##### Promotion Receipt
 
+This package is an acceptance ledger and promotes nothing.
+
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Consolidated A13 acceptance ledger | docs/03.specs/README.md | Documents index (`8.0.24`) | pending PR commit | yes | PASS | Platform Engineer | Pending PR merge |
+| none | none | none | none | none | none | none | none | none |
 
 ##### Next Owner
 
-Platform Engineer merges A13-ACCEPT after hosted CI passes and executes derived non-destructive `P17-FINAL-CUTOVER` (19/19) verification and worktree cleanup.
+Platform Engineer completes this Task after the final approval.
 
 ## 관계와 출처
 

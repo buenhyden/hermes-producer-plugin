@@ -1,6 +1,6 @@
 ---
 title: "Execute _workspace to .workspace/** migration"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
@@ -34,7 +34,8 @@ Platform Engineer executes WU1 under the user's explicit 2026-12-14 request to c
 
 | Input | Required state | Source |
 | --- | --- | --- |
-| Change kind | behavior | [Quality Standards](../../../00.workspace/04.quality/quality-standards.md) |
+| Change kind | behavior | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
+| Review risk | high | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
 | Plan authority and execution scope | User requested completing the `_workspace` to `.workspace/**` migration | [SPEC-0060-PLAN-0001](../plan.md) |
 
 ###### Lifecycle Authorizations
@@ -55,6 +56,14 @@ Platform Engineer executes WU1 under the user's explicit 2026-12-14 request to c
 
 Closed historical Spec records (`SPEC-0045`–`SPEC-0059`) are preserved untouched.
 
+**Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
+
+- **Limit of EVD-0001.** On Linux, 2 of 34 tests of `test_workspace_paths.py` fail at the commit of this package: `test_bootstrap_dry_run_is_console_only` and `test_release_preview_registered_path_is_accepted_in_dry_run`. The release preparation refused the workspace identity of this derived repository. PR #39 (`18c2c22`) is the first commit on which both pass.
+- **Correction of the Spec.** The Spec gives `WORKSPACE_PREFIX` as `.workspace/**`. The value in the code is the folder name without the wildcard.
+- **Limit on Windows.** The same module ends with an import error on Windows at the commit of this package.
+- **Open question.** The pattern in `workspace_constants.py` may miss a path that is written with backslashes. That was read, not tested.
+- **Limit of the first evidence.** Some decisions name more checks than their rows ran, and no row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
+
 #### Verification Evidence
 
 ##### Results
@@ -64,10 +73,17 @@ Closed historical Spec records (`SPEC-0045`–`SPEC-0059`) are preserved untouch
 | EVD-0001 | AC-0001 | WU1 | automated | Workspace path, topology, shell token, and preview ignore contract tests | Local Windows Python 3.13 `unittest` | `python -X utf8 -m unittest discover -s tests/template_contract/workspace -p "test_*.py"` | 0 | PASS | All workspace tests OK | true | none |
 | EVD-0002 | AC-0002 | WU1 | automated | `workspace.py paths`, `script-inventory`, `docs_ownership.py`, and `contracts` | Local Windows Python 3.13 | `python -X utf8 scripts/validation/workspace.py paths` | 0 | PASS | Workspace path validation passed | true | none |
 | EVD-0003 | AC-0003 | WU1 | automated | Ruff, Prettier, `doc-readiness`, and `lifecycle_events.range_findings` | Local Windows Python 3.13 | `python -X utf8 scripts/validation/readiness.py doc-readiness` | 0 | PASS | Template readiness validation passed | true | none |
+| EVD-0004 | AC-0001 | WU1 | automated | RED, observed on 2026-12-23 after the change: the parent of `c6551ec36a83ea69be212e8b3a8cd31172a5f012` with the tests of that commit | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests/template_contract/workspace/test_workspace_paths.py` | 1 | FAIL | 42 failures and 2 errors in 34 tests | true | none |
+| EVD-0005 | AC-0001 | WU1 | automated | Observed on 2026-12-23: the same tests on `c6551ec36a83ea69be212e8b3a8cd31172a5f012`, the commit of this package | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests/template_contract/workspace/test_workspace_paths.py` | 1 | FAIL | 1 failure and 1 error in 34 tests | true | none |
+| EVD-0006 | AC-0001 | WU1 | automated | GREEN, observed on 2026-12-23: the same tests on `99130de762711f7fd024dbb2d674c2f9da30e968` | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests/template_contract/workspace/test_workspace_paths.py` | 0 | PASS | On `main` at `99130de`: 34 tests, no failure, 4 skipped | true | EVD-0004; EVD-0005 |
+| EVD-0007 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-23 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | none |
+| EVD-0008 | AC-0001; AC-0002; AC-0003 | WU1 | review | The commit of PR #23 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve for `main`. The package alone did not meet AC-0001 at its commit | true | none |
 
 ##### Resolution Links
 
-EVD-0001 through EVD-0003 verify the `.workspace/**` migration locally; hosted CI will confirm Linux and Windows portability checks on the PR.
+EVD-0001 through EVD-0003 verify the `.workspace/**` migration locally. GitHub shows 7 successful checks on PR #23. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
+
+EVD-0006 resolves EVD-0004. EVD-0006 resolves EVD-0005. The change of this package removed most of the failures, and PR #39 fixed the last two. The independent review in EVD-0008 covers EVD-0004 and EVD-0006. The independent review in EVD-0008 covers EVD-0005 and EVD-0006.
 
 #### Acceptance Decision
 
@@ -75,13 +91,13 @@ EVD-0001 through EVD-0003 verify the `.workspace/**` migration locally; hosted C
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | accept | accepted | EVD-0001 | Workspace contract tests passed | Platform Engineer | Platform Engineer | none |
-| AC-0002 | accept | accepted | EVD-0002 | Path, inventory, ownership, and contract checks passed | Platform Engineer | Platform Engineer | none |
-| AC-0003 | accept | accepted | EVD-0003 | Ruff, Prettier, doc-readiness, and lifecycle checks passed | Platform Engineer | Platform Engineer | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0006; EVD-0008 | Passed on `main` after PR #39; failed at the commit of this package (EVD-0005). The performing role recorded a pass; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0002 | undecided | pending | EVD-0002; EVD-0008 | Path, inventory, ownership, and contract checks passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0003 | undecided | pending | EVD-0003; EVD-0007; EVD-0008 | Ruff, Prettier, doc-readiness, and lifecycle checks passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-Hosted CI on PR #23 must pass before squash-merge and local `_workspace` directory handoff.
+The final approval of the user, and a decision on each open finding in Blockers and Decisions. PR #23 merged this package.
 
 #### Handoff
 
@@ -89,11 +105,11 @@ Hosted CI on PR #23 must pass before squash-merge and local `_workspace` directo
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | `.workspace/**` canonical transient root | docs/00.workspace/03.process/documentation-protocol.md | Section 7 | pending PR commit | yes | PASS | Platform Engineer | Pending PR merge |
+| PROM-0001 | `.workspace/**` canonical transient root | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Section 7 | c6551ec36a83ea69be212e8b3a8cd31172a5f012 | yes | PASS | none | Final approval of the user |
 
 ##### Next Owner
 
-Platform Engineer merges PR #23 after hosted CI passes and moves the untracked local reference package into `.workspace/**`.
+Platform Engineer completes this Task after the final approval.
 
 ## 관계와 출처
 

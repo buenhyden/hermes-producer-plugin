@@ -1,6 +1,6 @@
 ---
 title: "Migrate dot workspace plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
@@ -90,7 +90,7 @@ Record every executed command, exit code, and result in [SPEC-0060-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0002 | Governance Architect | [Documentation Protocol](../../00.workspace/03.process/documentation-protocol.md) | Update transient workspace root references to `.workspace/**` | V-002 | [SPEC-0060-TSK-0001](01.tasks/tsk-0001-migrate-dot-workspace.md) |
+| PROM-0001 | AC-0002 | Governance Architect | [Documentation Protocol](../../00.workspace/03.process/0002-documentation-protocol.md) | Update transient workspace root references to `.workspace/**` | V-002 | [SPEC-0060-TSK-0001](01.tasks/tsk-0001-migrate-dot-workspace.md) |
 
 ###### Durable Meaning
 

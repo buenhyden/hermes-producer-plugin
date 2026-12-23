@@ -1,8 +1,8 @@
 ---
 title: "Execute Antigravity push guard"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Platform Engineer"
 updated: "2026-12-23"
 layer: "specs"
@@ -73,10 +73,11 @@ User instruction received on 2026-12-23: register the Antigravity push protectio
 | EVD-0005 | AC-0002 | WU2 | automated | RED: the test of the registered command, with the former output encoding put back | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_antigravity_hook_adapter` | 1 | FAIL | The denial of a push that names a non-ASCII branch was not readable | true | none |
 | EVD-0006 | AC-0002 | WU2 | automated | The module after the corrections of the review | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_antigravity_hook_adapter` | 0 | PASS | All 10 tests passed | true | EVD-0005 |
 | EVD-0007 | AC-0001 | WU1 | review | Provider Support, the registry, the READMEs and this package | Independent security reviewer, read-only | review | n/a | PASS | The policy text is correct after the corrections, and nothing outside the Specs still says that the hook is not registered | true | none |
+| EVD-0008 | AC-0002 | WU2 | review | EVD-0005 and EVD-0006, reproduced on 2026-12-23 in a clone of `99130de` | Independent code reviewer | review | n/a | PASS | With the former output encoding the module exits 1, and with the correction all 10 tests pass. The reviewer did not see the versions of the test before the squash merge | true | none |
 
 ##### Resolution Links
 
-EVD-0002 resolves EVD-0001, and EVD-0006 resolves EVD-0005. The independent review in EVD-0004 covers EVD-0001 and EVD-0002.
+EVD-0002 resolves EVD-0001, and EVD-0006 resolves EVD-0005. The independent review in EVD-0004 covers EVD-0001 and EVD-0002. The independent review in EVD-0008 covers EVD-0005 and EVD-0006.
 
 #### Acceptance Decision
 
@@ -84,12 +85,12 @@ EVD-0002 resolves EVD-0001, and EVD-0006 resolves EVD-0005. The independent revi
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0007 | Waits for the final approval of the user | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0002; EVD-0003; EVD-0004; EVD-0006 | Waits for the final approval of the user | none | Platform Engineer | none |
+| AC-0001 | accept | accepted | EVD-0007 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0003; EVD-0004; EVD-0006; EVD-0008 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-The PR checks, the merge, and the final approval of the user.
+None. The PR checks that ran passed, and PR #53 merged as `7b86687ed736d2b8acd9d94c806feea9e1229b78`. On 2026-12-23 the user gave the final approval of SPEC-0077. The hook has not run in Antigravity itself, and the registry still says so.
 
 #### Handoff
 
@@ -97,11 +98,11 @@ The PR checks, the merge, and the final approval of the user.
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | The Antigravity delivery guard is registered and fails open | `.agents/governance/provider-support.md` | Provider Mapping | pending PR merge | yes | Pending | none | Merge commit |
+| PROM-0001 | The Antigravity delivery guard is registered and fails open | `.agents/governance/provider-support.md` | Provider Mapping | 7b86687ed736d2b8acd9d94c806feea9e1229b78 | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Platform Engineer completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

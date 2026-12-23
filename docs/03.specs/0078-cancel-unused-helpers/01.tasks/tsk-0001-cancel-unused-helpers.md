@@ -1,8 +1,8 @@
 ---
 title: "Execute unused helper removal"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Platform Engineer"
 updated: "2026-12-23"
 layer: "specs"
@@ -100,10 +100,11 @@ Platform Engineer writes these files of other default writers for this change on
 | EVD-0010 | AC-0001 | WU1 | review | The whole change, by reading only | Independent code reviewer, read-only | review | n/a | PASS | Three passes. Approve on three conditions: a full rerun, a readiness pass, and a correction of two sentences. EVD-0008, EVD-0009 and this edit meet them; the reviewer did not see them | true | none |
 | EVD-0011 | AC-0002 | WU2 | review | The whole change, by reading only | Independent code reviewer, read-only | review | n/a | PASS | Same review and conditions as EVD-0010, for WU2 | true | none |
 | EVD-0012 | AC-0003 | WU3 | review | The whole change, by reading only | Independent code reviewer, read-only | review | n/a | PASS | Same review and conditions as EVD-0010, for WU3 | true | none |
+| EVD-0013 | AC-0001 | WU1 | review | EVD-0001, EVD-0002, EVD-0004 and EVD-0008, checked on 2026-12-23 in a clone of `99130de` | Independent code reviewer | review | n/a | PASS | Both searches gave the recorded exit codes. The one module that failed in EVD-0004 fails with SPEC-0043 in the index and passes without it, on Windows. The reviewer did not repeat the 225 modules | true | none |
 
 ##### Resolution Links
 
-EVD-0002 resolves EVD-0001. EVD-0008 resolves EVD-0004: it repeats every module after the Stage 03 index stopped naming SPEC-0043. Document readiness had failed on the same text, and EVD-0009 records the pass.
+EVD-0002 resolves EVD-0001. The independent review in EVD-0013 covers EVD-0001 and EVD-0002. The independent review in EVD-0013 covers EVD-0004 and EVD-0008. EVD-0008 resolves EVD-0004: it repeats every module after the Stage 03 index stopped naming SPEC-0043. Document readiness had failed on the same text, and EVD-0009 records the pass.
 
 Not run: `test_parallel_dispatch` and `test_parallel_codex_standin`. They need an empty reservation pool, and two leftover reservations hold it.
 
@@ -113,13 +114,13 @@ Not run: `test_parallel_dispatch` and `test_parallel_codex_standin`. They need a
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0002; EVD-0003; EVD-0008; EVD-0010 | Waits for the final approval of the user | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0005; EVD-0006; EVD-0009; EVD-0011 | Waits for the final approval of the user | none | Platform Engineer | none |
-| AC-0003 | undecided | pending | EVD-0007; EVD-0012 | Waits for the final approval of the user | none | Platform Engineer | none |
+| AC-0001 | accept | accepted | EVD-0002; EVD-0003; EVD-0008; EVD-0010; EVD-0013 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0002 | accept | accepted | EVD-0005; EVD-0006; EVD-0009; EVD-0011 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0003 | accept | accepted | EVD-0007; EVD-0012 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-The PR checks, the merge, and the final approval of the user.
+None. The PR checks that ran passed, and PR #54 merged as `99130de762711f7fd024dbb2d674c2f9da30e968`. On 2026-12-23 the user gave the final approval of SPEC-0078. `test_parallel_dispatch` and `test_parallel_codex_standin` were not run.
 
 #### Handoff
 
@@ -133,7 +134,7 @@ This package promotes nothing.
 
 ##### Next Owner
 
-Platform Engineer completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

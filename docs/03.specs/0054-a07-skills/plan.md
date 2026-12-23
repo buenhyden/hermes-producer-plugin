@@ -1,6 +1,6 @@
 ---
 title: "A07 skills plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
@@ -90,7 +90,7 @@ Record every executed command, exit code, and result in [SPEC-0054-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0002 | Governance Architect | [Governance Policies Index](../../../.agents/governance/README.md) | Register `skill-discovery-contract.json` (`4.0.4`) | V-002 | [SPEC-0054-TSK-0001](01.tasks/tsk-0001-a07-skills.md) |
+| none | none | none | none | none | none | none |
 
 ###### Durable Meaning
 

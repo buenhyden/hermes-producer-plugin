@@ -1,6 +1,6 @@
 ---
 title: "Migrate transient workspace root from _workspace to .workspace/** (Q12)"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
@@ -100,7 +100,7 @@ This package completes the Q12 `_workspace` to `.workspace/**` migration in `her
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Project Initialization Intake](../../01.requirements/0001-project-intake.md) | Owning requirement for workspace path governance. |
-| implements | [Documentation Protocol](../../00.workspace/03.process/documentation-protocol.md) | Transient workspace tree policy. |
+| implements | [Documentation Protocol](../../00.workspace/03.process/0002-documentation-protocol.md) | Transient workspace tree policy. |
 
 ### 외부 근거
 

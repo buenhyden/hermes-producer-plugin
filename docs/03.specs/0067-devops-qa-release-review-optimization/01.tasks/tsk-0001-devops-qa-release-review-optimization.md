@@ -1,6 +1,6 @@
 ---
 title: "Execute DevOps, QA deduplication, derived release repair, and PR triage alignment"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Infra DevOps"
@@ -60,6 +60,15 @@ Infra DevOps executes WU1–WU3 under the user's explicit 2026-12-19 approval of
 - `test_native_push_guard.py`'s `RealPushTests`/`InstallerReviewTests` rely on POSIX `chmod(0o644)` and extensionless PATH shims, so `windows-portability` executes its cross-platform `StdinTests`, `StdinAuthorityTests`, and `StdinValidationTests` classes directly.
 - `CHANGELOG.md` uses `# Changelog\n` (single trailing newline) so `final-index-style` and `markdownlint-cli2` pass while `versioned-release.py` (`changelog_at`) normalizes it to `# Changelog\n\n` on first release preparation.
 
+**Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
+
+- **Promotion.** The former target of PROM-0003 was `.github/repository-surface.md`, which the promotion rule does not allow. Git Workflow states the `pr-scope` triage in its stage table, and PROM-0002 covers the release workflow.
+- **Correction of EVD-0003.** It records the approval of the plan. It is not a review of the diff.
+- **Limit on Windows.** 2 of the 30 tests in EVD-0004 and EVD-0005 fail on Windows, before and after the change. Both are in `test_versioned_release.py`, which the hosted Windows job does not run.
+- **Open finding.** `.claude/hooks/` and `.claude/settings.json` are not in the high-risk list of `ci-global.yml`, so a change of the delivery guard gets a medium triage.
+- **Open finding.** `versioned-release.py` falls back to the name `Project-Template` when it cannot read the project identity, although the Spec says that it fails closed.
+- **Effect to know.** `-ll -ii` makes the pre-push Bandit gate report less.
+
 #### Verification Evidence
 
 ##### Results
@@ -69,10 +78,18 @@ Infra DevOps executes WU1–WU3 under the user's explicit 2026-12-19 approval of
 | EVD-0001 | AC-0001 | WU1 | automated | 7 workflows, strict derived metadata, doc contracts, transitions, relations, cross-links, and doc-governance | Managed Python 3.12 | `python scripts/validation/delivery.py workflows` | 0 | PASS | Workflows (7), metadata, contracts, transitions, relations, cross-links, and doc-governance passed | true | none |
 | EVD-0002 | AC-0002 | WU2 | automated | Ruff lint/format, yamllint, `--tier pure` (29 tests), and delivery contract suites (37 tests) | Managed Python 3.12, Ruff 0.16.6, yamllint 1.38.0 | `python scripts/qa/run-producer-tests.py --tier pure -v` | 0 | PASS | 29/29 pure tests OK (0 warnings); delivery contract tests OK; 0 ruff/yamllint issues | true | none |
 | EVD-0003 | AC-0003 | WU3 | review | Full diff across hooks, runner, workflows, release producer, tests, CHANGELOG, and docs | solo_owner_review=performed | review | 0 | PASS | Solo owner approved Phase 3 plan, CHANGELOG reset, and SPEC-0067 branch commit/PR | true | none |
+| EVD-0004 | AC-0002 | WU2 | automated | RED, observed on 2026-12-23 after the change: the parent of `5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe` with the tests of that commit | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests/template_contract/delivery/test_run_producer_tests.py tests/template_contract/delivery/test_versioned_release.py` | 1 | FAIL | 1 failure and 4 errors in 30 tests | true | none |
+| EVD-0005 | AC-0002 | WU2 | automated | GREEN, observed on 2026-12-23: the same tests on `5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe` | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests/template_contract/delivery/test_run_producer_tests.py tests/template_contract/delivery/test_versioned_release.py` | 0 | PASS | 30 tests, no failure, 1 skipped | true | EVD-0004 |
+| EVD-0006 | AC-0001; AC-0003 | WU3 | automated | The PR of this package, read on 2026-12-23 | GitHub CLI | `gh pr view 35 --json state,mergeCommit` | 0 | PASS | Merged as `5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe` | true | none |
+| EVD-0007 | AC-0001; AC-0002 | WU1 | review | The commit of PR #35 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve. The fallback name of the archive stays open | true | none |
+| EVD-0008 | AC-0001; AC-0002 | WU2 | review | The commit of PR #35 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve. The high-risk list stays open | true | none |
+| EVD-0009 | AC-0001; AC-0003 | WU3 | review | The commit of PR #35 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve | true | none |
 
 ##### Resolution Links
 
-EVD-0001 through EVD-0003 establish local verification and solo-owner review for WU1–WU3; hosted PR CI runs after push confirm hosted checks prior to merge.
+EVD-0001 and EVD-0002 establish local verification for WU1–WU3. GitHub shows 9 successful checks on PR #35. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
+
+EVD-0005 resolves EVD-0004. The independent review in EVD-0008 covers EVD-0004 and EVD-0005.
 
 #### Acceptance Decision
 
@@ -80,13 +97,13 @@ EVD-0001 through EVD-0003 establish local verification and solo-owner review for
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | accept | accepted | EVD-0001; EVD-0003 | Workflows, strict derived metadata, and document governance checks passed | Infra DevOps | Infra DevOps | none |
-| AC-0002 | accept | accepted | EVD-0002; EVD-0003 | Ruff, yamllint, pure Producer tests, and delivery contract tests passed | Infra DevOps | Infra DevOps | none |
-| AC-0003 | accept | accepted | EVD-0003 | Local branch committed, pushed, and PR opened targeting `main`; awaiting hosted PR CI and merge decision | Infra DevOps | Infra DevOps | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0007; EVD-0008; EVD-0009 | Workflows, strict derived metadata, and document governance checks passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
+| AC-0002 | undecided | pending | EVD-0002; EVD-0005; EVD-0007; EVD-0008 | Ruff, yamllint, pure Producer tests, and delivery contract tests passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
+| AC-0003 | undecided | pending | EVD-0003; EVD-0006; EVD-0009 | Local branch committed, pushed, and PR opened targeting `main`; PR #35 merged. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
 
 ##### Remaining Conditions
 
-Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secret checks`, `triage`) must pass before human merge into `main`.
+The final approval of the user, and a decision on each open finding in Blockers and Decisions. PR #35 merged this package.
 
 #### Handoff
 
@@ -94,13 +111,13 @@ Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secr
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | `main`-only §4/§6, Bandit `-ll -ii`, split Windows jobs | `docs/00.workspace/03.process/0003-git-workflow.md` | R16, §4, §6 | pending PR merge | yes | PASS | Governance Architect | Hosted PR CI confirmation |
-| PROM-0002 | Derived `versioned-release.py` archive naming & distribution check | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | §2, §4 | pending PR merge | yes | PASS | Governance Architect | Hosted PR CI confirmation |
-| PROM-0003 | Refined `pr-scope` triage/portability & derived `release.yml` inventory | `.github/repository-surface.md` | Workflow Inventory | pending PR merge | yes | PASS | Infra DevOps | Hosted PR CI confirmation |
+| PROM-0001 | `main`-only §4/§6, Bandit `-ll -ii`, split Windows jobs | `docs/00.workspace/03.process/0003-git-workflow.md` | R16, §4, §6 | 5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe | yes | PASS | none | Final approval of the user |
+| PROM-0002 | Derived `versioned-release.py` archive naming & distribution check | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | §2, §4 | 5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe | yes | PASS | none | Final approval of the user |
+| PROM-0003 | `pr-scope` triage of a pull request | `docs/00.workspace/03.process/0003-git-workflow.md` | §6 stage table | 5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe | yes | PASS | none | Final approval of the user |
 
 ##### Next Owner
 
-Project Maintainer reviews the opened PR and hosted CI run before squash-merging into `main`.
+Infra DevOps completes this Task after the final approval.
 
 ## 관계와 출처
 

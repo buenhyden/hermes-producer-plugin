@@ -1,6 +1,6 @@
 ---
 title: "Architecture and archive document contract"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
@@ -100,7 +100,7 @@ This governance package records the approved A02B contract adoption in the deriv
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Project Initialization Intake](../../01.requirements/0001-project-intake.md) | Owning requirement for registered document profiles. |
-| implements | [Template Document Lifecycle and Ownership](../../00.workspace/03.process/template-document-lifecycle.md) | Stage 00 lifecycle and retention authority. |
+| implements | [Template Document Lifecycle and Ownership](../../00.workspace/03.process/0008-template-document-lifecycle.md) | Stage 00 lifecycle and retention authority. |
 
 ### 외부 근거
 

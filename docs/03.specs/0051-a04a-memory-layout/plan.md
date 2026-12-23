@@ -1,6 +1,6 @@
 ---
 title: "A04A memory layout plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
@@ -90,7 +90,7 @@ Record every executed command, exit code, and result in [SPEC-0051-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0002 | Governance Architect | [Governance Policies Index](../../../.agents/governance/README.md) | Register `shared-memory-contract.json` (`4.0.2`) | V-002 | [SPEC-0051-TSK-0001](01.tasks/tsk-0001-a04a-memory-layout.md) |
+| PROM-0001 | AC-0002 | System Architect | [Workspace Control Plane](../../00.workspace/02.architecture/01.descriptions/0001-workspace-control-plane.md) | State the three-store layout | V-002 | [SPEC-0051-TSK-0001](01.tasks/tsk-0001-a04a-memory-layout.md) |
 
 ###### Durable Meaning
 

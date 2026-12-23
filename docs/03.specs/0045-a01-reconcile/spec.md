@@ -1,6 +1,6 @@
 ---
 title: "A01 derived workspace governance reconciliation"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
@@ -98,7 +98,7 @@ This package records the A01-RECONCILE (1/19) derived-workspace reconciliation b
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Project Initialization Intake](../../01.requirements/0001-project-intake.md) | Owning requirement for registered document profiles. |
-| implements | [Template Document Lifecycle and Ownership](../../00.workspace/03.process/template-document-lifecycle.md) | Stage 00 lifecycle and retention authority. |
+| implements | [Template Document Lifecycle and Ownership](../../00.workspace/03.process/0008-template-document-lifecycle.md) | Stage 00 lifecycle and retention authority. |
 
 ### 외부 근거
 

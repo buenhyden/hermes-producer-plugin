@@ -1,6 +1,6 @@
 ---
 title: "A02 document boundaries plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
@@ -90,7 +90,7 @@ Record every executed command, exit code, and result in [SPEC-0046-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0001 | Governance Architect | [Documentation Protocol](../../00.workspace/03.process/documentation-protocol.md) | Add `R82` Antigravity native separation and `/.workspace/**` transient note (`20.2.0`) | V-001; V-002 | [SPEC-0046-TSK-0001](01.tasks/tsk-0001-a02-documents-boundaries.md) |
+| PROM-0001 | AC-0001 | Governance Architect | [Documentation Protocol](../../00.workspace/03.process/0002-documentation-protocol.md) | Add `R82` Antigravity native separation and `/.workspace/**` transient note (`20.2.0`) | V-001; V-002 | [SPEC-0046-TSK-0001](01.tasks/tsk-0001-a02-documents-boundaries.md) |
 
 ###### Durable Meaning
 
