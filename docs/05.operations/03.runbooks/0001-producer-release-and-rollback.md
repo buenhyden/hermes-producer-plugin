@@ -1,6 +1,6 @@
 ---
 title: "Research Producer release and rollback"
-version: "0.2.3"
+version: "0.2.4"
 type: "operation/runbook"
 status: "draft"
 owner: "Ops Manager"
@@ -137,14 +137,10 @@ Windows 계정으로 제품을 실행할 수 있는지, 유지보수 프로세�
 
 현재 관리자의 복귀 승인과 대상·스냅샷 일치를 재확인하고 검증된 이전 버전으로 복원합니다. 다른 사용자의 변경은 덮어쓰지 않고 실제 보고서를 재전송하지 않습니다.
 
-| Relation | Target | Purpose |
-| --- | --- | --- |
-| requires | [Research Producer local adoption contract](../../03.specs/0043-producer-local-adoption/spec.md) | 복귀·검증 범위를 정의한 변경 계약 |
-
 ## 관계와 출처
 
 ### 관련 문서
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [Producer 로컬 반입 검증 Task](../../03.specs/0043-producer-local-adoption/01.tasks/tsk-0001-qualify-local-import.md) | 제품 경계와 근거를 함께 검토 |
+| requires | [Research Producer local adoption requirements](../../01.requirements/0002-producer-local-adoption.md) | 반입과 검증 범위를 정의한 요구사항 |

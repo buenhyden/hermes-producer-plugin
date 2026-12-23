@@ -1,6 +1,6 @@
 ---
 title: "Pin shared inputs instead of forking"
-version: "0.2.2"
+version: "0.2.3"
 type: "sdlc/architecture-decision"
 status: "proposed"
 owner: "System Architect"
@@ -65,7 +65,8 @@ Do not place the eight shared files in the local product source tree. Verify dis
 The owner subsequently confirmed permission to modify and redistribute all eight
 locked shared files under MIT. The owner also reported operational handover;
 that report is distinct from a release-specific promotion receipt and evidence
-of execution. See the owning Task for the scope and chronology.
+of execution. Git history keeps the scope and chronology in the Task of the
+cancelled SPEC-0043, `7b86687:docs/03.specs/0043-producer-local-adoption/01.tasks/tsk-0001-qualify-local-import.md`.
 
 The lock is the single file-level source of repository, commit, path, byte size
 and digest. Its 12 `producer` rows are owned here, its eight `shared` rows are
