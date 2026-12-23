@@ -25,6 +25,16 @@ import workflow_shape  # noqa: E402
 VERSIONED_RELEASE_HELPER = "scripts/setup/versioned-release.py"
 RELEASE_PR_HELPER = "scripts/setup/render-release-pr-body.py"
 COVERAGE_CHECK = ".github/checks/check-coverage.sh"
+# Both components of a release, tested on the commit that the tag will name.
+COMPONENT_TEST_JOBS = {
+    "release-windows-producer": "windows-producer",
+    "release-linux-attester": "linux-attester",
+}
+RELEASE_AFTER_TESTS = (
+    "${{ !cancelled() && (inputs.mode == 'prepare' || "
+    "(needs.release-windows-producer.result == 'success' && "
+    "needs.release-linux-attester.result == 'success')) }}"
+)
 
 AI_DIAGNOSTIC_UPSTREAM_PATHS = (
     WORKFLOW_DIR / "ci-global.yml",
@@ -95,6 +105,40 @@ def shell_commands(run_text: Any) -> list[str]:
         for line in executable_shell_lines(run_text)
         if line.strip() and not line.lstrip().startswith("#")
     ]
+
+
+def component_test_errors(
+    path: Path, document: dict[str, Any], ci_jobs: dict[str, Any]
+) -> list[str]:
+    """A release tests both components with the pull request jobs, read-only."""
+
+    expected = {
+        name: {
+            **{k: v for k, v in ci_jobs[source].items() if k not in {"needs", "name"}},
+            "if": "${{ inputs.mode == 'publish' }}",
+        }
+        for name, source in COMPONENT_TEST_JOBS.items()
+        if isinstance(ci_jobs.get(source), dict)
+    }
+    if not expected:
+        return []
+    jobs = document["jobs"]
+    release = jobs.get("version-release")
+    if (
+        any(key in document for key in ("env", "defaults"))
+        or any(
+            {k: v for k, v in (jobs.get(name) or {}).items() if k != "name"} != job
+            for name, job in expected.items()
+        )
+        or not isinstance(release, dict)
+        or release.get("needs") != list(expected)
+        or release.get("if") != RELEASE_AFTER_TESTS
+    ):
+        return [
+            f"{path}: component tests must equal the ci-global jobs and pass "
+            "before publication"
+        ]
+    return []
 
 
 def validate_workflow_roles(workflow_data: dict[Path, dict[str, Any]]) -> list[str]:
@@ -168,11 +212,19 @@ def validate_workflow_roles(workflow_data: dict[Path, dict[str, Any]]) -> list[s
         job = jobs.get("version-release") if isinstance(jobs, dict) else None
         if (
             not isinstance(jobs, dict)
-            or set(jobs) != {"version-release"}
+            or set(jobs) - set(COMPONENT_TEST_JOBS) != {"version-release"}
             or not isinstance(job, dict)
         ):
             errors.append(f"{versioned_path}: release requires one version-release job")
         else:
+            ci_jobs = (ci_data or {}).get("jobs")
+            errors.extend(
+                component_test_errors(
+                    versioned_path,
+                    versioned,
+                    ci_jobs if isinstance(ci_jobs, dict) else {},
+                )
+            )
             if job.get("permissions") != {
                 "contents": "write",
                 "pull-requests": "write",

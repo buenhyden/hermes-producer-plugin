@@ -18,7 +18,7 @@ DETECT_SECRETS_VERSION = "1.5.0"
 _REVIEWED_SOURCE_LOCK = "source-lock.json"
 _REVIEWED_JOB_MAP = "producer/hermes-plugin/tools.py"
 _REVIEWED_PRODUCER_FILES = {
-    _REVIEWED_SOURCE_LOCK: "sha256:3279f42b060e6cc5bda801da4c3384131ace095695bed5b38b12c26f808df8c7",
+    _REVIEWED_SOURCE_LOCK: "sha256:b002b458d9b16b5129d700898167c51efaf3b8bb9788e91d6c5d4bad52ea871c",
     _REVIEWED_JOB_MAP: "sha256:1ec94a4f76fa7bcb6d87d5481a719b511137fc61bb2e11b336a490fee428b298",
     "producer/publisher/candidates.py": "sha256:bafa5826fdfb9b739df4dff5d71f296698504ac17d1fb9964d1897a10617f995",
     "tests/application/attester/check-hermes-candidate.py": "sha256:957d047c77a3448d2ae6ed4cc61d88efc2705599d6f95f20d9d7e99510695714",

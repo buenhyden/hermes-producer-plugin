@@ -26,10 +26,83 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A published tag never moves, so its exact commit is tested first. These jobs
+  # have the steps of ci-global.yml and cannot write.
+  release-windows-producer:
+    name: Release candidate / Windows Producer tests
+    runs-on: windows-2022
+    timeout-minutes: 20
+    if: ${{ inputs.mode == 'publish' }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: .github/workflows/ci-global.yml
+      - name: Install pinned coverage tool
+        run: python -m pip install --target "$env:RUNNER_TEMP\cov-lib" coverage==7.13.4
+      - name: Require Git Bash
+        run: |
+          if (-not (Test-Path "$env:ProgramFiles\Git\bin\bash.exe")) { throw 'Git Bash is required.' }
+      - name: Run Windows Producer tests with coverage and privileged SACL
+        env:
+          HERMES_REQUIRE_PRIVILEGED_NTFS: '1'
+          PYTHONPATH: ${{ runner.temp }}\cov-lib
+          COVERAGE_THRESHOLD: ${{ vars.COVERAGE_THRESHOLD || '75' }}
+        run: >-
+          python scripts/qa/run-producer-tests.py
+          --tier all --sacl --coverage
+          --xml coverage/producer-coverage.xml
+          --threshold "$env:COVERAGE_THRESHOLD"
+      - name: Run native Producer regression on Python 3.12
+        run: >-
+          python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py
+          --scratch "$env:RUNNER_TEMP"
+          --git-usr-bin "$env:ProgramFiles/Git/usr/bin"
+
+  release-linux-attester:
+    name: Release candidate / Linux Attester tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    if: ${{ inputs.mode == 'publish' }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the locked Attester dependencies
+        run: >-
+          python -m pip install --require-hashes --no-deps --only-binary :all:
+          -r producer/attester/requirements.lock
+      - name: Install the pinned schema checker
+        run: python -m pip install jsonschema==4.10.3
+      - name: Run the Attester and Linux plugin tests
+        run: python scripts/qa/run-producer-tests.py --tier attester
+
   version-release:
     name: Prepare or publish versioned release
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    needs: [release-windows-producer, release-linux-attester]
+    if: >-
+      ${{ !cancelled() && (inputs.mode == 'prepare' ||
+      (needs.release-windows-producer.result == 'success' &&
+      needs.release-linux-attester.result == 'success')) }}
     permissions:
       contents: write
       pull-requests: write
@@ -71,8 +144,7 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-          cache: 'pip'
-          cache-dependency-path: scripts/setup/validation-env.lock
+          # No shared cache: a read-only job could fill it for this writer.
 
       - name: Verify exact main checkout for publication
         if: ${{ inputs.mode == 'publish' }}

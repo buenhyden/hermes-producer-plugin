@@ -15,8 +15,8 @@
     },
     {
       "path": "producer/hermes-plugin/plugin.yaml",
-      "bytes": 205,
-      "sha256": "de11b5dc1c39643f0d066eb93eb657b1c271407145d02399b6729d1a4d881b99"
+      "bytes": 204,
+      "sha256": "f7b47f04740ede2d41060b31079ac3d2ade27f32e6ac556f3bfa66199bdd25cb"
     },
     {
       "path": "producer/hermes-plugin/report_file.py",

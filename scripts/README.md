@@ -1,6 +1,6 @@
 ---
 title: "Scripts & Utilities"
-version: "3.4.7"
+version: "3.4.8"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
@@ -206,7 +206,7 @@ bash scripts/ws.sh format
 | active-ws     | `setup/project-template-identity.py`      | Basis: ws consumer. 워크스페이스 아이덴티티 조회, 이름 검증, 원자적 전환을 위해 setup이 소유하는 공개 인자 파서입니다. |
 | active-ws     | `setup/prepare-release-template.sh`       | Basis: ws consumer. 분류된 `dev` 유지 보수 이력을 삭제하지 않고 Stage 98 Archive 콘텐츠를 릴리스 서페이스에서 제외하면서, `ws release-prep`으로 `.workspace/repo-support/previews/` 아래에 유효한 템플릿 아이덴티티를 갖춘 엄격한 릴리스 템플릿 미리보기를 빌드합니다. 복사된 provider 매니페스트와 네이티브 어댑터를 intake 상태로 투영하고, dev 평가 기록은 빼고 그 README만 남깁니다. 남는 경로 식별 문서는 소스 Task의 최초 발행 승인을 검증한 뒤, preview에서 실제 제외한 그 Task의 `initial_authorization`만 초기화합니다. |
 | active-ci     | `setup/render-release-pr-body.py`         | Basis: CI consumer. 저장소 템플릿과 명시적 릴리스 컨텍스트로부터 현재 릴리스 풀 리퀘스트 본문을 호출자가 선택한 임시 저장소 아래에 씁니다. |
-| active-ci     | `setup/versioned-release.py`              | Basis: ci consumer. 명시적 `release.yml` dispatch에서 고정된 main 커밋으로 버전별 `CHANGELOG.md`를 준비하고, 검토 후 병합된 동일 커밋의 릴리스 태그·아카이브·노트를 불변으로 발행합니다. |
+| active-ci     | `setup/versioned-release.py`              | Basis: ci consumer. 명시적 `release.yml` dispatch에서 고정된 main 커밋으로 버전별 `CHANGELOG.md`를 준비하고, 검토 후 병합된 동일 커밋의 릴리스 태그·노트와 소스 아카이브·플러그인 묶음·Attester 아카이브를 불변으로 발행합니다. |
 | active-ws     | `docs/build-docs.sh`                     | Basis: ws consumer; derived-project conditional value. `ws docs`로 저장소 서페이스 전반의 Registry 선택 Markdown과 범위가 한정된 추적 네이티브 문서, GitHub 구성을 빌드하거나 서빙합니다. 숨김 소스 포함 여부는 선택된 경로에서 도출하고, 명시적인 파생 `docs_dir`은 보존합니다. 보유된 Archive 본문은 사이트 소스가 아니며, Archive 루트는 카탈로그를 선언하는 Registry 프로파일에서 읽고, 카탈로그와 경로 처분은 선택된 상태로 유지됩니다. 구성이 없으면 N/A이고, 구성된 사이트에 MkDocs가 없으면 NOT_RUN(종료 코드 2, 차단)입니다. 기본 출력은 `.workspace/repo-support/previews/docs-site/`이며, 임시 소스는 종료 후 제거됩니다. 보유된 출력은 워크스페이스 QA와 공존합니다. 빌드된 사이트가 있어도 `ws validate`와 `pre-commit run --all-files`는 모두 0으로 종료합니다. |
 | active-direct | `harness/collect-context.sh`                | Basis: documented direct governance use. 운영자가 명시적으로 요청할 때 편집(redact)된 로컬 진단 번들을 수집하는 direct command(직접 명령)입니다. Incident Response Runbook이 로컬 조사용으로 이 명령을 지정하며, 호스팅된 실패 진단은 저장소 코드를 실행하지 않습니다. |
 | active-direct | `qa/redact-diagnostics.py`             | Basis: documented direct governance use. 명시적으로 전달된 진단 스트림을 폐쇄 실패(fail-closed) 방식으로 편집하는 direct helper(직접 헬퍼)입니다. 로컬 호출자는 편집된 출력만 게시합니다. |

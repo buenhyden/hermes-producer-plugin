@@ -1,6 +1,6 @@
 ---
 title: "Versioning"
-version: "7.0.0"
+version: "7.0.1"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -66,7 +66,7 @@ values.
 | R13 | A candidate with a version change | Review each version change against the increment table and the object's declared public contract, and record the judgment and the checks run in the owning Task; the owning Task records which checks ran on its candidate, and a missing check is never reported as a pass (Verification; Mechanisms) | manual review (the review its Review risk requires) | The owning Task records the judgment and the checks run |
 | R14 | A version that cannot follow this policy | Is a blocker recorded in the owning Task, not a local variant (Exceptions) | manual review | The owning Task |
 | R15 | The product version | Is the `version` value of `producer/hermes-plugin/plugin.yaml`. This repository is the canonical source, judges the increment and writes the value. The value covers both components, the plugin and the Attester (section 6) | manual review (the review its Review risk requires); `source-lock.json` pins the file's bytes | The change itself and `source-lock.json` |
-| R16 | A product release tag | Is `v` followed by exactly the product version, on a `main` commit whose `plugin.yaml` carries that value, and the sole producer creates it, or a person under the approval that Approval Boundaries R7 states (section 6) | manual review (the review its Review risk requires) | The tag and its CHANGELOG entry |
+| R16 | A product release tag | Is `v` followed by exactly the product version, on a `main` commit whose `plugin.yaml` carries that value, and the sole producer creates it, or a person under the approval that Approval Boundaries R7 states (section 6) | `versioned-release.py`, which refuses another version; manual review for a hand-made tag | The tag and its CHANGELOG entry |
 | R17 | A release that changes only one component | Raises the product version once, also when only the Attester changed; the other component then carries the new number with unchanged behavior, and the CHANGELOG entry says so (section 6) | manual review (the review its Review risk requires) | The CHANGELOG entry |
 
 The rule text below is canonical; this table is its index.

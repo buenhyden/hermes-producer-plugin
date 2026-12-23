@@ -1,10 +1,10 @@
 ---
 title: "Git Workflow Governance"
-version: "9.0.1"
+version: "9.0.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "WS-PRC-0003"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -245,7 +245,7 @@ canonical profile registry owns exact leaf membership.
 | Pull request to `main` | Parallel `pr-scope` (3-tier scope + code-only LOC/Review Risk/Locked-File triage) + changed-impact verification (`pre-commit` including `ruff check`, read-only format/lint, and narrowed Producer-only scope) + conditional `windows-producer` (single-pass Producer/SACL/REUSE tests with coverage >= `COVERAGE_THRESHOLD` and native Producer regression) + conditional `windows-portability` (managed Windows toolset + portability & delivery contracts) + PR Gitleaks scan, plus semantic review and human integration authorization |
 | Integrated `main` push | Operational metadata and authorized release/tag operations only; no repetition of authoring or PR QA |
 | Final handoff | Integrator reviews applicable final-input evidence and the review its Review risk requires, retains valid unchanged-input leaf results, and refreshes affected checks; unresolved impact selects the complete applicable `full` scope through `bash scripts/ws.sh validate` |
-| Release preparation and publication | Stage 05 procedure; `versioned-release.py` runs the governance and licensing checks of the release archive, and a template workspace also runs the `release` profile on its materialized candidate; publication runs the selected read-only `lint-format` profile on its exact candidate before publishing |
+| Release preparation and publication | Stage 05 procedure; `versioned-release.py` runs the governance and licensing checks of the release archive, and a template workspace also runs the `release` profile on its materialized candidate; publication first runs the Windows plugin suite and the Linux Attester suite, then the selected read-only `lint-format` profile, on its exact candidate |
 | Applicable server build or deployment | Read-only format/lint validation of the selected candidate before build or deployment; one consuming check owner for the same purpose, inputs and trust boundary |
 | Scheduled or manually invoked security | Independent purpose-specific security observations with their own prerequisites |
 

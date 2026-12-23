@@ -1,6 +1,6 @@
 ---
 title: "Hermes source move plan"
-version: "1.2.0"
+version: "1.3.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "System Architect"
@@ -65,7 +65,7 @@ The user approved the matching package in A, SPEC-0005, on the same day. Its Tas
 | WU1 | Record the decision and this package | none | System Architect | `docs/01.requirements/0002-producer-local-adoption.md`, `docs/02.architecture/**`, `docs/03.specs/**`, `docs/99.templates/registry.json` (issued numbers) | AC-0001 | V-001 |
 | WU2 | Accept the decision with a current adopter | WU1 | System Architect | `docs/01.requirements/0002-producer-local-adoption.md`, `docs/01.requirements/README.md`, `docs/02.architecture/**`, this package | AC-0001 | V-001 |
 | WU3 | Bring the files, end the pin and test on both systems | WU2 | Developer | The paths under Move scope | AC-0002; AC-0003; AC-0005 | V-002; V-003; V-005 |
-| WU4 | Publish one tag with both components | WU3 | Platform Engineer | The product version, `scripts/setup/versioned-release.py`, `.github/workflows/**`, `scripts/validation/workflow_roles.py`, their tests, `.github/repository-surface.md` and `CHANGELOG.md` | AC-0004 | V-004 |
+| WU4 | Publish one tag with both components | WU3 | Platform Engineer | The product version, `scripts/setup/versioned-release.py`, `.github/workflows/**`, `scripts/validation/workflow_roles.py`, `scripts/validation/workflow_shape.py`, their tests, `.github/repository-surface.md`, `scripts/README.md`, `CHANGELOG.md`, and the release text of `0001-ci-cd-workflow.md`, `0003-git-workflow.md` and `0009-versioning.md` in `docs/00.workspace/03.process/` and of the control plane description | AC-0004 | V-004 |
 
 ##### Work Units
 
@@ -102,7 +102,7 @@ Changing the two files under `docs/00.workspace/` and `docs/99.templates/` and a
   - These tests of A read files that stay there and are adapted: `test_dispatch` (also the Traefik files), `test_research_report_plugin`, the prompt cases of `test_deploy_scripts`, `test_plugin_bundle`, `test_release_roles`, `test_evidence`, `test_staging` and `install-check.sh`.
   - `install.py` accepts only an uncompressed `git archive` with the commit in its header, strips the workload path of A and expects the modules and the lock below one folder. WU3 adapts it, `install-check.sh` and `test_release_roles` to the new layout and keeps the commit check.
   - ADR-0030 gets its rejection reason and leaves the folder.
-- **WU4** starts only after the user approves the tag. The release producer builds one gzip archive and refuses other assets, so WU4 extends it to the plugin bundle, the Attester archive that `install.py` accepts and their SHA-256. `workflow_roles.py` allows one release job, which can write, so both suites run in a separate read-only route before the tag exists.
+- **WU4** starts only after the user approves the tag. The release producer builds one gzip archive and refuses other assets, so WU4 extends it to the plugin bundle, the Attester archive that `install.py` accepts and their SHA-256. `workflow_roles.py` allows one release job, which can write, so both suites run in two read-only jobs of the same workflow, and the release job starts only after they pass. Nothing else merges into `main` between the merge of the release notes and the publication, because the producer requires `main` to stay at that commit.
 
 ###### Change and Rollback
 

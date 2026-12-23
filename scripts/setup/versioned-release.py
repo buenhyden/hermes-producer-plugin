@@ -17,6 +17,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -34,6 +35,7 @@ from project_template_identity import load_identity  # noqa: E402
 from semver_rules import compare_semver, parse_semver  # noqa: E402
 
 OID = re.compile(r"[0-9a-f]{40}\Z")
+PRODUCT_MANIFEST = "producer/hermes-plugin/plugin.yaml"
 HEADER = "# Changelog\n\n"
 GROUPS = {
     "feat": "Added",
@@ -56,10 +58,12 @@ class ReleaseError(Exception):
 
 
 def safe_env(*, token: str | None = None, repo: str | None = None) -> dict[str, str]:
-    """Exclude Git overrides and object-replacement controls from child tools."""
+    """Exclude Git overrides, and any token not passed here, from child tools."""
 
     clean = {
-        key: value for key, value in os.environ.items() if not key.startswith("GIT_")
+        key: value
+        for key, value in os.environ.items()
+        if not key.startswith("GIT_") and key not in {"GH_TOKEN", "GITHUB_TOKEN"}
     }
     clean.update(
         GIT_NO_REPLACE_OBJECTS="1",
@@ -291,6 +295,7 @@ def prepare(version: str, main_oid: str) -> None:
         raise ReleaseError(
             "version tag already exists; preparation must precede tagging"
         )
+    require_product_version(version, main_oid)
     previous = previous_tag(version, main_oid)
     path = Path("CHANGELOG.md")
     if path.exists() and (path.is_symlink() or not path.is_file()):
@@ -480,6 +485,37 @@ def archive(main_oid: str, version: str) -> tuple[str, bytes, bytes]:
     return name, asset, checksums
 
 
+def has_product(oid: str) -> bool:
+    present = bool(git("ls-tree", "--name-only", oid, "--", PRODUCT_MANIFEST))
+    if not present and _archive_project_name(oid) == "hermes-producer-plugin":
+        raise ReleaseError(f"{PRODUCT_MANIFEST} is missing from the product")
+    return present
+
+
+def require_product_version(version: str, oid: str) -> None:
+    """A tag is `v` plus the product version that its own commit carries."""
+    if not has_product(oid):
+        return
+    text = run("git", "show", f"{oid}:{PRODUCT_MANIFEST}").decode("utf-8")
+    found = re.findall(r"^version:[ \t]*(\S+)[ \t]*$", text, re.MULTILINE)
+    if found != [version[1:]]:
+        raise ReleaseError(f"{PRODUCT_MANIFEST} does not carry version {version[1:]}")
+
+
+def component_assets(main_oid: str, version: str) -> dict[str, bytes]:
+    """The plugin bundle and the Attester archive; the checkout is `main_oid`."""
+    if not has_product(main_oid):
+        return {}
+    with tempfile.TemporaryDirectory() as directory:
+        target = f"{directory}/bundle.zip"
+        run(sys.executable, "-B", "build_review_bundle.py", "--out", target)
+        run(sys.executable, "-B", "verify_review_bundle.py", target)
+        bundle = Path(target).read_bytes()
+    tar = run("git", "archive", "--format=tar", main_oid, "--", "producer")
+    names = f"research-report-plugin-{version}.zip", f"hermes-attester-{version}.tar"
+    return dict(zip(names, (bundle, tar), strict=True))
+
+
 def asset_bytes(asset_id: object, name: str, token: str) -> bytes:
     """Read one release asset by ID; a draft's assets are reachable this way."""
 
@@ -602,6 +638,7 @@ def release_for_tag(path: str, version: str, token: str) -> dict | None:
 
 def publish(version: str, main_oid: str) -> None:
     require_checkout(main_oid)
+    require_product_version(version, main_oid)
     notes = publication_notes(version, main_oid)
     require_strict_distribution()
     repo = os.environ.get("GITHUB_REPOSITORY", "")
@@ -609,7 +646,11 @@ def publish(version: str, main_oid: str) -> None:
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo) or not token:
         raise ReleaseError("GitHub repository and token are required for publication")
     name, archive_data, sums = archive(main_oid, version)
-    wanted = {name: archive_data, "SHA256SUMS": sums}
+    components = component_assets(main_oid, version)
+    require_checkout(main_oid)
+    for part, data in components.items():
+        sums += f"{hashlib.sha256(data).hexdigest()}  {part}\n".encode()
+    wanted = {name: archive_data, **components, "SHA256SUMS": sums}
     require_remote_main(repo, main_oid, token)
     target = tag_target(repo, version, token)
     if target is not None and target != main_oid:
@@ -730,7 +771,7 @@ def publish(version: str, main_oid: str) -> None:
         raise ReleaseError("published release assets differ from verified draft assets")
     if tag_target(repo, version, token) != main_oid:
         raise ReleaseError("version tag moved during release publication")
-    print(f"Published {version} at {main_oid} with verified archive and SHA256SUMS")
+    print(f"Published {version} at {main_oid}, verified: {', '.join(wanted)}")
 
 
 def main() -> int:
