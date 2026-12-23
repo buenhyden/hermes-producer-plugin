@@ -1,8 +1,8 @@
 ---
 title: "Execute product version policy and open record settlement"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Governance Architect"
 updated: "2026-12-23"
 layer: "specs"
@@ -95,7 +95,7 @@ Not applicable: no recorded failure is resolved by a later row.
 
 ##### Remaining Conditions
 
-The criteria have none. The PR checks passed, and PR #41 merged as `8ab70762914fec99995025e18f3e0a38683e757f`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. The Task stays `in-progress`, because the completion check reads the promotion record in an older form than the one this package uses.
+None. The PR checks passed, and PR #41 merged as `8ab70762914fec99995025e18f3e0a38683e757f`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. The Task is completed after SPEC-0076 made the completion check read the Plan form that this package uses.
 
 #### Handoff
 
@@ -107,7 +107,7 @@ The criteria have none. The PR checks passed, and PR #41 merged as `8ab70762914f
 
 ##### Next Owner
 
-Governance Architect decides whether the completion check or the packages change.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

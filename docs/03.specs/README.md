@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.41"
+version: "8.0.42"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -76,6 +76,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0073-outer-section-dedup](./0073-outer-section-dedup/) | 본문을 되풀이하는 바깥 섹션과 한글·영어 중복 제목 정리 |
 | [0074-prompt-contract-economy](./0074-prompt-contract-economy/) | 프롬프트 계약 축약과 위임 초안 필드 일치 |
 | [0075-policy-rule-index](./0075-policy-rule-index/) | 승인 정책과 bootstrap의 규칙 표를 색인으로 축약 |
+| [0076-promotion-check-form](./0076-promotion-check-form/) | 완료 검사가 현재 Plan의 반영 기록 형식을 읽도록 수정 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 
