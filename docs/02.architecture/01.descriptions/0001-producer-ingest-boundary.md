@@ -1,6 +1,6 @@
 ---
 title: "Research Producer ingest boundary"
-version: "0.2.0"
+version: "0.2.1"
 type: "sdlc/architecture-description"
 status: "draft"
 owner: "System Architect"
@@ -67,7 +67,7 @@ External shared-input pins add a build dependency and did not prevent drift betw
 
 ##### Adoption Boundaries
 
-This draft records the local review scope. Independent verification and the relevant owners’ approvals are required at the applicable gates; local import does not authorize publication, source-of-truth changes or production operation. Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
+Independent verification and the relevant owners’ approvals are required at the applicable gates. This document authorizes no publication, tag, installation or production operation, and ADR-0031 alone states when the source changes hands. Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
 
 | Relation | Target | Purpose |
 | --- | --- | --- |

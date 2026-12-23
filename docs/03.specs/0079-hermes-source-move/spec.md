@@ -1,6 +1,6 @@
 ---
 title: "Move the Hermes source here"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/spec"
 status: "approved"
 owner: "System Architect"
@@ -78,7 +78,7 @@ A moved test that fails, or a difference that nobody can explain, stops the move
 | ID | Observable result | Requirement ID |
 | --- | --- | --- |
 | AC-0001 | ADR-0031, the requirement and the architecture description name this repository as the source, and ADR-0031 is accepted with a current adopter | REQ-0002-FR-0003 |
-| AC-0002 | Each moved file has one authoritative copy, and the frozen copy in A has the same bytes | REQ-0002-FR-0002 |
+| AC-0002 | Each moved file has one authoritative copy, and the frozen copy in A has the same bytes, except the files whose difference the Task lists | REQ-0002-FR-0002 |
 | AC-0003 | Every moved test passes on its system at the merge and on the commit to be tagged, and the bundle check refuses an Attester module | REQ-0002-NFR-0002 |
 | AC-0004 | Two builds of the tag give the same plugin bundle and Attester archive, and each difference from `v0.4.11` is explained | REQ-0002-FR-0001 |
 | AC-0005 | The build and the tests of both components read no file of A | REQ-0002-FR-0003 |
