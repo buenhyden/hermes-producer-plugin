@@ -1,6 +1,6 @@
 ---
 title: "Scripts & Utilities"
-version: "3.4.4"
+version: "3.4.5"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
@@ -260,7 +260,7 @@ bash scripts/ws.sh format
 | active-direct | `lib/memory_state_guard.py` | Basis: documented direct governance use. 공유 메모리 상태 펜싱·목적 검사·TTL·Antigravity 이벤트 direct helper. 상태 펜싱과 외부 DB/hot-journal 거절 규칙을 제공합니다. |
 | active-direct | `lib/memory_layout.py` | Basis: documented direct governance use. 공유 메모리 3DB 배치·상태 전이·충돌 방지 direct helper. `.workspace-memory` 경로와 세대 회전 계획을 해석합니다. |
 | active-direct | `lib/native_parallel_coordinator.py` | Basis: documented direct governance use. 네이티브 병렬 WBS·쓰기 lease·세대 경계 direct helper. 독립 노드 위임과 Antigravity handoff 패킷을 강제합니다. |
-| active-direct | `harness/antigravity-hook-adapter.py` | Basis: documented direct governance use. Antigravity native hook JSON 어댑터 direct command(직접 명령)입니다. Claude의 `git-delivery-guard.py`와 같은 판정으로 `main`·`dev` 직접 푸시와 강제 병합을 막고 force push도 거절하는 PreToolUse 차단, PostToolUse 빈 응답, Stop 종료 계약을 처리합니다. |
+| active-direct | `harness/antigravity-hook-adapter.py` | Basis: documented direct governance use. `.agents/hooks.json`이 호출하는 Antigravity native hook JSON 어댑터 direct command(직접 명령)입니다. Claude의 `git-delivery-guard.py`와 같은 판정으로 `main`·`dev` 직접 푸시와 강제 병합을 막는 PreToolUse 차단, PostToolUse 빈 응답, Stop 종료 계약을 처리합니다. |
 | active-direct | `lib/skill_discovery_guard.py` | Basis: documented direct governance use. 3개 공급자 스킬 발견·외부 공급자 키 차단·트리거 경계 direct helper. 정본 `.agents/skills` 재사용과 blueprint 매핑을 검증합니다. |
 | active-direct | `lib/selective_quality_gate.py` | Basis: documented direct governance use. 초기 루트 범위·항상 종료 CI 집계·내용 기반 재사용·위험 등급 direct helper. runner 미할당(`runner_id=0, steps=0`)과 필수 실패를 구분합니다. |
 | active-direct | `lib/dependency_cooldown.py` | Basis: documented direct governance use. 의존성 대기 기간(7/7/14/0/2)·타임스탬프/다이제스트 무결성·봇 신뢰 경계 direct helper. `.github/dependency-policy.json`을 평가합니다. |

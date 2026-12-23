@@ -96,7 +96,7 @@ class WorkspaceTopologyTests(WorkspacePathTestCase):
                 package_root = stage00 / package
                 package_root.mkdir(parents=True, exist_ok=True)
                 (package_root / "README.md").write_text("fixture\n", encoding="utf-8")
-            for filename in ("README.md",):
+            for filename in ("README.md", "hooks.json"):
                 (stage00 / filename).write_text("fixture\n", encoding="utf-8")
             self.initialize_fixture_repository(root)
 

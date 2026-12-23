@@ -1,10 +1,10 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.3.3"
+version: "3.3.4"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # hermes-producer-plugin
@@ -68,7 +68,7 @@ SHA-256이 고정되어 있습니다.
 - `docs/90.references/`의 stable-ID 비권위 참고 자료와 연구 증거
 - `docs/98.archive/`의 disposition catalog; 현재 보관된 본문은 없으며 이전 본문은 Git 이력으로 복구
 - `docs/99.templates/`의 문서 contract, governance, reusable forms
-- `.claude/`, `.codex/` provider-native adapter, Antigravity `.agents/skills/` 정본 재사용·훅 어댑터(`scripts/harness/antigravity-hook-adapter.py`, `observed_live: false`), `scripts/` validation automation
+- `.claude/`, `.codex/` provider-native adapter, Antigravity `.agents/skills/` 정본 재사용·훅 어댑터(`scripts/harness/antigravity-hook-adapter.py`, `.agents/hooks.json`에 등록, `observed_live: false`), `scripts/` validation automation
 - `bash scripts/ws.sh validate`로 연결되는 local/CI 품질 검증
 
 사용자 전역 설정과 credential은 저장소의 관리 범위 밖입니다. `.workspace/**`는 분석과 dry-run 같은

@@ -152,6 +152,7 @@ def validate_common_authority(errors: list[str], *, root: Path | None = None) ->
         "roles",
         "skills",
     }
+    optional_files = {"hooks.json"}  # Antigravity reads its native hooks here
     pending = [authority]
     while pending:
         path = pending.pop()
@@ -179,14 +180,18 @@ def validate_common_authority(errors: list[str], *, root: Path | None = None) ->
                     errors.append(
                         f"common authority required entry missing: .agents/{missing}"
                     )
-                for extra in sorted(names - required):
+                for extra in sorted(names - required - optional_files):
                     errors.append(f"common authority unexpected entry: .agents/{extra}")
                 for child in children:
                     child_mode = child.lstat().st_mode
                     expected = (
-                        stat.S_ISREG if child.name == "README.md" else stat.S_ISDIR
+                        stat.S_ISREG
+                        if child.name in {"README.md", *optional_files}
+                        else stat.S_ISDIR
                     )
-                    if child.name in required and not expected(child_mode):
+                    if child.name in required | optional_files and not expected(
+                        child_mode
+                    ):
                         errors.append(
                             f"common authority required entry has wrong type: .agents/{child.name}"
                         )

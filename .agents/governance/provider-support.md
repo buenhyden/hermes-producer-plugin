@@ -1,6 +1,6 @@
 ---
 title: "Provider Support Matrix"
-version: "8.5.0"
+version: "8.6.0"
 type: "governance/provider"
 status: "active"
 owner: "Governance Architect"
@@ -80,7 +80,7 @@ evidence named in Gaps and Fallbacks.
 | Codex | `.agents/skills/*/SKILL.md` | Skills read from `.agents/skills` up to the repository root | adopted as the common Skill source |
 | Codex | `agents/openai.yaml` in a Skill | display and `allow_implicit_invocation` metadata | generated; implicit invocation off |
 | Antigravity | `AGENTS.md` (workspace root) | workspace root instructions loaded up to repository root; nested `docs/**/AGENTS.md` are not auto-rediscovered on file access | adopted as the common entrypoint; nested folder routing requires explicit root routing |
-| Antigravity | native `hooks.json` under `.agents/` | official events `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` | adapter implemented (`scripts/harness/antigravity-hook-adapter.py`, `A06-HOOKS`); it denies a force push and takes the two delivery limits from the Claude guard, in the stricter of the POSIX and PowerShell readings and in the directory that the command names; no native `hooks.json` is configured under `.agents/`; live runtime `NOT_RUN` |
+| Antigravity | native `hooks.json` under `.agents/` | official events `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` | adapter implemented (`scripts/harness/antigravity-hook-adapter.py`, `A06-HOOKS`); it takes the two delivery limits from the Claude guard, in the stricter of the POSIX and PowerShell readings and in the directory that the command names; `.agents/hooks.json` registers it for `PreToolUse` on `run_command` only. By the [hook documentation](https://antigravity.google/docs/hooks), Antigravity ignores a hook that fails, times out or is not trusted, so the guard fails open there, and the native pre-push guard stays the backstop. The documentation does not name the directory in which a hook runs; the relative command needs the workspace root, so open the repository root, not a subfolder, as the workspace. Live runtime `NOT_RUN` |
 | Antigravity | `.agents/rules/*.md` and `.agents/agents/*.md` | provider-native rules (explicit `trigger`) and subagent definitions | planned (`A06-HOOKS`); native-asset syntax preserved without common Markdown envelope |
 | Antigravity | `.agents/skills/*/SKILL.md` | Skills discovered under `.agents/skills/` | shared common Skill source; live Antigravity loading requires separate observation |
 
@@ -294,7 +294,7 @@ no multiple-provider review is added to ordinary changes or CI events.
   another name (`hash`, `PATH`), a numeric word before a separated
   redirect, a redirect glued to a control operator, HEAD moves other than
   `checkout` and `switch`, an unknown global option in front of a
-  `checkout`, clients other than Claude, and the GitHub web interface and
+  `checkout`, clients other than Claude and Antigravity, and the GitHub web interface and
   API. The guard reads plain forms only, so this list is not exhaustive. `git send-pack` runs no
   pre-push hook, so its unread forms have no backstop. For pushes the native
   pre-push guard is the backstop once each clone runs

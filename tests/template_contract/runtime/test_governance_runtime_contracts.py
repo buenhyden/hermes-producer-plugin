@@ -42,7 +42,7 @@ class GovernanceTopologyTests(GovernanceRuntimeContractTestsBase):
             {"evaluations", "governance", "knowledge", "prompts", "roles", "skills"},
             directories,
         )
-        self.assertEqual({"README.md"}, files)
+        self.assertEqual({"README.md", "hooks.json"}, files)
 
 
 class ReadmeIndexCoverageTests(unittest.TestCase):
