@@ -1,6 +1,6 @@
 ---
 title: "Execute the Hermes source move"
-version: "1.2.0"
+version: "1.2.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "System Architect"
@@ -72,6 +72,8 @@ User instruction received on 2026-12-23: the user was shown the version rule for
 
 User instruction received on 2026-12-23, after the report before the commit, in Korean. In English: "Correct the wording of REQ-0002 as above, then commit this change, push the branch `feat/hermes-source-move` and create a pull request in `hermes-producer-plugin`." The report proposed 9 own files of the plugin and 11 shared modules in place of 12 Producer-owned files. It approves no merge, tag, installation or removal.
 
+User instruction received on 2026-12-23, after the hosted checks of `831326c` passed, in Korean. In English: "Merge the latest main into the branch of #61, add the record above and push, then merge into main of `hermes-producer-plugin` if all remote checks pass." It approves that merge. It approves no tag, installation or removal.
+
 ###### Differences from A
 
 These files differ from `8de84e1`. The frozen copy in A keeps its own bytes.
@@ -107,8 +109,8 @@ The bundle differs from tag `v0.4.11` in `winfs.py` only.
 - Version judgment under Versioning R13: the version policy goes to 7.0.0, because its rule on who owns the product version changes meaning. The form contract goes to 1.0.1, because it only drops an exception whose target is gone.
 - No tool watches the three packages for updates or advisories yet. Dependabot does not read a lock with this name, and the audit of this repository reads only active manifests. The owner chooses the watch before WU4.
 - The policies [CI/CD Workflow](../../../00.workspace/03.process/0001-ci-cd-workflow.md), [Git Workflow](../../../00.workspace/03.process/0003-git-workflow.md) and the control plane description list the conditional jobs without `linux-attester`. Nothing they state is wrong, and the approval of the user does not cover them.
-- The Windows suites have not run on this change. The hosted job runs them on the pull request.
 - REQ-0002 named 12 Producer-owned files. The user approved the correction to 9 own files of the plugin and 11 shared modules. Its meaning does not change, so it goes to 1.0.1 and stays approved.
+- Medium security finding after the commit, also present in the source at `8de84e1`: `_charset` in `source_check.py` accepts any text encoding that a page names. `punycode` takes quadratic time, 5 seconds for 320 KB, and a page may have 2 MB, so a hostile page can hold up signing. It gives no way to forge a signature or read a key. It is outside a move that keeps behavior; a separate change must limit the encodings before the first tag.
 - WU4 has not started.
 
 #### Verification Evidence
@@ -148,10 +150,11 @@ The bundle differs from tag `v0.4.11` in `winfs.py` only.
 | EVD-0029 | AC-0002 | WU3 | automated | The 226 contract test modules after those two corrections, second full run beside the changed profile | Linux, Python 3.12 | `xargs -a modules.txt -P 5 -I{} python3 -m unittest {}` | 1 | FAIL | 225 modules passed. `test_execution_resources` did not stop a real systemd unit in time in one cleanup. This change does not touch that code or its test, and the module passed in the first full run | true | none |
 | EVD-0030 | AC-0002 | WU3 | automated | The three modules that failed in either full run, after the second run | Linux, Python 3.12 | `python3 -m unittest tests.template_contract.lifecycle.test_lifecycle_rename_events tests.template_contract.profiles.test_shell_lint_corpus tests.template_contract.runtime.test_execution_resources` | 0 | PASS | All passed. `test_execution_resources` alone also passed three times before. No single full run passed all 226 modules | true | EVD-0028; EVD-0029 |
 | EVD-0031 | AC-0002 | WU3 | automated | The WU3 change before the last three rows were written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` | 0 | PASS | All 26 members passed | true | none |
+| EVD-0032 | AC-0003 | WU3 | automated | Commit `831326c`, pull request 61 | Hosted `windows-2022`, workflow run 51338840451 | `python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py` | 0 | PASS | `windows-producer` passed. `windows-portability` and `linux-attester` of the same run passed too | true | EVD-0021 |
 
 ##### Resolution Links
 
-EVD-0002 and EVD-0004 resolve EVD-0003, EVD-0006 resolves EVD-0005, EVD-0010 resolves EVD-0008, and EVD-0017 resolves EVD-0014. EVD-0022 resolves EVD-0015, and EVD-0030 resolves EVD-0028 and EVD-0029. EVD-0021 waits for the hosted run. The other rows record no earlier failure.
+EVD-0002 and EVD-0004 resolve EVD-0003, EVD-0006 resolves EVD-0005, EVD-0010 resolves EVD-0008, and EVD-0017 resolves EVD-0014. EVD-0022 resolves EVD-0015, and EVD-0030 resolves EVD-0028 and EVD-0029. EVD-0032 resolves EVD-0021. The other rows record no earlier failure.
 
 #### Acceptance Decision
 
@@ -161,13 +164,13 @@ EVD-0002 and EVD-0004 resolve EVD-0003, EVD-0006 resolves EVD-0005, EVD-0010 res
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0004; EVD-0006; EVD-0007; EVD-0009; EVD-0010; EVD-0011; EVD-0012; EVD-0013 | Waits for the final approval of the user | none | System Architect | none |
 | AC-0002 | undecided | pending | EVD-0015; EVD-0019; EVD-0022; EVD-0023; EVD-0024; EVD-0028; EVD-0029; EVD-0030; EVD-0031 | Waits for the merge of WU3 | none | Developer | none |
-| AC-0003 | undecided | pending | EVD-0014; EVD-0016; EVD-0017; EVD-0018; EVD-0020; EVD-0021; EVD-0025 | Waits for the hosted Windows result and WU4 | none | Developer | none |
+| AC-0003 | undecided | pending | EVD-0014; EVD-0016; EVD-0017; EVD-0018; EVD-0020; EVD-0021; EVD-0025; EVD-0032 | Waits for the hosted Windows result and WU4 | none | Developer | none |
 | AC-0004 | undecided | pending | none | Waits for WU4 | none | Platform Engineer | none |
 | AC-0005 | undecided | pending | EVD-0026; EVD-0027 | Waits for the merge of WU3 | none | Developer | none |
 
 ##### Remaining Conditions
 
-The hosted checks and the merge of WU3, then WU4 and the final approval of the user.
+The encoding limit, the advisory watch, then WU4 and the final approval of the user.
 
 #### Handoff
 
@@ -180,7 +183,7 @@ The hosted checks and the merge of WU3, then WU4 and the final approval of the u
 
 ##### Next Owner
 
-The user decides on the merge of WU3 after the hosted Windows and Linux jobs pass.
+Developer limits the page encodings in a separate change after the merge of WU3.
 
 ## 관계와 출처
 

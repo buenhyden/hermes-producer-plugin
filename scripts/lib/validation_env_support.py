@@ -16,7 +16,11 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from workspace_platform import acquire_file_lock, release_file_lock
+from workspace_platform import (
+    acquire_file_lock,
+    release_file_lock,
+    windows_path_is_private,
+)
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -51,15 +55,22 @@ def git(cwd: Path, *args: str) -> str:
 
 
 def private_dir(path: Path) -> Path:
-    """Create or accept a directory only when it is a real directory owned by us, mode 0700."""
+    """Create or accept only a real directory that no other user owns or can open.
+
+    POSIX reads the owner and mode 0700; Windows reads the owner and access list.
+    """
     with contextlib.suppress(FileExistsError):
         path.mkdir(mode=0o700, parents=True)
     info = path.lstat()
-    if not stat.S_ISDIR(info.st_mode):
-        raise EnvError(
-            "ENV_UNSAFE", f"{path} is not a private directory owned by this user"
-        )
-    if hasattr(os, "getuid") and (info.st_uid != os.getuid() or info.st_mode & 0o077):
+    private = stat.S_ISDIR(info.st_mode)
+    if private and os.name == "nt":
+        # A junction passes S_ISDIR, so reject every reparse point.
+        private = not (
+            info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        ) and windows_path_is_private(path)
+    elif private:
+        private = info.st_uid == os.getuid() and not info.st_mode & 0o077
+    if not private:
         raise EnvError(
             "ENV_UNSAFE", f"{path} is not a private directory owned by this user"
         )
@@ -77,6 +88,9 @@ def hold_lock(directory: Path, exclusive: bool = True) -> int | None:
     except BlockingIOError:
         os.close(fd)
         return None
+    except OSError:
+        os.close(fd)
+        raise
     return fd
 
 

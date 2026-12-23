@@ -8,6 +8,8 @@ unsupported boundaries explicit rather than silently succeeding.
 from __future__ import annotations
 
 import contextlib
+import ctypes as ct
+import errno
 import os
 import platform
 import re
@@ -17,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from ctypes import wintypes as wt
 from pathlib import Path
 
 try:
@@ -31,6 +34,43 @@ except ImportError:  # pragma: no cover - POSIX
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
+
+
+class _Overlapped(ct.Structure):
+    _fields_ = [
+        ("internal", ct.c_void_p),
+        ("internal_high", ct.c_void_p),
+        ("offset", wt.DWORD),
+        ("offset_high", wt.DWORD),
+        ("event", wt.HANDLE),
+    ]
+
+
+if msvcrt is not None:
+    _kernel = ct.WinDLL("kernel32", use_last_error=True)
+    _security = ct.WinDLL("advapi32", use_last_error=True)
+    _kernel.LockFileEx.argtypes = [wt.HANDLE] + [wt.DWORD] * 4 + [ct.c_void_p]
+    _kernel.UnlockFileEx.argtypes = [wt.HANDLE] + [wt.DWORD] * 3 + [ct.c_void_p]
+    _kernel.GetCurrentProcess.restype = wt.HANDLE
+    _kernel.CloseHandle.argtypes = [wt.HANDLE]
+    _kernel.LocalFree.argtypes = [ct.c_void_p]
+    _kernel.LocalFree.restype = ct.c_void_p
+    _security.OpenProcessToken.argtypes = [wt.HANDLE, wt.DWORD, ct.c_void_p]
+    _security.GetTokenInformation.argtypes = [
+        wt.HANDLE,
+        ct.c_int,
+        ct.c_void_p,
+        wt.DWORD,
+        ct.c_void_p,
+    ]
+    _security.ConvertSidToStringSidW.argtypes = [ct.c_void_p, ct.c_void_p]
+    _security.GetAce.argtypes = [ct.c_void_p, wt.DWORD, ct.c_void_p]
+    _security.GetNamedSecurityInfoW.argtypes = [
+        wt.LPCWSTR,
+        ct.c_int,
+        wt.DWORD,
+    ] + [ct.c_void_p] * 5
+    _security.GetNamedSecurityInfoW.restype = wt.DWORD
 
 DEFAULT_KILL_SIGNAL = getattr(signal, "SIGKILL", signal.SIGTERM)
 _RELATIVE_RE = re.compile(
@@ -94,7 +134,7 @@ def resolve_node_entrypoint(
 def acquire_file_lock(
     fd: int, *, exclusive: bool = True, blocking: bool = False
 ) -> None:
-    """Acquire an advisory lock on `fd` or raise BlockingIOError / OSError."""
+    """Acquire an advisory lock on `fd`; raise BlockingIOError only when another holds it."""
     if fcntl is not None:
         flags = fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH
         if not blocking:
@@ -102,15 +142,17 @@ def acquire_file_lock(
         fcntl.flock(fd, flags)
         return
     if msvcrt is not None:
-        if os.fstat(fd).st_size == 0:
-            os.lseek(fd, 0, os.SEEK_SET)
-            os.write(fd, b"\x00")
-        os.lseek(fd, 0, os.SEEK_SET)
-        mode = msvcrt.LK_LOCK if blocking else msvcrt.LK_NBLCK
-        try:
-            msvcrt.locking(fd, mode, 1)
-        except OSError as exc:
-            raise BlockingIOError(str(exc)) from exc
+        # msvcrt.locking has no shared mode and gives up after ten seconds. Polling
+        # keeps Ctrl+C working, which a wait inside LockFileEx would not.
+        flags = 1 | (2 if exclusive else 0)  # FAIL_IMMEDIATELY | EXCLUSIVE_LOCK
+        handle = msvcrt.get_osfhandle(fd)
+        while not _kernel.LockFileEx(handle, flags, 0, 1, 0, ct.byref(_Overlapped())):
+            error = ct.get_last_error()
+            if error != 33:  # ERROR_LOCK_VIOLATION
+                raise ct.WinError(error)
+            if not blocking:
+                raise BlockingIOError(errno.EAGAIN, "another handle holds the lock")
+            time.sleep(0.05)
         return
     raise NotImplementedError("No supported file-locking primitive on this platform")
 
@@ -121,11 +163,81 @@ def release_file_lock(fd: int) -> None:
         fcntl.flock(fd, fcntl.LOCK_UN)
         return
     if msvcrt is not None:
-        os.lseek(fd, 0, os.SEEK_SET)
-        with contextlib.suppress(OSError):
-            msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        handle = msvcrt.get_osfhandle(fd)
+        if not _kernel.UnlockFileEx(handle, 0, 1, 0, ct.byref(_Overlapped())):
+            error = ct.get_last_error()
+            if error != 158:  # ERROR_NOT_LOCKED
+                raise ct.WinError(error)
         return
     raise NotImplementedError("No supported file-locking primitive on this platform")
+
+
+def _sid_text(sid: int) -> str:
+    text = wt.LPWSTR()
+    if not _security.ConvertSidToStringSidW(sid, ct.byref(text)):
+        raise ct.WinError(ct.get_last_error())
+    try:
+        return text.value
+    finally:
+        _kernel.LocalFree(text)
+
+
+def _current_user_sid() -> str:
+    token = wt.HANDLE()
+    if not _security.OpenProcessToken(
+        _kernel.GetCurrentProcess(),
+        0x8,
+        ct.byref(token),  # TOKEN_QUERY
+    ):
+        raise ct.WinError(ct.get_last_error())
+    try:
+        buffer = ct.create_string_buffer(
+            256
+        )  # TOKEN_USER and a SID of at most 68 bytes
+        size = wt.DWORD()
+        if not _security.GetTokenInformation(token, 1, buffer, 256, ct.byref(size)):
+            raise ct.WinError(ct.get_last_error())
+        return _sid_text(ct.c_void_p.from_buffer(buffer).value)
+    finally:
+        _kernel.CloseHandle(token)
+
+
+def windows_path_is_private(path: Path) -> bool:
+    """Whether only this user, SYSTEM and Administrators own or can open `path`.
+
+    Any other trustee, an absent access list and an unknown entry type all count
+    as not private. An unreadable descriptor raises OSError.
+    """
+    trusted = {_current_user_sid(), "S-1-5-18", "S-1-5-32-544"}
+    owner, dacl, descriptor = ct.c_void_p(), ct.c_void_p(), ct.c_void_p()
+    status = _security.GetNamedSecurityInfoW(
+        os.fspath(path),
+        1,  # SE_FILE_OBJECT
+        0x1 | 0x4,  # OWNER | DACL
+        ct.byref(owner),
+        None,
+        ct.byref(dacl),
+        None,
+        ct.byref(descriptor),
+    )
+    if status:
+        raise ct.WinError(status)
+    try:
+        if not dacl or _sid_text(owner.value) not in trusted:
+            return False
+        trusted |= {"S-1-3-4", "S-1-3-0"}  # OWNER RIGHTS and CREATOR OWNER
+        for index in range(ct.c_ushort.from_address(dacl.value + 4).value):
+            entry = ct.c_void_p()
+            if not _security.GetAce(dacl, index, ct.byref(entry)):
+                raise ct.WinError(ct.get_last_error())
+            kind = ct.c_ubyte.from_address(entry.value).value
+            if kind == 1:  # ACCESS_DENIED_ACE only removes access
+                continue
+            if kind != 0 or _sid_text(entry.value + 8) not in trusted:
+                return False
+        return True
+    finally:
+        _kernel.LocalFree(descriptor)
 
 
 @contextlib.contextmanager
