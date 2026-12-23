@@ -1,6 +1,6 @@
 ---
 title: "Execute derived contract suite repair and agent template update"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -74,10 +74,12 @@ On 2026-12-22 the user approved four notes for `scripts/AGENTS.md` with a commit
 | EVD-0005 | AC-0002 | WU2 | automated | The release PR body command of `release.yml` with the current PR template, on `main` `5646994` | Windows, Python 3.12 | `python scripts/setup/render-release-pr-body.py --template .github/PULL_REQUEST_TEMPLATE.md` | 1 | FAIL | The renderer looks for template text that the PR form no longer has, so the prepare job of the release workflow stops after it pushes its branch. Four tests that detect this were skipped by WU2 | true | none |
 | EVD-0006 | AC-0001 | WU1 | review | PR #39 (`18c2c22`) and the current files | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported | true | none |
 | EVD-0007 | AC-0003 | WU3 | review | PR #39 (`18c2c22`) and the current files | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported | true | none |
+| EVD-0008 | AC-0002 | WU2 | automated | The delivery workflow module on `main` `fc05c15`, with the four tests that WU2 had skipped | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.delivery.test_delivery_workflows` | 0 | PASS | The module passed. SPEC-0072 (PR #42) repaired the renderer and removed the skips | true | EVD-0005 |
+| EVD-0009 | AC-0002 | WU2 | automated | 229 contract modules on `main` `fc05c15` | WSL Ubuntu, Python 3.12, a time limit of 1500 seconds for each module | `xargs -a modules.txt -P 5 -I{} python3 -m unittest {}` | 0 | PASS | All 229 modules passed. `test_parallel_dispatch` and `test_parallel_codex_standin` did not run, because two leftover reservations hold the shared pool | true | none |
 
 ##### Resolution Links
 
-EVD-0005 is open. The run in EVD-0002 did not exit 0 as a whole: 225 of 228 modules passed, and the other three passed only in later runs, so that row does not show one clean run. A new full run on the repaired revision replaces it.
+EVD-0008 resolves EVD-0005. The run in EVD-0002 did not exit 0 as a whole: 225 of 228 modules passed, and the other three passed only in later runs, so that row does not show one clean run. EVD-0009 is a clean run of 229 modules on the repaired revision, without the two modules that need the shared pool.
 
 #### Acceptance Decision
 
@@ -86,12 +88,12 @@ EVD-0005 is open. The run in EVD-0002 did not exit 0 as a whole: 225 of 228 modu
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | accept | accepted | EVD-0004; EVD-0006 | Every member of the changed profile passed | Repository owner | Governance Architect | none |
-| AC-0002 | undecided | pending | none | The review found that four skipped tests hide a defect in the release workflow | none | Governance Architect | none |
+| AC-0002 | undecided | pending | none | The release PR body is repaired. Two modules still need a run with an empty pool | none | Governance Architect | none |
 | AC-0003 | accept | accepted | EVD-0001; EVD-0007 | The generated agents matched the template | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872799f`. On 2026-12-22 the user instructed the review and approval of this package. AC-0002 stays pending until the release PR body is repaired and a full run passes. The Task stays `in-progress`: it is a behavior Task, and its evidence has no recorded RED row, which completion requires. The failures seen before the change are described only in prose, and no row is added afterwards to replace them.
+The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872799f`. On 2026-12-22 the user instructed the review and approval of this package. SPEC-0072 repaired the release PR body. AC-0002 stays pending until `test_parallel_dispatch` and `test_parallel_codex_standin` pass on the current `main` with an empty pool. The Task stays `in-progress`: it is a behavior Task, and its evidence has no recorded RED row, which completion requires. The failures seen before the change are described only in prose, and no row is added afterwards to replace them.
 
 #### Handoff
 

@@ -15,7 +15,12 @@ if str(ROOT / "scripts/validation") not in sys.path:
 
 import docs_relations  # noqa: E402
 import importlib.util  # noqa: E402
-from tests.template_contract.support.derived_workspace import needs_template_document  # noqa: E402
+from tests.template_contract.support.derived_workspace import (  # noqa: E402
+    absent_in_derived,
+    needs_template_document,
+)
+
+TEMPLATE_REQ = "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -213,9 +218,6 @@ class RequirementDownstreamTests(unittest.TestCase):
             self.assertEqual([], docs_relations.downstream_findings(root))
             derive_owners.derive(root)
 
-    @needs_template_document(
-        "docs/01.requirements/0001-agentic-sdlc-template-governance.md"
-    )
     def test_spec_consumers_are_derived_and_never_written(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -244,6 +246,8 @@ class RequirementDownstreamTests(unittest.TestCase):
         }
         for name, citation in cases.items():
             with self.subTest(name), tempfile.TemporaryDirectory() as directory:
+                if absent_in_derived(TEMPLATE_REQ):
+                    self.skipTest(f"template document not held here: {TEMPLATE_REQ}")
                 root = self.copy(directory)
                 (root / "docs/03.specs/0064-workspace-master-adoption").mkdir(
                     parents=True
