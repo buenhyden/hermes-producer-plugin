@@ -1,10 +1,10 @@
 ---
 title: "Architecture Hub"
-version: "4.1.1"
+version: "4.1.2"
 type: "common/readme"
 status: "active"
 owner: "System Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Architecture Hub
@@ -40,7 +40,7 @@ superseded된 ADR 본문은 active decision log에 남지 않으며, 그 이동�
 | Path | Purpose |
 | --- | --- |
 | [01.descriptions](./01.descriptions/) | Producer ingest 경계 검토 초안 |
-| [02.decisions](./02.decisions/) | A 공유 코드 핀 고정 제안 |
+| [02.decisions](./02.decisions/) | Hermes 정본 위치 결정과 A 공유 코드 핀 고정 제안 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

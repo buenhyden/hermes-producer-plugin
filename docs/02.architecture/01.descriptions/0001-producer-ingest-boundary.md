@@ -1,6 +1,6 @@
 ---
 title: "Research Producer ingest boundary"
-version: "0.1.3"
+version: "0.2.0"
 type: "sdlc/architecture-description"
 status: "draft"
 owner: "System Architect"
@@ -20,7 +20,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### System Boundary
 
-Windows Producer submits collection evidence and local report content to the existing Gateway ingest endpoint. `hy-home.docker` (A) owns storage, signing and n8n delivery. B owns reception, Vault and required Export ACKs.
+Windows Producer submits collection evidence and local report content to the existing Gateway ingest endpoint. `hy-home.docker` (A) owns storage, signing and n8n delivery. B owns reception, Vault and required Export ACKs. ADR-0031 proposes to move the source of the Attester here; A keeps its operation and its key.
 
 ##### Constraints
 
@@ -30,7 +30,7 @@ Use the pinned Rev 16 inputs. This is a native Windows, standard-library-first P
 
 ##### Building Blocks
 
-The Producer owns 12 files. The eight shared files are verified build inputs from A, not source copies maintained here. The 20-member ZIP does not include the separate v3 prompt.
+The Producer owns 12 files. Until the handover of ADR-0031, the eight shared files are verified build inputs from A, not source copies maintained here. The Attester then becomes a second component with its own archive, and no Attester code enters the ZIP. The 20-member ZIP does not include the separate v3 prompt.
 
 ##### Interfaces
 
@@ -57,13 +57,13 @@ Two builds with identical inputs must produce identical ZIPs and 20 matching mem
 
 ##### Trade-offs
 
-External shared-input pins add a build dependency but prevent drift from the Attester consumer.
+External shared-input pins add a build dependency and did not prevent drift between the two repositories. One source for both components replaces them.
 
 #### Decisions and Adoption
 
 ##### Decisions
 
-[Pin shared inputs instead of forking](../02.decisions/0030-pinned-shared-inputs.md) is a proposal pending approval.
+[Keep the canonical Hermes source here](../02.decisions/0031-canonical-hermes-source.md) is a proposal pending approval. [Pin shared inputs instead of forking](../02.decisions/0030-pinned-shared-inputs.md) describes the pin until the handover and is not to be accepted.
 
 ##### Adoption Boundaries
 
@@ -84,8 +84,10 @@ This draft records the local review scope. Independent verification and the rele
 | REQ-0001-NFR-0002 | AD-0001 | Use only authorized source metadata and synthetic data for local QA. |
 | REQ-0001-NFR-0003 | AD-0001 | Keep validation local and capture non-sensitive status and bundle digests. |
 | REQ-0002-FR-0001 | AD-0001 | Preserve report bytes, hashes, receipts and failure semantics. |
-| REQ-0002-FR-0002 | AD-0001 | Consume the eight shared files from A only as hash-pinned inputs. |
+| REQ-0002-FR-0002 | AD-0001 | Consume a shared file of A only as a hash-pinned input until the handover. |
+| REQ-0002-FR-0003 | AD-0001 | Hold both components and their shared modules in one source tree. |
 | REQ-0002-NFR-0001 | AD-0001 | Use ingest privileges only; do not read production data during local QA. |
+| REQ-0002-NFR-0002 | AD-0001 | Keep the Attester a separate component without an operational key. |
 
 ## 관계와 출처
 
