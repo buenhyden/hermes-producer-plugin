@@ -1,6 +1,6 @@
 ---
 title: "Execute prompt contract economy"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -74,6 +74,7 @@ User instruction received on 2026-12-23: analyze the prompts under .agents/promp
 | EVD-0002 | AC-0002 | WU2 | automated | The new test on the corrected draft | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_knowledge_prompt_consumption` | 0 | PASS | All 8 tests passed | true | EVD-0001 |
 | EVD-0003 | AC-0002 | WU2 | automated | 141 runtime, workspace, document and prompt consumer modules; the three that timed out on the busy host run again alone | WSL Ubuntu, Python 3.12 | `python3 -m unittest <module>` | 0 | PASS | 138 modules passed at once and three passed alone | true | none |
 | EVD-0004 | AC-0001 | WU1 | review | The prompt contracts, the dispatch draft, the test and this package | Independent code reviewer, read-only | review | n/a | PASS | Approve. Its one finding on the promotion target and its wording advice are applied | true | none |
+| EVD-0005 | AC-0001 | WU1 | automated | The staged change of commit `6d25217`, run by the pre-commit hook | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every member of the changed profile passed | true | none |
 
 ##### Resolution Links
 
