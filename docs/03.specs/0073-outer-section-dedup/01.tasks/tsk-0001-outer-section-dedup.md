@@ -1,6 +1,6 @@
 ---
 title: "Execute outer section deduplication"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Docs Governance"
@@ -77,6 +77,7 @@ User instruction received on 2026-12-23: clean up duplicated sections, titles an
 | EVD-0004 | AC-0002 | WU2 | automated | 230 modules before the review corrections, `test_parallel_dispatch` left out; the three failures of the busy host run again alone | WSL Ubuntu, Python 3.12 | `python3 -m unittest <module>` | 0 | PASS | 226 modules passed at once and three passed alone; EVD-0005 holds the last one | true | none |
 | EVD-0005 | AC-0002 | WU2 | automated | The Codex stand-in module on this change and on `main` (`3cc92c5`) | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_parallel_codex_standin` | 1 | FAIL | Both failed with `aggregate execution capacity is reserved`, while the shared pool held two reservations | false | none |
 | EVD-0006 | AC-0001 | WU1 | review | The change after two corrections | Independent code reviewer, read-only | review | n/a | PASS | No semantic finding is open. The reviewer asked for the evidence rows of this table | true | none |
+| EVD-0007 | AC-0001 | WU1 | automated | The staged change of commit `d882855`, run by the pre-commit hook | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every member of the changed profile passed | true | none |
 
 ##### Resolution Links
 
