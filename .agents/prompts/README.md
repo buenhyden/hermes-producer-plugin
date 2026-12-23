@@ -1,10 +1,10 @@
 ---
 title: "Prompt Contracts Index"
-version: "3.0.3"
+version: "3.0.4"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Prompt Contracts Index
@@ -54,9 +54,9 @@ Registry 프로필을 명명합니다.
 
 | Path | Purpose |
 | --- | --- |
-| [agent-handoff.md](./agent-handoff.md) | Agent Handoff Contract |
-| [commit-message.md](./commit-message.md) | Commit Message Draft Contract |
-| [scoped-task.md](./scoped-task.md) | Scoped Task Contract |
+| [agent-handoff.md](./agent-handoff.md) | 쓰기 전 요청 브리핑, 세션·런타임 사이의 인계와 재개 |
+| [commit-message.md](./commit-message.md) | staged 변경에서 커밋 메시지 초안 작성 |
+| [scoped-task.md](./scoped-task.md) | subagent나 Skill에 맡기는 단위 작업 요청 |
 
 ##### Owners
 

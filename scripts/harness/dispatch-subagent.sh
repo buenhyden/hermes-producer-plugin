@@ -57,13 +57,16 @@ leaves nothing blank without stating why.
 - Type: \`${TYPE}\`
 - Slug: \`${SLUG}\`
 - Question: state the one outcome this unit exists to produce
-- Role: select from \`.agents/roles/README.md\`
+- Goal and out of scope: the intended result and the adjacent work it must not do
 - Owning Spec and Task: copy from the assigning Task
-- Read scope: the exact paths this unit may read
-- Change scope: the exact paths it may change; empty means read-only
+- Role: select from \`.agents/roles/README.md\`
+- Path scope: the exact paths it may read, the exact paths it may write (none means read-only), and the named writer
+- Approval context: reference, action and scope of the current instruction, or none
+- Redaction state: who attests that the request and output content is secret-free
 - Success criteria: the observable result a reader can check without asking
-- Out of scope: the adjacent work it must not do
-- Budget: applicable iteration, invocation, retry, token and actual spend ceilings; technical timeout or cancellation purpose when present. No work deadline or verification reserve approval
+- Required reads: the list below, plus any this assignment adds
+- Source extent: the supplied source with its edition, requirement IDs and sections read, or none
+- Budget: actual enforced or authorized limits, or none
 - Stop conditions: as stated by the contract, plus any this assignment adds
 
 ## Required Reading

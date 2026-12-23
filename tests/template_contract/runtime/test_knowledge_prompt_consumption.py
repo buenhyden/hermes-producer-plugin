@@ -180,6 +180,18 @@ class ConsumerTraceTests(unittest.TestCase):
                     offenders.append(f"{name}: carries a lifecycle token {token!r}")
         self.assertEqual([], offenders)
 
+    def test_the_dispatch_draft_lists_every_scoped_task_field(self) -> None:
+        """The draft instantiates the contract, so it may not drop a field."""
+
+        table = body(".agents/prompts/scoped-task.md").partition("#### Inputs")[2]
+        table = table.partition("#### Output Contract")[0]
+        fields = re.findall(r"^\| (?!Field |---)([^|]+?) \|", table, re.MULTILINE)
+        self.assertGreater(len(fields), 5)
+        draft = (ROOT / "scripts/harness/dispatch-subagent.sh").read_text(
+            encoding="utf-8"
+        )
+        self.assertEqual([], [name for name in fields if f"- {name}: " not in draft])
+
     def test_prompts_do_not_restate_a_registered_section_list(self) -> None:
         """A prompt names a Stage 99 profile; restating its sections forks the form."""
 

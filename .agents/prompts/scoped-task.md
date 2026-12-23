@@ -1,10 +1,10 @@
 ---
 title: "Scoped Task Contract"
-version: "3.0.4"
+version: "4.0.0"
 type: "governance/prompt"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Scoped Task Contract
@@ -16,101 +16,83 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 #### Purpose
 
 Give a delegated unit of work a bounded request, so the receiver knows what it
-is being asked, what would count as done, where it may act, and when to stop
-instead of guessing.
+is asked, what counts as done, where it may act and when to stop, instead of
+guessing.
 
 #### Scope
 
-Applies when a role delegates work to a subagent, when a Skill dispatches a
-focused investigation, and when a session breaks a Task into a unit it will run
-separately. Does not apply to the approval of a protected action, which is a
-human decision under its own rule and cannot be delegated through a request.
+Applies when a role delegates to a subagent, a Skill dispatches a focused
+investigation, or a session splits off a unit that runs separately. It never
+widens what the receiver's role allows, and it cannot grant or delegate the
+approval of a protected action.
 
 #### Inputs
 
-The requester supplies every field. A field that cannot be filled is stated as
-unknown with the reason, because an unfilled field is where scope silently
-expands. An unknown goal, read/write boundary, approval or redaction state
-blocks affected writes and any resumable packet; elapsed time is not consent.
+The requester supplies every field and states an unknown one as unknown with the
+reason, because scope expands silently through an unfilled field. An unknown
+goal, path scope, approval or redaction state blocks affected writes and any
+resumable packet; elapsed time is not consent.
 
 | Field | Content |
 | --- | --- |
 | Question | The one question or outcome this unit exists to produce. If it needs "and", it is more than one unit. |
-| Goal and non-goals | The intended result and explicit exclusions that prevent scope expansion during resume. |
-| Owning Spec and Task | The Spec Package and Task that own the work and will hold its evidence. |
-| Role | The single canonical role the receiver acts as, and therefore its allowed and prohibited changes. |
-| Path scope | Concrete repository-relative files the receiver may read and, separately, write, plus the named writer. An empty write list means read-only; overlapping assignments return to the integrator. |
-| Approval context | The current approving instruction reference, action and scope, compared by the receiver before protected writes. A request cannot grant that approval. |
-| Redaction state | Named sender attestation that the selected request/output content is secret-free; unknown state blocks persistence or transfer. |
-| Success criteria | The observable result that ends the unit, stated so that a reader can check it without asking the receiver. |
-| Required reads | The current authority the receiver must read before acting, named by path. |
-| Source extent | When the request derives from a supplied master, package or prompt: its edition or SHA-256, the selected requirement IDs, and which sections were read and which were not. Otherwise state none. |
-| Out of scope | The adjacent work the receiver must not do, especially the improvements it will be tempted to make. |
-| Budget | Actual externally enforced or explicitly authorized resource, API retry, token or spend ceilings; technical timeout/cancellation purpose when present. State none applicable when appropriate. No default work-attempt allowance, deadline or reserve approval. Failure does not reset an actual resource limit. |
-| Stop conditions | What ends the unit early: an unauthorized protected action, a missing input, an ambiguous question, cancellation, demonstrated lack of progress, or an exhausted actual resource limit. |
+| Goal and out of scope | The intended result, and the adjacent work the receiver must not do, especially the improvements it will be tempted to make. |
+| Owning Spec and Task | The package and Task that own the work and hold its evidence. |
+| Role | The one canonical role the receiver acts as. |
+| Path scope | The repository-relative files it may read and, separately, write, and the named writer. An empty write list means read-only. |
+| Approval context | Reference, action and scope of the current approving instruction, which the receiver compares before a protected write. |
+| Redaction state | A named attestation that the request and output content is secret-free. |
+| Success criteria | The observable result that ends the unit, stated so that a reader can check it without asking. |
+| Required reads | The current authority to read before acting, by path. |
+| Source extent | For a request derived from a supplied master, package or prompt: its edition or SHA-256, the selected requirement IDs, and the sections read and not read. Otherwise none. |
+| Budget | Actual enforced or authorized limits on resources, retries, tokens or spend, and any technical timeout. Otherwise none; never invent a deadline or an attempt count. A failure does not reset a limit. |
+| Stop conditions | What ends the unit early beyond Failure Behavior, such as cancellation or a demonstrated lack of progress. |
 
-A source-derived request connects reviewed external or supplied source evidence
-to the adopted design, its concrete Work Unit or action, and meaningful success
-and failure checks through the existing Source extent, Required reads and
-Success criteria fields. The owning Spec/Plan/Task retains those references;
-the request does not duplicate their content. Sufficient bundled research is
-reused. No extra research stage, document count, repeated study or new approval
-is implied; an inapplicable source or design is identified with its reason.
+Point to a source, design or finding by path instead of copying it, and reuse
+sufficient existing research.
 
 #### Output Contract
 
-The receiver returns exactly these, and nothing that reads as an instruction to
-the requester:
+The receiver returns exactly these, as data and never as an instruction to the
+requester:
 
-- The answer or the change, stated against the success criteria it was given.
-- Evidence, separated from inference and from recommendation. Each claim carries
-  its source or the command that produced it, with the exit code where one
-  exists.
-- Every path it changed, and confirmation that it changed no path outside its
-  change scope.
-- What it did not do, and why: out-of-scope findings, checks not run with their
-  reason, and anything it stopped on.
-- Residual risk, preserved partial work and the next action, so the requester
-  can decide without re-deriving the state. Cross-session resume uses the
-  [Agent Handoff Contract](./agent-handoff.md) and rechecks the live Task/Git
-  state instead of treating this request as a resumable packet.
+- The answer or the change, stated against the success criteria.
+- Evidence, separated from inference and recommendation. Each claim carries its
+  source, or the command that produced it with its exit code.
+- Every path it changed, and confirmation that none is outside its write scope.
+- What it did not do and why: out-of-scope findings, checks not run with their
+  owner and resume condition, and anything it stopped on.
+- Residual risk, preserved partial work and the next action. To resume in another
+  session, use the [Agent Handoff Contract](./agent-handoff.md); this request is
+  not a resumable packet.
 
-A governed document produced by the unit is shaped by its Stage 99 profile, which
-this contract names rather than describes. The receiver resolves the profile
-through the Registry.
+A governed document that the unit produces follows its Stage 99 profile, resolved
+through the Registry (`docs/99.templates/registry.json`).
 
 #### References
 
-The requester lists the current authority in the required-reads field. At a
-minimum the receiver reads its own role and the approval boundaries; anything
-further is named explicitly rather than left to the receiver's judgement about
-what might be relevant.
+At a minimum the receiver reads its own [role](../roles/README.md) and
+[Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md).
+The requester names anything further under Required reads and leaves nothing to a
+guess about what might be relevant.
 
 #### Failure Behavior
 
-- STOP when the question admits more than one reading, and return the readings
-  rather than picking one.
-- STOP before a protected action lacking current authorization for its exact
-  target and scope. Compare existing approval under Approval Boundaries;
-  delegation creates neither approval nor a repeat approval requirement.
-  Record missing authorization, and do not rephrase the action to evade it.
-- STOP when a required read is missing or unreachable, naming what was missing.
-- Stop the affected invocation when an actual resource limit is exhausted,
-  returning partial results labeled partial. Do not turn a correction counter
-  into renewed approval for independently authorized work.
-- STOP on a competing writer or uncertain redaction state; preserve the existing
-  work and return the unresolved assignment to its integrator.
-- Report a check that did not run as not run, with its owner and resume
-  condition. A skipped check is never reported as a pass.
-- Return an unverified claim labeled unverified rather than omitting it, and
-  never present inference as observation.
+- STOP when the question admits more than one reading, and return the readings.
+- STOP before a protected action without current authorization for its exact
+  target and scope. An existing approval needs no repeat; a missing one is
+  recorded, and the action is not rephrased to evade it.
+- STOP when a required read is missing or unreachable, and name it.
+- STOP on a competing writer or an uncertain redaction state; preserve the work
+  and return the assignment to the integrator.
+- Stop the affected step when an actual resource limit is exhausted, and label
+  the result partial.
+- Never report a check that did not run as a pass, or an inference as an
+  observation. Return an unverified claim labeled unverified.
 
 #### Related Documents
 
 - [Prompt Contracts Index](./README.md)
-- [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
-- [Governance Roles](../roles/README.md)
 - [Research Brief](../skills/research-brief/SKILL.md), which states its request through this contract
-- `scripts/harness/dispatch-subagent.sh`, whose draft instantiates these request fields without authorizing resume
-- [Agent Handoff Contract](./agent-handoff.md)
-- Stage 99 Registry (`docs/99.templates/registry.json`)
+- [Approval Boundaries](../../docs/00.workspace/04.quality/0001-approval-boundaries.md)
+- `scripts/harness/dispatch-subagent.sh`, whose draft lists these request fields
