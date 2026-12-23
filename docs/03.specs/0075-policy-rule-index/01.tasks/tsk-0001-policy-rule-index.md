@@ -1,8 +1,8 @@
 ---
 title: "Execute policy rule index"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Governance Architect"
 updated: "2026-12-23"
 layer: "specs"
@@ -68,6 +68,8 @@ User instruction received on 2026-12-23: proceed under the common contract and m
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | EVD-0001 | AC-0002 | WU1 | automated | The 17 contract modules that read either policy | WSL Ubuntu, Python 3.12 | `xargs -a modules.txt -P 5 -I{} python3 -m unittest {}` | 0 | PASS | All 17 modules passed | true | none |
 | EVD-0002 | AC-0002 | WU1 | review | Both policies and this package | Independent code reviewer, read-only | review | n/a | PASS | The reviewer compared every row with the text and confirmed that the text, rule IDs, other cells and quoted instructions are unchanged. The last two corrections, a size in the Plan and the writer clause of R16, follow the reviewer's own wording | true | none |
+| EVD-0003 | AC-0001 | WU1 | automated | The staged change of commit `0927781`, run by the pre-commit hook | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every selected member passed | true | none |
+| EVD-0004 | AC-0001 | WU1 | review | Both policies and this package | Independent code reviewer, read-only | review | n/a | PASS | The review in EVD-0002 also covered the package documents of this criterion | true | none |
 
 ##### Resolution Links
 
@@ -79,12 +81,12 @@ Not applicable: no recorded failure is resolved by a later row.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | Reviewed; await the repository owner | none | Governance Architect | none |
-| AC-0002 | undecided | pending | none | Reviewed; await the repository owner | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0003; EVD-0004 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
+| AC-0002 | accept | accepted | EVD-0001; EVD-0002 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The evidence row for the commit hook (V-001), which the PR body records, the hosted PR checks, the merge, and the decision of the repository owner on the two criteria.
+None. The PR checks passed, and PR #48 merged as `8edb307192d37b7035b117049948ef48952a5c86`. On 2026-12-23 the user gave the final approval of SPEC-0075.
 
 #### Handoff
 
@@ -92,12 +94,12 @@ The evidence row for the commit hook (V-001), which the PR body records, the hos
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | The rule table is an index and the text is canonical | `docs/00.workspace/04.quality/0001-approval-boundaries.md` | Requirements | pending PR merge | not-needed | Pending | none | Review |
-| PROM-0002 | The rule table is an index and the text is canonical | `.agents/governance/bootstrap.md` | Requirements | pending PR merge | not-needed | Pending | none | Review |
+| PROM-0001 | The rule table is an index and the text is canonical | `docs/00.workspace/04.quality/0001-approval-boundaries.md` | Requirements | `8edb307192d37b7035b117049948ef48952a5c86` | not-needed | PASS | Repository owner | none |
+| PROM-0002 | The rule table is an index and the text is canonical | `.agents/governance/bootstrap.md` | Requirements | `8edb307192d37b7035b117049948ef48952a5c86` | not-needed | PASS | Repository owner | none |
 
 ##### Next Owner
 
-The repository owner decides acceptance.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

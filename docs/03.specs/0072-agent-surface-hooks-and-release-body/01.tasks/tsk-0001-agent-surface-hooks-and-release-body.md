@@ -1,8 +1,8 @@
 ---
 title: "Execute agent surface hooks and release body repair"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Governance Architect"
 updated: "2026-12-23"
 layer: "specs"
@@ -111,7 +111,7 @@ EVD-0006 resolves EVD-0001. EVD-0007 and EVD-0010 resolve EVD-0002 and EVD-0005.
 
 ##### Remaining Conditions
 
-The criteria have none. The PR checks passed, and PR #42 merged as `816d44d915e4876ed7e912b0eb64639a81a54658`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. The Task stays `in-progress`, because the completion check reads the promotion record in an older form than the one this package uses.
+None. The PR checks passed, and PR #42 merged as `816d44d915e4876ed7e912b0eb64639a81a54658`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. The Task is completed after SPEC-0076 made the completion check read the Plan form that this package uses.
 
 #### Handoff
 
@@ -123,7 +123,7 @@ The criteria have none. The PR checks passed, and PR #42 merged as `816d44d915e4
 
 ##### Next Owner
 
-Governance Architect decides whether the completion check or the packages change.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

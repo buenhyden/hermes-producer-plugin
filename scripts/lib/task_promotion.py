@@ -106,7 +106,11 @@ def _receipt(
     findings.extend(
         f"{owner}: {item}"
         for item in receipt_findings(
-            plan_source or "", tasks[owner], completed=completed, root=root
+            plan_source or "",
+            tasks[owner],
+            completed=completed,
+            root=root,
+            plan_path=f"{package}/plan.md",
         )
     )
     if not rows:
