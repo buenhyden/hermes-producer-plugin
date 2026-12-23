@@ -1,6 +1,6 @@
 ---
 title: "Pin shared inputs instead of forking"
-version: "0.2.3"
+version: "0.2.4"
 type: "sdlc/architecture-decision"
 status: "proposed"
 owner: "System Architect"
@@ -52,7 +52,7 @@ Use the A commit that `source-lock.json` records as `source_commit`, and its fil
 
 ##### Authority and Effect
 
-The decision remains proposed. A is canonical until an approved release and A/B handover.
+The decision remains proposed. The user chose the other direction on 2026-12-23, which [ADR-0031](0031-canonical-hermes-source.md) proposes. This text describes the pin that stays in force until the handover that ADR-0031 defines, and leaves with it. Until then A is canonical for the eight shared files, and the lock states the owner of each file.
 
 This draft records the local review scope. Independent verification and the relevant owners’ approvals are required at the applicable gates; local import does not authorize publication, source-of-truth changes or production operation. Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
 

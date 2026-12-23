@@ -1,0 +1,123 @@
+---
+title: "Execute the Hermes source move"
+version: "1.0.1"
+type: "sdlc/task"
+status: "in-progress"
+owner: "System Architect"
+updated: "2026-12-23"
+layer: "specs"
+artifact_id: "SPEC-0079-TSK-0001"
+parent_ids: ["SPEC-0079-PLAN-0001"]
+initial_authorization: "SPEC-0079-TSK-0001"
+scope: {"subject": "hermes-producer-plugin", "layer": "product"}
+lifecycle: "active"
+---
+
+# Execute the Hermes source move
+
+## 내용 계약
+
+### 본문과 규칙
+
+#### Scope
+
+##### Objective and Parent
+
+Deliver WU1 to WU4 of [SPEC-0079-PLAN-0001](../plan.md).
+
+##### Inputs and Authority
+
+WU1 runs on branch `docs/canonical-hermes-source` from `main` (`7b86687`).
+
+###### Ownership
+
+User instruction received on 2026-12-23: proceed with the first pull request, which holds the decision change and the Spec.
+
+Earlier that day the user decided that this repository becomes the source, that the Attester moves with it, that the unused Publisher moves unchanged, that the newer prompt of A replaces the one here, and that the Attester, the Publisher and the prompt are licensed under MIT.
+
+The approval of the Spec and Plan rests on two instructions of that day. The user approved the package of A after its text said that the approval opens a Spec here and the pull request that moves the files ([Package Approval](https://github.com/buenhyden/hy-home.docker/blob/a25cc96/docs/03.specs/0005-hermes-source-move/01.tasks/tsk-0001-hermes-source-move.md#package-approval)), and then ordered this pull request. It covers the pull requests of WU1 and WU3, not WU2, WU4 or the policy, form and dependency changes that the Plan marks. The user is asked before each merge, tag, installation and removal, which is narrower than the standing delegation in [Approval Boundaries](../../../00.workspace/04.quality/0001-approval-boundaries.md).
+
+| Input | Required state | Source |
+| --- | --- | --- |
+| Change kind | behavior | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
+| Review risk | high | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
+| Plan authority and execution scope | The write scope of each work unit | [SPEC-0079-PLAN-0001](../plan.md) |
+
+###### Lifecycle Authorizations
+
+| Artifact | Path | Approving instruction | Authority | Evidence |
+| --- | --- | --- | --- | --- |
+| SPEC-0079 | draft -> approved | User instruction received on 2026-12-23: proceed with the first pull request, which holds the decision change and the Spec | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0079-hermes-source-move/01.tasks/tsk-0001-hermes-source-move.md |
+| SPEC-0079-PLAN-0001 | draft -> approved | User instruction received on 2026-12-23: proceed with the first pull request, which holds the decision change and the Spec | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0079-hermes-source-move/01.tasks/tsk-0001-hermes-source-move.md |
+| SPEC-0079-TSK-0001 | draft -> ready -> in-progress | User instruction received on 2026-12-23: proceed with the first pull request, which holds the decision change and the Spec | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0079-hermes-source-move/01.tasks/tsk-0001-hermes-source-move.md |
+
+#### Execution Log
+
+##### Work Performed
+
+1. **WU1:** Added ADR-0031 as a proposal, and this package. REQ-0002 now asks for one authoritative copy of each shared module and keeps the Attester apart from the plugin. The architecture description names the new owner and its disposition. ADR-0030 states that it describes the pin only until the files arrive.
+
+##### Blockers and Decisions
+
+- ADR-0031 cannot be accepted yet. [Documentation Protocol](../../../00.workspace/03.process/0002-documentation-protocol.md) R29 requires a current Requirement or Architecture that names it, and REQ-0002 and AD-0001 are drafts. The instruction for WU1 does not cover their approval, so WU2 asks the user for it. The transition check reads this rule only for a document that starts as `accepted`.
+- PROD-ADR-0026 of A keeps a file canonical there until its removal. ADR-0031 sets the handover at the merge of WU3. A corrects its text before WU2.
+- ADR-0030 was a proposal and was never accepted, so ADR-0031 does not supersede it. It stays until WU3, because the build still uses the pin it describes.
+- REQ-0001 keeps its intake statement that the Attester is outside the project. REQ-0002 states the narrower current boundary: its source is inside, its operation is not.
+- The license decision names the Attester, the Publisher and the prompt. ADR-0031 extends it to the candidate validator and the contract fixtures, and WU2 names that extension to the user.
+- The first commit used SPEC-0078. `main` (`99130de`) had issued that number to another package and removed SPEC-0043, so this package became SPEC-0079 and dropped SPEC-0043 from the move scope.
+- WU2, WU3 and WU4 have not started.
+
+#### Verification Evidence
+
+##### Results
+
+| Evidence ID | Criteria | Work Unit | Method | Input | Tool and Config | Command | Exit | Result | Location | Required | Resolves |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| EVD-0001 | AC-0001 | WU1 | review | The changed documents of WU1, compared with the package and the workload of A | Independent reviewer, read-only | review | n/a | PASS | The first verdict was request-changes, with two high findings. The reviewer then confirmed both closed and nothing that blocks the pull request, and named six smaller defects of the Plan. All six are corrected; the author alone checked those last corrections | true | none |
+| EVD-0002 | AC-0001 | WU1 | automated | The 128 contract modules that read a changed kind of document | Linux, Python 3.12 | `xargs -a modules.txt -P 4 -I{} python3 -m unittest {}` | 0 | PASS | 127 modules passed in one run. `test_docs_build` failed first and passed after the correction | true | EVD-0003 |
+| EVD-0003 | AC-0001 | WU1 | automated | `test_docs_build`, first run | Linux, Python 3.12 | `python3 -m unittest tests.template_contract.workspace.test_docs_build` | 1 | FAIL | A subsection of this Task held no content | true | none |
+| EVD-0004 | AC-0001 | WU1 | automated | The staged WU1 change before this row was written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` | 0 | PASS | All 26 members passed | true | EVD-0003 |
+| EVD-0005 | AC-0001 | WU1 | automated | WU1 merged with `main` (`99130de`), first run | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base origin/main --stage author` | 1 | FAIL | `lifecycle-transitions` refused five documents whose version was not raised | true | none |
+| EVD-0006 | AC-0001 | WU1 | automated | The same merged state with the five versions raised, before these two rows were written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base origin/main --stage author` | 0 | PASS | All 26 members passed | true | EVD-0005 |
+| EVD-0007 | AC-0001 | WU1 | automated | Six contract modules that read the merged documents, before the versions were raised | Linux, Python 3.12 | `python3 -m unittest <module>` | 0 | PASS | Architecture, Spec package, negative fixture, rename event, topology and docs build modules | true | none |
+
+##### Resolution Links
+
+EVD-0002 and EVD-0004 resolve EVD-0003, and EVD-0006 resolves EVD-0005. The other rows record no earlier failure.
+
+#### Acceptance Decision
+
+##### Criterion Decisions
+
+| Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0004; EVD-0006; EVD-0007 | Waits for WU2 | none | System Architect | none |
+| AC-0002 | undecided | pending | none | Waits for WU3 | none | Developer | none |
+| AC-0003 | undecided | pending | none | Waits for WU3 and WU4 | none | Developer | none |
+| AC-0004 | undecided | pending | none | Waits for WU4 | none | Platform Engineer | none |
+| AC-0005 | undecided | pending | none | Waits for WU3 | none | Developer | none |
+
+##### Remaining Conditions
+
+The merge of WU1, then WU2 to WU4, and the final approval of the user.
+
+#### Handoff
+
+##### Promotion Receipt
+
+| Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PROM-0001 | This repository is the canonical Hermes source | `docs/02.architecture/02.decisions/0031-canonical-hermes-source.md` | Decision | pending WU2 | no | Pending | none | WU2 |
+| PROM-0002 | This repository judges the product version | `docs/00.workspace/03.process/0009-versioning.md` | Section 6 | pending WU3 | no | Pending | none | WU3 |
+
+##### Next Owner
+
+System Architect asks the user to approve REQ-0002 or AD-0001 and to accept ADR-0031, which is WU2. Developer then starts WU3.
+
+## 관계와 출처
+
+### 관련 문서
+
+| Relation | Target | Purpose |
+| --- | --- | --- |
+| requires | [Hermes source move plan](../plan.md) | Direct parent Plan. |

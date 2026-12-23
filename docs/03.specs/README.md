@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.44"
+version: "8.0.45"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -74,6 +74,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0076-promotion-check-form](./0076-promotion-check-form/) | 완료 검사가 현재 Plan의 반영 기록 형식을 읽도록 수정 |
 | [0077-antigravity-push-guard](./0077-antigravity-push-guard/) | Antigravity에 Git 보호 훅 등록 |
 | [0078-cancel-unused-helpers](./0078-cancel-unused-helpers/) | 사용하지 않는 도우미 모듈 4개와 취소한 Spec 패키지 5개 제거 |
+| [0079-hermes-source-move](./0079-hermes-source-move/) | Hermes 플러그인·공유 모듈·Attester의 정본을 이 저장소로 이전 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 
