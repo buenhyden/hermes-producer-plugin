@@ -1,10 +1,10 @@
 ---
 title: "Requirements Hub"
-version: "5.0.4"
+version: "5.0.5"
 type: "common/readme"
 status: "active"
 owner: "Product Manager"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
 # Requirements Hub
@@ -38,7 +38,7 @@ Architecture 선택, Spec 범위의 설계와 Task, 운영 절차와 과거 이�
 | Path | Purpose |
 | --- | --- |
 | [0001-project-intake.md](./0001-project-intake.md) | Project Initialization Intake |
-| [0002-producer-local-adoption.md](./0002-producer-local-adoption.md) | 요구사항 검토 초안 |
+| [0002-producer-local-adoption.md](./0002-producer-local-adoption.md) | 승인된 Producer 원본·묶음 요구사항 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 
@@ -48,7 +48,7 @@ Architecture 선택, Spec 범위의 설계와 Task, 운영 절차와 과거 이�
 
 ##### Owners
 
-초기화 기록과 Producer 반입 요구사항 초안의 소유 역할은 [Product Manager](../../.agents/roles/product-manager.md)입니다.
+초기화 기록 초안과 승인된 Producer 요구사항의 소유 역할은 [Product Manager](../../.agents/roles/product-manager.md)입니다.
 
 #### Usage
 

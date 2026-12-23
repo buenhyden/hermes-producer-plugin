@@ -1,6 +1,6 @@
 ---
 title: "Research Producer ingest boundary"
-version: "0.2.1"
+version: "0.2.2"
 type: "sdlc/architecture-description"
 status: "draft"
 owner: "System Architect"
@@ -20,7 +20,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### System Boundary
 
-Windows Producer submits collection evidence and local report content to the existing Gateway ingest endpoint. `hy-home.docker` (A) owns storage, signing and n8n delivery. B owns reception, Vault and required Export ACKs. ADR-0031 proposes to move the source of the Attester here; A keeps its operation and its key.
+Windows Producer submits collection evidence and local report content to the existing Gateway ingest endpoint. `hy-home.docker` (A) owns storage, signing and n8n delivery. B owns reception, Vault and required Export ACKs. ADR-0031 moves the source of the Attester here at the handover; A keeps its operation and its key.
 
 ##### Constraints
 
@@ -63,7 +63,7 @@ External shared-input pins add a build dependency and did not prevent drift betw
 
 ##### Decisions
 
-[Keep the canonical Hermes source here](../02.decisions/0031-canonical-hermes-source.md) is a proposal pending approval. [Pin shared inputs instead of forking](../02.decisions/0030-pinned-shared-inputs.md) describes the pin until the handover and is not to be accepted.
+[Keep the canonical Hermes source here](../02.decisions/0031-canonical-hermes-source.md) is accepted. [Pin shared inputs instead of forking](../02.decisions/0030-pinned-shared-inputs.md) describes the pin until the handover and is not to be accepted.
 
 ##### Adoption Boundaries
 

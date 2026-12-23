@@ -1,8 +1,8 @@
 ---
 title: "Research Producer local adoption requirements"
-version: "0.3.0"
+version: "1.0.0"
 type: "sdlc/requirement"
-status: "in-review"
+status: "approved"
 owner: "Product Manager"
 updated: "2026-12-23"
 layer: "requirements"
