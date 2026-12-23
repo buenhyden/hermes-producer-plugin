@@ -1,6 +1,6 @@
 ---
 title: "T02 portable runtime plan"
-version: "1.0.2"
+version: "1.1.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
@@ -22,15 +22,15 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Outcome
 
-Deliver `scripts/lib/workspace_platform.py`, `scripts/lib/platform_scheduler.py`, Windows-safe import/locking in `execution_resources.py` and `validation_env_support.py`, and passing native Windows tests.
+Deliver `scripts/lib/workspace_platform.py`, Windows-safe import/locking in `execution_resources.py` and `validation_env_support.py`, and passing native Windows tests.
 
 ##### Constraints
 
-Do not auto-register host schedulers, preserve POSIX behavior on Linux CI, keep scripts under 800 lines, and record unobserved macOS host runtime honestly.
+Preserve POSIX behavior on Linux CI, keep scripts under 800 lines, and record unobserved macOS host runtime honestly.
 
 ###### Risks and Mitigations
 
-Changing locking in `validation_env_support.py` must preserve Linux `fcntl.flock` behavior while enabling Windows `msvcrt.locking`. Mitigate by delegating through `workspace_platform.acquire_file_lock` / `release_file_lock` and verifying on both local Windows and hosted Linux/Windows CI.
+Changing locking in `validation_env_support.py` must preserve Linux `fcntl.flock` behavior while enabling Windows `LockFileEx`. Mitigate by delegating through `workspace_platform.acquire_file_lock` / `release_file_lock` and verifying on both local Windows and hosted Linux/Windows CI.
 
 ###### Escalation
 
@@ -52,7 +52,7 @@ PR #10 (`SPEC-0047`, `dec6ecb`) merged into `main`.
 
 | Work Unit | Outcome | Depends On | Owner | Write Scope | Acceptance | Checks |
 | --- | --- | --- | --- | --- | --- | --- |
-| WU1 | Add `workspace_platform.py` & `platform_scheduler.py`, fix Windows-safe imports in `execution_resources.py` & `validation_env_support.py`, register in `scripts/README.md`, add `test_portable_runtime.py`, and author `SPEC-0048` | none | Platform Engineer | `scripts/lib/workspace_platform.py`, `scripts/lib/platform_scheduler.py`, `scripts/lib/execution_resources.py`, `scripts/lib/validation_env_support.py`, `scripts/README.md`, `tests/template_contract/runtime/test_portable_runtime.py`, `docs/03.specs/0048-t02-portable-runtime/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
+| WU1 | Add `workspace_platform.py`, delete `platform_scheduler.py` again after the scope change of 2026-12-23, fix Windows-safe imports in `execution_resources.py` & `validation_env_support.py`, register in `scripts/README.md`, add `test_portable_runtime.py`, and author `SPEC-0048` | none | Platform Engineer | `scripts/lib/workspace_platform.py`, `scripts/lib/platform_scheduler.py`, `scripts/lib/execution_resources.py`, `scripts/lib/validation_env_support.py`, `scripts/README.md`, `tests/template_contract/runtime/test_portable_runtime.py`, `docs/03.specs/0048-t02-portable-runtime/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
 
 ##### Work Units
 
@@ -90,17 +90,17 @@ Record every executed command, exit code, and result in [SPEC-0048-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0001 | Governance Architect | [Environment Readiness](../../00.workspace/05.environment/0001-environment-readiness.md) | Name both helpers and their boundary | V-002 | [SPEC-0048-TSK-0001](01.tasks/tsk-0001-t02-portable-runtime.md) |
+| PROM-0001 | AC-0001 | Governance Architect | [Environment Readiness](../../00.workspace/05.environment/0001-environment-readiness.md) | Name the helper and its boundary | V-002 | [SPEC-0048-TSK-0001](01.tasks/tsk-0001-t02-portable-runtime.md) |
 
 ###### Durable Meaning
 
-`scripts/lib/workspace_platform.py` and `scripts/lib/platform_scheduler.py` own OS-neutral runtime capabilities, locking, path confinement, and 3-OS scheduler plan rendering.
+`scripts/lib/workspace_platform.py` owns OS-neutral runtime capabilities, locking, and path confinement.
 
 ##### Consumer Updates
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [T02 portable runtime and 3-OS scheduler adapters](spec.md) | Bind the plan to its approved Spec. |
+| requires | [T02 portable runtime adapters](spec.md) | Bind the plan to its approved Spec. |
 
 ## 관계와 출처
 
@@ -108,7 +108,7 @@ Record every executed command, exit code, and result in [SPEC-0048-TSK-0001](01.
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [T02 portable runtime and 3-OS scheduler adapters](spec.md) | Direct parent Spec. |
+| requires | [T02 portable runtime adapters](spec.md) | Direct parent Spec. |
 
 ### 외부 근거
 

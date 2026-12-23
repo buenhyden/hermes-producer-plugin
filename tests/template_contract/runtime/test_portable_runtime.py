@@ -1,4 +1,4 @@
-"""Tests for T02 OS-neutral runtime and 3-OS scheduler adapters."""
+"""Tests for T02 OS-neutral runtime adapters."""
 
 from __future__ import annotations
 
@@ -16,7 +16,6 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
 import execution_resources  # noqa: E402
-import platform_scheduler  # noqa: E402
 import validation_env_support  # noqa: E402
 import workspace_platform  # noqa: E402
 
@@ -174,28 +173,6 @@ class PortableRuntimeTests(unittest.TestCase):
                 workspace_platform, "_current_user_sid", return_value="S-1-5-21-1-1-1-1"
             ):
                 self.assertFalse(workspace_platform.windows_path_is_private(made))
-
-    def test_three_os_scheduler_renders_declarative_plans_without_auto_register(
-        self,
-    ) -> None:
-        spec = platform_scheduler.ScheduleSpec(
-            workspace_id="hermes-producer-plugin",
-            generation=1,
-            job_id="session-analysis",
-            executable=sys.executable,
-            args=("-X", "utf8", "scripts/harness/session-analysis.py"),
-            working_dir=str(ROOT),
-            interval_minutes=60,
-        )
-        for backend in ("systemd-user", "launchd-agent", "windows-task-scheduler"):
-            with self.subTest(backend=backend):
-                plan = platform_scheduler.plan_schedule(spec, backend=backend)
-                self.assertFalse(plan["auto_registered"])
-                rendered = plan["rendered"]
-                self.assertEqual(backend, rendered["backend"])
-                self.assertEqual(
-                    platform_scheduler.OWNERSHIP_MARKER, rendered["ownership_marker"]
-                )
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.45"
+version: "8.0.46"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -47,7 +47,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0045-a01-reconcile](./0045-a01-reconcile/) | A01 파생 워크스페이스 거버넌스 정합화 기준선 Spec 패키지 |
 | [0046-a02-documents](./0046-a02-documents/) | A02 문서 책임·Antigravity native 경계 정합화 Spec 패키지 |
 | [0047-a02a-ssot-contract](./0047-a02a-ssot-contract/) | A02A 공통 core 1.1.1 및 소유권 계약 1.0.1 채택 Spec 패키지 |
-| [0048-t02-portable-runtime](./0048-t02-portable-runtime/) | T02 운영체제 중립 런타임 및 3OS 스케줄러 어댑터 Spec 패키지 |
+| [0048-t02-portable-runtime](./0048-t02-portable-runtime/) | T02 운영체제 중립 런타임 어댑터 Spec 패키지 |
 | [0049-a03-native](./0049-a03-native/) | A03 Antigravity 공급자 매트릭스 및 Task 질문 예산(2.0.0) Spec 패키지 |
 | [0050-a04-memory-sessions](./0050-a04-memory-sessions/) | A04 공유 메모리 상태 펜싱·목적 검사·TTL·Antigravity 이벤트 Spec 패키지 |
 | [0051-a04a-memory-layout](./0051-a04a-memory-layout/) | A04A 공유 메모리 3DB 배치 계약(2.0.0) 및 충돌 방지 Spec 패키지 |
