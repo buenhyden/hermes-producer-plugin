@@ -1,10 +1,10 @@
 ---
 title: "Implement T02 portable runtime and 3-OS scheduler adapters"
-version: "1.0.5"
+version: "1.0.6"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Platform Engineer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0048-TSK-0001"
 parent_ids: ["SPEC-0048-PLAN-0001"]
@@ -105,6 +105,8 @@ Native Windows runtime is observed locally and the hosted Linux and Windows chec
 | EVD-0024 | AC-0001; AC-0002; AC-0003 | WU1 | review | The findings of EVD-0010 against the tree of EVD-0022, read on 2026-12-23 | Independent code reviewer, read-only | review | n/a | PASS | Approve; every finding of EVD-0010 is resolved. The reviewer ran the 11 tests and the inventory, path, contract and format checks, and did not see the full profile | true | none |
 | EVD-0025 | AC-0002; AC-0003 | WU1 | automated | 85 contract modules (documents, workspace and the portable runtime) in a Linux clone with the deletion | WSL Linux, Python 3 | `python3 -m unittest <module>` | 0 | PASS | Ran once per module. 84 passed at once; `test_docs_build` failed while the clone had the deletion unstaged, and passed all 20 tests (1 skipped) after it was staged | true | none |
 | EVD-0026 | AC-0001; AC-0002 | WU1 | review | EVD-0007 and EVD-0008, repeated in a clone on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | Resolved. The parent commit fails with exit 1 because `fcntl` is missing, also with the two new modules supplied. The commit passes all 5 tests, and the reviewer read what they assert | true | none |
+| EVD-0027 | AC-0001; AC-0002 | WU1 | automated | The commit that holds the deletion and the narrowed criteria, on `main` at `8cbbcc4`, observed on 2026-12-24 | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_portable_runtime` | 0 | PASS | All 11 tests passed | true | none |
+| EVD-0028 | AC-0003 | WU1 | automated | The same commit, by its pre-commit hook on 2026-12-24 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every selected check passed | true | none |
 
 ##### Resolution Links
 
@@ -118,9 +120,9 @@ EVD-0008 resolves EVD-0007. The independent review in EVD-0026 covers EVD-0007 a
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | accept | accepted | EVD-0020; EVD-0021; EVD-0022; EVD-0023; EVD-0024 | The narrowed criterion is met: the adapter tests pass on Windows after the deletion. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0001 | accept | accepted | EVD-0020; EVD-0021; EVD-0022; EVD-0023; EVD-0024; EVD-0027 | The narrowed criterion is met: the adapter tests pass on Windows after the deletion. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
 | AC-0002 | accept | accepted | EVD-0012; EVD-0013; EVD-0014; EVD-0016; EVD-0017; EVD-0018; EVD-0021; EVD-0022; EVD-0024 | Both helpers import, lock and store state on Windows, and Linux behaves as before. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
-| AC-0003 | accept | accepted | EVD-0002; EVD-0003; EVD-0004; EVD-0005; EVD-0006; EVD-0009; EVD-0022; EVD-0024 | Contracts, inventory, readiness, ruff, and Prettier passed. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0003 | accept | accepted | EVD-0002; EVD-0003; EVD-0004; EVD-0005; EVD-0006; EVD-0009; EVD-0022; EVD-0024; EVD-0028 | Contracts, inventory, readiness, ruff, and Prettier passed. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
 
 ##### Remaining Conditions
 
