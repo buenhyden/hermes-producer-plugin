@@ -1,8 +1,8 @@
 ---
 title: "Execute _workspace to .workspace/** migration"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Platform Engineer"
 updated: "2026-12-23"
 layer: "specs"
@@ -59,6 +59,7 @@ Closed historical Spec records (`SPEC-0045`–`SPEC-0059`) are preserved untouch
 **Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
 
 - **Limit of EVD-0001.** On Linux, 2 of 34 tests of `test_workspace_paths.py` fail at the commit of this package: `test_bootstrap_dry_run_is_console_only` and `test_release_preview_registered_path_is_accepted_in_dry_run`. The release preparation refused the workspace identity of this derived repository. PR #39 (`18c2c22`) did not fix them: from that commit on, both are skipped in a derived workspace. A third check, the subcase for `release-template-pr.yml`, passed at the commit of this package and is skipped too. With the skips forced off on `99130de`, all three fail.
+- **Decision of the user of 2026-12-23.** The three skipped checks are not applicable to this derived repository: the two release preparation tests and the subcase for `release-template-pr.yml`. The reviewer of EVD-0011 found a small gap: no test covers that `workflow_roles.py` rejects this workflow file. That was read, not run.
 - **Correction of the Spec.** The Spec gives `WORKSPACE_PREFIX` as `.workspace/**`. The value in the code is the folder name without the wildcard.
 - **Limit on Windows.** The same module ends with an import error on Windows at the commit of this package.
 - **Open question.** The pattern in `workspace_constants.py` may miss a path that is written with backslashes. That was read, not tested.
@@ -79,12 +80,14 @@ Closed historical Spec records (`SPEC-0045`–`SPEC-0059`) are preserved untouch
 | EVD-0007 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-23 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | none |
 | EVD-0008 | AC-0001; AC-0002; AC-0003 | WU1 | review | The commit of PR #23 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve for `main`. The package alone did not meet AC-0001 at its commit | true | none |
 | EVD-0009 | AC-0001 | WU1 | review | EVD-0004, EVD-0005 and EVD-0006, reproduced on 2026-12-23 in clones | Independent code reviewer | review | n/a | FAIL | The counts match, but the two tests of EVD-0005 are skipped on `99130de` and not fixed. That supports "not applicable", which nobody has accepted yet | true | none |
+| EVD-0010 | AC-0001 | WU1 | automated | The same tests on `dbac5884129b069be98f17b3df6945c055677258`, read with the decision of the user that the three skipped checks are not applicable here | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests/template_contract/workspace/test_workspace_paths.py` | 0 | PASS | 34 tests, no failure, 4 skipped: the three checks and one that needs Windows file sharing | true | EVD-0009 |
+| EVD-0011 | AC-0001 | WU1 | review | EVD-0004, EVD-0005, EVD-0006, EVD-0009 and EVD-0010 with the decision of the user of 2026-12-23 | Independent code reviewer | review | n/a | PASS | Resolved. The first two need release preparation, which refuses a derived workspace; the third concerns a workflow that this repository does not have. With the skips forced off all three fail. No skip hides a failure of the `.workspace/**` prefix | true | none |
 
 ##### Resolution Links
 
 EVD-0001 through EVD-0003 verify the `.workspace/**` migration locally. GitHub shows 7 successful checks on PR #23. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0006 resolves EVD-0004. EVD-0006 resolves EVD-0005. The change of this package removed most of the failures, and PR #39 skips the last two, so EVD-0006 does not show a fix for EVD-0005. EVD-0009 states this. The independent review in EVD-0008 covers EVD-0004 and EVD-0006.
+EVD-0006 resolves EVD-0004. EVD-0006 resolves EVD-0005. The change of this package removed most of the failures, and PR #39 skips the last two, so EVD-0006 does not show a fix for EVD-0005. EVD-0009 states this. On 2026-12-23 the user decided that these checks are not applicable to this repository, which answers EVD-0009. EVD-0010 resolves EVD-0009. The independent review in EVD-0011 covers EVD-0004 and EVD-0006. The independent review in EVD-0011 covers EVD-0005 and EVD-0006. The independent review in EVD-0011 covers EVD-0009 and EVD-0010.
 
 #### Acceptance Decision
 
@@ -92,13 +95,13 @@ EVD-0006 resolves EVD-0004. EVD-0006 resolves EVD-0005. The change of this packa
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0006; EVD-0008; EVD-0009 | Two tests failed at the commit of this package (EVD-0005) and are skipped on `main` since PR #39 (EVD-0009). The performing role recorded a pass; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0002; EVD-0008 | Path, inventory, ownership, and contract checks passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0007; EVD-0008 | Ruff, Prettier, doc-readiness, and lifecycle checks passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0006; EVD-0008; EVD-0009; EVD-0010; EVD-0011 | The tests that apply pass on `main` (EVD-0010). Two tests failed at the commit of this package (EVD-0005); they and a third check are skipped, and the user decided on 2026-12-23 that they are not applicable here. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0008 | Path, inventory, ownership, and contract checks passed. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0003 | accept | accepted | EVD-0003; EVD-0007; EVD-0008 | Ruff, Prettier, doc-readiness, and lifecycle checks passed. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-On 2026-12-23 the user approved the completion of this package on a summary that called the last two failures fixed. EVD-0009 shows that they are skipped, so the approval is not recorded as acceptance. The user decides whether the release preparation checks are not applicable in this derived repository.
+None. On 2026-12-23 the user gave the final approval of SPEC-0060 after the correction in EVD-0009.
 
 #### Handoff
 
@@ -106,11 +109,11 @@ On 2026-12-23 the user approved the completion of this package on a summary that
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | `.workspace/**` canonical transient root | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Section 7 | c6551ec36a83ea69be212e8b3a8cd31172a5f012 | yes | PASS | none | Final approval of the user |
+| PROM-0001 | `.workspace/**` canonical transient root | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Section 7 | c6551ec36a83ea69be212e8b3a8cd31172a5f012 | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Platform Engineer completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 
