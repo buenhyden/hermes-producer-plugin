@@ -125,6 +125,14 @@ jobs:
       - name: Run full local security checks
         run: bash scripts/qa/validate-security.sh
 
+      # The dependency audit of the profiles reads no lock with this name.
+      - name: Audit the locked Attester dependencies
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python -m pip install pip-audit==2.9.0
+          pip-audit --strict --require-hashes --disable-pip -r producer/attester/requirements.lock
+
   codeql-analyze:
     if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     name: Optional CodeQL analysis

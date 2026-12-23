@@ -1,6 +1,6 @@
 ---
 title: "Execute the Hermes source move"
-version: "1.2.1"
+version: "1.2.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "System Architect"
@@ -74,13 +74,19 @@ User instruction received on 2026-12-23, after the report before the commit, in 
 
 User instruction received on 2026-12-23, after the hosted checks of `831326c` passed, in Korean. In English: "Merge the latest main into the branch of #61, add the record above and push, then merge into main of `hermes-producer-plugin` if all remote checks pass." It approves that merge. It approves no tag, installation or removal.
 
+7. **WU3, result:** Pull request 61 merged on 2026-12-23 as `ce698a0`. This repository is the source from that commit.
+8. **After WU3, before the tag:** Limited the page encodings and added the weekly audit of the locked packages, on branch `fix/page-encodings-and-audit`.
+
+User instruction received on 2026-12-23, in Korean. In English: "Work on the changes 1 to 3 in both repositories, and stop and report before the commit." The three were the encoding limit in both repositories, the statement in A that the source moved, and the weekly watch of the three packages. It approves no commit, merge, tag, installation or removal.
+
 ###### Differences from A
 
-These files differ from `8de84e1`. The frozen copy in A keeps its own bytes.
+These files differ from `8de84e1`. The frozen copy in A keeps its own bytes, except for a defect that is fixed in both places.
 
 | File | Reason |
 | --- | --- |
 | `producer/hermes-plugin/tools.py` | The version here is kept. It adds the profile checks of the Windows server |
+| `producer/publisher/source_check.py` and its test | After WU3: the limit to web encodings. A gets the same change to its copy |
 | `producer/publisher/winfs.py` | The patch for the local Administrator alias is part of the module now |
 | `producer/publisher/candidates.py`, `producer/publisher/outbox.py` | One Bandit marker each, for `exec` of a digest-checked file and for a compared `/tmp` path, and the new path of the validator in a comment |
 | `producer/attester/install.py` | It reads the modules and the lock from their new folders. Its checks are unchanged |
@@ -97,7 +103,7 @@ A must keep or replace these checks before it removes its copy, because they rea
 - the Gateway timeout below that limit, no response or write timeout in Traefik, no `retryOnFail`, and no schedule node, all from `test_dispatch.py`
 - the alert rules with their promtool cases; `test_metric_text_passes_promtool` here keeps only the metric text
 
-The bundle differs from tag `v0.4.11` in `winfs.py` only.
+At the merge of WU3 the bundle differed from tag `v0.4.11` in `winfs.py` only. The encoding limit adds `source_check.py`.
 
 ##### Blockers and Decisions
 
@@ -107,10 +113,11 @@ The bundle differs from tag `v0.4.11` in `winfs.py` only.
 - The license decision names the Attester, the Publisher and the prompt. ADR-0031 extends it to the candidate validator and the contract fixtures, and the user approved that extension on 2026-12-23.
 - The first commit used SPEC-0078. `main` (`99130de`) had issued that number to another package and removed SPEC-0043, so this package became SPEC-0079 and dropped SPEC-0043 from the move scope.
 - Version judgment under Versioning R13: the version policy goes to 7.0.0, because its rule on who owns the product version changes meaning. The form contract goes to 1.0.1, because it only drops an exception whose target is gone.
-- No tool watches the three packages for updates or advisories yet. Dependabot does not read a lock with this name, and the audit of this repository reads only active manifests. The owner chooses the watch before WU4.
+- The weekly deep security job on `main` now audits the lock of the Attester with `pip-audit` 2.9.0. It also runs when an earlier check of that job failed. It watches advisories only; no tool proposes newer versions.
 - The policies [CI/CD Workflow](../../../00.workspace/03.process/0001-ci-cd-workflow.md), [Git Workflow](../../../00.workspace/03.process/0003-git-workflow.md) and the control plane description list the conditional jobs without `linux-attester`. Nothing they state is wrong, and the approval of the user does not cover them.
 - REQ-0002 named 12 Producer-owned files. The user approved the correction to 9 own files of the plugin and 11 shared modules. Its meaning does not change, so it goes to 1.0.1 and stays approved.
-- Medium security finding after the commit, also present in the source at `8de84e1`: `_charset` in `source_check.py` accepts any text encoding that a page names. `punycode` takes quadratic time, 5 seconds for 320 KB, and a page may have 2 MB, so a hostile page can hold up signing. It gives no way to forge a signature or read a key. It is outside a move that keeps behavior; a separate change must limit the encodings before the first tag.
+- Medium security finding on `_charset` in `source_check.py`: a page could name any text encoding, and `punycode` takes quadratic time, 5 seconds for 320 KB of at most 2 MB. A hostile page could hold up signing, and the collection of the plugin, but not forge a signature or read a key. The installed Attester and plugin keep the old code until a new release is installed. Only the encodings of the web are used now, and every other name is read as UTF-8. The frozen copy in A gets the same change.
+- Residual: the HTML parser needs up to 11 seconds for a hostile page of 2 MB on the host of A. That time grows about linearly, so it is accepted. The review also named long runs of combining marks in `unicodedata.normalize`; one million of them take 0.1 seconds with the Python of that host, so nothing was changed. The Python of the Windows server was not measured.
 - WU4 has not started.
 
 #### Verification Evidence
@@ -151,10 +158,16 @@ The bundle differs from tag `v0.4.11` in `winfs.py` only.
 | EVD-0030 | AC-0002 | WU3 | automated | The three modules that failed in either full run, after the second run | Linux, Python 3.12 | `python3 -m unittest tests.template_contract.lifecycle.test_lifecycle_rename_events tests.template_contract.profiles.test_shell_lint_corpus tests.template_contract.runtime.test_execution_resources` | 0 | PASS | All passed. `test_execution_resources` alone also passed three times before. No single full run passed all 226 modules | true | EVD-0028; EVD-0029 |
 | EVD-0031 | AC-0002 | WU3 | automated | The WU3 change before the last three rows were written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` | 0 | PASS | All 26 members passed | true | none |
 | EVD-0032 | AC-0003 | WU3 | automated | Commit `831326c`, pull request 61 | Hosted `windows-2022`, workflow run 51338840451 | `python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py` | 0 | PASS | `windows-producer` passed. `windows-portability` and `linux-attester` of the same run passed too | true | EVD-0021 |
+| EVD-0033 | AC-0003 | WU3 | automated | `ce698a0` with the new encoding test only | Linux, Python 3.12 | `python -B -m unittest test_source_check` | 1 | FAIL | The test shows that a page can choose `punycode` | true | none |
+| EVD-0034 | AC-0003 | WU3 | automated | The encoding limit | Linux, Python 3.12 | `python -B -m unittest test_source_check` | 0 | PASS | 26 tests | true | EVD-0033 |
+| EVD-0035 | AC-0003 | WU3 | automated | `producer/attester/requirements.lock` | pip-audit 2.9.0, Python 3.12 | `pip-audit --strict --require-hashes --disable-pip -r producer/attester/requirements.lock` | 0 | PASS | No known vulnerability on 2026-12-23. The weekly job itself has not run yet | true | none |
+| EVD-0036 | AC-0003 | WU3 | review | The encoding limit and the weekly audit | Independent security reviewer, read-only | review | n/a | PASS | The limit is correct. The points on this Task, on three missing encodings and on `--strict` are corrected; only the author checked those. The timing it asked for showed no second slow path on Linux | true | none |
+| EVD-0037 | AC-0003 | WU3 | automated | The corrected encoding limit, with a checkout of blog-data at `main` | Linux, Python 3.12, locked packages | `python scripts/qa/run-producer-tests.py --tier attester` | 0 | PASS | 549 tests, none skipped | true | none |
+| EVD-0038 | AC-0003 | WU3 | automated | The same change, before the last three rows were written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` | 0 | PASS | All selected members passed. An earlier run failed on one missing lint mark | true | none |
 
 ##### Resolution Links
 
-EVD-0002 and EVD-0004 resolve EVD-0003, EVD-0006 resolves EVD-0005, EVD-0010 resolves EVD-0008, and EVD-0017 resolves EVD-0014. EVD-0022 resolves EVD-0015, and EVD-0030 resolves EVD-0028 and EVD-0029. EVD-0032 resolves EVD-0021. The other rows record no earlier failure.
+EVD-0002 and EVD-0004 resolve EVD-0003, EVD-0006 resolves EVD-0005, EVD-0010 resolves EVD-0008, and EVD-0017 resolves EVD-0014. EVD-0022 resolves EVD-0015, and EVD-0030 resolves EVD-0028 and EVD-0029. EVD-0032 resolves EVD-0021, and EVD-0034 resolves EVD-0033. The other rows record no earlier failure.
 
 #### Acceptance Decision
 
@@ -163,14 +176,14 @@ EVD-0002 and EVD-0004 resolve EVD-0003, EVD-0006 resolves EVD-0005, EVD-0010 res
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0004; EVD-0006; EVD-0007; EVD-0009; EVD-0010; EVD-0011; EVD-0012; EVD-0013 | Waits for the final approval of the user | none | System Architect | none |
-| AC-0002 | undecided | pending | EVD-0015; EVD-0019; EVD-0022; EVD-0023; EVD-0024; EVD-0028; EVD-0029; EVD-0030; EVD-0031 | Waits for the merge of WU3 | none | Developer | none |
-| AC-0003 | undecided | pending | EVD-0014; EVD-0016; EVD-0017; EVD-0018; EVD-0020; EVD-0021; EVD-0025; EVD-0032 | Waits for the hosted Windows result and WU4 | none | Developer | none |
+| AC-0002 | undecided | pending | EVD-0015; EVD-0019; EVD-0022; EVD-0023; EVD-0024; EVD-0028; EVD-0029; EVD-0030; EVD-0031 | Waits for the final approval of the user | none | Developer | none |
+| AC-0003 | undecided | pending | EVD-0014; EVD-0016; EVD-0017; EVD-0018; EVD-0020; EVD-0021; EVD-0025; EVD-0032; EVD-0033; EVD-0034; EVD-0035; EVD-0036; EVD-0037; EVD-0038 | Waits for WU4 | none | Developer | none |
 | AC-0004 | undecided | pending | none | Waits for WU4 | none | Platform Engineer | none |
-| AC-0005 | undecided | pending | EVD-0026; EVD-0027 | Waits for the merge of WU3 | none | Developer | none |
+| AC-0005 | undecided | pending | EVD-0026; EVD-0027 | Waits for the final approval of the user | none | Developer | none |
 
 ##### Remaining Conditions
 
-The encoding limit, the advisory watch, then WU4 and the final approval of the user.
+The merge of the encoding limit and the weekly audit, then WU4 and the final approval of the user.
 
 #### Handoff
 
@@ -179,11 +192,11 @@ The encoding limit, the advisory watch, then WU4 and the final approval of the u
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | PROM-0001 | This repository becomes the canonical Hermes source at the handover | `docs/02.architecture/02.decisions/0031-canonical-hermes-source.md` | Decision | `5cd007d` | none | Pending | none | none |
-| PROM-0002 | This repository judges the product version | `docs/00.workspace/03.process/0009-versioning.md` | Section 6 | pending PR merge | yes | Pending | none | Merge commit |
+| PROM-0002 | This repository judges the product version | `docs/00.workspace/03.process/0009-versioning.md` | Section 6 | `ce698a0` | yes | Pending | none | none |
 
 ##### Next Owner
 
-Developer limits the page encodings in a separate change after the merge of WU3.
+The user decides on the commit and the pull request of the encoding limit and the weekly audit.
 
 ## 관계와 출처
 

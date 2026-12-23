@@ -85,8 +85,8 @@
     },
     {
       "path": "producer/publisher/source_check.py",
-      "bytes": 7756,
-      "sha256": "e77138141f70b90fa48532580397567327e8763e928a57794a8b60ea2b9d0679"
+      "bytes": 8264,
+      "sha256": "a63add69786538519e557c0b617c71f84a8aa9c4c41c0e12a65d1197877113f9"
     },
     {
       "path": "producer/publisher/source_collection.py",
