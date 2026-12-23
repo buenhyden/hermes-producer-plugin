@@ -38,6 +38,16 @@ class CommonAuthorityTests(unittest.TestCase):
             self.make_root(root)
             self.assertEqual([], self.findings(root))
 
+    def test_the_native_hook_file_is_optional_and_must_be_a_file(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            hooks = self.make_root(root) / "hooks.json"
+            hooks.write_text("{}\n")
+            self.assertEqual([], self.findings(root))
+            hooks.unlink()
+            hooks.mkdir()
+            self.assertTrue(any("wrong type" in item for item in self.findings(root)))
+
     def test_evaluations_is_required(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

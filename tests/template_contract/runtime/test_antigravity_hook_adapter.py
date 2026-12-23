@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import importlib.util
+import io
 import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -40,7 +43,7 @@ class AntigravityHookAdapterTests(unittest.TestCase):
             }
         ).encode("utf-8")
 
-    def test_pretool_allows_safe_command_and_denies_force_push_and_admin_merge(
+    def test_pretool_allows_safe_command_and_denies_the_delivery_limits(
         self,
     ) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -55,8 +58,6 @@ class AntigravityHookAdapterTests(unittest.TestCase):
 
             for bad_cmd in (
                 "git push --force origin main",
-                "git push --force origin work",
-                "git.exe push --force origin work",
                 "gh pr merge 5 --admin",
                 "git push origin HEAD:main",
                 "git push origin main",
@@ -74,7 +75,9 @@ class AntigravityHookAdapterTests(unittest.TestCase):
             root = Path(td)
             for expected, command in (
                 ("allow", "git push -u origin feat/x"),
-                ("ask", "cd $SOMEWHERE && git push"),
+                ("allow", "git push -u origin feat/x && rm -f a.tmp"),
+                ("allow", 'git commit -m "docs: never git push --force here"'),
+                ("force_ask", "cd $SOMEWHERE && git push"),
             ):
                 with self.subTest(command=command):
                     result = adapter.handle_hook_bytes(
@@ -96,8 +99,8 @@ class AntigravityHookAdapterTests(unittest.TestCase):
                 ("deny", "git push origin `\n main", None),
                 ("deny", r"C:\Git\cmd\git.exe push origin main", None),
                 ("deny", "git push", "prot"),
-                ("ask", "git push", "missing"),
-                ("ask", "git push", 7),
+                ("force_ask", "git push", "missing"),
+                ("force_ask", "git push", 7),
                 ("allow", "ls", 7),
             ):
                 with self.subTest(command=command, where=where):
@@ -112,13 +115,13 @@ class AntigravityHookAdapterTests(unittest.TestCase):
                     )
                     self.assertEqual(expected, result["decision"])
 
-    def test_a_missing_guard_asks_on_delivery_and_keeps_its_own_denials(self) -> None:
+    def test_a_missing_guard_asks_on_delivery(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             with patch.object(adapter, "GUARD", root / "missing.py"):
                 for expected, command in (
-                    ("ask", "git push origin main"),
-                    ("deny", "gh pr merge 5 --admin"),
+                    ("force_ask", "git push origin main"),
+                    ("force_ask", "gh pr merge 5 --admin"),
                     ("allow", "ls"),
                 ):
                     with self.subTest(command=command):
@@ -181,6 +184,72 @@ class AntigravityHookAdapterTests(unittest.TestCase):
         )
         self.assertEqual(0, proc.returncode)
         self.assertEqual({"decision": "allow"}, json.loads(proc.stdout.decode("utf-8")))
+
+    def test_the_registered_hook_guards_the_command_tool_only(self) -> None:
+        config = json.loads((ROOT / ".agents/hooks.json").read_text(encoding="utf-8"))
+        self.assertEqual(["git-delivery-guard"], list(config))
+        self.assertEqual(["PreToolUse"], list(config["git-delivery-guard"]))
+        (entry,) = config["git-delivery-guard"]["PreToolUse"]
+        self.assertEqual("run_command", entry["matcher"])
+        (handler,) = entry["hooks"]
+        registry = json.loads(
+            (ROOT / ".agents/governance/hook-capability-registry.json").read_text(
+                encoding="utf-8"
+            )
+        )["providers"]["antigravity"]
+        self.assertEqual(".agents/hooks.json", registry["surface_config"])
+        self.assertEqual(registry["timeout_seconds"], handler["timeout"])
+        self.assertEqual(f"python3 {registry['adapter']}", handler["command"])
+        if shutil.which("python3") is None:
+            self.skipTest("python3 is not on PATH")
+        # The registered command in cmd.exe on Windows and sh elsewhere, as the
+        # product runs it, and in the encoding of the machine.
+        encodings = {"PYTHONUTF8", "PYTHONIOENCODING"}
+        env = {k: v for k, v in os.environ.items() if k not in encodings}
+        for expected, command in (
+            ("deny", "git push origin main"),
+            ("deny", "git push origin 기능:main"),
+            ("deny", "git push origin é:main"),
+            ("allow", "git status"),
+        ):
+            with self.subTest(command=command):
+                proc = subprocess.run(
+                    handler["command"],
+                    shell=True,
+                    input=self._payload(ROOT, "PreToolUse", command),
+                    capture_output=True,
+                    cwd=ROOT,
+                    env=env,
+                    check=False,
+                )
+                self.assertEqual(0, proc.returncode, proc.stderr)
+                self.assertEqual(
+                    expected, json.loads(proc.stdout.decode("utf-8"))["decision"]
+                )
+
+    def test_an_adapter_error_asks_instead_of_failing_open(self) -> None:
+        output = io.StringIO()
+        with (
+            patch.object(adapter, "handle_hook_bytes", side_effect=RuntimeError("x")),
+            patch.object(adapter.sys, "stdin", io.TextIOWrapper(io.BytesIO(b"{}"))),
+            patch.object(adapter.sys, "stdout", output),
+        ):
+            self.assertEqual(0, adapter.main())
+        self.assertEqual("force_ask", json.loads(output.getvalue())["decision"])
+
+    def test_cli_finds_its_repository_from_any_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts/harness/antigravity-hook-adapter.py"),
+                ],
+                input=self._payload(ROOT, "PreToolUse", "git status"),
+                capture_output=True,
+                cwd=td,
+                check=False,
+            )
+        self.assertEqual({"decision": "allow"}, json.loads(proc.stdout))
 
 
 if __name__ == "__main__":

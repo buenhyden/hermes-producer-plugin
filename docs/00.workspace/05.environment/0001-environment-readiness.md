@@ -1,10 +1,10 @@
 ---
 title: "Environment Readiness"
-version: "4.5.3"
+version: "4.5.4"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "WS-ENV-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -73,7 +73,7 @@ The base template provides these reusable assets:
 - Provider runtime surfaces: `.codex/README.md` and `.codex/agents/*.toml`
   for Codex/GPT; `.claude/settings.json`, `.claude/agents/*.md`, and
   `.claude/hooks/**` for Claude; and `.agents/skills/` direct canonical reuse
-  with `scripts/harness/antigravity-hook-adapter.py` and
+  with `scripts/harness/antigravity-hook-adapter.py`, registered in `.agents/hooks.json`, and
   `.agents/governance/hook-capability-registry.json` (`observed_live: false`)
   for Antigravity. [Provider Support](../../../.agents/governance/provider-support.md)
   owns repository adoption and its runtime evidence boundary. OS-neutral runtime

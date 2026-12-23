@@ -1,10 +1,10 @@
 ---
 title: "Agent Governance Hub"
-version: "5.0.3"
+version: "5.0.4"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Agent Governance Hub
@@ -75,6 +75,7 @@ Skill 출처 선택은 [공통 카탈로그](./skills/README.md), 모델 접근 
 | --- | --- |
 | [evaluations](./evaluations/) | 평가 기준·데이터셋·실행 기록이며 지시 권위는 없습니다 |
 | [governance](./governance/) | 에이전트 실행·강제 정책과 provider 지원 |
+| [hooks.json](./hooks.json) | Antigravity가 읽는 네이티브 훅 등록 파일(Git 보호 훅) |
 | [knowledge](./knowledge/) | 현재 owner 탐색, 공통 용어 정의(Repository Vocabulary)와 검토 후 채택한 사실 |
 | [prompts](./prompts/) | 재사용 가능한 위임·인계 입력 계약 |
 | [roles](./roles/) | 정본 역할 계약과 native 투영 manifest |

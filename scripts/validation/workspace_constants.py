@@ -61,6 +61,7 @@ STAGE00_ALLOWED_ENTRIES = frozenset(
         "README.md",
         "evaluations",
         "governance",
+        "hooks.json",
         "knowledge",
         "prompts",
         "roles",

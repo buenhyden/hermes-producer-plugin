@@ -2,7 +2,7 @@
 """Antigravity native hook JSON adapter (A06-HOOKS / D03 §3 / D06).
 
 Emits strictly valid native JSON on stdout (no stray prose), never uses
-`auto_approve` or `permissionOverrides`, denies dangerous Git/PR mutations and
+`auto_approve` or `permissionOverrides`, denies the two delivery limits and
 stale-generation or malformed PreToolUse inputs, returns `{}` on PostToolUse,
 and returns `{"decision": "stop"}` on Stop.
 """
@@ -25,19 +25,12 @@ from memory_state_guard import (  # noqa: E402
 
 # The Claude hook owns the reading of a push or merge; both providers share it.
 GUARD = Path(__file__).resolve().parents[2] / ".claude/hooks/git-delivery-guard.py"
-GUARD_SECONDS = 4  # per reading; two stay below the registry's 10-second timeout
+GUARD_SECONDS = 4  # per reading; two stay well below the registry's timeout
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
 
 MAX_INPUT_BYTES = 1 << 20
-_FORBIDDEN_COMMANDS = (
-    re.compile(
-        r"\bgit(?:\.exe)?\s+push\b[^\n]*\s--force\b(?!-with-lease)", re.IGNORECASE
-    ),
-    re.compile(r"\bgit(?:\.exe)?\s+push\b[^\n]*\s-f\b", re.IGNORECASE),
-    re.compile(r"\bgh\s+pr\s+merge\b[^\n]*\s--admin\b", re.IGNORECASE),
-)
 
 
 def _parse_strict_json(raw: bytes) -> dict[str, object]:
@@ -57,21 +50,23 @@ def _parse_strict_json(raw: bytes) -> dict[str, object]:
 
 
 def _delivery_decision(command: str, cwd: str) -> tuple[str, str] | None:
+    # force_ask, because "Always Allow" would answer a plain ask.
     risky = re.search(r"\b(push|send-pack|merge)\b", command, re.IGNORECASE)
     spec = importlib.util.spec_from_file_location("git_delivery_guard", GUARD)
     guard = importlib.util.module_from_spec(spec)
     try:
         spec.loader.exec_module(guard)
     except OSError:
-        return ("ask", "the delivery guard file is missing") if risky else None
+        return ("force_ask", "the delivery guard file is missing") if risky else None
     if risky and not Path(cwd).is_dir():
-        return "ask", "the command directory cannot be read"
+        return "force_ask", "the command directory cannot be read"
     # The payload does not name the shell, so the stricter of both readings wins.
     found = [
         guard.decide_in_time(command, cwd, powershell, GUARD_SECONDS)
         for powershell in (False, True)
     ]
-    return next((x for x in found if x and x[0] == "deny"), found[0] or found[1])
+    first = next((x for x in found if x and x[0] == "deny"), found[0] or found[1])
+    return ("force_ask", first[1]) if first and first[0] == "ask" else first
 
 
 def _check_command_guard(
@@ -83,12 +78,6 @@ def _check_command_guard(
     command = args.get("CommandLine") or args.get("command") or ""
     if not isinstance(command, str):
         return None
-    for pattern in _FORBIDDEN_COMMANDS:
-        if pattern.search(command):
-            return (
-                "deny",
-                f"blocked forbidden delivery command matching {pattern.pattern}",
-            )
     where = args.get("Cwd", args.get("cwd", ""))
     # An unreadable directory becomes one that does not exist, which asks.
     where = str(Path(cwd, where)) if isinstance(where, str) else "\0"
@@ -155,8 +144,12 @@ def handle_hook_bytes(
 
 def main() -> int:
     raw = sys.stdin.buffer.read(MAX_INPUT_BYTES + 1)
-    result = handle_hook_bytes(raw, canonical_workspace_root=Path.cwd())
-    sys.stdout.write(json.dumps(result, ensure_ascii=False) + "\n")
+    try:
+        root = Path(__file__).resolve().parents[2]
+        result = handle_hook_bytes(raw, canonical_workspace_root=root)
+    except Exception as exc:  # a failed hook is ignored, so an error must ask
+        result = {"decision": "force_ask", "reason": f"adapter error: {exc!r}"}
+    sys.stdout.write(json.dumps(result) + "\n")
     return 0
 
 

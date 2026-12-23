@@ -33,10 +33,11 @@
       "observed_live": false
     },
     "antigravity": {
+      "surface_config": ".agents/hooks.json",
       "adapter": "scripts/harness/antigravity-hook-adapter.py",
       "blocking_guard_events": ["PreToolUse"],
       "capture_events": ["SessionStart", "PreInvocation", "PostInvocation", "PostToolUse", "Stop"],
-      "timeout_seconds": 10,
+      "timeout_seconds": 30,
       "forbids_permission_escalation_keys": ["auto_approve", "permissionOverrides"],
       "observed_live": false
     }
