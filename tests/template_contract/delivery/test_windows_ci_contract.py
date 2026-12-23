@@ -106,6 +106,7 @@ class WindowsCiContractTests(unittest.TestCase):
             "test_native_push_guard.StdinTests",
             "test_ci_quality_declarations",
             "test_run_producer_tests",
+            "test_portable_runtime",
         ):
             self.assertIn(mod, port_cmd)
 

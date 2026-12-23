@@ -409,6 +409,12 @@ class Lease:
                 or not 0 < value <= asdict(DEFAULT_BUDGET)[key]
             ):
                 raise ResourceError(f"invalid execution budget: {key}")
+        creator = _identity(os.getpid())
+        if creator is None:  # no /proc: recovery would reclaim the live lease
+            raise ResourceError(
+                "process identity is unavailable; reservation refused",
+                "RESOURCE_RUNTIME",
+            )
         token = secrets.token_hex(12)
         with _store(pool) as state:
             _recover(state, workspace)
@@ -423,7 +429,7 @@ class Lease:
             state["leases"][token] = {
                 "token": token,
                 "workspace": workspace,
-                "creator": _identity(os.getpid()),
+                "creator": creator,
                 "description": f"Template execution {token}",
                 "owned_paths": [str(p.absolute()) for p in owned_paths],
                 "budget": values,

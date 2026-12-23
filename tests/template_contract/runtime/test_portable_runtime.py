@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -103,6 +104,26 @@ class PortableRuntimeTests(unittest.TestCase):
             lock = Path(td) / validation_env_support.LOCK_FILE
             with workspace_platform.advisory_file_lock(lock, blocking=True):
                 self.assertGreater(time.monotonic() - started, 11)
+
+    def test_atomic_json_publishes_and_replaces_state(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "state.json"
+            for state in ({"leases": {}}, {"leases": {"t": {"status": "reserved"}}}):
+                validation_env_support.atomic_json(path, state)
+                self.assertEqual(state, json.loads(path.read_text(encoding="utf-8")))
+            self.assertEqual([path], list(Path(td).iterdir()))
+
+    def test_no_lease_without_a_process_identity(self) -> None:
+        # Recovery would take a lease without a creator for one of a dead process.
+        with (
+            tempfile.TemporaryDirectory() as td,
+            mock.patch.object(execution_resources, "_identity", return_value=None),
+        ):
+            pool = Path(td) / "pool"
+            with self.assertRaises(execution_resources.ResourceError) as caught:
+                execution_resources.Lease.reserve(pool, "w", [Path(td) / "run"], 5)
+            self.assertEqual("RESOURCE_RUNTIME", caught.exception.code)
+            self.assertFalse(pool.exists())
 
     @unittest.skipUnless(os.name == "nt", "Windows error codes")
     def test_only_contention_counts_as_a_held_lock(self) -> None:
