@@ -1,6 +1,6 @@
 ---
 title: "Execute policy conflict resolution and derived test repair"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -77,10 +77,15 @@ The user chose, on 2026-12-22: archive only bodies needed as evidence; move the 
 | EVD-0006 | AC-0002 | WU2 | review | PR #38 (`0c0ed11`) and the current files | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported | true | none |
 | EVD-0007 | AC-0004 | WU4 | review | PR #38 (`0c0ed11`) and the current files | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported. The reviewer saw no recorded live denial on Windows | true | none |
 | EVD-0008 | AC-0001 | WU1 | review | The corrected texts of SPEC-0071 (`8ab7076`) | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported: the texts that kept the former rules now agree with them | true | none |
+| EVD-0009 | AC-0003 | WU3 | automated | 229 contract modules on `main` `fc05c15`, the 30 modules among them | WSL Ubuntu, Python 3.12, a time limit of 1500 seconds for each module | `xargs -a modules.txt -P 5 -I{} python3 -m unittest {}` | 0 | PASS | All 229 modules passed, so all 30 passed. `test_parallel_dispatch` and `test_parallel_codex_standin` are not among the 30 and did not run, because two leftover reservations hold the shared pool | true | none |
+| EVD-0010 | AC-0003 | WU3 | automated | The 30 modules on the current tree, before two of them changed again | Windows, Python 3.12 | `xargs -P 6 -I{} python -m unittest -v {}` | 0 | PASS | All 30 modules passed, and each skip names what is absent | true | none |
+| EVD-0011 | AC-0003 | WU3 | automated | The two modules whose skips the review narrowed | Windows, Python 3.12 | `python -m unittest tests.template_contract.documents.test_decision_reachability tests.template_contract.documents.test_requirement_downstream` | 0 | PASS | 26 tests ran. A skip now covers only the part that needs the absent document | true | none |
+| EVD-0012 | AC-0003 | WU3 | automated | The two modules whose skips the review narrowed | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.documents.test_decision_reachability tests.template_contract.documents.test_requirement_downstream` | 0 | PASS | 26 tests ran. A skip now covers only the part that needs the absent document | true | none |
+| EVD-0013 | AC-0003 | WU3 | review | The test changes of PR #38 and the current 30 modules | Independent code reviewer, read-only | review | n/a | PASS | Approve. No assertion was removed. The reviewer found two skips that were too wide and one without a name, and all three are corrected | true | none |
 
 ##### Resolution Links
 
-No recorded failure is resolved by a later row. The review found the former store path in `scripts/README.md`, and the unconditional archive move in the index row R55 of the Documentation Protocol and in the incident index. It also found that no row shows the contract modules on Linux at this revision.
+No recorded failure is resolved by a later row. The review found the former store path in `scripts/README.md`, and the unconditional archive move in the index row R55 of the Documentation Protocol and in the incident index. It also found that no row shows the contract modules on Linux at this revision; EVD-0009 adds that run.
 
 #### Acceptance Decision
 
@@ -90,12 +95,12 @@ No recorded failure is resolved by a later row. The review found the former stor
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | accept | accepted | EVD-0005; EVD-0008 | SPEC-0071 corrected the texts that kept the former rules, and the review confirmed them | Repository owner | Governance Architect | none |
 | AC-0002 | accept | accepted | EVD-0001; EVD-0006 | The ten capture, analysis and memory modules passed on Linux | Repository owner | Governance Architect | none |
-| AC-0003 | undecided | pending | none | The Linux result needs one clean run of every contract module | none | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0002; EVD-0009; EVD-0010; EVD-0011; EVD-0012; EVD-0013 | The 30 modules pass on both systems, and the review confirmed the skips | Repository owner | Governance Architect | none |
 | AC-0004 | accept | accepted | EVD-0003; EVD-0004; EVD-0007 | The agent-surface modules passed, and the generated agents matched their sources. SPEC-0070 later changed the model mapping | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The PR checks passed, and PR #38 merged as `0c0ed11fb73e75e02e068d36acb16eed2f1d160b`. On 2026-12-22 the user instructed the review and approval of this package. AC-0003 stays pending until a clean Linux run. The Task stays `in-progress`: it is a behavior Task, and its evidence has no recorded RED row, which completion requires. The failures seen before the change are described only in prose, and no row is added afterwards to replace them.
+The PR checks passed, and PR #38 merged as `0c0ed11fb73e75e02e068d36acb16eed2f1d160b`. On 2026-12-22 the user instructed the review and approval of this package. AC-0003 is accepted under that instruction after the review of 2026-12-23. The Task stays `in-progress`: it is a behavior Task, and its evidence has no recorded RED row, which completion requires. The failures seen before the change are described only in prose, and no row is added afterwards to replace them.
 
 #### Handoff
 

@@ -1,6 +1,6 @@
 ---
 title: "Execute outer section deduplication"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Docs Governance"
@@ -89,12 +89,12 @@ EVD-0002 resolves EVD-0001.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | Await the repository owner | none | Docs Governance | none |
-| AC-0002 | undecided | pending | none | Await the repository owner | none | Docs Governance | none |
+| AC-0001 | accept | accepted | EVD-0006; EVD-0007 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Docs Governance | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0003; EVD-0004 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Docs Governance | none |
 
 ##### Remaining Conditions
 
-The hosted PR checks, the merge, and the decision of the repository owner on the two criteria.
+The criteria have none. The PR checks passed, and PR #44 merged as `b4895ec5f63941ccbb55341f57b4f04702657759`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. The Task stays `in-progress`, because the completion check reads the promotion record in an older form than the one this package uses.
 
 #### Handoff
 
@@ -102,11 +102,11 @@ The hosted PR checks, the merge, and the decision of the repository owner on the
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | An outer section never repeats a body section | `docs/99.templates/README.md` | Common outer | pending PR merge | not-needed | Pending | none | Review |
+| PROM-0001 | An outer section never repeats a body section | `docs/99.templates/README.md` | Common outer | `b4895ec5f63941ccbb55341f57b4f04702657759` | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-The repository owner decides acceptance.
+Docs Governance keeps the Task until the completion check reads the current form.
 
 ## 관계와 출처
 

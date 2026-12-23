@@ -1,6 +1,6 @@
 ---
 title: "Execute prompt contract economy"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -86,12 +86,12 @@ EVD-0002 resolves EVD-0001.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | Await the repository owner | none | Governance Architect | none |
-| AC-0002 | undecided | pending | none | Await the repository owner | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0004; EVD-0005 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0003 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The hosted PR checks, the merge, and the decision of the repository owner on the two criteria.
+The criteria have none. The PR checks passed, and PR #45 merged as `fc05c15234bfcab21f7bb75abcdcc8a7b560a919`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. The Task stays `in-progress`, because the completion check reads the promotion record in an older form than the one this package uses.
 
 #### Handoff
 
@@ -99,11 +99,11 @@ The hosted PR checks, the merge, and the decision of the repository owner on the
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | The dispatch draft lists every field of the scoped task contract | `.agents/prompts/scoped-task.md` | Related Documents | pending PR merge | `scripts/harness/dispatch-subagent.sh` | Pending | none | Review |
+| PROM-0001 | The dispatch draft lists every field of the scoped task contract | `.agents/prompts/scoped-task.md` | Related Documents | `fc05c15234bfcab21f7bb75abcdcc8a7b560a919` | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-The repository owner decides acceptance.
+Governance Architect decides whether the completion check or the packages change.
 
 ## 관계와 출처
 

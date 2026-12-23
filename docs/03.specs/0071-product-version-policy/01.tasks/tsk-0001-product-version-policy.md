@@ -1,6 +1,6 @@
 ---
 title: "Execute product version policy and open record settlement"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -77,6 +77,7 @@ User instruction of 2026-12-22: define the product version policy, review and se
 | EVD-0004 | AC-0002 | WU2 | review | Working tree of this change | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported | true | none |
 | EVD-0005 | AC-0003 | WU3 | automated | The Tasks of the four packages | Windows, Python 3.12 | `python scripts/validation/readiness.py doc-readiness` | 0 | PASS | No finding | true | none |
 | EVD-0006 | AC-0003 | WU3 | review | Working tree of this change | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported after two promotion receipts of SPEC-0068 returned to pending. The reviewer asked for the version and the scope record of the section 6 edit, and both are added | true | none |
+| EVD-0007 | AC-0002 | WU2 | automated | The staged change of PR #41, run by the pre-commit hook | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every selected member passed; recorded here on 2026-12-23 from the PR body | true | none |
 
 ##### Resolution Links
 
@@ -88,13 +89,13 @@ Not applicable: no recorded failure is resolved by a later row.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | Await the review of this change | none | Governance Architect | none |
-| AC-0002 | undecided | pending | none | Await the review of this change | none | Governance Architect | none |
-| AC-0003 | undecided | pending | none | Await the review of this change | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0003 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0004; EVD-0007 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0005; EVD-0006 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The hosted PR checks, the merge, and the decision of the repository owner on the three criteria.
+The criteria have none. The PR checks passed, and PR #41 merged as `8ab70762914fec99995025e18f3e0a38683e757f`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. The Task stays `in-progress`, because the completion check reads the promotion record in an older form than the one this package uses.
 
 #### Handoff
 
@@ -102,11 +103,11 @@ The hosted PR checks, the merge, and the decision of the repository owner on the
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Producer product version, release tag and local-change rule | `docs/00.workspace/03.process/0009-versioning.md` | Section 6 | `8ab70762914fec99995025e18f3e0a38683e757f` | not-needed | Pending | none | Review |
+| PROM-0001 | Producer product version, release tag and local-change rule | `docs/00.workspace/03.process/0009-versioning.md` | Section 6 | `8ab70762914fec99995025e18f3e0a38683e757f` | not-needed | PASS | Repository owner | none |
 
 ##### Next Owner
 
-The repository owner decides acceptance.
+Governance Architect decides whether the completion check or the packages change.
 
 ## 관계와 출처
 

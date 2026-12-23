@@ -1,6 +1,6 @@
 ---
 title: "Execute agent surface hooks and release body repair"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -93,10 +93,11 @@ User instruction received on 2026-12-22: check, improve and update the hooks, Sk
 | EVD-0019 | AC-0002 | WU2 | automated | RED: the quoted comment and quote cases, on commit `48ab1ec` | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_git_delivery_guard.PowerShellTests` | 1 | FAIL | Three lines that hide a push got no decision | true | none |
 | EVD-0020 | AC-0002 | WU2 | automated | The adapter module after the security corrections | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_antigravity_hook_adapter` | 0 | PASS | All 7 tests passed | true | EVD-0018 |
 | EVD-0021 | AC-0002 | WU2 | automated | The guard module after the security corrections | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_git_delivery_guard` | 0 | PASS | All 28 tests passed | true | EVD-0019 |
+| EVD-0022 | AC-0002 | WU2 | review | The security corrections after commit `48ab1ec` | Independent code reviewer, read-only | review | n/a | PASS | Approve with no blocking finding, recorded here on 2026-12-23. The reviewer noted that a rare form such as `git push origin feat *> $null` is denied | true | none |
 
 ##### Resolution Links
 
-EVD-0006 resolves EVD-0001. EVD-0007 and EVD-0010 resolve EVD-0002 and EVD-0005. EVD-0008 resolves EVD-0003, and EVD-0009 resolves EVD-0004. EVD-0020 resolves EVD-0018, and EVD-0021 resolves EVD-0019.
+EVD-0006 resolves EVD-0001. EVD-0007 and EVD-0010 resolve EVD-0002 and EVD-0005. EVD-0008 resolves EVD-0003, and EVD-0009 resolves EVD-0004. EVD-0020 resolves EVD-0018, and EVD-0021 resolves EVD-0019. The independent review in EVD-0022 covers the last two.
 
 #### Acceptance Decision
 
@@ -104,13 +105,13 @@ EVD-0006 resolves EVD-0001. EVD-0007 and EVD-0010 resolve EVD-0002 and EVD-0005.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | Reviewed; await the repository owner | none | Governance Architect | none |
-| AC-0002 | undecided | pending | none | Reviewed; await the repository owner | none | Governance Architect | none |
-| AC-0003 | undecided | pending | none | Reviewed; await the repository owner | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0012; EVD-0013; EVD-0017 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
+| AC-0002 | accept | accepted | EVD-0006; EVD-0007; EVD-0008; EVD-0010; EVD-0011; EVD-0014; EVD-0020; EVD-0021; EVD-0022 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0009; EVD-0015 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The hosted PR checks, the merge, and the decision of the repository owner on the three criteria.
+The criteria have none. The PR checks passed, and PR #42 merged as `816d44d915e4876ed7e912b0eb64639a81a54658`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. The Task stays `in-progress`, because the completion check reads the promotion record in an older form than the one this package uses.
 
 #### Handoff
 
@@ -118,11 +119,11 @@ The hosted PR checks, the merge, and the decision of the repository owner on the
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Reach and limits of the delivery guard | `.agents/governance/provider-support.md` | Gaps and Fallbacks | pending PR merge | not-needed | Pending | none | Review |
+| PROM-0001 | Reach and limits of the delivery guard | `.agents/governance/provider-support.md` | Gaps and Fallbacks | `816d44d915e4876ed7e912b0eb64639a81a54658` | not-needed | PASS | Repository owner | none |
 
 ##### Next Owner
 
-The repository owner decides acceptance.
+Governance Architect decides whether the completion check or the packages change.
 
 ## 관계와 출처
 

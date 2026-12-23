@@ -22,10 +22,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
-from tests.template_contract.support.derived_workspace import (
-    absent_in_derived,
-    needs_template_document,
-)  # noqa: E402
+from tests.template_contract.support.derived_workspace import absent_in_derived  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -107,11 +104,13 @@ def current_authority_documents() -> list[Path]:
 
 
 class DecisionReachabilityTests(unittest.TestCase):
-    @needs_template_document(
-        "docs/02.architecture/02.decisions/0001-registry-profile-authority.md"
-    )
     def test_every_accepted_decision_is_named_by_current_authority(self) -> None:
         decisions = accepted_decisions()
+        template_decision = (
+            "docs/02.architecture/02.decisions/0001-registry-profile-authority.md"
+        )
+        if not decisions and absent_in_derived(template_decision):
+            self.skipTest(f"template document not held here: {template_decision}")
         self.assertTrue(decisions, "no accepted decision resolved; the glob is wrong")
         documents = current_authority_documents()
 
@@ -164,6 +163,8 @@ class CommonRootEnumerationTests(unittest.TestCase):
         missing: list[str] = []
         for relative in ROOT_ENUMERATIONS:
             if absent_in_derived(relative):
+                with self.subTest(document=relative):
+                    self.skipTest(f"template document not held here: {relative}")
                 continue
             text = (ROOT / relative).read_text(encoding="utf-8").casefold()
             for package, terms in ROOT_PACKAGE_VOCABULARY.items():
