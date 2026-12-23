@@ -1,6 +1,6 @@
 ---
 title: "Provider Support Matrix"
-version: "8.4.1"
+version: "8.5.0"
 type: "governance/provider"
 status: "active"
 owner: "Governance Architect"
@@ -91,7 +91,8 @@ non-targets. File presence never proves live loading, sandbox isolation, or
 hook enforcement (`officially-documented` != `installed` != `loaded` !=
 `observed` != `accepted`).
 
-Each native adapter routes to one canonical `roles/<id>.md` file. The closed
+Each native adapter routes to one canonical `roles/<id>.md` file. A Claude agent
+must read and follow that role file, and its adapter tells it to. The closed
 [common manifest](../roles/role-projections.json) assigns descriptions and abstract
 model classes to the canonical role filenames. Each provider owns its native
 source: [Claude](../../.claude/role-projections.json) and
