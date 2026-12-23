@@ -1,6 +1,6 @@
 ---
 title: "Hermes source move plan"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "System Architect"
@@ -63,7 +63,7 @@ The user approved the matching package in A, SPEC-0005, on the same day. Its Tas
 | Work Unit | Outcome | Depends On | Owner | Write Scope | Acceptance | Checks |
 | --- | --- | --- | --- | --- | --- | --- |
 | WU1 | Record the decision and this package | none | System Architect | `docs/01.requirements/0002-producer-local-adoption.md`, `docs/02.architecture/**`, `docs/03.specs/**`, `docs/99.templates/registry.json` (issued numbers) | AC-0001 | V-001 |
-| WU2 | Accept the decision with a current adopter | WU1 | System Architect | `docs/01.requirements/0002-producer-local-adoption.md`, `docs/02.architecture/**`, this package | AC-0001 | V-001 |
+| WU2 | Accept the decision with a current adopter | WU1 | System Architect | `docs/01.requirements/0002-producer-local-adoption.md`, `docs/01.requirements/README.md`, `docs/02.architecture/**`, this package | AC-0001 | V-001 |
 | WU3 | Bring the files, end the pin and test on both systems | WU2 | Developer | The paths under Move scope | AC-0002; AC-0003; AC-0005 | V-002; V-003; V-005 |
 | WU4 | Publish one tag with both components | WU3 | Platform Engineer | The product version, `scripts/setup/versioned-release.py`, `.github/workflows/**`, `scripts/validation/workflow_roles.py`, their tests, `.github/repository-surface.md` and `CHANGELOG.md` | AC-0004 | V-004 |
 

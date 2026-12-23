@@ -1,6 +1,6 @@
 ---
 title: "Execute the Hermes source move"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "System Architect"
@@ -61,10 +61,13 @@ The approval of the Spec and Plan rests on two instructions of that day. The use
 
 User instruction received on 2026-12-23, after the user was shown the three points: approve REQ-0002, extend MIT to the candidate validator and the contract fixtures, and align the handover text of A. The user answered, in Korean, to record these three as approved and to make the pull request that accepts REQ-0002 and ADR-0031. It approves the status moves of REQ-0002 and ADR-0031 and the pull requests that carry them. It approves no merge of them, tag, installation or removal.
 
+4. **WU2, second step:** Pull request 56 merged as `984aea3`. REQ-0002 moves from `in-review` to `approved` and ADR-0031 from `proposed` to `accepted`, both at version `1.0.0`. The text that called the decision a proposal is corrected.
+
+User instruction received on 2026-12-23: the user was shown the final wording of NFR-0001, AC-0002 and AC-0003 of REQ-0002, and answered in Korean. In English: "Merge #1819 and plugin #56 into main each, and the PR that approves REQ-0002 with the wording above and accepts ADR-0031." The review had also changed NFR-0002, which the user was not shown then; the user sees that line before the merge of this pull request. It approves no merge of that pull request, tag, installation or removal.
+
 ##### Blockers and Decisions
 
-- ADR-0031 cannot be accepted yet. [Documentation Protocol](../../../00.workspace/03.process/0002-documentation-protocol.md) R29 requires a current Requirement or Architecture that names it, and REQ-0002 is still `in-review`. The user approved it on 2026-12-23, and the second step of WU2 makes both moves. The transition check reads this rule only for a document that starts as `accepted`.
-- PROD-ADR-0026 of A kept a file canonical there until its removal. ADR-0031 sets the handover at the merge of WU3. Pull request 1819 of A corrects its text, and the second step of WU2 waits for its merge.
+- PROD-ADR-0026 of A kept a file canonical there until its removal. Pull request 1819 of A merged on 2026-12-23 as `8de84e1`, and both records state the same handover now.
 - ADR-0030 was a proposal and was never accepted, so ADR-0031 does not supersede it. It stays until WU3, because the build still uses the pin it describes.
 - REQ-0001 keeps its intake statement that the Attester is outside the project. REQ-0002 states the narrower current boundary: its source is inside, its operation is not.
 - The license decision names the Attester, the Publisher and the prompt. ADR-0031 extends it to the candidate validator and the contract fixtures, and the user approved that extension on 2026-12-23.
@@ -88,6 +91,8 @@ User instruction received on 2026-12-23, after the user was shown the three poin
 | EVD-0009 | AC-0001 | WU2 | review | The first step of WU2, first text | Independent reviewer, read-only | review | n/a | PASS | Nothing false or beyond authority. Three criteria of REQ-0002 had to change before its approval, and five smaller points. All of those in this repository are corrected; only the author checked the corrections | true | none |
 | EVD-0010 | AC-0001 | WU2 | automated | The corrected text, before these four rows were written | Linux, Python 3.12 | `python3 scripts/validation/readiness.py doc-readiness` | 0 | PASS | Readiness validation passed | true | EVD-0008 |
 | EVD-0011 | AC-0001 | WU2 | automated | The corrected text, before these four rows were written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` | 0 | PASS | All six selected members passed. The architecture, Spec package and docs build contract modules also passed | true | none |
+| EVD-0012 | AC-0001 | WU2 | automated | The second step of WU2, before its review | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` | 0 | PASS | All six selected members passed. Readiness and the architecture, Spec package and docs build contract modules also passed | true | none |
+| EVD-0013 | AC-0001 | WU2 | review | The second step of WU2 | Independent reviewer, read-only | review | n/a | PASS | Nothing blocks the pull request, and all earlier points are closed. Five small points are corrected; only the author checked the corrections | true | none |
 
 ##### Resolution Links
 
@@ -99,7 +104,7 @@ EVD-0002 and EVD-0004 resolve EVD-0003, EVD-0006 resolves EVD-0005, and EVD-0010
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0004; EVD-0006; EVD-0007 | Waits for WU2 | none | System Architect | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0004; EVD-0006; EVD-0007; EVD-0009; EVD-0010; EVD-0011; EVD-0012; EVD-0013 | Waits for the final approval of the user | none | System Architect | none |
 | AC-0002 | undecided | pending | none | Waits for WU3 | none | Developer | none |
 | AC-0003 | undecided | pending | none | Waits for WU3 and WU4 | none | Developer | none |
 | AC-0004 | undecided | pending | none | Waits for WU4 | none | Platform Engineer | none |
@@ -107,7 +112,7 @@ EVD-0002 and EVD-0004 resolve EVD-0003, EVD-0006 resolves EVD-0005, and EVD-0010
 
 ##### Remaining Conditions
 
-The second step of WU2, then WU3 and WU4, and the final approval of the user.
+WU3 and WU4, and the final approval of the user.
 
 #### Handoff
 
@@ -115,12 +120,12 @@ The second step of WU2, then WU3 and WU4, and the final approval of the user.
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | This repository is the canonical Hermes source | `docs/02.architecture/02.decisions/0031-canonical-hermes-source.md` | Decision | pending WU2 | no | Pending | none | WU2 |
+| PROM-0001 | This repository becomes the canonical Hermes source at the handover | `docs/02.architecture/02.decisions/0031-canonical-hermes-source.md` | Decision | pending PR merge | none | Pending | none | Merge commit |
 | PROM-0002 | This repository judges the product version | `docs/00.workspace/03.process/0009-versioning.md` | Section 6 | pending WU3 | no | Pending | none | WU3 |
 
 ##### Next Owner
 
-System Architect opens the second step of WU2. Developer then starts WU3.
+Developer starts WU3 after this change merges and the user approves the policy, form and dependency changes that the Plan marks.
 
 ## 관계와 출처
 
