@@ -1,6 +1,6 @@
 ---
 title: "Execute the Hermes source move"
-version: "1.0.1"
+version: "1.1.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "System Architect"
@@ -56,16 +56,20 @@ The approval of the Spec and Plan rests on two instructions of that day. The use
 ##### Work Performed
 
 1. **WU1:** Added ADR-0031 as a proposal, and this package. REQ-0002 now asks for one authoritative copy of each shared module and keeps the Attester apart from the plugin. The architecture description names the new owner and its disposition. ADR-0030 states that it describes the pin only until the files arrive.
+2. **WU1, result:** Pull request 55 merged on 2026-12-23 as `0388b4d`.
+3. **WU2, first step:** REQ-0002 moves from `draft` to `in-review`. REQ-0002 and AD-0001 no longer say that a draft authorizes no change of the source of truth; ADR-0031 alone states the handover. After the review, AC-0002, AC-0003 and the two quality requirements of REQ-0002 state what holds after the handover too. The user sees this wording before the approval.
+
+User instruction received on 2026-12-23, after the user was shown the three points: approve REQ-0002, extend MIT to the candidate validator and the contract fixtures, and align the handover text of A. The user answered, in Korean, to record these three as approved and to make the pull request that accepts REQ-0002 and ADR-0031. It approves the status moves of REQ-0002 and ADR-0031 and the pull requests that carry them. It approves no merge of them, tag, installation or removal.
 
 ##### Blockers and Decisions
 
-- ADR-0031 cannot be accepted yet. [Documentation Protocol](../../../00.workspace/03.process/0002-documentation-protocol.md) R29 requires a current Requirement or Architecture that names it, and REQ-0002 and AD-0001 are drafts. The instruction for WU1 does not cover their approval, so WU2 asks the user for it. The transition check reads this rule only for a document that starts as `accepted`.
-- PROD-ADR-0026 of A keeps a file canonical there until its removal. ADR-0031 sets the handover at the merge of WU3. A corrects its text before WU2.
+- ADR-0031 cannot be accepted yet. [Documentation Protocol](../../../00.workspace/03.process/0002-documentation-protocol.md) R29 requires a current Requirement or Architecture that names it, and REQ-0002 is still `in-review`. The user approved it on 2026-12-23, and the second step of WU2 makes both moves. The transition check reads this rule only for a document that starts as `accepted`.
+- PROD-ADR-0026 of A kept a file canonical there until its removal. ADR-0031 sets the handover at the merge of WU3. Pull request 1819 of A corrects its text, and the second step of WU2 waits for its merge.
 - ADR-0030 was a proposal and was never accepted, so ADR-0031 does not supersede it. It stays until WU3, because the build still uses the pin it describes.
 - REQ-0001 keeps its intake statement that the Attester is outside the project. REQ-0002 states the narrower current boundary: its source is inside, its operation is not.
-- The license decision names the Attester, the Publisher and the prompt. ADR-0031 extends it to the candidate validator and the contract fixtures, and WU2 names that extension to the user.
+- The license decision names the Attester, the Publisher and the prompt. ADR-0031 extends it to the candidate validator and the contract fixtures, and the user approved that extension on 2026-12-23.
 - The first commit used SPEC-0078. `main` (`99130de`) had issued that number to another package and removed SPEC-0043, so this package became SPEC-0079 and dropped SPEC-0043 from the move scope.
-- WU2, WU3 and WU4 have not started.
+- WU3 and WU4 have not started.
 
 #### Verification Evidence
 
@@ -80,10 +84,14 @@ The approval of the Spec and Plan rests on two instructions of that day. The use
 | EVD-0005 | AC-0001 | WU1 | automated | WU1 merged with `main` (`99130de`), first run | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base origin/main --stage author` | 1 | FAIL | `lifecycle-transitions` refused five documents whose version was not raised | true | none |
 | EVD-0006 | AC-0001 | WU1 | automated | The same merged state with the five versions raised, before these two rows were written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base origin/main --stage author` | 0 | PASS | All 26 members passed | true | EVD-0005 |
 | EVD-0007 | AC-0001 | WU1 | automated | Six contract modules that read the merged documents, before the versions were raised | Linux, Python 3.12 | `python3 -m unittest <module>` | 0 | PASS | Architecture, Spec package, negative fixture, rename event, topology and docs build modules | true | none |
+| EVD-0008 | AC-0001 | WU2 | automated | The first step of WU2, first text | Linux, Python 3.12 | `python3 scripts/validation/readiness.py doc-readiness` | 1 | FAIL | This Task quoted the user in Korean inside English prose | true | none |
+| EVD-0009 | AC-0001 | WU2 | review | The first step of WU2, first text | Independent reviewer, read-only | review | n/a | PASS | Nothing false or beyond authority. Three criteria of REQ-0002 had to change before its approval, and five smaller points. All of those in this repository are corrected; only the author checked the corrections | true | none |
+| EVD-0010 | AC-0001 | WU2 | automated | The corrected text, before these four rows were written | Linux, Python 3.12 | `python3 scripts/validation/readiness.py doc-readiness` | 0 | PASS | Readiness validation passed | true | EVD-0008 |
+| EVD-0011 | AC-0001 | WU2 | automated | The corrected text, before these four rows were written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` | 0 | PASS | All six selected members passed. The architecture, Spec package and docs build contract modules also passed | true | none |
 
 ##### Resolution Links
 
-EVD-0002 and EVD-0004 resolve EVD-0003, and EVD-0006 resolves EVD-0005. The other rows record no earlier failure.
+EVD-0002 and EVD-0004 resolve EVD-0003, EVD-0006 resolves EVD-0005, and EVD-0010 resolves EVD-0008. The other rows record no earlier failure.
 
 #### Acceptance Decision
 
@@ -99,7 +107,7 @@ EVD-0002 and EVD-0004 resolve EVD-0003, and EVD-0006 resolves EVD-0005. The othe
 
 ##### Remaining Conditions
 
-The merge of WU1, then WU2 to WU4, and the final approval of the user.
+The second step of WU2, then WU3 and WU4, and the final approval of the user.
 
 #### Handoff
 
@@ -112,7 +120,7 @@ The merge of WU1, then WU2 to WU4, and the final approval of the user.
 
 ##### Next Owner
 
-System Architect asks the user to approve REQ-0002 or AD-0001 and to accept ADR-0031, which is WU2. Developer then starts WU3.
+System Architect opens the second step of WU2. Developer then starts WU3.
 
 ## 관계와 출처
 

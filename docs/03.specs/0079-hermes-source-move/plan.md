@@ -1,6 +1,6 @@
 ---
 title: "Hermes source move plan"
-version: "1.0.1"
+version: "1.1.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "System Architect"
@@ -95,7 +95,7 @@ Changing the two files under `docs/00.workspace/` and `docs/99.templates/` and a
 
 ##### Dependency Edges
 
-- **WU2** moves REQ-0002 from `draft` through `in-review` to `approved`, or AD-0001 to `active`, and then ADR-0031 to `accepted`. It first removes their statement that this draft authorizes no change of the source of truth. The user approves each status. A words its own decision so that a file stays canonical there until its removal; WU2 waits until A states the same handover as ADR-0031.
+- **WU2** moves REQ-0002 from `draft` through `in-review` to `approved`, or AD-0001 to `active`, and then ADR-0031 to `accepted`. It takes two pull requests, because each move is one registered step and this repository allows only squash merges: the first moves REQ-0002 to `in-review` and corrects the text of both documents, and the second moves REQ-0002 to `approved` and ADR-0031 to `accepted`. The second waits until A states the same handover as ADR-0031 on its `main`. It also sets the version `1.0.0` of both, points ADR-0031 at the corrected text of A, and changes the words in ADR-0031, AD-0001 and the Task that call the decision a proposal.
 - **WU3** starts only after WU2.
   - The candidate validator is copied byte for byte, because `candidates.py` fixes its hash.
   - These tests of A read files that stay there and are adapted: `test_dispatch` (also the Traefik files), `test_research_report_plugin`, the prompt cases of `test_deploy_scripts`, `test_plugin_bundle`, `test_release_roles`, `test_evidence`, `test_staging` and `install-check.sh`.

@@ -1,8 +1,8 @@
 ---
 title: "Research Producer local adoption requirements"
-version: "0.2.1"
+version: "0.3.0"
 type: "sdlc/requirement"
-status: "draft"
+status: "in-review"
 owner: "Product Manager"
 updated: "2026-12-23"
 layer: "requirements"
@@ -24,7 +24,7 @@ Windows operators must be able to review and reproduce the Producer inputs and b
 
 ##### Stakeholders
 
-Maintainers own file and hash review. A owns the operation of the Attester, and until the handover the source of the shared inputs and of the Attester; B owns Receiver and Vault. The operations owner decides installation and rollback.
+Maintainers own file and hash review. A owns the operation of the Attester, and until the handover the source of the shared inputs, the Attester, the Publisher and the prompt; B owns Receiver and Vault. The operations owner decides installation and rollback.
 
 #### Scope
 
@@ -34,11 +34,11 @@ The scope includes 12 Producer-owned files, the separate v3 prompt, the source l
 
 ##### Constraints and Exclusions
 
-Keep the `REQ-0001` initialization record as a draft. Do not use real reports, recipients, credentials, accounts or scheduled jobs in tests. Publication requires a separate decision. The user put the Attester, the Publisher and the research prompt under MIT on 2026-12-23. [ADR-0031](../02.architecture/02.decisions/0031-canonical-hermes-source.md) defines the handover.
+Keep the `REQ-0001` initialization record as a draft. Do not use real reports, recipients, credentials, accounts or scheduled jobs in tests. Publication requires a separate decision. The user put the Attester, the Publisher, the research prompt, the candidate validator and the contract fixtures under MIT on 2026-12-23. [ADR-0031](../02.architecture/02.decisions/0031-canonical-hermes-source.md) defines the handover.
 
 The operation of the Attester, its signing key and its accounts stay with A and outside this project. This narrows the `REQ-0001` intake statement, which places the whole Attester outside.
 
-This draft records the local review scope. Independent verification and the relevant owners’ approvals are required at the applicable gates; local import does not authorize publication, source-of-truth changes or production operation. Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
+Independent verification and the relevant owners’ approvals are required at the applicable gates. This document authorizes no publication, tag, installation or production operation, and ADR-0031 alone states when the source changes hands. Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
 
 #### Requirements
 
@@ -53,8 +53,8 @@ This draft records the local review scope. Independent verification and the rele
 | ID | Given | When | Then | Requirement |
 | --- | --- | --- | --- | --- |
 | AC-0001 | Verified synthetic files | Run the Producer submission path | Existing schema, receipts and retry outcomes are unchanged | REQ-0002-FR-0001 |
-| AC-0002 | 12 pinned Producer files and eight shared inputs | Build the bundle twice | All 20 member names and bytes match; each shared source has one owner | REQ-0002-FR-0002 |
-| AC-0003 | The handover is done | Build and test both components | The build reads no file of A | REQ-0002-FR-0003 |
+| AC-0002 | The 20 bundle members | Build the bundle twice | All names and bytes match, and each shared module has the one owner that REQ-0002-FR-0002 names | REQ-0002-FR-0002 |
+| AC-0003 | The handover is done | Build and test both components | The plugin, the shared modules, the Attester and the Publisher are here once each; both components build and their tests pass; neither the build nor the tests read a file of A | REQ-0002-FR-0003 |
 
 ###### Interface References
 
@@ -66,14 +66,14 @@ This draft records the local review scope. Independent verification and the rele
 
 | Requirement ID | Attribute | Measure | Unit | Environment | Criterion |
 | --- | --- | --- | --- | --- | --- |
-| REQ-0002-NFR-0001 | Security | Review and synthetic tests | PASS or FAIL | Isolated native Windows | Ingest only; no receiver, signing or sender credentials and no production data |
-| REQ-0002-NFR-0002 | Security | Bundle check and review | PASS or FAIL | Isolated Linux and Windows | The plugin bundle holds no Attester code, and this repository holds no operational key; the published synthetic test vector is allowed |
+| REQ-0002-NFR-0001 | Security | Review and synthetic tests | PASS or FAIL | Isolated native Windows | The plugin uses ingest authorization only and has no receiver, signing or sender credentials. No test uses production data |
+| REQ-0002-NFR-0002 | Security | Bundle check and review | PASS or FAIL | Isolated Linux and Windows | The plugin bundle holds exactly its 20 listed members and no Attester-only module, and this repository holds no operational key; the published synthetic test vector is allowed |
 
 #### Traceability
 
 ##### Sources
 
-Inputs: REQ-0001 initialization, Rev 16, t_424c5727 attachments 614 and 615, and t_62c01184 attachments 630, 632, 634 and 637. Partial tests do not constitute adoption. Attachment 615 records paths, hashes and candidate owners, not legal rights.
+Inputs: REQ-0001 initialization, Rev 16, t_424c5727 attachments 614 and 615, and t_62c01184 attachments 630, 632, 634 and 637. Partial tests do not constitute adoption. Attachment 615 records paths, hashes and candidate owners, not legal rights. The user decided the single source, its scope and the license on 2026-12-23; ADR-0031 and the Task of SPEC-0079 record it.
 
 ##### Verification Links
 
