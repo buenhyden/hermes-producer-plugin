@@ -1,8 +1,8 @@
 ---
 title: "Implement A04A-MEMORY-LAYOUT 3-DB contract and resolver"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Platform Engineer"
 updated: "2026-12-23"
 layer: "specs"
@@ -77,12 +77,13 @@ No blocking conflicts. Legacy `_workspace/**` remains untouched until final stag
 | EVD-0005 | AC-0001 | WU1 | automated | GREEN, observed on 2026-12-23: the same tests on `639208263f08b20902cba9fc72adb9c35cd1e750` | Windows, Python 3.12 | `python -m unittest tests/template_contract/runtime/test_memory_layout.py` | 0 | PASS | All 3 tests passed | true | EVD-0004 |
 | EVD-0006 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-23 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | none |
 | EVD-0007 | AC-0001; AC-0002 | WU1 | review | The commit of PR #14 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve: the missing caller does not block | true | none |
+| EVD-0008 | AC-0001 | WU1 | review | EVD-0004 and EVD-0005, reproduced on 2026-12-23 in clones | Independent code reviewer | review | n/a | PASS | Before the commit the module is missing and the run exits 1; at the commit all 3 tests pass. The reviewer ran Linux, the rows ran on Windows | true | none |
 
 ##### Resolution Links
 
 EVD-0001 through EVD-0003 verify all changed files locally. GitHub shows 7 successful checks on PR #14. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0005 resolves EVD-0004. The independent review in EVD-0007 covers EVD-0004 and EVD-0005.
+EVD-0005 resolves EVD-0004. The independent review in EVD-0008 covers EVD-0004 and EVD-0005.
 
 #### Acceptance Decision
 
@@ -90,13 +91,13 @@ EVD-0005 resolves EVD-0004. The independent review in EVD-0007 covers EVD-0004 a
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0005; EVD-0007 | 3-DB layout contract (`2.0.0`), resolver, transitions, and `TARGET_COLLISION` passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0002; EVD-0007 | Ownership and script inventory passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0006 | Readiness, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0005; EVD-0007; EVD-0008 | 3-DB layout contract (`2.0.0`), resolver, transitions, and `TARGET_COLLISION` passed. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0007 | Ownership and script inventory passed. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0003 | accept | accepted | EVD-0003; EVD-0006 | Readiness, ruff, and Prettier passed. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. PR #14 merged this package.
+None. On 2026-12-23 the user gave the final approval of SPEC-0051 and accepted the open findings in Blockers and Decisions as they are.
 
 #### Handoff
 
@@ -104,11 +105,11 @@ The final approval of the user, and a decision on each open finding in Blockers 
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Shared memory 3-DB layout contract (`2.0.0`) | `docs/00.workspace/02.architecture/01.descriptions/0001-workspace-control-plane.md` | Data and state table | 97e51979603984f97bdc9e1fcd62a21a2c051973 | yes | PASS | none | Final approval of the user |
+| PROM-0001 | Shared memory 3-DB layout contract (`2.0.0`) | `docs/00.workspace/02.architecture/01.descriptions/0001-workspace-control-plane.md` | Data and state table | 97e51979603984f97bdc9e1fcd62a21a2c051973 | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Platform Engineer completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 
