@@ -1,10 +1,10 @@
 ---
 title: "GitHub Repository Governance"
-version: "5.1.2"
+version: "5.1.3"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-24"
 artifact_id: "WS-PRC-0004"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -68,7 +68,7 @@ observation; sections 1 and 6 record both boundaries.
 | R20 | Time-bound observations, account scopes, run results, and setting snapshots | They belong in the owning Spec Task, audit, incident, release, or operations record; active policy contains durable rules only [6. Current-state evidence] | none | the owning record |
 | R21 | Before integration | Confirm that review and hosted check evidence refer to the same head commit [Verification] | manual review | review and hosted check evidence for the same head commit |
 | R22 | A GitHub control exception | It requires the approving human, exact repository and ref or setting, reason, compensating control, expiry, rollback, and reconciliation path; urgency does not authorize self-approval, unreviewed protected-branch changes, secret exposure, or destructive history mutation [Exceptions] | manual review | the exception record |
-| R23 | Dependency update cooldowns and bot PR trust | Enforce `.github/dependency-policy.json` (`1.0.0`: patch/minor 7d, major 14d, verified security advisory 0d immediate review without auto-merge, explicit unexpired trusted allowlist 1–3d default 2d) through `scripts/lib/dependency_cooldown.py`; reject untrusted release timestamps, mutated digests reusing old release times, and actor-string-only bot trust [5. Security features and required checks] | `scripts/lib/dependency_cooldown.py`; manual review | Cooldown evaluation and required PR checks |
+| R23 | Dependency update cooldowns and bot PR trust | Follow `.github/dependency-policy.json` (`1.0.0`: patch/minor 7d, major 14d, verified security advisory 0d immediate review without auto-merge, explicit unexpired trusted allowlist 1–3d default 2d); reject untrusted release timestamps, mutated digests reusing old release times, and actor-string-only bot trust [5. Security features and required checks] | manual review | The reviewer's cooldown decision and required PR checks |
 
 The rule text below is canonical; this table is its index.
 
@@ -170,8 +170,10 @@ current hosted check identities and be reverified after a workflow rename.
 A successful local or hosted check does not prove that GitHub requires it.
 Conversely, a settings capture does not prove the check passed for a change.
 
-Dependency updates follow `.github/dependency-policy.json` (`1.0.0`, evaluated
-by `scripts/lib/dependency_cooldown.py`): general patch/minor updates wait 7 days,
+Dependency updates follow `.github/dependency-policy.json` (`1.0.0`). A reviewer
+confirms the cooldown and the trust rules by hand before the merge. The helper
+`scripts/lib/dependency_cooldown.py` holds the same rules, but no hook or workflow
+calls it. The rules: general patch/minor updates wait 7 days,
 major updates wait at least 14 days, verified security advisories qualify for
 0-day immediate review (never auto-merge), and explicit unexpired trusted entries
 wait 1–3 days (default 2 days). Untrusted release timestamps (such as OCI

@@ -1,10 +1,10 @@
 ---
 title: "Implement A02B architecture and archive contract"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Docs Governance"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0044-TSK-0001"
 parent_ids: ["SPEC-0044-PLAN-0001"]
@@ -58,7 +58,7 @@ User confirmed on 2026-12-13: (1) implement A02B in `hermes-producer-plugin`, (2
 **Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
 
 - **Promotion.** PROM-0001 is withdrawn. Its target was a Stage 99 index, which the promotion rule does not allow. Documentation Protocol already states the rule for the adoption view, and the identifier grammar stays in Stage 99.
-- **Open finding.** Row R15 of the target policy says that `scripts/lib/architecture_archive.py` enforces the Stage 90 reset. The script runs four checks, and none of them reads `reference_reset`. The policy owner decides whether to correct the row or add the check. The Spec also says that the script verifies every rule.
+- **Correction of 2026-12-24, on the decision of the user of that day.** Row R15 of the target policy named `scripts/lib/architecture_archive.py` as the enforcement of the Stage 90 reset, and the Spec said that the script verifies every rule. The script runs four checks, and none of them reads `reference_reset`. The row, its rule text and the Spec now say that a reviewer confirms the reset by hand. No check was added.
 - **Limit of the evidence.** EVD-0009 failed, because the offline clone could not fetch history. On PR #7, 7 hosted checks succeeded; none is shown to have run this command.
 - **Limit of the first evidence.** No row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
 
@@ -81,12 +81,15 @@ User confirmed on 2026-12-13: (1) implement A02B in `hermes-producer-plugin`, (2
 | EVD-0011 | AC-0002 | WU1 | automated | GREEN, observed on 2026-12-23: the same tests on `886fef89df3a7c201eeef5e0d4ea71de070dae82` | Windows, Python 3.12 | `python -m unittest tests/template_contract/documents/test_architecture_archive_contract.py` | 0 | PASS | All 5 tests passed | true | EVD-0010 |
 | EVD-0012 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-23 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | none |
 | EVD-0013 | AC-0001; AC-0002; AC-0003 | WU1 | review | The commit of PR #7 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | FAIL | Request-changes: row R15 of the policy names an enforcement that the script lacks | true | none |
+| EVD-0014 | AC-0001; AC-0002; AC-0003 | WU1 | automated | `f9975fa45c96a50a914081d5684a6996afe18740` with the corrected policy rows and Spec, before the edits of this Task | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | EVD-0013 |
+| EVD-0015 | AC-0002 | WU1 | review | EVD-0010 and EVD-0011, repeated in a clone on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | The failure and the pass were both reproduced. The failure is an import error, because the module did not exist | true | none |
+| EVD-0016 | AC-0001; AC-0002; AC-0003 | WU1 | review | The finding of EVD-0013 against the tree of EVD-0014, read on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | Approve; the finding is resolved. Advisory, left open: row R14 names the same script for the P17 reset of Stage 98, which the script does not check | true | none |
 
 ##### Resolution Links
 
 EVD-0001 through EVD-0008 verify all changed Stage 99 contracts, templates, policies, links, readiness, script inventory, and all 4 A02B negative counterexamples. EVD-0009 records the offline sandbox promisor-clone limit on full Git history queries without treating it as a pass. GitHub shows 7 successful checks on PR #7. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0011 resolves EVD-0010.
+EVD-0011 resolves EVD-0010. The independent review in EVD-0015 covers EVD-0010 and EVD-0011. EVD-0014 resolves EVD-0013: the policy no longer names an enforcement that does not exist. The independent review in EVD-0016 covers EVD-0013 and EVD-0014.
 
 #### Acceptance Decision
 
@@ -94,13 +97,13 @@ EVD-0011 resolves EVD-0010.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0003 | Registry, 60 templates, and TemplateDefinition projection passed; full Git history check requires online promisor fetch. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
-| AC-0002 | undecided | pending | EVD-0004; EVD-0005; EVD-0011 | Live architecture-archive check exited 0 and all 4 negative counterexample tests failed closed nonzero. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
-| AC-0003 | undecided | pending | EVD-0006; EVD-0007; EVD-0008; EVD-0012 | Cross-links, doc-readiness, and script-inventory all exited 0. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0002; EVD-0003; EVD-0014; EVD-0016 | Registry, 60 templates, and TemplateDefinition projection passed; full Git history check requires online promisor fetch. The user accepted it on 2026-12-24 | Repository owner | Docs Governance | none |
+| AC-0002 | accept | accepted | EVD-0004; EVD-0005; EVD-0011; EVD-0014; EVD-0016 | Live architecture-archive check exited 0 and all 4 negative counterexample tests failed closed nonzero. The user accepted it on 2026-12-24 | Repository owner | Docs Governance | none |
+| AC-0003 | accept | accepted | EVD-0006; EVD-0007; EVD-0008; EVD-0012; EVD-0014; EVD-0016 | Cross-links, doc-readiness, and script-inventory all exited 0. The user accepted it on 2026-12-24 | Repository owner | Docs Governance | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. The review does not approve the implementation, so the package cannot be completed before the defects are resolved or the user decides otherwise. PR #7 merged this package.
+None. On 2026-12-24 the user gave the final approval of SPEC-0044.
 
 #### Handoff
 
@@ -108,11 +111,11 @@ The final approval of the user, and a decision on each open finding in Blockers 
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0002 | A02B archive and Stage 90 reference reset rules | `docs/00.workspace/03.process/0008-template-document-lifecycle.md` | Rules and Stage 98/90 READMEs | 886fef89df3a7c201eeef5e0d4ea71de070dae82 | yes | Pending | none | Open finding on the target text; final approval of the user |
+| PROM-0002 | A02B archive and Stage 90 reference reset rules | `docs/00.workspace/03.process/0008-template-document-lifecycle.md` | Rules and Stage 98/90 READMEs | 886fef89df3a7c201eeef5e0d4ea71de070dae82 | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Docs Governance completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 
