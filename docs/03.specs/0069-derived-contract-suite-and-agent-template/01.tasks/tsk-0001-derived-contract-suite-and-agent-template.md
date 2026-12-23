@@ -1,6 +1,6 @@
 ---
 title: "Execute derived contract suite repair and agent template update"
-version: "1.0.4"
+version: "1.0.5"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -37,7 +37,7 @@ On 2026-12-22 the user approved four notes for `scripts/AGENTS.md` with a commit
 | --- | --- | --- |
 | Change kind | behavior | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
 | Review risk | high | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
-| Plan authority and execution scope | The notes, the Linux tests and the template sentence | [SPEC-0069-PLAN-0001](../plan.md) |
+| Plan authority and execution scope | The notes, the Linux tests, the template sentence and its rule in Provider Support | [SPEC-0069-PLAN-0001](../plan.md) |
 
 ###### Lifecycle Authorizations
 
@@ -53,7 +53,7 @@ On 2026-12-22 the user approved four notes for `scripts/AGENTS.md` with a commit
 
 1. **WU1:** Added the four notes. Ran the README index generator on a copy, which showed two Stage 01 rows in the wrong order, and corrected them.
 2. **WU2:** `document_diagnostics.py` loaded `document_identity.py` by file path when `scripts/lib` was not on the import path, so its relative import failed and `ws.sh docs` stopped; it now imports the module through its package. The profile synthesis test now writes the adopted common outer and reads native payloads as the renderer does. Expectations that named former jobs, commands, leaves or review wording follow the current sources. Tests that need a template identity, template documents, template history or Node.js are skipped with that reason. The release-template workflow cases moved to a test of their own, so the other cases of that test run here again. The permission test now expects direct tag and release commands to ask, which PR #38 changed without updating it.
-3. **WU3:** Added `Read and follow that role file.` to the template and regenerated the 18 agents.
+3. **WU3:** Added `Read and follow that role file.` to the template and regenerated the 18 agents. On the user instruction of 2026-12-23, Provider Support states the rule in one sentence, and the promotion of this package now names that policy.
 
 ##### Blockers and Decisions
 
@@ -61,7 +61,7 @@ On 2026-12-22 the user approved four notes for `scripts/AGENTS.md` with a commit
 - Two timeout tests in `test_execution_resources.py` allowed 0.1 and 2 seconds and failed on a loaded machine before the payload started. They now allow 1 and 5 seconds and still require the timeout result.
 - `test_parallel_dispatch` is timing-sensitive: it fails when other CI jobs load the machine, on unmodified `main` as well. Such a failure can leave a reservation in the host admission pool, and later runs then fail even on an idle machine. The pool keeps a foreign workspace's reservation by design, as [Environment Readiness](../../../00.workspace/05.environment/0001-environment-readiness.md) and its test state, so the code is unchanged. Each leftover was removed with the module's own `recover` function after its creator and unit were confirmed dead and its paths absent. Whether the pool should release a dead reservation that owns nothing is left to the user.
 - **RED exemption, approved by the user on 2026-12-23.** Reason: the failures before the change were seen but not recorded as evidence rows. Owner: Governance Architect. Alternate evidence: EVD-0010 shows the failure on the commit before the change, EVD-0011 shows the pass on `main`, and EVD-0012 reviews both. The runs were made on 2026-12-23, after the change, in one clone and with the same command. The compared revisions also contain the later pull requests up to #49.
-- The Plan promotes into the Claude agent template in Stage 99. Documentation Protocol does not let a package promote into Stage 99, so completion needs a Stage 00 target, which is a policy decision of the user.
+- The Plan first promoted into the Claude agent template in Stage 99, which Documentation Protocol does not allow. The user moved the target to Provider Support on 2026-12-23.
 
 #### Verification Evidence
 
@@ -81,6 +81,9 @@ On 2026-12-22 the user approved four notes for `scripts/AGENTS.md` with a commit
 | EVD-0010 | AC-0002 | WU2 | automated | RED, observed after the change: 16 of the 20 test modules that PR #39 changed, on `0c0ed11`, the commit before it. The environment readiness, execution resource and two bootstrap modules were not run | WSL Ubuntu, Python 3.12 | `xargs -a modules.txt -P 5 -I{} python3 -m unittest {}` | 123 | FAIL | All 16 modules failed | true | none |
 | EVD-0011 | AC-0002 | WU2 | automated | The 16 modules in the same clone on `main` `1deb6f3` | WSL Ubuntu, Python 3.12 | `xargs -a modules.txt -P 5 -I{} python3 -m unittest {}` | 0 | PASS | All 16 modules exited 0. 51 of 246 tests were skipped, and one module ran only skips. SPEC-0072, not PR #39, repaired the delivery workflow module | true | EVD-0010 |
 | EVD-0012 | AC-0002 | WU2 | review | The exemption, EVD-0005, EVD-0008, EVD-0010, EVD-0011 and the raw output | Independent code reviewer, read-only | review | n/a | PASS | Approve. The output supports the rows, and EVD-0008 observes the same guarantee as EVD-0005. The reviewer asked for the module selection and the skip counts, which the rows now state | true | none |
+| EVD-0013 | AC-0003 | WU3 | automated | Generated Claude and Codex agents, and a search of the 18 Claude agents for the sentence | Windows, Python 3.12 | `python scripts/harness/render-provider-projections.py --check` | 0 | PASS | Projections match their sources and the template, and all 18 Claude agents carry the sentence | true | none |
+| EVD-0014 | AC-0003 | WU3 | review | The rule in Provider Support, the template, the 18 agents and the changed Plan | Independent code reviewer, read-only | review | n/a | PASS | Approve. The rule, the target and the version are right, and all 18 agents carry the sentence. The reviewer asked for one false clause in the Plan and the wording of the rule to be corrected, and both are | true | none |
+| EVD-0015 | AC-0003 | WU3 | automated | The 25 contract modules that read the governance or agent files, with the rule in place | WSL Ubuntu, Python 3.12 | `xargs -a modules.txt -P 8 -I{} python3 -m unittest {}` | 0 | PASS | All 25 modules exited 0 | true | none |
 
 ##### Resolution Links
 
@@ -94,11 +97,11 @@ EVD-0008 resolves EVD-0005, and EVD-0011 resolves EVD-0010. The independent revi
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | accept | accepted | EVD-0004; EVD-0006 | Every member of the changed profile passed | Repository owner | Governance Architect | none |
 | AC-0002 | undecided | pending | none | The release PR body is repaired. Two modules still need a run with an empty pool | none | Governance Architect | none |
-| AC-0003 | accept | accepted | EVD-0001; EVD-0007 | The generated agents matched the template | Repository owner | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0001; EVD-0007; EVD-0013; EVD-0014; EVD-0015 | The generated agents matched the template | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872799f`. On 2026-12-22 the user instructed the review and approval of this package. SPEC-0072 repaired the release PR body. AC-0002 stays pending until `test_parallel_dispatch` and `test_parallel_codex_standin` pass on the current `main` with an empty pool. On 2026-12-23 the user approved the RED exemption that Blockers and Decisions records. The Task stays `in-progress` for that run and for the promotion target.
+The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872799f`. On 2026-12-22 the user instructed the review and approval of this package. SPEC-0072 repaired the release PR body. AC-0002 stays pending until `test_parallel_dispatch` and `test_parallel_codex_standin` pass on the current `main` with an empty pool. On 2026-12-23 the user approved the RED exemption that Blockers and Decisions records. The Task stays `in-progress` for that run. The promotion receipt gets the merge commit of the policy change when the Task is completed.
 
 #### Handoff
 
@@ -106,11 +109,11 @@ The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Claude agents read their role file | `docs/99.templates/02.templates/92.runtime/claude-agent.template.md` | Native payload | `18c2c224c877e66e976a6bc2b863f0403872799f` | yes | PASS | Repository owner | none |
+| PROM-0001 | Claude agents read and follow their role file | `.agents/governance/provider-support.md` | Provider Mapping | pending PR merge | yes | Pending | none | Merge commit |
 
 ##### Next Owner
 
-Governance Architect keeps the Task. The user decides on the pool reservations and on the promotion target.
+Governance Architect keeps the Task. The user decides on the pool reservations.
 
 ## 관계와 출처
 
