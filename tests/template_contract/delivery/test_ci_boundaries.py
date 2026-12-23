@@ -195,8 +195,12 @@ class CiBoundaryTests(unittest.TestCase):
                 with self.subTest(workflow=path.name, job=name):
                     expected = (
                         "windows-2022"
-                        if path.name == "ci-global.yml"
-                        and name in {"windows-producer", "windows-portability"}
+                        if (path.name, name)
+                        in {
+                            ("ci-global.yml", "windows-producer"),
+                            ("ci-global.yml", "windows-portability"),
+                            ("release.yml", "release-windows-producer"),
+                        }
                         else "ubuntu-24.04"
                     )
                     self.assertEqual(expected, job.get("runs-on"))

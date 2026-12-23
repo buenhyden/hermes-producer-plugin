@@ -535,10 +535,12 @@ def validate_workflow(path: Path) -> list[str]:
             if not repository_path(script_ref).exists():
                 errors.append(f"{prefix}: references missing script `{script_ref}`")
         stack_text = run_text
-        if path.name == "ci-global.yml" and job_id in {
+        if path.name in {"ci-global.yml", "release.yml"} and job_id in {
             "pr-scope",
             "windows-producer",
             "linux-attester",
+            "release-windows-producer",
+            "release-linux-attester",
         }:
             try:
                 derived = (

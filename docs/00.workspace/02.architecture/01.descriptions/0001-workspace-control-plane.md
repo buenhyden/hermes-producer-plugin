@@ -1,10 +1,10 @@
 ---
 title: "Workspace Control Plane"
-version: "1.2.1"
+version: "1.2.2"
 type: "governance/workspace-architecture"
 status: "active"
 owner: "System Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "WS-AD-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -83,7 +83,7 @@ workflow is maintained).
 | Commit | Native hook (`bash scripts/ws.sh validate --profile changed --base HEAD --stage commit`) runs isolated `final-index-style` (whitespace, `ruff format --check`, `ruff check`, Prettier) without duplicating `.pre-commit-config.yaml` markdown/yaml/shell hooks | Mixed edits stay distinct; candidate drift rejects the observation |
 | Push | The installed `pre-push` chain (`pre-push.legacy` + `protected-branch-push`) refuses direct pushes to `main`, runs `bandit` on Python changes and runs `producer-unit-tests` (`--tier unit`) when Producer paths change | Ref protection and SAST are separate from PR corpus checks |
 | Pull request to `main` | `ci-global.yml` runs `pr-scope` (`docs_only` / `producer_required` / `portability_required`) followed in parallel by `pre-commit` (canonical `changed --stage pr`, narrowed for Producer-only diffs) and conditional `windows-producer` (Producer/SACL/REUSE tests + single-pass coverage >= `COVERAGE_THRESHOLD` + Native Producer regression) and conditional `windows-portability` (managed Windows toolset + portability and delivery contracts); `ci-security.yml` runs independent Gitleaks; `pr-lint.yml` validates the PR title against base `.cz.toml` | The always-run `ci-result` aggregate accounts for selected outcomes; valid docs-only Windows N/A and stack-absent N/A stay distinct from failed or missing execution |
-| Publication on `main` | `release.yml` (`prepare` → reviewed PR → `publish`) consumes the exact merged `main` commit, runs `lint-format` and `test_reuse_licensing`, and publishes an immutable `v<SemVer>` tag and GitHub Release | Local or PR evidence neither proves main publication nor grants its authority |
+| Publication on `main` | `release.yml` (`prepare` → reviewed PR → `publish`) consumes the exact merged `main` commit, runs the Windows plugin suite, the Linux Attester suite, `lint-format` and `test_reuse_licensing`, and publishes an immutable `v<SemVer>` tag and GitHub Release | Local or PR evidence neither proves main publication nor grants its authority |
 
 Ordinary document input shares one invocation index across five content leaves.
 Global identity and relationship context remains available while expensive body

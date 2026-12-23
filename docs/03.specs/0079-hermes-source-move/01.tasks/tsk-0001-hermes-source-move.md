@@ -1,6 +1,6 @@
 ---
 title: "Execute the Hermes source move"
-version: "1.2.2"
+version: "1.2.3"
 type: "sdlc/task"
 status: "in-progress"
 owner: "System Architect"
@@ -79,6 +79,16 @@ User instruction received on 2026-12-23, after the hosted checks of `831326c` pa
 
 User instruction received on 2026-12-23, in Korean. In English: "Work on the changes 1 to 3 in both repositories, and stop and report before the commit." The three were the encoding limit in both repositories, the statement in A that the source moved, and the weekly watch of the three packages. It approves no commit, merge, tag, installation or removal.
 
+9. **After WU3, result:** Pull request 63 merged on 2026-12-23 as `cb498a3`. The weekly security workflow ran by hand on that commit and passed, with the new audit.
+10. **CodeQL results:** The analysis had run without an upload, so nobody could read its result. The repository variable `CODE_SCANNING_REQUIRED` is now `true`. The first uploaded analysis has 8 open alerts, none in `producer/` or `tests/application/`. By reading they are false positives or low risk: a version constant and synthetic baselines taken for secrets, and one pattern that reads files of this repository only. They stay open.
+11. **WU4, preparation:** The release producer publishes the plugin bundle and the Attester archive beside the source archive, on branch `feat/release-two-components`. It refuses a version that `plugin.yaml` does not carry. Both component suites run on the commit to be tagged before the job that can write starts. The approved Plan named a separate read-only route for them; two read-only jobs in the release workflow replace it, because the release job can then depend on their result directly. The write scope of WU4 in the Plan grows by the files this needs.
+
+User instruction received on 2026-12-23, in Korean. In English: "Set the repository variable `CODE_SCANNING_REQUIRED=true` in `hermes-producer-plugin`, run the weekly security check again and look at the CodeQL alerts, then work on the release tool change up to the commit." It approves the variable and that run. It approves no commit, merge, version, tag, installation or removal, and it did not name the policy text or the wider write scope that this work needs.
+
+User instruction received on 2026-12-23, in Korean. In English: "I approve the four policy and structure documents, the work scope and the next version 0.5.0." The user had been shown the change of each document, the files added to WU4 and the reason for the version. It approves no commit, merge, tag, installation or removal.
+
+User instruction received on 2026-12-23, in Korean. In English: "Commit this change (17 files), push the branch `feat/release-two-components` and create a pull request in `hermes-producer-plugin`." It approves no merge, tag, installation or removal.
+
 ###### Differences from A
 
 These files differ from `8de84e1`. The frozen copy in A keeps its own bytes, except for a defect that is fixed in both places.
@@ -103,7 +113,7 @@ A must keep or replace these checks before it removes its copy, because they rea
 - the Gateway timeout below that limit, no response or write timeout in Traefik, no `retryOnFail`, and no schedule node, all from `test_dispatch.py`
 - the alert rules with their promtool cases; `test_metric_text_passes_promtool` here keeps only the metric text
 
-At the merge of WU3 the bundle differed from tag `v0.4.11` in `winfs.py` only. The encoding limit adds `source_check.py`.
+At the merge of WU3 the bundle differed from tag `v0.4.11` in `winfs.py` only. The encoding limit adds `source_check.py`, and version 0.5.0 adds `plugin.yaml`.
 
 ##### Blockers and Decisions
 
@@ -118,7 +128,8 @@ At the merge of WU3 the bundle differed from tag `v0.4.11` in `winfs.py` only. T
 - REQ-0002 named 12 Producer-owned files. The user approved the correction to 9 own files of the plugin and 11 shared modules. Its meaning does not change, so it goes to 1.0.1 and stays approved.
 - Medium security finding on `_charset` in `source_check.py`: a page could name any text encoding, and `punycode` takes quadratic time, 5 seconds for 320 KB of at most 2 MB. A hostile page could hold up signing, and the collection of the plugin, but not forge a signature or read a key. The installed Attester and plugin keep the old code until a new release is installed. Only the encodings of the web are used now, and every other name is read as UTF-8. The frozen copy in A gets the same change.
 - Residual: the HTML parser needs up to 11 seconds for a hostile page of 2 MB on the host of A. That time grows about linearly, so it is accepted. The review also named long runs of combining marks in `unicodedata.normalize`; one million of them take 0.1 seconds with the Python of that host, so nothing was changed. The Python of the Windows server was not measured.
-- WU4 has not started.
+- Four approved policy or architecture texts change with the release producer: the CI/CD policy, which limited `windows-2022` to pull request jobs, the release rows of the Git policy and of the control plane description, and the enforcement cell of R16 in Versioning. The user approved them and the wider scope of WU4 on 2026-12-23. The CI/CD policy goes to 5.4.0: every earlier release input stays valid, and the new jobs and assets are additions.
+- WU4 is in preparation. The product version is 0.5.0, approved by the user on 2026-12-23: the release adds the Attester as a second component and breaks the lock form of the bundle tools, which raises MINOR in the 0.y.z range under Versioning section 3.
 
 #### Verification Evidence
 
@@ -164,6 +175,13 @@ At the merge of WU3 the bundle differed from tag `v0.4.11` in `winfs.py` only. T
 | EVD-0036 | AC-0003 | WU3 | review | The encoding limit and the weekly audit | Independent security reviewer, read-only | review | n/a | PASS | The limit is correct. The points on this Task, on three missing encodings and on `--strict` are corrected; only the author checked those. The timing it asked for showed no second slow path on Linux | true | none |
 | EVD-0037 | AC-0003 | WU3 | automated | The corrected encoding limit, with a checkout of blog-data at `main` | Linux, Python 3.12, locked packages | `python scripts/qa/run-producer-tests.py --tier attester` | 0 | PASS | 549 tests, none skipped | true | none |
 | EVD-0038 | AC-0003 | WU3 | automated | The same change, before the last three rows were written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` | 0 | PASS | All selected members passed. An earlier run failed on one missing lint mark | true | none |
+| EVD-0039 | AC-0003 | WU3 | automated | `cb498a3`, workflow run 51350421968 | Hosted `ubuntu-24.04`, `ci-security.yml` by dispatch | `pip-audit --strict --require-hashes --disable-pip -r producer/attester/requirements.lock` | 0 | PASS | No known vulnerability; the other jobs of the run passed too | true | none |
+| EVD-0040 | AC-0004 | WU4 | review | The first text of the release change | Independent security reviewer, read-only | review | n/a | PASS | No critical or high finding and no path that publishes without both suites. The points on the cache of the writing job, the call of the version check, the token of child tools, workflow-level settings and the texts are corrected; only the author checked those | true | none |
+| EVD-0041 | AC-0004 | WU4 | automated | The corrected release change, before the last four rows were written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` | 0 | PASS | All selected members passed. The first run failed on duplicate job names and the length limit of the script | true | none |
+| EVD-0042 | AC-0004 | WU4 | automated | The same text, all 226 contract test modules in one run | Linux, Python 3.12 | `xargs -a modules.txt -P 4 -I{} python3 -m unittest {}` | 0 | PASS | All 226 modules passed | true | none |
+| EVD-0043 | AC-0004 | WU4 | automated | A disposable clone with the change committed, version 0.4.11 | Linux, Python 3.12, script outside the repository | `python3 dry.py` | 0 | PASS | The checks before a publication passed, two builds of both components were equal and the tree stayed clean. Nothing was sent to GitHub | true | none |
+| EVD-0044 | AC-0004 | WU4 | automated | A real publication | Hosted `release.yml` | `python3 scripts/setup/versioned-release.py publish` | n/a | NOT_RUN | It needs the approval of the tag | true | none |
+| EVD-0045 | AC-0004 | WU4 | automated | The same change with version 0.5.0 | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` | 0 | PASS | All selected members passed. The Attester suite (549 tests), the security script and the tests of the bundle and the release producer passed too | true | none |
 
 ##### Resolution Links
 
@@ -177,13 +195,13 @@ EVD-0002 and EVD-0004 resolve EVD-0003, EVD-0006 resolves EVD-0005, EVD-0010 res
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0004; EVD-0006; EVD-0007; EVD-0009; EVD-0010; EVD-0011; EVD-0012; EVD-0013 | Waits for the final approval of the user | none | System Architect | none |
 | AC-0002 | undecided | pending | EVD-0015; EVD-0019; EVD-0022; EVD-0023; EVD-0024; EVD-0028; EVD-0029; EVD-0030; EVD-0031 | Waits for the final approval of the user | none | Developer | none |
-| AC-0003 | undecided | pending | EVD-0014; EVD-0016; EVD-0017; EVD-0018; EVD-0020; EVD-0021; EVD-0025; EVD-0032; EVD-0033; EVD-0034; EVD-0035; EVD-0036; EVD-0037; EVD-0038 | Waits for WU4 | none | Developer | none |
-| AC-0004 | undecided | pending | none | Waits for WU4 | none | Platform Engineer | none |
+| AC-0003 | undecided | pending | EVD-0014; EVD-0016; EVD-0017; EVD-0018; EVD-0020; EVD-0021; EVD-0025; EVD-0032; EVD-0033; EVD-0034; EVD-0035; EVD-0036; EVD-0037; EVD-0038; EVD-0039 | Waits for WU4 | none | Developer | none |
+| AC-0004 | undecided | pending | EVD-0040; EVD-0041; EVD-0042; EVD-0043; EVD-0044; EVD-0045 | Waits for the tag | none | Platform Engineer | none |
 | AC-0005 | undecided | pending | EVD-0026; EVD-0027 | Waits for the final approval of the user | none | Developer | none |
 
 ##### Remaining Conditions
 
-The merge of the encoding limit and the weekly audit, then WU4 and the final approval of the user.
+WU4 and the final approval of the user.
 
 #### Handoff
 
@@ -196,7 +214,7 @@ The merge of the encoding limit and the weekly audit, then WU4 and the final app
 
 ##### Next Owner
 
-The user decides on the commit and the pull request of the encoding limit and the weekly audit.
+The user decides on the merge of the release change after the hosted checks pass.
 
 ## 관계와 출처
 

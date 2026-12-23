@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import subprocess
 import sys
 import unittest
@@ -14,6 +15,7 @@ import tarfile
 import tempfile
 import urllib.request
 import urllib.error
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -27,6 +29,13 @@ ROOT = Path(__file__).resolve().parents[3]
 WORKFLOW = ROOT / ".github/workflows/release.yml"
 HELPER = ROOT / "scripts/setup/versioned-release.py"
 OID = "a" * 40
+
+
+def load_workflow_roles():
+    folder = str(ROOT / "scripts/validation")
+    if folder not in sys.path:
+        sys.path.insert(0, folder)
+    return importlib.import_module("workflow_roles")
 
 
 def release_owner():
@@ -169,6 +178,14 @@ class VersionedReleaseTests(unittest.TestCase):
             previous = Path.cwd()
             try:
                 os.chdir(root)
+                with (
+                    patch.object(
+                        owner, "require_product_version", side_effect=owner.ReleaseError
+                    ) as product,
+                    self.assertRaises(owner.ReleaseError),
+                ):
+                    owner.prepare("v1.1.0", source)
+                product.assert_called_once_with("v1.1.0", source)
                 owner.prepare("v1.1.0", source)
                 self.assertIn(
                     f"<!-- release-source: {source}; previous-tag: v1.0.0 -->",
@@ -209,6 +226,8 @@ class VersionedReleaseTests(unittest.TestCase):
                 return_value=("template", "Project-Template"),
             ),
             patch.object(owner, "require_checkout"),
+            patch.object(owner, "require_product_version"),
+            patch.object(owner, "component_assets", return_value={}),
             patch.object(owner, "publication_notes", return_value="reviewed notes"),
             patch.object(
                 owner,
@@ -642,6 +661,8 @@ class VersionedReleaseTests(unittest.TestCase):
                 return_value=("template", "Project-Template"),
             ),
             patch.object(owner, "require_checkout"),
+            patch.object(owner, "require_product_version"),
+            patch.object(owner, "component_assets", return_value={}),
             patch.object(owner, "publication_notes", return_value="reviewed notes"),
             patch.object(
                 owner, "archive", return_value=("archive.tar.gz", b"archive", b"digest")
@@ -684,6 +705,8 @@ class VersionedReleaseTests(unittest.TestCase):
 
         with (
             patch.object(owner, "require_checkout"),
+            patch.object(owner, "require_product_version"),
+            patch.object(owner, "component_assets", return_value={}),
             patch.object(owner, "require_strict_distribution"),
             patch.object(owner, "publication_notes", return_value="reviewed notes"),
             patch.object(
@@ -733,7 +756,13 @@ class VersionedReleaseTests(unittest.TestCase):
         owner = release_owner()
         archive = b"archive bytes"
         sums = b"checksum bytes"
-        wanted = {"archive.tar.gz": archive, "SHA256SUMS": sums}
+        parts = {"plugin.zip": b"plugin", "attester.tar": b"attester"}
+        lines = [f"{hashlib.sha256(v).hexdigest()}  {k}\n" for k, v in parts.items()]
+        wanted = {
+            "archive.tar.gz": archive,
+            **parts,
+            "SHA256SUMS": sums + "".join(lines).encode(),
+        }
         events: list[str] = []
         state = {"tag": None, "release": None, "assets": {}}
 
@@ -780,6 +809,8 @@ class VersionedReleaseTests(unittest.TestCase):
 
         with (
             patch.object(owner, "require_checkout"),
+            patch.object(owner, "require_product_version") as product,
+            patch.object(owner, "component_assets", return_value=parts),
             patch.object(owner, "require_strict_distribution") as strict,
             patch.object(owner, "publication_notes", return_value="reviewed notes"),
             patch.object(
@@ -799,6 +830,7 @@ class VersionedReleaseTests(unittest.TestCase):
         ):
             owner.publish("v1.2.3", OID)
         strict.assert_called_once_with()
+        product.assert_called_once_with("v1.2.3", OID)
         self.assertEqual(set(wanted), set(state["assets"]))
         self.assertFalse(state["release"]["draft"])
         self.assertEqual(
@@ -853,6 +885,8 @@ class VersionedReleaseTests(unittest.TestCase):
 
         with (
             patch.object(owner, "require_checkout"),
+            patch.object(owner, "require_product_version"),
+            patch.object(owner, "component_assets", return_value={}),
             patch.object(owner, "require_strict_distribution"),
             patch.object(owner, "publication_notes", return_value="reviewed notes"),
             patch.object(
@@ -986,6 +1020,110 @@ class VersionedReleaseTests(unittest.TestCase):
                 f"derived release must not invoke template-distribution: {calls}",
             )
 
+    def test_release_carries_the_exact_bytes_of_both_components(self) -> None:
+        owner = release_owner()
+        oid = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip()
+        first = owner.component_assets(oid, "v9.9.9")
+        self.assertEqual(first, owner.component_assets(oid, "v9.9.9"))
+        self.assertEqual(
+            ["research-report-plugin-v9.9.9.zip", "hermes-attester-v9.9.9.tar"],
+            list(first),
+        )
+        bundle, attester = first.values()
+        with zipfile.ZipFile(io.BytesIO(bundle)) as archive:
+            self.assertEqual(20, len(archive.namelist()))
+            self.assertNotIn("attester.py", " ".join(archive.namelist()))
+        # The installer reads an uncompressed tar that names its commit.
+        with tarfile.open(fileobj=io.BytesIO(attester), mode="r:") as archive:
+            self.assertEqual(oid, archive.pax_headers["comment"])
+            names = archive.getnames()
+        self.assertIn("producer/publisher/attester.py", names)
+        self.assertIn("producer/attester/requirements.lock", names)
+        self.assertTrue(all(n.startswith("producer") for n in names))
+
+    def test_child_tools_get_no_token_unless_it_is_passed(self) -> None:
+        owner = release_owner()
+        with patch.dict(os.environ, {"GH_TOKEN": "a", "GITHUB_TOKEN": "b"}):
+            clean = owner.safe_env()
+            self.assertFalse({"GH_TOKEN", "GITHUB_TOKEN"} & set(clean))
+            self.assertEqual("c", owner.safe_env(token="c")["GH_TOKEN"])
+
+    def test_product_without_its_manifest_is_refused(self) -> None:
+        owner = release_owner()
+        with patch.object(owner, "git", return_value=""):
+            for name, refused in (("hermes-producer-plugin", True), ("other", False)):
+                with patch.object(owner, "_archive_project_name", return_value=name):
+                    if refused:
+                        with self.assertRaises(owner.ReleaseError):
+                            owner.has_product(OID)
+                    else:
+                        self.assertFalse(owner.has_product(OID))
+
+    def test_the_writing_job_restores_no_shared_cache(self) -> None:
+        workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+        for step in workflow["jobs"]["version-release"]["steps"]:
+            self.assertNotIn("actions/cache", step.get("uses", ""))
+            self.assertNotIn("cache", step.get("with", {}))
+
+    def test_tag_must_equal_the_product_version(self) -> None:
+        owner = release_owner()
+        manifest = b"name: x\nversion: 1.2.3\n"
+        with (
+            patch.object(owner, "git", return_value=owner.PRODUCT_MANIFEST),
+            patch.object(owner, "run", return_value=manifest),
+        ):
+            owner.require_product_version("v1.2.3", OID)
+            for version in ("v1.2.4", "v1.2.3-rc.1"):
+                with self.subTest(version), self.assertRaises(owner.ReleaseError):
+                    owner.require_product_version(version, OID)
+        with (
+            patch.object(owner, "git", return_value=owner.PRODUCT_MANIFEST),
+            patch.object(owner, "run", return_value=manifest + b"version: 1.2.3\n"),
+            self.assertRaises(owner.ReleaseError),
+        ):
+            owner.require_product_version("v1.2.3", OID)
+
+    def test_components_are_tested_before_the_release_job(self) -> None:
+        workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+        path = Path(".github/workflows/release.yml")
+        ci = path.with_name("ci-global.yml")
+        roles = load_workflow_roles()
+        data = {
+            path: workflow,
+            ci: yaml.safe_load((ROOT / ci).read_text(encoding="utf-8")),
+        }
+        marker = "component tests"
+
+        def found(changed) -> bool:
+            return any(marker in e for e in roles.validate_workflow_roles(changed))
+
+        self.assertFalse(found(data))
+        for name, corrupt in {
+            "dropped": lambda jobs: jobs.pop("release-linux-attester"),
+            "not needed": lambda jobs: jobs["version-release"].pop("needs"),
+            "result ignored": lambda jobs: jobs["version-release"].update(
+                {"if": "${{ always() }}"}
+            ),
+            "weaker steps": lambda jobs: jobs["release-windows-producer"][
+                "steps"
+            ].pop(),
+            "tolerated": lambda jobs: jobs["release-linux-attester"].update(
+                {"continue-on-error": True}
+            ),
+            "can write": lambda jobs: jobs["release-linux-attester"].update(
+                permissions={"contents": "write"}
+            ),
+        }.items():
+            with self.subTest(name):
+                changed = copy.deepcopy(data)
+                corrupt(changed[path]["jobs"])
+                self.assertTrue(found(changed))
+        for key in ("env", "defaults"):
+            with self.subTest(workflow_level=key):
+                self.assertTrue(found({**data, path: {**workflow, key: {}}}))
+
     def test_only_explicit_versioned_dispatch_reaches_release(self) -> None:
         workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
         events = workflow.get("on", workflow.get(True))
@@ -994,7 +1132,10 @@ class VersionedReleaseTests(unittest.TestCase):
         self.assertEqual({"prepare", "publish"}, set(inputs["mode"]["options"]))
         self.assertTrue(inputs["version"]["required"])
         self.assertTrue(inputs["main_oid"]["required"])
-        self.assertEqual(["version-release"], list(workflow["jobs"]))
+        self.assertEqual(
+            ["release-windows-producer", "release-linux-attester", "version-release"],
+            list(workflow["jobs"]),
+        )
         job = workflow["jobs"]["version-release"]
         self.assertEqual(
             {"contents": "write", "pull-requests": "write"}, job["permissions"]
