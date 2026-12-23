@@ -1,6 +1,6 @@
 ---
 title: "Execute derived contract suite repair and agent template update"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -60,6 +60,8 @@ On 2026-12-22 the user approved four notes for `scripts/AGENTS.md` with a commit
 - **Corrected on 2026-12-22:** `render-release-pr-body.py` and `release_pr_body.py` are used by the current `release.yml`, not only by the retired release-template workflow. They do not match the PR form, so the release preparation fails (EVD-0005). The skip of their four tests hid this. The repair restores those tests and aligns the text that the renderer replaces.
 - Two timeout tests in `test_execution_resources.py` allowed 0.1 and 2 seconds and failed on a loaded machine before the payload started. They now allow 1 and 5 seconds and still require the timeout result.
 - `test_parallel_dispatch` is timing-sensitive: it fails when other CI jobs load the machine, on unmodified `main` as well. Such a failure can leave a reservation in the host admission pool, and later runs then fail even on an idle machine. The pool keeps a foreign workspace's reservation by design, as [Environment Readiness](../../../00.workspace/05.environment/0001-environment-readiness.md) and its test state, so the code is unchanged. Each leftover was removed with the module's own `recover` function after its creator and unit were confirmed dead and its paths absent. Whether the pool should release a dead reservation that owns nothing is left to the user.
+- **RED exemption, approved by the user on 2026-12-23.** Reason: the failures before the change were seen but not recorded as evidence rows. Owner: Governance Architect. Alternate evidence: EVD-0010 shows the failure on the commit before the change, EVD-0011 shows the pass on `main`, and EVD-0012 reviews both. The runs were made on 2026-12-23, after the change, in one clone and with the same command. The compared revisions also contain the later pull requests up to #49.
+- The Plan promotes into the Claude agent template in Stage 99. Documentation Protocol does not let a package promote into Stage 99, so completion needs a Stage 00 target, which is a policy decision of the user.
 
 #### Verification Evidence
 
@@ -76,10 +78,13 @@ On 2026-12-22 the user approved four notes for `scripts/AGENTS.md` with a commit
 | EVD-0007 | AC-0003 | WU3 | review | PR #39 (`18c2c22`) and the current files | Independent code reviewer, read-only | review | n/a | PASS | The criterion is supported | true | none |
 | EVD-0008 | AC-0002 | WU2 | automated | The delivery workflow module on `main` `fc05c15`, with the four tests that WU2 had skipped | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.delivery.test_delivery_workflows` | 0 | PASS | The module passed. SPEC-0072 (PR #42) repaired the renderer and removed the skips | true | EVD-0005 |
 | EVD-0009 | AC-0002 | WU2 | automated | 229 contract modules on `main` `fc05c15` | WSL Ubuntu, Python 3.12, a time limit of 1500 seconds for each module | `xargs -a modules.txt -P 5 -I{} python3 -m unittest {}` | 0 | PASS | All 229 modules passed. `test_parallel_dispatch` and `test_parallel_codex_standin` did not run, because two leftover reservations hold the shared pool | true | none |
+| EVD-0010 | AC-0002 | WU2 | automated | RED, observed after the change: 16 of the 20 test modules that PR #39 changed, on `0c0ed11`, the commit before it. The environment readiness, execution resource and two bootstrap modules were not run | WSL Ubuntu, Python 3.12 | `xargs -a modules.txt -P 5 -I{} python3 -m unittest {}` | 123 | FAIL | All 16 modules failed | true | none |
+| EVD-0011 | AC-0002 | WU2 | automated | The 16 modules in the same clone on `main` `1deb6f3` | WSL Ubuntu, Python 3.12 | `xargs -a modules.txt -P 5 -I{} python3 -m unittest {}` | 0 | PASS | All 16 modules exited 0. 51 of 246 tests were skipped, and one module ran only skips. SPEC-0072, not PR #39, repaired the delivery workflow module | true | EVD-0010 |
+| EVD-0012 | AC-0002 | WU2 | review | The exemption, EVD-0005, EVD-0008, EVD-0010, EVD-0011 and the raw output | Independent code reviewer, read-only | review | n/a | PASS | Approve. The output supports the rows, and EVD-0008 observes the same guarantee as EVD-0005. The reviewer asked for the module selection and the skip counts, which the rows now state | true | none |
 
 ##### Resolution Links
 
-EVD-0008 resolves EVD-0005. The run in EVD-0002 did not exit 0 as a whole: 225 of 228 modules passed, and the other three passed only in later runs, so that row does not show one clean run. EVD-0009 is a clean run of 229 modules on the repaired revision, without the two modules that need the shared pool.
+EVD-0008 resolves EVD-0005, and EVD-0011 resolves EVD-0010. The independent review in EVD-0012 covers these four rows. The run in EVD-0002 did not exit 0 as a whole: 225 of 228 modules passed, and the other three passed only in later runs, so that row does not show one clean run. EVD-0009 is a clean run of 229 modules on the repaired revision, without the two modules that need the shared pool.
 
 #### Acceptance Decision
 
@@ -93,7 +98,7 @@ EVD-0008 resolves EVD-0005. The run in EVD-0002 did not exit 0 as a whole: 225 o
 
 ##### Remaining Conditions
 
-The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872799f`. On 2026-12-22 the user instructed the review and approval of this package. SPEC-0072 repaired the release PR body. AC-0002 stays pending until `test_parallel_dispatch` and `test_parallel_codex_standin` pass on the current `main` with an empty pool. The Task stays `in-progress`: it is a behavior Task, and its evidence has no recorded RED row, which completion requires. The failures seen before the change are described only in prose, and no row is added afterwards to replace them.
+The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872799f`. On 2026-12-22 the user instructed the review and approval of this package. SPEC-0072 repaired the release PR body. AC-0002 stays pending until `test_parallel_dispatch` and `test_parallel_codex_standin` pass on the current `main` with an empty pool. On 2026-12-23 the user approved the RED exemption that Blockers and Decisions records. The Task stays `in-progress` for that run and for the promotion target.
 
 #### Handoff
 
@@ -105,7 +110,7 @@ The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872
 
 ##### Next Owner
 
-Governance Architect keeps the Task until a RED disposition is approved. The user decides on the pool behavior.
+Governance Architect keeps the Task. The user decides on the pool reservations and on the promotion target.
 
 ## 관계와 출처
 

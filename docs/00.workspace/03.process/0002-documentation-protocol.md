@@ -1,10 +1,10 @@
 ---
 title: "Documentation Protocol"
-version: "20.4.0"
+version: "20.5.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "WS-PRC-0002"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -129,6 +129,7 @@ follow section 5.
 | R80 | A governed path the working tree changes against `HEAD` | A changed status moves only along an edge its profile declares; a new document starts at a status no declared edge reaches; a relocated document keeps the lifecycle of its previous path; a path that cannot be paired with exactly one previous path, or resolved to one profile, is reported rather than passed; an edit to a native-format path is not a lifecycle movement (Verification). | `scripts/validation/transitions.py` (Verification) | none |
 | R81 | A narrower profile rule or a Stage 98 Tombstone | A registered profile may define a narrower language, lifecycle, or evidence rule for its artifact family; Stage 98 Tombstones remain exceptional, are reviewed against their Registry profile, and do not create general Archive, redirect, or active-stage link behavior (Exceptions). | manual review | none |
 | R82 | Antigravity native files under `.agents/` versus common `.agents/` governance | Antigravity provider-native surfaces under `.agents/` (native `hooks.json`, `.agents/rules/*.md`, and `.agents/agents/*.md`) are governed by their native format and local native-asset binding, separate from common `.agents/governance/**`, `.agents/roles/**`, `.agents/skills/**`, `.agents/knowledge/**`, and `.agents/prompts/**`; do not force the shared Markdown envelope onto them, do not treat file presence as proof of live provider loading or hook enforcement, and defer root versus nested `AGENTS.md` loading differences to Provider Support (section 4). | manual review and native runtime checks | none |
+| R83 | An outer section of a common-envelope document or form repeats a section of its own body | Leave the outer section out; the typed relations under `관련 문서` stay (section 4). | `tests/template_contract/documents/test_outer_section_twins.py`, which reads no Spec Package | none |
 
 The rule text below is canonical; this table is its index.
 
@@ -609,6 +610,8 @@ receipt; Spec states acceptance and Tasks link verification evidence to it.
   the current archive catalog keeps its own form as its own active navigation
   role. Move README-owned rules to their actual policy
   owner before replacing them with navigation.
+- In a common-envelope document or form, leave out an outer section that repeats
+  a section of its own body; the typed relations under `관련 문서` stay.
 - A folder README indexes the direct members of its directory and links a
   child directory as its folder or its existing README. No block anywhere in
   it, whether a table, a list, an HTML block, the reference definitions, or a

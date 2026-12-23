@@ -1,8 +1,8 @@
 ---
 title: "Execute promotion check form"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Platform Engineer"
 updated: "2026-12-23"
 layer: "specs"
@@ -58,6 +58,7 @@ User instruction received on 2026-12-23: give SPEC-0075 the final approval, chan
 
 - SPEC-0073 stays `in-progress`. Its Plan promotes into `docs/99.templates/README.md`, and Documentation Protocol does not let a package promote into Stage 99. The target needs a Stage 00 rule, which is a policy decision.
 - SPEC-0068, SPEC-0069 and SPEC-0070 stay `in-progress` for the conditions in their Tasks.
+- **Later on 2026-12-23:** The two items above describe the state at PR #49. The user then moved the SPEC-0073 target to Documentation Protocol and approved the RED exemption of SPEC-0068 and SPEC-0069. Each of those Tasks records its own state.
 
 #### Verification Evidence
 
@@ -70,6 +71,7 @@ User instruction received on 2026-12-23: give SPEC-0075 the final approval, chan
 | EVD-0003 | AC-0002 | WU1 | automated | The 26 contract modules that use the promotion check or its readers | WSL Ubuntu, Python 3.12 | `xargs -a modules.txt -P 6 -I{} python3 -m unittest {}` | 0 | PASS | All 26 modules passed | true | none |
 | EVD-0004 | AC-0002 | WU1 | review | The two scripts and their test module | Independent code reviewer, read-only | review | n/a | PASS | Approve. The reviewer found no bypass and no changed result for an earlier form. It asked for a test of the real entry point and of the `HEAD` fallback, and both are added | true | none |
 | EVD-0005 | AC-0001 | WU2 | review | The four completed Tasks and this package | Independent code reviewer, read-only | review | n/a | PASS | Approve. Three inexact statements are corrected | true | none |
+| EVD-0006 | AC-0001 | WU2 | automated | The staged change of commit `d77fb94`, run by the pre-commit hook | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every selected member passed | true | none |
 
 ##### Resolution Links
 
@@ -81,12 +83,12 @@ EVD-0002 resolves EVD-0001. The independent review in EVD-0004 covers EVD-0001 a
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | Await the repository owner | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | none | Await the repository owner | none | Platform Engineer | none |
+| AC-0001 | accept | accepted | EVD-0005; EVD-0006 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0003; EVD-0004 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-The evidence row for the commit hook (V-001), which the PR body records, the hosted PR checks, the merge, and the decision of the repository owner on the two criteria.
+None. The PR checks passed, and PR #49 merged as `1deb6f35a43b9de0a4682c4b04b8500bb26cadae`. On 2026-12-23 the user gave the final approval of SPEC-0076.
 
 #### Handoff
 
@@ -100,7 +102,7 @@ This package promotes nothing: the script and its tests hold the behavior, and D
 
 ##### Next Owner
 
-The repository owner decides acceptance.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

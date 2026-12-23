@@ -1,6 +1,6 @@
 ---
 title: "Outer section deduplication plan"
-version: "1.0.0"
+version: "1.1.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "Docs Governance"
@@ -90,11 +90,11 @@ Record commands and results in [SPEC-0073-TSK-0001](01.tasks/tsk-0001-outer-sect
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0002 | Governance Architect | [Stage 99 Templates](../../99.templates/README.md) | Forms and the documents that use them | V-002 | [SPEC-0073-TSK-0001](01.tasks/tsk-0001-outer-section-dedup.md) |
+| PROM-0001 | AC-0002 | Governance Architect | [Documentation Protocol](../../00.workspace/03.process/0002-documentation-protocol.md) | Forms and the documents that use them | V-002 | [SPEC-0073-TSK-0001](01.tasks/tsk-0001-outer-section-dedup.md) |
 
 ###### Durable Meaning
 
-The Stage 99 README holds the lasting rule; this package holds only the change record.
+Documentation Protocol section 4 (R83) holds the lasting rule, and the Stage 99 README explains how the forms apply it. The first target was the Stage 99 README. It changed on 2026-12-23, because a package promotes into the Stage 00, 01 or 02 rule and not into Stage 99.
 
 ##### Consumer Updates
 
