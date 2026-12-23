@@ -1,6 +1,6 @@
 ---
 title: "Implement T02 portable runtime and 3-OS scheduler adapters"
-version: "1.0.4"
+version: "1.0.5"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
@@ -55,6 +55,7 @@ Platform Engineer executes WU1 under the user's explicit 2026-12-13 instruction 
 4. Registered both new modules in `scripts/README.md` (`3.2.9`) and added `tests/template_contract/runtime/test_portable_runtime.py`.
 5. On 2026-12-23, on the instruction of the user of that day, fixed the two Windows defects that the review of EVD-0010 found. `private_dir` now refuses a folder that another user owns or can open, and every reparse point. `acquire_file_lock` uses `LockFileEx`: shared locks work, a blocking lock waits until it is free, and only contention raises `BlockingIOError`. POSIX behavior is the same.
 6. On 2026-12-23, on a further instruction of the user of that day, fixed `atomic_json` on Windows and added `test_portable_runtime` to the hosted Windows job. `Lease.reserve` now refuses when the system gives no process identity.
+7. On 2026-12-23, on the decision of the user of that day, deleted `scripts/lib/platform_scheduler.py` and its test, and took the module out of the Spec, the Plan, Environment Readiness and `scripts/README.md`.
 
 ##### Blockers and Decisions
 
@@ -68,7 +69,8 @@ Native Windows runtime is observed locally and the hosted Linux and Windows chec
 - **Fixed on 2026-12-23, Windows.** `atomic_json` synced a read-only handle, so every state write failed. That failure had hidden a second defect: without `/proc` a lease has no creator, and the next reservation reclaimed a live lease. A reservation without a process identity is now refused with `RESOURCE_RUNTIME`, so the pool stays closed on Windows for a stated reason.
 - **Open finding, Windows.** `os.replace` in `atomic_json` raises `PermissionError` while another process has the state file open. The old state stays, and there is no retry. The failure branch has no test.
 - **Limit of the fix.** `private_dir` does not check the parent folders, on Windows or on POSIX. A process that takes an exclusive blocking lock on a handle that already holds a shared lock would wait forever on Windows; no caller does this. The hosted Windows job skips the test for a foreign owner, because its user is elevated.
-- **Open defect.** `scripts/lib/platform_scheduler.py` has no caller outside its test. Its Windows plan drops the working directory and the timeout, and it does not validate the names that it puts in file and task names.
+- **Scope change of 2026-12-23, approved by the user.** `scripts/lib/platform_scheduler.py` had no caller outside its test, dropped the working directory and the timeout in its Windows plan, and did not validate names. The user decided to delete it and its test and to take it out of AC-0001. Nothing used it, so no test can fail before the deletion; EVD-0019 and EVD-0020 show the search before and after. EVD-0001 and EVD-0008 stay as the record of the earlier tests.
+- **Accepted as they are by the user on 2026-12-23.** The limits and the open finding in this list. The probe `scheduler_backend` in `workspace_platform.py` stays: it only names the scheduler of the system. `terminate_process` in the same file has no caller and no test.
 - **Limit of the first evidence.** EVD-0004 ran no path check and EVD-0006 ran no Prettier check, although they or the decision on AC-0003 name them. No row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
 
 #### Verification Evidence
@@ -95,12 +97,20 @@ Native Windows runtime is observed locally and the hosted Linux and Windows chec
 | EVD-0016 | AC-0002 | WU1 | automated | GREEN of the second fix: the same tests on the corrected tree | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_portable_runtime tests.template_contract.delivery.test_windows_ci_contract` | 0 | PASS | All 13 tests passed | true | EVD-0015 |
 | EVD-0017 | AC-0002 | WU1 | automated | Linux behavior on the corrected tree | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_portable_runtime tests.template_contract.delivery.test_windows_ci_contract tests.template_contract.runtime.test_execution_resources tests.template_contract.runtime.test_execution_lease_run tests.template_contract.runtime.test_question_budget tests.template_contract.setup.test_validation_env tests.template_contract.delivery.test_ci_quality_declarations` | 0 | PASS | Run as one command for each module: 77 tests, 3 Windows tests skipped | true | none |
 | EVD-0018 | AC-0002 | WU1 | review | The second fix, EVD-0015 and EVD-0016, read and rerun on 2026-12-23 | Independent code reviewer, read-only | review | n/a | PASS | Approve, no blocking finding. With a forced failure the old state stayed and no temporary file was left | true | none |
+| EVD-0019 | AC-0001 | WU1 | automated | Before the deletion: tracked files of `239d949eaddb381b3c4082073c0e5b99865c2293` | Git on Windows | `test -z "$(git grep -l platform_scheduler 239d949eaddb381b3c4082073c0e5b99865c2293 -- ':!docs/03.specs')"` | 1 | FAIL | Environment Readiness, `scripts/README.md` and the test name the module; no code does | true | none |
+| EVD-0020 | AC-0001 | WU1 | automated | After the deletion: tracked files of the working tree | Git on Windows | `test -z "$(git grep -l platform_scheduler -- ':!docs/03.specs')"` | 0 | PASS | No file outside `docs/03.specs` names the module | true | EVD-0019 |
+| EVD-0021 | AC-0001; AC-0002 | WU1 | automated | The narrowed criteria on the tree after the deletion | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_portable_runtime` | 0 | PASS | All 11 tests passed | true | none |
+| EVD-0022 | AC-0001; AC-0002; AC-0003 | WU1 | automated | The tree after the deletion, before the edits of this Task | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace. The run used the tree on `239d949` | true | EVD-0010 |
+| EVD-0023 | AC-0001 | WU1 | review | The deletion, EVD-0019 and EVD-0020, repeated in a clone on 2026-12-23 | Independent code reviewer, read-only | review | n/a | PASS | Approve. Both searches gave the recorded result, and no hook, workflow or other code named the module | true | none |
+| EVD-0024 | AC-0001; AC-0002; AC-0003 | WU1 | review | The findings of EVD-0010 against the tree of EVD-0022, read on 2026-12-23 | Independent code reviewer, read-only | review | n/a | PASS | Approve; every finding of EVD-0010 is resolved. The reviewer ran the 11 tests and the inventory, path, contract and format checks, and did not see the full profile | true | none |
+| EVD-0025 | AC-0002; AC-0003 | WU1 | automated | 85 contract modules (documents, workspace and the portable runtime) in a Linux clone with the deletion | WSL Linux, Python 3 | `python3 -m unittest <module>` | 0 | PASS | Ran once per module. 84 passed at once; `test_docs_build` failed while the clone had the deletion unstaged, and passed all 20 tests (1 skipped) after it was staged | true | none |
+| EVD-0026 | AC-0001; AC-0002 | WU1 | review | EVD-0007 and EVD-0008, repeated in a clone on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | Resolved. The parent commit fails with exit 1 because `fcntl` is missing, also with the two new modules supplied. The commit passes all 5 tests, and the reviewer read what they assert | true | none |
 
 ##### Resolution Links
 
 EVD-0001 through EVD-0006 verify native Windows behavior and all governance checks locally. GitHub shows 7 successful checks on PR #11. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0008 resolves EVD-0007. EVD-0012 resolves EVD-0011. The independent review in EVD-0014 covers EVD-0011 and EVD-0012. EVD-0016 resolves EVD-0015. The independent review in EVD-0018 covers EVD-0015 and EVD-0016. EVD-0010 stays open: its findings on the scheduler are not fixed.
+EVD-0008 resolves EVD-0007. The independent review in EVD-0026 covers EVD-0007 and EVD-0008. EVD-0012 resolves EVD-0011. The independent review in EVD-0014 covers EVD-0011 and EVD-0012. EVD-0016 resolves EVD-0015. The independent review in EVD-0018 covers EVD-0015 and EVD-0016. EVD-0020 resolves EVD-0019. The independent review in EVD-0023 covers EVD-0019 and EVD-0020. EVD-0022 resolves EVD-0010: PR #60 fixed the folder check and the locks, and the scheduler is deleted. The independent review in EVD-0024 covers EVD-0010 and EVD-0022.
 
 #### Acceptance Decision
 
@@ -108,13 +118,13 @@ EVD-0008 resolves EVD-0007. EVD-0012 resolves EVD-0011. The independent review i
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0008 | Portable adapters and 3-OS scheduler rendering passed on native Windows. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0001; EVD-0008; EVD-0012; EVD-0013; EVD-0014; EVD-0016; EVD-0017; EVD-0018 | `execution_resources.py` and `validation_env_support.py` imported and locked cleanly on Windows. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0003 | undecided | pending | EVD-0002; EVD-0003; EVD-0004; EVD-0005; EVD-0006; EVD-0009 | Contracts, inventory, readiness, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0001 | accept | accepted | EVD-0020; EVD-0021; EVD-0022; EVD-0023; EVD-0024 | The narrowed criterion is met: the adapter tests pass on Windows after the deletion. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0002 | accept | accepted | EVD-0012; EVD-0013; EVD-0014; EVD-0016; EVD-0017; EVD-0018; EVD-0021; EVD-0022; EVD-0024 | Both helpers import, lock and store state on Windows, and Linux behaves as before. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0003 | accept | accepted | EVD-0002; EVD-0003; EVD-0004; EVD-0005; EVD-0006; EVD-0009; EVD-0022; EVD-0024 | Contracts, inventory, readiness, ruff, and Prettier passed. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions, first the scheduler without a caller. PR #11 merged this package and PR #60 the first fix; the second fix follows in its own PR.
+None. On 2026-12-23 the user gave the final approval of SPEC-0048 and accepted the remaining minor findings in Blockers and Decisions as they are.
 
 #### Handoff
 
@@ -122,11 +132,11 @@ The final approval of the user, and a decision on each open finding in Blockers 
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Portable runtime and 3-OS scheduler adapters | `docs/00.workspace/05.environment/0001-environment-readiness.md` | Tool boundary paragraph | 97e51979603984f97bdc9e1fcd62a21a2c051973 | yes | Pending | none | Open finding on the target text; final approval of the user |
+| PROM-0001 | Portable runtime adapters | `docs/00.workspace/05.environment/0001-environment-readiness.md` | Tool boundary paragraph | 97e51979603984f97bdc9e1fcd62a21a2c051973 | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Platform Engineer completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

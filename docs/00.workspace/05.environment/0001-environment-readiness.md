@@ -1,6 +1,6 @@
 ---
 title: "Environment Readiness"
-version: "4.5.4"
+version: "4.5.5"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -77,8 +77,7 @@ The base template provides these reusable assets:
   `.agents/governance/hook-capability-registry.json` (`observed_live: false`)
   for Antigravity. [Provider Support](../../../.agents/governance/provider-support.md)
   owns repository adoption and its runtime evidence boundary. OS-neutral runtime
-  locking/path helpers (`scripts/lib/workspace_platform.py`) and 3-OS declarative
-  scheduler rendering (`scripts/lib/platform_scheduler.py`, `auto_registered: false`)
+  locking/path helpers (`scripts/lib/workspace_platform.py`)
   keep Linux, macOS, and Windows boundaries explicit without assuming unobserved
   host capabilities. Local overrides,
   logs, auth state, and unapproved executable integrations are excluded from

@@ -1,6 +1,6 @@
 ---
 title: "Scripts & Utilities"
-version: "3.4.8"
+version: "3.4.9"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
@@ -255,7 +255,6 @@ bash scripts/ws.sh format
 | active-ws     | `lib/archive_invocation.py`                  | Basis: ws consumer. 정확한 Git revision의 일반 blob을 읽고 프로세스 안에서 재사용합니다. |
 | active-ws     | `lib/document_projection.py`                 | Basis: ws consumer. 작성된 Markdown을 보이는 본문으로 투영하고 정책 잔여물을 읽습니다. |
 | active-ws | `lib/architecture_archive.py` | Basis: ws consumer. A02B 아키텍처·템플릿·아카이브 계약의 폴더 접두사, kind별 필수 H4, Stage 98 메타데이터, 지속 문서 참조 방향을 결정론적으로 검증합니다. |
-| active-direct | `lib/platform_scheduler.py` | Basis: documented direct governance use. 3OS 스케줄러 어댑터 direct helper. Linux systemd/macOS LaunchAgent/Windows Task Scheduler의 선언형 계획을 렌더링합니다. |
 | active-direct | `lib/question_budget.py` | Basis: documented direct governance use. Task 단위 질문 예산 원장(schema 2.0.0, 최대 5개) direct helper. 부모·자식·재개·공급자·워크트리 전환에서 질문 예산을 일관되게 강제합니다. |
 | active-direct | `lib/memory_state_guard.py` | Basis: documented direct governance use. 공유 메모리 상태 펜싱·목적 검사·TTL·Antigravity 이벤트 direct helper. 상태 펜싱과 외부 DB/hot-journal 거절 규칙을 제공합니다. |
 | active-direct | `lib/memory_layout.py` | Basis: documented direct governance use. 공유 메모리 3DB 배치·상태 전이·충돌 방지 direct helper. `.workspace-memory` 경로와 세대 회전 계획을 해석합니다. |
@@ -431,7 +430,6 @@ release 프로파일은 준비된 스켈레톤 위에서 현행 표면 리프들
 | `python3 scripts/harness/session-analysis.py run` / `status [--effects]` / `candidates [--all]` / `cancel` / `decide --candidate <id> --to memory\|task\|rejected [--ref <r>] [--source <file>] [--expected-revision <n>] [--apply]` / `install-timer [--remove] [--apply]` | 기존 분석·상태·취소·timer 경로를 유지합니다. `decide` 미리보기는 현재 candidate revision을 보고하며, 모든 결정의 `--apply`는 검토한 `--expected-revision`을 요구합니다. memory 결정의 `--source`는 검토 기록이며 검토 revision·고정 요청/key·구조화한 출처 snapshot을 pending outbox에 기록한 뒤 DB 쓰기 잠금 밖에서 기억을 갱신하고 결과 revision을 기록합니다. 중단 후 같은 요청의 재시도는 기존 결과를 이어가고 수정된 후보의 옛 검토는 거절합니다. 후보·기억은 정책·승인·사용자 인수가 아닙니다. `install-timer` 미리보기는 capture 디렉터리를 생성하지 않고 현재 실행 파일의 `ExecStart`를 보여 줍니다. common root의 unit 이름·작업/데이터 경로, 기존 OnCalendar와 예산을 유지하며 `--apply`만 사용자 unit을 변경합니다. 설치 후 현재 실행 파일을 담은 worktree는 런타임 소비자이므로 후속 실행 경로 인계 없이 보관·삭제하지 않습니다. 별도 옛 checkout은 수정하지 않으며 P09가 새 일정·TTL을 추가하지 않습니다. |
 | `python3 scripts/harness/session-analysis.py migrate [--apply]` | 기존 analysis DB의 schema 1→2 명시적 이관입니다. 기본 미리보기는 DB를 읽기 전용으로 열고 바이트·schema를 바꾸지 않습니다. `--apply`는 memory→analysis 잠금 순서와 pending 삭제 gate를 확인하고, 기존 candidate를 검증한 고정 `analysis.schema1.backup.sqlite3` 복구 사본을 만든 뒤 revision/outbox/schema를 한 트랜잭션으로 바꿉니다. 실패하면 트랜잭션을 rollback하며 일반 접근은 자동 이관하지 않습니다. 복구 사본은 명시 기억 삭제의 fence·정리 대상이며 새 논리 DB나 restore CLI가 아닙니다. |
 | `python3 scripts/lib/session_analysis_support.py` | 분석 CLI가 import하는 helper의 로딩 가능성만 확인하며 데이터는 읽거나 쓰지 않습니다. |
-| `python3 scripts/lib/platform_scheduler.py` | 3OS 스케줄러 어댑터 helper의 로딩 가능성만 확인하며 호스트 스케줄러를 변경하지 않습니다. |
 | `python3 scripts/lib/question_budget.py` | Task 단위 질문 예산 원장 helper의 로딩 가능성만 확인하며 상태를 변경하지 않습니다. |
 | `python3 scripts/lib/memory_state_guard.py` | 공유 메모리 상태 펜싱·목적 검사·TTL helper의 로딩 가능성만 확인하며 저장소를 변경하지 않습니다. |
 | `python3 scripts/lib/memory_layout.py` | 공유 메모리 3DB 배치·충돌 방지 helper의 로딩 가능성만 확인하며 저장소를 변경하지 않습니다. |
