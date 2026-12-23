@@ -1,10 +1,10 @@
 ---
 title: "Architecture and archive document contract"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0044"
 initial_authorization: "SPEC-0044-TSK-0001"
@@ -49,7 +49,7 @@ Excludes Producer product runtime code, bulk rewriting of pre-P17 unnumbered Sta
 
 Use the existing flat single-line Frontmatter grammar, the existing template paths under `docs/99.templates/02.templates/`, and the user's 2026-12-13 approval to implement A02B in a dedicated worktree.
 
-The contract `docs/99.templates/01.contracts/architecture-archive-contract.json` declares the 10 template kinds, folder-to-prefix bindings, Stage 98 archive metadata requirements, persistent-document reference restrictions, Stage 90 reset rules, and explicit pre-P17 migration exceptions. `scripts/lib/architecture_archive.py` verifies every rule deterministically and fails closed with a nonzero exit on any violation or stale exception.
+The contract `docs/99.templates/01.contracts/architecture-archive-contract.json` declares the 10 template kinds, folder-to-prefix bindings, Stage 98 archive metadata requirements, persistent-document reference restrictions, Stage 90 reset rules, and explicit pre-P17 migration exceptions. `scripts/lib/architecture_archive.py` verifies the folder prefixes, the required sections, the archive metadata and the references deterministically, and fails closed with a nonzero exit on any violation or stale exception. A reviewer confirms the Stage 90 reset by hand.
 
 ##### Failure Behavior
 

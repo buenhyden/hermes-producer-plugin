@@ -1,10 +1,10 @@
 ---
 title: "Template Document Lifecycle and Ownership"
-version: "11.2.1"
+version: "11.2.2"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-24"
 artifact_id: "WS-PRC-0008"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -61,7 +61,7 @@ document's lifecycle states and transitions, and the
 | R12 | Completed Stage 03 packages | They stay only for a reason a Task records and leave only by explicitly authorized removal to Git history [Verification] | none | the Task-recorded reason |
 | R13 | A standing Incident or Postmortem | It may remain when law, audit, or operations policy defines a current retention need; the owning Operations policy must name that need; no exception creates a redirect or SHA-based recovery contract [Exceptions] | none | the owning Operations policy naming the need |
 | R14 | Stage 98 archive admission and reset | `docs/98.archive/` retains only superseded, retired or deprecated persistent documents (all `deprecated` in the common lifecycle) that need audit or security evidence, carrying `archived_at`, `archive_reason`, and `superseded_by` when superseded; promoted Stage 02 artifacts, completed Stage 03 packages, and one-off `.workspace/**` outputs are removed at P17 rather than archived; archived bodies are read-only and never normative targets for active persistent documents; P17 resets `docs/98.archive/` to `README.md` [Requirements] | `scripts/lib/architecture_archive.py` | archive metadata and P17 reset state |
-| R15 | Stage 90 reference reset | After P17, `docs/90.references/` retains only `README.md`, `01.research/README.md`, `02.audits/README.md`, `03.data/README.md`, and its folder routers; any durable findings are promoted to Stage 00 or Stage 05 before P17 removal [Requirements] | `scripts/lib/architecture_archive.py` | `architecture-archive-contract.json` reference disposition |
+| R15 | Stage 90 reference reset | After P17, `docs/90.references/` retains only `README.md`, `01.research/README.md`, `02.audits/README.md`, `03.data/README.md`, and its folder routers; any durable findings are promoted to Stage 00 or Stage 05 before P17 removal [Requirements] | manual review | `architecture-archive-contract.json` reference disposition |
 
 The rule text below is canonical; this table is its index.
 
@@ -116,7 +116,8 @@ The rule text below is canonical; this table is its index.
     `01.research/README.md`, `02.audits/README.md`, `03.data/README.md`, and
     folder routers. Durable findings are relocated to `docs/00.workspace/` or
     `docs/05.operations/`, and any remaining pre-P17 evidence files are tracked
-    for `DELETE_AT_P17` in `architecture-archive-contract.json`.
+    for `DELETE_AT_P17` in `architecture-archive-contract.json`. A reviewer
+    confirms this reset by hand; no script checks it.
 
 Derived-project bootstrap creates only the smallest current seed required by
 intake. Template-maintenance Stage 90 bodies are omitted from the release
