@@ -1,10 +1,10 @@
 ---
 title: "A07 3-provider skill discovery contract and boundary guard"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0054"
 initial_authorization: "SPEC-0054-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A07 3-provider skill discovery contract and boundary guard
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the A07-SKILLS (11/19) implementation in `hermes-producer-plugin` (`main`): adopting `.agents/governance/skill-discovery-contract.json` (`1.0.0`) and implementing `scripts/lib/skill_discovery_guard.py` with unit tests to preserve the 13 canonical `.agents/skills/*/SKILL.md` skills for Antigravity reuse without duplicating skill copies or leaking foreign provider keys.
-
-### 책임과 적용 범위
-
-Platform Engineer owns `scripts/lib/skill_discovery_guard.py` and its unit tests; Governance Architect owns `.agents/governance/skill-discovery-contract.json`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0053` (`A06-HOOKS`, `59371df`). Preserves the 13 canonical `.agents/skills/` definitions and explicitly records that `anthropic-skills:skill-creator` and `ecc:skill-create` are not installed (`NOT_RUN`).
 
 ### 본문과 규칙
 
@@ -36,6 +22,8 @@ Follows `SPEC-0053` (`A06-HOOKS`, `59371df`). Preserves the 13 canonical `.agent
 ##### Goal
 
 Deliver a declarative 3-provider skill discovery contract and deterministic guard verifying canonical `.agents/skills/` reuse by Antigravity, zero duplicate/shadowing skill names, rejection of foreign provider keys (`disable-model-invocation`, `explicit-only`) in canonical `SKILL.md` frontmatter, valid blueprint-to-skill owner mappings, and positive/negative/missing-tool trigger evaluation.
+
+Platform Engineer owns `scripts/lib/skill_discovery_guard.py` and its unit tests; Governance Architect owns `.agents/governance/skill-discovery-contract.json`.
 
 ###### Owning Requirements
 
@@ -58,6 +46,8 @@ Excludes live Antigravity host skill loading (`observed_live: false`), claiming 
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0053` (`A06-HOOKS`, `59371df`). Preserves the 13 canonical `.agents/skills/` definitions and explicitly records that `anthropic-skills:skill-creator` and `ecc:skill-create` are not installed (`NOT_RUN`).
 
 `skill_discovery_guard.py` loads `.agents/governance/skill-discovery-contract.json`, scans `.agents/skills/*/SKILL.md`, checks frontmatter `name`/`description`, duplicate names, forbidden foreign provider keys, and blueprint owner targets, and exposes `evaluate_skill_trigger` for positive/negative/missing-tool boundary checks.
 
@@ -102,16 +92,6 @@ Returns structured `SkillFinding` diagnostics (`MISSING_CANONICAL_ROOT`, `MISSIN
 ###### Historical and Navigation
 
 This package records the A07-SKILLS (11/19) implementation in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A07 skills plan](plan.md) inside `.worktrees/a07-skills` and record observed evidence in [SPEC-0054-TSK-0001](01.tasks/tsk-0001-a07-skills.md).
-
-### 확인 기준
-
-All selective unit, inventory, contract, formatting, readiness, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

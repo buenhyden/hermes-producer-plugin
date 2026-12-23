@@ -21,10 +21,6 @@ lifecycle: "draft"
 
 <!-- 작성 규칙: 이 문서의 목적과 실제 독자를 적습니다. Record the observed facts of one incident while it is handled. -->
 
-### 책임과 적용 범위
-
-<!-- 작성 규칙: Owns the event, impact, timeline, resolution and evidence of one incident. 다른 문서의 승인·인수 책임을 복제하지 않습니다. -->
-
 ## 내용 계약
 
 ### 입력과 전제
@@ -88,10 +84,6 @@ lifecycle: "draft"
 ### 적용 방법
 
 <!-- 작성 규칙: 이 종류의 문서를 실제로 사용하는 방법과 해당 소비자를 적습니다. -->
-
-### 확인 기준
-
-<!-- 작성 규칙: 본문의 목적에 해당하는 확인만 적고 구현·검증·사용자 인수를 구분합니다. 모든 문서에 코드 시험이나 사용자 인수를 강요하지 않습니다. -->
 
 ## 관계와 출처
 

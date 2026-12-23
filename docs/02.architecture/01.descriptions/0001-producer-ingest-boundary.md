@@ -1,10 +1,10 @@
 ---
 title: "Research Producer ingest boundary"
-version: "0.1.2"
+version: "0.1.3"
 type: "sdlc/architecture-description"
 status: "draft"
 owner: "System Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "architecture"
 artifact_id: "AD-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -12,21 +12,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Research Producer ingest boundary
 
-## 문서 개요
-
-### 목적과 독자
-
-This document helps maintainers and reviewers distinguish evidence about the local Producer candidate from the approvals required for production.
-
-### 책임과 적용 범위
-
-The System Architect owns the listed review scope for the local hermes-producer-plugin candidate. This document does not grant operational authority.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Use the pinned Rev 16 inputs and existing evidence. Read the linked records alongside the execution evidence.
 
 ### 본문과 규칙
 
@@ -38,7 +24,7 @@ Windows Producer submits collection evidence and local report content to the exi
 
 ##### Constraints
 
-This is a native Windows, standard-library-first Producer. It uses ingest authorization only, not receiver, attester or sender credentials.
+Use the pinned Rev 16 inputs. This is a native Windows, standard-library-first Producer. It uses ingest authorization only, not receiver, attester or sender credentials.
 
 #### Structure
 
@@ -81,6 +67,8 @@ External shared-input pins add a build dependency but prevent drift from the Att
 
 ##### Adoption Boundaries
 
+This draft records the local review scope. Independent verification and the relevant owners’ approvals are required at the applicable gates; local import does not authorize publication, source-of-truth changes or production operation. Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
+
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [REQ-0002 — Producer local adoption requirements](../../01.requirements/0002-producer-local-adoption.md) | Governing requirement for the architecture description; local review only, not authorization for production adoption. |
@@ -99,16 +87,6 @@ External shared-input pins add a build dependency but prevent drift from the Att
 | REQ-0002-FR-0002 | AD-0001 | Consume the eight shared files from A only as hash-pinned inputs. |
 | REQ-0002-NFR-0001 | AD-0001 | Use ingest privileges only; do not read production data during local QA. |
 
-## 적용과 확인
-
-### 적용 방법
-
-This draft records the local review scope. Independent verification and the relevant owners’ approvals are required at the applicable gates; local import does not authorize publication, source-of-truth changes or production operation.
-
-### 확인 기준
-
-Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
-
 ## 관계와 출처
 
 ### 관련 문서
@@ -116,8 +94,3 @@ Verify the exact target, rights and available evidence. Partial and unexecuted c
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Research Producer local adoption requirements](../../01.requirements/0002-producer-local-adoption.md) | Review the product boundary and supporting evidence together. |
-
-### 외부 근거
-
-- [GitHub Security Advisories](https://github.com/buenhyden/hermes-producer-plugin/security/advisories)
-- [GitHub private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)

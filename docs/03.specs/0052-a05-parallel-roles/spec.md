@@ -1,10 +1,10 @@
 ---
 title: "A05 native parallel WBS coordinator, write leases, and generation guard"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0052"
 initial_authorization: "SPEC-0052-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A05 native parallel WBS coordinator, write leases, and generation guard
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the A05-PARALLEL-ROLES (9/19) implementation in `hermes-producer-plugin` (`main`): `scripts/lib/native_parallel_coordinator.py` enforcing native subagent-only parallel dispatch, DAG dependencies, disjoint write-scope leases with fail/cancel release, A04/A04A `active` state and generation checks, non-propagation of `verify_only` tokens, and explicit Antigravity fresh-context handoff packets.
-
-### 책임과 적용 범위
-
-Platform Engineer owns `scripts/lib/native_parallel_coordinator.py` and `tests/template_contract/runtime/test_native_parallel_coordinator.py`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0051` (`A04A-MEMORY-LAYOUT`, `6392082`). Preserves existing 18 canonical roles without adding duplicate roles.
 
 ### 본문과 규칙
 
@@ -58,6 +44,8 @@ Excludes external CLI worker pools or API SDK dispatchers (explicitly forbidden)
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0051` (`A04A-MEMORY-LAYOUT`, `6392082`). Preserves existing 18 canonical roles without adding duplicate roles.
 
 `ParallelCoordinator` validates DAG dependencies, enforces disjoint write-scope leases across concurrent running nodes, releases leases on `settled`/`failed`/`cancelled`, checks `StoreIdentity.state == "active"` and matching `generation` on claim and settle, forbids `verify_only` token propagation, and produces explicit Antigravity `invoke_subagent` handoff packets.
 
@@ -102,16 +90,6 @@ Reject non-native mechanisms (`cli_worker_pool`, API SDK), overlapping write lea
 ###### Historical and Navigation
 
 This package records the A05-PARALLEL-ROLES (9/19) implementation in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A05 parallel roles plan](plan.md) inside `.worktrees/a05-parallel-roles` and record observed evidence in [SPEC-0052-TSK-0001](01.tasks/tsk-0001-a05-parallel-roles.md).
-
-### 확인 기준
-
-All selective unit, inventory, contract, formatting, readiness, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

@@ -1,10 +1,10 @@
 ---
 title: "Migrate transient workspace root from _workspace to .workspace/** (Q12)"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0060"
 initial_authorization: "SPEC-0060-TSK-0001"
@@ -13,27 +13,15 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Migrate transient workspace root from _workspace to .workspace/** (Q12)
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec implements the full Q12 / D16 migration of the transient workspace root from `_workspace` to `.workspace/**` across tracked README indexes, `.gitignore`, `.github/`, `.agents/`, `docs/00.workspace/`, `docs/99.templates/registry.json`, `scripts/`, and `tests/` in `hermes-producer-plugin` (`main`).
-
-### 책임과 적용 범위
-
-Platform Engineer owns the path migration, validator regex update in `scripts/validation/workspace_constants.py`, and test updates.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0059` (`A13-ACCEPT`, `4a86768`). Preserves historical closed Spec records (`0045`–`0059`) and protects `.workspace-memory/` and `.workspace-env/` from matching `.workspace/**` path tokens.
 
 ### 본문과 규칙
 
 #### Overview
 
 ##### Goal
+
+Platform Engineer owns the path migration, validator regex update in `scripts/validation/workspace_constants.py`, and test updates.
 
 Move the 7 tracked transient workspace README indexes to `.workspace/**`, update `.gitignore`, `registry.json`, `workspace_constants.py`, workflows, governance docs, scripts, and contract tests to `.workspace/**`, and verify zero regressions across workspace path, document contract, readiness, and lifecycle checks.
 
@@ -58,6 +46,8 @@ Excludes mutating closed historical Spec packages (`SPEC-0045`–`SPEC-0059`) or
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0059` (`A13-ACCEPT`, `4a86768`). Preserves historical closed Spec records (`0045`–`0059`) and protects `.workspace-memory/` and `.workspace-env/` from matching `.workspace/**` path tokens.
 
 `workspace_constants.py` sets `WORKSPACE_PREFIX = ".workspace/**"` with regex lookahead `(?![A-Za-z0-9_-])` so `.workspace-memory` and `.workspace-env` are never misclassified as transient `.workspace/**` paths.
 
@@ -102,16 +92,6 @@ Unregistered `.workspace/**` paths or invalid tracked references fail `workspace
 ###### Historical and Navigation
 
 This package completes the Q12 `_workspace` to `.workspace/**` migration in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [Migrate dot workspace plan](plan.md) inside `.worktrees/migrate-dot-workspace` and record evidence in [SPEC-0060-TSK-0001](01.tasks/tsk-0001-migrate-dot-workspace.md).
-
-### 확인 기준
-
-All workspace contract tests, validators, formatting checks, `doc-readiness`, and `lifecycle_events.range_findings` must exit 0.
 
 ## 관계와 출처
 

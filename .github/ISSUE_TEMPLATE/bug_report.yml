@@ -1,4 +1,4 @@
-name: Bug Report / 버그 리포트
+name: Bug Report
 description: Report a defect with reproducible details / 결함 상세 보고
 title: '[BUG] '
 labels: ['bug']
@@ -17,7 +17,7 @@ body:
   - type: dropdown
     id: priority
     attributes:
-      label: Requested Priority / 요청 우선순위
+      label: Requested Priority
       description: Maintainers triage the request; this is not Task execution or acceptance.
       options:
         - backlog
@@ -29,7 +29,7 @@ body:
   - type: input
     id: change_id
     attributes:
-      label: Related Spec ID / 관련 Spec 식별자
+      label: Related Spec ID
       description:
         Optional coordination ID; this report does not grant implementation approval. /
         선택 사항인 조정용 식별자이며 이 보고서는 구현 승인이 아닙니다.
@@ -39,14 +39,14 @@ body:
   - type: textarea
     id: summary
     attributes:
-      label: Summary / 개요
+      label: Summary
       description: Clear description of the bug / 버그에 대한 명확한 설명
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to Reproduce / 재현 경로
+      label: Steps to Reproduce
       description: Numbered steps with exact inputs / 상세 재현 순서 (입력값 포함)
       placeholder: |
         1. ...로 이동
@@ -57,19 +57,19 @@ body:
   - type: textarea
     id: expected
     attributes:
-      label: Expected Behavior / 기대 결과
+      label: Expected Behavior
     validations:
       required: true
   - type: textarea
     id: actual
     attributes:
-      label: Actual Behavior / 실제 현상
+      label: Actual Behavior
     validations:
       required: true
   - type: input
     id: environment
     attributes:
-      label: Environment / 실행 환경
+      label: Environment
       description: OS, runtime, browser, app version / 운영체제, 런타임, 브라우저 버전 등
       placeholder: OS and version / runtime and version / browser if applicable
     validations:
@@ -77,7 +77,7 @@ body:
   - type: dropdown
     id: severity
     attributes:
-      label: Severity / 심각도
+      label: Severity
       description: Initial impact estimate / 초기 영향도 추정치
       options:
         - low (낮음)
@@ -89,7 +89,7 @@ body:
   - type: textarea
     id: diagnostics
     attributes:
-      label: Diagnostics / Logs / 진단 정보 및 로그
+      label: Diagnostics and Logs
       description: Paste relevant logs, trace IDs, or screenshots (redact secrets/PII). /
         관련 로그, Trace ID, 스크린샷 (민감 정보 제외).
     validations:

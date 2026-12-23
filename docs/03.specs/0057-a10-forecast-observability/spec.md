@@ -1,10 +1,10 @@
 ---
 title: "A10 3-provider quantile forecasting and safe operational logging"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0057"
 initial_authorization: "SPEC-0057-TSK-0001"
@@ -13,27 +13,15 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A10 3-provider quantile forecasting and safe operational logging
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the A10-FORECAST-OBSERVABILITY (15/19) implementation in `hermes-producer-plugin` (`main`): implementing `scripts/lib/provider_observability.py` and unit tests to extend P30/P50/P80 duration quantiles and safe operational logging across `codex`, `claude`, and `antigravity` surfaces without replacing existing `task_forecast.py` or `session-analysis.py`.
-
-### 책임과 적용 범위
-
-Platform Engineer owns `scripts/lib/provider_observability.py` and its unit tests under `tests/template_contract/runtime/`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0056` (`A09-RUNNERS-BOTS`, `16e1e2f`; Template-only `14/19 T03-PROJECT-INTAKE` excluded per user decision). Preserves existing `scripts/lib/task_forecast.py` and `scripts/harness/session-analysis.py`.
 
 ### 본문과 규칙
 
 #### Overview
 
 ##### Goal
+
+This Spec defines the A10-FORECAST-OBSERVABILITY (15/19) implementation in `hermes-producer-plugin` (`main`): implementing `scripts/lib/provider_observability.py` and unit tests to extend P30/P50/P80 duration quantiles and safe operational logging across `codex`, `claude`, and `antigravity` surfaces without replacing existing `task_forecast.py` or `session-analysis.py`.
 
 Deliver 3-provider cumulative-probability quantile estimation (`P30 <= P50 <= P80`) with cold-start/low-sample markers, generation fencing, expired-source exclusion, logical `task_id` deduplication, failure/cancel separation, and a strict operational log sanitizer rejecting raw prompts/responses/secrets.
 
@@ -58,6 +46,8 @@ Excludes adding paid periodic analysis APIs, modifying `task_forecast.py` existi
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0056` (`A09-RUNNERS-BOTS`, `16e1e2f`; Template-only `14/19 T03-PROJECT-INTAKE` excluded per user decision). Preserves existing `scripts/lib/task_forecast.py` and `scripts/harness/session-analysis.py`.
 
 `provider_observability.py` exposes `compute_duration_quantiles` (NIST empirical quantiles with `cold_start` and `low_sample` flags) and `build_operational_log_entry` (safe metadata with `"UNKNOWN"` defaults for unobserved cost/exit).
 
@@ -102,16 +92,6 @@ Raises `ValueError` on unsupported/legacy provider names (`gemini-cli`), non-mon
 ###### Historical and Navigation
 
 This package records the A10-FORECAST-OBSERVABILITY (15/19) implementation in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A10 forecast observability plan](plan.md) inside `.worktrees/a10-forecast` and record observed evidence in [SPEC-0057-TSK-0001](01.tasks/tsk-0001-a10-forecast-observability.md).
-
-### 확인 기준
-
-All selective unit, inventory, contract, formatting, readiness, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

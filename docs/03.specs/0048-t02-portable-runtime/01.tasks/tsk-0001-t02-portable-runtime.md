@@ -1,10 +1,10 @@
 ---
 title: "Implement T02 portable runtime and 3-OS scheduler adapters"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0048-TSK-0001"
 parent_ids: ["SPEC-0048-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Implement T02 portable runtime and 3-OS scheduler adapters
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the T02-PORTABLE-RUNTIME (5/19) implementation changes, native Windows observations, selective verification evidence, and handoff to `A03-NATIVE` (6/19) for [SPEC-0048](../spec.md).
-
-### 책임과 적용 범위
-
-The Platform Engineer owns this runtime portability implementation and verification record.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/t02-portable-runtime` on branch `feat/t02-portable-runtime` from `main` (`dec6ecb`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/t02-portable-runtime` on branch `feat/t02-portable-runt
 Deliver WU1 of [SPEC-0048-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/t02-portable-runtime` on branch `feat/t02-portable-runtime` from `main` (`dec6ecb`).
 
 ###### Ownership
 
@@ -111,16 +99,6 @@ Hosted CI (Linux + Windows portability) must pass before squash-merge and worktr
 ##### Next Owner
 
 Platform Engineer merges T02-PORTABLE-RUNTIME after hosted CI passes and hands off to `A03-NATIVE` (6/19).
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all T02-PORTABLE-RUNTIME verification evidence and cross-OS observations in this Task.
-
-### 확인 기준
-
-Every required local check and hosted PR check must exit 0 before merge.
 
 ## 관계와 출처
 

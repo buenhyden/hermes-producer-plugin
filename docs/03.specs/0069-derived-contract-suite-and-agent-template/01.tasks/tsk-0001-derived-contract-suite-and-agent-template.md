@@ -1,10 +1,10 @@
 ---
 title: "Execute derived contract suite repair and agent template update"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0069-TSK-0001"
 parent_ids: ["SPEC-0069-PLAN-0001"]
@@ -15,21 +15,7 @@ lifecycle: "active"
 
 # Execute derived contract suite repair and agent template update
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the execution and evidence of WU1 to WU3 of [SPEC-0069](../spec.md).
-
-### 책임과 적용 범위
-
-Governance Architect owns this record.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `fix/derived-contract-tests-and-agent-template` from `main` (`0c0ed11`).
 
 ### 본문과 규칙
 
@@ -40,6 +26,8 @@ Work runs on branch `fix/derived-contract-tests-and-agent-template` from `main` 
 Deliver WU1 to WU3 of [SPEC-0069-PLAN-0001](../plan.md).
 
 ##### Inputs and Authority
+
+Work runs on branch `fix/derived-contract-tests-and-agent-template` from `main` (`0c0ed11`).
 
 ###### Ownership
 
@@ -116,16 +104,6 @@ The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872
 ##### Next Owner
 
 Governance Architect keeps the Task until a RED disposition is approved. The user decides on the pool behavior.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track the review, commit and PR of SPEC-0069 in this Task.
-
-### 확인 기준
-
-CHK-001 to CHK-003 pass.
 
 ## 관계와 출처
 

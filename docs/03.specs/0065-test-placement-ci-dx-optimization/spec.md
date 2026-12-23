@@ -1,10 +1,10 @@
 ---
 title: "Optimize test placement, Windows CI split, local DX, and legacy config hygiene"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0065"
 initial_authorization: "SPEC-0065-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Optimize test placement, Windows CI split, local DX, and legacy config hygiene
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the Phase 2/3 optimization approved on 2026-12-19 for `hermes-producer-plugin`: introducing a single unified tiered Producer test/coverage runner (`scripts/qa/run-producer-tests.py`), wiring conditional fast Producer unit tests into `pre-push`, splitting `ci-global.yml` into 3-tier `pr-scope` plus parallel `windows-producer` and `windows-portability` jobs, eliminating local Windows DX bottlenecks (`docs_inventory.py` registry caching and automatic Windows Prettier PATH), adding derived-mode guards to template-only contract tests, retiring unused legacy root configs (`.hadolint.yaml`, `.readthedocs.yaml`), syncing remaining docs (`RUN-0001` 19→20, `0009-versioning.md`, `tests/application/README.md`), applying GitHub server-side `main` protection/merge settings, and cleaning up approved stale branches.
-
-### 책임과 적용 범위
-
-Infra DevOps owns CI/CD, hooks, runner, DX, and GitHub server settings; QA Inspector owns test placement and coverage contracts; Governance Architect and Ops Manager own synchronized policy and runbook updates under explicit 2026-12-19 user approval.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0064` (`704257f`) and root README sync (`5736c1a`). Keeps all locked `producer/` files and `source-lock.json` hashes intact, keeps GitHub Actions SHA-pinned, and preserves `release/0.4.10` and untracked `.workspace/**` user artifacts.
 
 ### 본문과 규칙
 
@@ -35,7 +21,11 @@ Follows `SPEC-0064` (`704257f`) and root README sync (`5736c1a`). Keeps all lock
 
 ##### Goal
 
+This Spec defines the Phase 2/3 optimization approved on 2026-12-19 for `hermes-producer-plugin`: introducing a single unified tiered Producer test/coverage runner (`scripts/qa/run-producer-tests.py`), wiring conditional fast Producer unit tests into `pre-push`, splitting `ci-global.yml` into 3-tier `pr-scope` plus parallel `windows-producer` and `windows-portability` jobs, eliminating local Windows DX bottlenecks (`docs_inventory.py` registry caching and automatic Windows Prettier PATH), adding derived-mode guards to template-only contract tests, retiring unused legacy root configs (`.hadolint.yaml`, `.readthedocs.yaml`), syncing remaining docs (`RUN-0001` 19→20, `0009-versioning.md`, `tests/application/README.md`), applying GitHub server-side `main` protection/merge settings, and cleaning up approved stale branches.
+
 Cut Producer-only PR Windows CI latency by ~85% (avoiding unnecessary 350s harness portability checks when only Producer files change), cut local Windows `validate_readme_indexes()` latency ~7x via registry caching, unify local/pre-push/CI Producer test execution under one script, remove unused legacy configs, align server-side GitHub `main` protection with `0003-git-workflow.md`, and synchronize all affected docs and runbooks.
+
+Infra DevOps owns CI/CD, hooks, runner, DX, and GitHub server settings; QA Inspector owns test placement and coverage contracts; Governance Architect and Ops Manager own synchronized policy and runbook updates under explicit 2026-12-19 user approval.
 
 ###### Owning Requirements
 
@@ -58,6 +48,8 @@ Excludes modifying locked `producer/` files or `source-lock.json`, touching `rel
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0064` (`704257f`) and root README sync (`5736c1a`). Keeps all locked `producer/` files and `source-lock.json` hashes intact, keeps GitHub Actions SHA-pinned, and preserves `release/0.4.10` and untracked `.workspace/**` user artifacts.
 
 - `scripts/qa/run-producer-tests.py` exposes `--tier unit|ntfs|sacl|all|bundle`, `--sacl`, `--coverage`, `--xml`, `--threshold`, and `--dry-run`.
 - `.pre-commit-config.yaml` runs `producer-unit-tests` (`--tier unit`) at `pre-push` only when Producer paths change, and retires unused `check-readthedocs` and `hadolint-docker` hooks.
@@ -105,16 +97,6 @@ Any missing `pr-scope` output, failed or unexpectedly skipped `windows-producer`
 ###### Historical and Navigation
 
 Builds directly on `SPEC-0064` (`704257f`) by refining test placement, Windows CI job granularity, local Windows DX, legacy config hygiene, and GitHub server-side enforcement.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1–WU3 in [Test placement, Windows CI split, and DX optimization plan](plan.md) on branch `ci/test-placement-ci-dx-optimization` from `main` and record verification evidence in [SPEC-0065-TSK-0001](01.tasks/tsk-0001-test-placement-ci-dx-optimization.md).
-
-### 확인 기준
-
-All local validation checks, local Git hooks, hosted PR CI checks, GitHub API protection readback, and branch cleanup receipts must succeed.
 
 ## 관계와 출처
 

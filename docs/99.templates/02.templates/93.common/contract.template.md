@@ -13,10 +13,6 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 
 ## 내용 계약
 
-### 입력과 전제
-
-<!-- 작성 규칙: 실제 입력, 의존 설계와 적용 전제를 적습니다. 확인하지 않은 값을 사실로 쓰지 않습니다. -->
-
 ### 본문과 규칙
 
 <!-- 작성 규칙: 생산자·소비자와 권위; 입출력·의미·불변조건; 상태·오류·호환성; 검증 경계의 의미를 아래 역할 payload에서만 작성합니다. 적용되지 않는 payload는 조건과 이유에 따라 제외합니다. -->
@@ -29,9 +25,13 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 
 <!-- 작성 규칙: The meaning or risk this policy secures, the policy owner and the basis for amending it, with facts kept apart from assumptions. If nothing applies, state why and what would change that; never write a bare N/A. -->
 
+<!-- 작성 규칙: Put the amendment authority under an H6 `Authority`. -->
+
 ##### Applies To
 
 <!-- 작성 규칙: The subjects, environments and consumers this policy covers, where it does not apply and its boundary with other owners. If nothing applies, state why and what would change that; never write a bare N/A. -->
+
+<!-- 작성 규칙: Put what is out of scope under an H6 `Exclusions`. -->
 
 #### Rules
 
@@ -48,6 +48,8 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 
 <!-- 작성 규칙: The reason, scope, risk and expiry of each permitted exception, and who may grant, verify, review and withdraw it. If nothing applies, state why and what would change that; never write a bare N/A. -->
 
+<!-- 작성 규칙: Put who approves and reviews an exception under an H6 `Approval and Review`. -->
+
 #### Enforcement
 
 <!-- 작성 규칙: How the rules are enforced and what is not enforced. -->
@@ -55,6 +57,8 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 ##### Mechanisms
 
 <!-- 작성 규칙: The enforcement points, checks, manual confirmation and the action on failure. If nothing applies, state why and what would change that; never write a bare N/A. -->
+
+<!-- 작성 규칙: Put how to confirm the rules under an H6 `Verification`, and the record it leaves under an H6 `Evidence` when there is one. -->
 
 ##### Limits
 
@@ -72,29 +76,9 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "workspace"}
 
 <!-- 작성 규칙: The version, migration, adoption and drift checks, and the events that require review. If nothing applies, state why and what would change that; never write a bare N/A. -->
 
-## 적용과 확인
-
-### 적용 방법
-
-<!-- 작성 규칙: 이 종류의 문서를 실제로 사용하는 방법과 해당 소비자를 적습니다. -->
-
-### 확인 기준
-
-<!-- 작성 규칙: 본문의 목적에 해당하는 확인만 적고 구현·검증·사용자 인수를 구분합니다. 모든 문서에 코드 시험이나 사용자 인수를 강요하지 않습니다. -->
+<!-- 작성 규칙: Put links to related owners under an H6 `Related Documents`. -->
 
 ## 관계와 출처
-
-### 관련 문서
-
-<!-- 작성 규칙: 목적이 있는 직접 관계만 선택적으로 기록합니다. Relation은 requires, designs, implements, verifies, operates, defines, cites 중 하나이며 Target은 기존 링크 규칙을 따릅니다. 모든 문서의 양방향 링크나 외부 HTTP 검사를 강요하지 않습니다. -->
-
-<!--
-| Relation | Target | Purpose |
-| --- | --- | --- |
-| requires | Related document link | Explain the dependency |
--->
-
-<!-- 작성 규칙: 실제 정본 소유자를 향하는 목적 있는 링크와 관계 의미를 적습니다. -->
 
 ### 외부 근거
 

@@ -1,10 +1,10 @@
 ---
 title: "Optimize Code Review strategy, CODEOWNERS, PR triage, and contributor guidance"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0066"
 initial_authorization: "SPEC-0066-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Optimize Code Review strategy, CODEOWNERS, PR triage, and contributor guidance
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the Code Review strategy optimization approved on 2026-12-19 for `hermes-producer-plugin`: separating automated style/lint/test/security checks from human/semantic code review, adding explicit Product & Lock ownership entries to `.github/CODEOWNERS` (enforced by `repo_metadata.py`), upgrading `.github/PULL_REQUEST_TEMPLATE.md` and `.github/labeler.yml` (+ registering missing GitHub labels `producer`, `tests`, `runbook`, `security-lock`), emitting a zero-extra-job PR Review Triage Summary inside `ci-global.yml` (`pr-scope`), adding a local Developer Mode hint on skipped native bundle tests, and adding a complete Code Review Guidelines section to `CONTRIBUTING.md`.
-
-### 책임과 적용 범위
-
-Infra DevOps and Governance Architect own the GitHub metadata, workflow triage summary, validator rules, and contributor guidance updates under explicit 2026-12-19 user approval.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0065` (`f01cb79`). Keeps all locked `producer/` files and `source-lock.json` untouched, keeps `ci-global.yml` free of duplicate jobs, and preserves all `repo_metadata.py` required PR template and CODEOWNERS invariants.
 
 ### 본문과 규칙
 
@@ -36,6 +22,10 @@ Follows `SPEC-0065` (`f01cb79`). Keeps all locked `producer/` files and `source-
 ##### Goal
 
 Ensure human/agent code review focuses strictly on design, logic, Windows NTFS/SACL safety, lock/license integrity, and rollback — backed by explicit `CODEOWNERS`, accurate GitHub labels, focused PR template rubric, zero-cost PR triage summary, and clear `CONTRIBUTING.md` guidelines.
+
+This Spec defines the Code Review strategy optimization approved on 2026-12-19 for `hermes-producer-plugin`: separating automated style/lint/test/security checks from human/semantic code review, adding explicit Product & Lock ownership entries to `.github/CODEOWNERS` (enforced by `repo_metadata.py`), upgrading `.github/PULL_REQUEST_TEMPLATE.md` and `.github/labeler.yml` (+ registering missing GitHub labels `producer`, `tests`, `runbook`, `security-lock`), emitting a zero-extra-job PR Review Triage Summary inside `ci-global.yml` (`pr-scope`), adding a local Developer Mode hint on skipped native bundle tests, and adding a complete Code Review Guidelines section to `CONTRIBUTING.md`.
+
+Infra DevOps and Governance Architect own the GitHub metadata, workflow triage summary, validator rules, and contributor guidance updates under explicit 2026-12-19 user approval.
 
 ###### Owning Requirements
 
@@ -58,6 +48,8 @@ Excludes modifying locked files under `producer/` or `source-lock.json`, adding 
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0065` (`f01cb79`). Keeps all locked `producer/` files and `source-lock.json` untouched, keeps `ci-global.yml` free of duplicate jobs, and preserves all `repo_metadata.py` required PR template and CODEOWNERS invariants.
 
 - `.github/CODEOWNERS` declares explicit ownership for the Product & Lock layer (`producer/**`, `prompt/**`, `source-lock.json`, `REUSE.toml`, `LICENSES/**`, 7 root Producer `.py` modules, `tests/application/producer/**`), enforced for derived `hermes-producer-plugin` by `repo_metadata.py`.
 - `.github/labeler.yml` aligns with registered GitHub labels (`producer`, `tests`, `runbook`, `security-lock`, `governance`, `cicd`, `scripts`, `documentation`, `template`).
@@ -105,16 +97,6 @@ Missing derived Producer `CODEOWNERS` paths, forbidden active globs in `labeler.
 ###### Historical and Navigation
 
 Completes the Code Review pillar alongside `SPEC-0064` (Git/QA/CI alignment) and `SPEC-0065` (test placement, Windows CI split, DX, and server branch protection).
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1–WU2 in [Code Review strategy optimization plan](plan.md) on branch `ci/code-review-strategy-optimization` from `main` and record verification evidence in [SPEC-0066-TSK-0001](01.tasks/tsk-0001-code-review-strategy-optimization.md).
-
-### 확인 기준
-
-All local checks, local Git hooks, hosted PR CI checks, and GitHub label verification must pass.
 
 ## 관계와 출처
 

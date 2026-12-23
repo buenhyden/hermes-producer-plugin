@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.38"
+version: "8.0.39"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -73,6 +73,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0070-agent-parity-and-template-dedup](./0070-agent-parity-and-template-dedup/) | 세 provider의 모델 등급·effort 통일, 문서 공통 외곽의 중복 절 제거(WORKSPACE-DOCUMENT-CORE 1.2.0), 에이전트 표면의 오래된 서술 정정 |
 | [0071-product-version-policy](./0071-product-version-policy/) | Producer 제품 버전 정책 정의, 없는 SLO 정책 인용 정리, SPEC-0068~0070 승인 기록 |
 | [0072-agent-surface-hooks-and-release-body](./0072-agent-surface-hooks-and-release-body/) | Git 보호 훅 적용 범위 확대, Antigravity 어댑터와 판정 공유, 릴리스 PR 본문 복구 |
+| [0073-outer-section-dedup](./0073-outer-section-dedup/) | 본문을 되풀이하는 바깥 섹션과 한글·영어 중복 제목 정리 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

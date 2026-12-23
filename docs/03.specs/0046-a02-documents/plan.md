@@ -1,10 +1,10 @@
 ---
 title: "A02 document boundaries plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0046-PLAN-0001"
 parent_ids: ["SPEC-0046"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A02 document boundaries plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan sequences the Stage 00 `documentation-protocol.md` amendment and selective verification for [SPEC-0046](spec.md).
-
-### 책임과 적용 범위
-
-The Governance Architect owns the Stage 00 documentation boundary update and handoff to `A02A-SSOT-CONTRACT`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a02-documents` on branch `docs/a02-documents` from `main` (`9ac8967`).
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Escalate any conflicting Stage 00 authority or unexpected CI failure to the user
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs in `.worktrees/a02-documents` on branch `docs/a02-documents` from `main` (`9ac8967`).
 
 PR #8 (`SPEC-0045`, `9ac8967`) merged into `main`.
 
@@ -113,16 +101,6 @@ Stage 00 `documentation-protocol.md` (`20.2.0`) owns the file-level distinction 
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [A02 document boundaries and Antigravity native separation](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [SPEC-0046-TSK-0001](01.tasks/tsk-0001-a02-documents-boundaries.md) and verify with the selected checks above.
-
-### 확인 기준
-
-Every check in Verification Plan must exit 0 and be recorded in the owning Task.
 
 ## 관계와 출처
 

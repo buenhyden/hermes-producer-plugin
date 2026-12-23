@@ -93,12 +93,6 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "product"}
 
 <!-- 작성 규칙: Link the actual current owners and historical evidence with correct relative paths; historical links carry no authority. -->
 
-## 적용과 확인
-
-### 적용 방법
-
-<!-- 작성 규칙: 이 종류의 문서를 실제로 사용하는 방법과 해당 소비자를 적습니다. -->
-
 ## 관계와 출처
 
 ### 관련 문서

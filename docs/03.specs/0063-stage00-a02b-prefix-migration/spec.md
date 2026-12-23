@@ -1,10 +1,10 @@
 ---
 title: "Migrate all Stage 00 workspace documents to A02B artifact_id prefixes and numbered filenames"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0063"
 initial_authorization: "SPEC-0063-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Migrate all Stage 00 workspace documents to A02B artifact_id prefixes and numbered filenames
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the complete A02B migration of all 19 existing Stage 00 (`docs/00.workspace/`) documents in `hermes-producer-plugin`: renaming every document to a 4-digit numbered filename without prefix (`0001-<slug>.md`), declaring each folder's canonical A02B `artifact_id` (`WS-PRJ-`, `WS-AD-`, `WS-PRC-`, `WS-QUA-`, `WS-ENV-`, `WS-MNT-`), retiring `migration_exceptions.unprefixed_documents` in `architecture-archive-contract.json`, and updating all active repository references while preserving historical Stage 03 links via `scripts/lib/policy_paths.py`.
-
-### 책임과 적용 범위
-
-Governance Architect owns the Stage 00 migration, contract updates, policy relocation map, and validation updates.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0062` (`b853579`). Preserves all existing document section anchors, keeps historical closed Stage 03 Spec links intact through `scripts/lib/policy_paths.py`, and keeps deterministic A02B counterexample enforcement active.
 
 ### 본문과 규칙
 
@@ -58,6 +44,8 @@ Excludes rewriting historical closed Stage 03 Spec packages (`docs/03.specs/0001
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0062` (`b853579`). Preserves all existing document section anchors, keeps historical closed Stage 03 Spec links intact through `scripts/lib/policy_paths.py`, and keeps deterministic A02B counterexample enforcement active.
 
 All 19 Stage 00 files reside at numbered paths (`0001-<slug>.md` etc.) with valid folder-scoped `artifact_id` values (`WS-PRJ-0001`..`0002`, `WS-AD-0001`, `WS-PRC-0001`..`0009`, `WS-QUA-0001`..`0005`, `WS-ENV-0001`, `WS-MNT-0001`). `architecture-archive-contract.json` carries `unprefixed_documents: []`, and `policy_paths.RELOCATED` resolves every former unprefixed Stage 00 path to its current numbered path.
 
@@ -102,16 +90,6 @@ Any unprefixed Stage 00 document, prefix/folder mismatch, missing A02B section, 
 ###### Historical and Navigation
 
 This package migrates all 19 Stage 00 workspace documents to numbered filenames and A02B `artifact_id` prefixes.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [Stage 00 A02B migration plan](plan.md) inside `.worktrees/stage00-a02b-prefix` and record evidence in [SPEC-0063-TSK-0001](01.tasks/tsk-0001-stage00-a02b-prefix-migration.md).
-
-### 확인 기준
-
-All A02B, policy-relocation, contract, link, governance, readiness, formatting, and lifecycle checks must exit 0.
 
 ## 관계와 출처
 

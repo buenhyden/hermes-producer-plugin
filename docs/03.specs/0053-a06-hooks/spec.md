@@ -1,10 +1,10 @@
 ---
 title: "A06 Antigravity hook adapter and 3-provider hook capability registry"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0053"
 initial_authorization: "SPEC-0053-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A06 Antigravity hook adapter and 3-provider hook capability registry
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the A06-HOOKS (10/19) implementation in `hermes-producer-plugin` (`main`): implementing `scripts/harness/antigravity-hook-adapter.py`, adopting `.agents/governance/hook-capability-registry.json`, and activating `PROVIDER-ANTIGRAVITY` in `governance-ownership.json`.
-
-### 책임과 적용 범위
-
-Platform Engineer owns `scripts/harness/antigravity-hook-adapter.py` and its unit tests; Governance Architect owns `.agents/governance/hook-capability-registry.json`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0052` (`A05-PARALLEL-ROLES`, `1f18778`). Preserves existing Claude/Codex hooks and Git hooks without modifying user global settings.
 
 ### 본문과 규칙
 
@@ -36,6 +22,8 @@ Follows `SPEC-0052` (`A05-PARALLEL-ROLES`, `1f18778`). Preserves existing Claude
 ##### Goal
 
 Deliver a strict-JSON Antigravity native hook adapter (`PreToolUse` allow/deny without permission escalation, `PostToolUse` `{}`, `Stop` `{"decision": "stop"}`, generation fencing) and a 3-provider hook capability registry, activating `PROVIDER-ANTIGRAVITY` in `governance-ownership.json`.
+
+Platform Engineer owns `scripts/harness/antigravity-hook-adapter.py` and its unit tests; Governance Architect owns `.agents/governance/hook-capability-registry.json`.
 
 ###### Owning Requirements
 
@@ -58,6 +46,8 @@ Excludes live host Antigravity hook firing (`observed_live: false` until observe
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0052` (`A05-PARALLEL-ROLES`, `1f18778`). Preserves existing Claude/Codex hooks and Git hooks without modifying user global settings.
 
 `antigravity-hook-adapter.py` reads up to 1 MiB of strict JSON (no duplicate keys), normalizes the event via `memory_state_guard.normalize_antigravity_event`, enforces store state/generation fencing, denies `git push --force` / `-f` / `gh pr merge --admin` on `PreToolUse`, never emits `auto_approve` or `permissionOverrides`, returns `{}` on `PostToolUse`, returns `{"decision": "stop"}` on `Stop`, and emits pure JSON on stdout.
 
@@ -102,16 +92,6 @@ Reject malformed JSON, oversized payloads, duplicate keys, legacy `gemini-cli` e
 ###### Historical and Navigation
 
 This package records the A06-HOOKS (10/19) implementation in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A06 hooks plan](plan.md) inside `.worktrees/a06-hooks` and record observed evidence in [SPEC-0053-TSK-0001](01.tasks/tsk-0001-a06-hooks.md).
-
-### 확인 기준
-
-All selective unit, ownership, inventory, contract, formatting, readiness, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

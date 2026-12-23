@@ -1,10 +1,10 @@
 ---
 title: "A04 shared memory state fencing, purpose guard, TTL, and Antigravity capture"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0050"
 initial_authorization: "SPEC-0050-TSK-0001"
@@ -13,27 +13,15 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A04 shared memory state fencing, purpose guard, TTL, and Antigravity capture
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the A04-MEMORY-SESSIONS (7/19) implementation in `hermes-producer-plugin` (`main`): common lowercase store states (`uninitialized`, `maintenance`, `fenced`, `verify_only`, `active`), generation fencing, read-only foreign DB / hot-journal rejection without byte mutation, strict candidate/outbox TTL (`min(created+90d, decided+30d, source_expires_at)` with no pending extension), and Antigravity capture event normalization.
-
-### 책임과 적용 범위
-
-Platform Engineer owns `scripts/lib/memory_state_guard.py` and `tests/template_contract/runtime/test_memory_state_guard.py`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0049` (`A03-NATIVE`, `9085a91`). Prepares the safe reader/writer/TTL/envelope primitives consumed by `A04A-MEMORY-LAYOUT` (8/19) without deleting existing data or performing P17 reset.
 
 ### 본문과 규칙
 
 #### Overview
 
 ##### Goal
+
+This Spec defines the A04-MEMORY-SESSIONS (7/19) implementation in `hermes-producer-plugin` (`main`): common lowercase store states (`uninitialized`, `maintenance`, `fenced`, `verify_only`, `active`), generation fencing, read-only foreign DB / hot-journal rejection without byte mutation, strict candidate/outbox TTL (`min(created+90d, decided+30d, source_expires_at)` with no pending extension), and Antigravity capture event normalization.
 
 Implement `scripts/lib/memory_state_guard.py` enforcing D04/D16 store states, generation fencing, byte-preserving foreign DB/hot-journal rejection, strict candidate TTL without pending-outbox extension, and Antigravity event normalization.
 
@@ -58,6 +46,8 @@ Excludes `A04A-MEMORY-LAYOUT` 3-DB migration and `_workspace/**` path migration,
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0049` (`A03-NATIVE`, `9085a91`). Prepares the safe reader/writer/TTL/envelope primitives consumed by `A04A-MEMORY-LAYOUT` (8/19) without deleting existing data or performing P17 reset.
 
 `admit_write` enforces `workspace_id`, `generation`, and lowercase store states (`active`, `maintenance` drain-only, `fenced`, `verify_only` with scoped unexpired `VerifyToken`). `inspect_sqlite_purpose` checks `store_meta` in read-only URI mode and refuses foreign hot-journals without mutating DB or sidecar bytes. `is_candidate_expired` enforces `min(created+90d, decided+30d, source_expires_at)` regardless of `pending` outbox state. `normalize_antigravity_event` maps official Antigravity events with canonical workspace root matching and nullable unobserved fields.
 
@@ -102,16 +92,6 @@ Reject generation/workspace mismatches, foreign hot-journals, purpose mismatches
 ###### Historical and Navigation
 
 This package records the A04-MEMORY-SESSIONS (7/19) implementation in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A04 memory sessions plan](plan.md) inside `.worktrees/a04-memory-sessions` and record observed evidence in [SPEC-0050-TSK-0001](01.tasks/tsk-0001-a04-memory-sessions.md).
-
-### 확인 기준
-
-All selective unit, inventory, contract, formatting, readiness, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

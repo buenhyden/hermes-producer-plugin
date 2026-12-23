@@ -1,10 +1,10 @@
 ---
 title: "Execute agent parity and template deduplication"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0070-TSK-0001"
 parent_ids: ["SPEC-0070-PLAN-0001"]
@@ -17,10 +17,6 @@ lifecycle: "active"
 
 ## 내용 계약
 
-### 입력과 전제
-
-Work runs on branch `fix/agent-parity-and-template-dedup` from `main` (`18c2c22`).
-
 ### 본문과 규칙
 
 #### Scope
@@ -30,6 +26,8 @@ Work runs on branch `fix/agent-parity-and-template-dedup` from `main` (`18c2c22`
 Deliver WU1 to WU5 of [SPEC-0070-PLAN-0001](../plan.md).
 
 ##### Inputs and Authority
+
+Work runs on branch `fix/agent-parity-and-template-dedup` from `main` (`18c2c22`).
 
 ###### Ownership
 

@@ -1,10 +1,10 @@
 ---
 title: "Code Review strategy optimization plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0066-PLAN-0001"
 parent_ids: ["SPEC-0066"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Code Review strategy optimization plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan sequences the work units delivering [SPEC-0066](spec.md): Product & Lock `CODEOWNERS`, focused `PULL_REQUEST_TEMPLATE.md`, synchronized `labeler.yml` + GitHub labels, zero-extra-job `pr-scope` Review Triage Summary, local bundle skip hint, and `CONTRIBUTING.md` Code Review Guidelines.
-
-### 책임과 적용 범위
-
-Infra DevOps and Governance Architect coordinate implementation and verification under this Plan.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `ci/code-review-strategy-optimization` created from `main` (`f01cb79`).
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Stop and escalate to the user if any hosted CI check or GitHub label operation f
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs on branch `ci/code-review-strategy-optimization` created from `main` (`f01cb79`).
 
 User explicit 2026-12-19 approval of Phase 2 Code Review optimization plan and GitHub label creation (`producer`, `tests`, `runbook`, `security-lock`).
 
@@ -116,16 +104,6 @@ Record executed commands, observed results, and review disposition in [SPEC-0066
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Optimize Code Review strategy, CODEOWNERS, PR triage, and contributor guidance](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1–WU2 in [SPEC-0066-TSK-0001](01.tasks/tsk-0001-code-review-strategy-optimization.md) and verify with the selected checks above.
-
-### 확인 기준
-
-All local checks, hooks, and hosted PR CI checks must pass before squash-merge into `main`.
 
 ## 관계와 출처
 

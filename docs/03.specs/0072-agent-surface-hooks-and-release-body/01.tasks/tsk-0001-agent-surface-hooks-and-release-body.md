@@ -1,6 +1,6 @@
 ---
 title: "Execute agent surface hooks and release body repair"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -15,21 +15,7 @@ lifecycle: "active"
 
 # Execute agent surface hooks and release body repair
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the execution and evidence of WU1 to WU3 of [SPEC-0072](../spec.md).
-
-### 책임과 적용 범위
-
-Governance Architect owns this record.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `fix/agent-surface-hooks` from `main` (`8ab7076`).
 
 ### 본문과 규칙
 
@@ -40,6 +26,8 @@ Work runs on branch `fix/agent-surface-hooks` from `main` (`8ab7076`).
 Deliver WU1 to WU3 of [SPEC-0072-PLAN-0001](../plan.md).
 
 ##### Inputs and Authority
+
+Work runs on branch `fix/agent-surface-hooks` from `main` (`8ab7076`).
 
 ###### Ownership
 
@@ -135,16 +123,6 @@ The hosted PR checks, the merge, and the decision of the repository owner on the
 ##### Next Owner
 
 The repository owner decides acceptance.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track the review, commit and PR of SPEC-0072 in this Task.
-
-### 확인 기준
-
-CHK-001 to CHK-003 pass.
 
 ## 관계와 출처
 

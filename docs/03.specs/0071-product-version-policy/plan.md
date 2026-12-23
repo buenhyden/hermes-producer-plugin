@@ -1,10 +1,10 @@
 ---
 title: "Product version policy plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0071-PLAN-0001"
 parent_ids: ["SPEC-0071"]
@@ -14,21 +14,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Product version policy plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan orders the work that delivers [SPEC-0071](spec.md).
-
-### 책임과 적용 범위
-
-Governance Architect and SRE Ops carry out WU1 to WU3.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `docs/product-version-policy` from `main` (`5646994`).
 
 ### 본문과 규칙
 
@@ -53,6 +39,8 @@ Stop and report a failing check or a change that needs a new policy decision.
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs on branch `docs/product-version-policy` from `main` (`5646994`).
 
 User instruction of 2026-12-22: define the product version policy, review and settle the citation of the missing policy, and review and approve SPEC-0068, 0069 and 0070.
 
@@ -117,16 +105,6 @@ Versioning holds the lasting rule; this package holds only the change record.
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Define the product version policy and settle open governance records](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 to WU3 in [SPEC-0071-TSK-0001](01.tasks/tsk-0001-product-version-policy.md).
-
-### 확인 기준
-
-CHK-001 to CHK-003 pass.
 
 ## 관계와 출처
 

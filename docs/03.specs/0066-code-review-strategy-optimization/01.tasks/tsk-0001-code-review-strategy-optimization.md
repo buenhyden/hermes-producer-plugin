@@ -1,10 +1,10 @@
 ---
 title: "Execute Code Review strategy, CODEOWNERS, PR triage, and contributor guidance alignment"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0066-TSK-0001"
 parent_ids: ["SPEC-0066-PLAN-0001"]
@@ -15,21 +15,7 @@ lifecycle: "active"
 
 # Execute Code Review strategy, CODEOWNERS, PR triage, and contributor guidance alignment
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records execution, verification evidence, review disposition, and handoff for WU1–WU2 of [SPEC-0066](../spec.md): Product & Lock `CODEOWNERS`, focused `PULL_REQUEST_TEMPLATE.md`, expanded `labeler.yml` + GitHub labels, `pr-scope` PR Review Triage Summary, local native bundle skip hint, and `CONTRIBUTING.md` Code Review Guidelines.
-
-### 책임과 적용 범위
-
-Infra DevOps owns execution and verification of this Task record under explicit 2026-12-19 user approval.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `ci/code-review-strategy-optimization` created from `main` (`f01cb79`).
 
 ### 본문과 규칙
 
@@ -40,6 +26,8 @@ Work runs on branch `ci/code-review-strategy-optimization` created from `main` (
 Deliver WU1 and WU2 of [SPEC-0066-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs on branch `ci/code-review-strategy-optimization` created from `main` (`f01cb79`).
 
 ###### Ownership
 
@@ -110,16 +98,6 @@ Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secr
 ##### Next Owner
 
 Infra DevOps commits WU1–WU2 with local hooks, pushes, verifies hosted PR CI and live labeler attachment, squash-merges into `main`, syncs `main`, and deletes the merged branch.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track verification evidence and hosted PR review triage confirmation for SPEC-0066 in this Task.
-
-### 확인 기준
-
-All local checks, hooks, and hosted PR CI checks must exit 0 before merge.
 
 ## 관계와 출처
 

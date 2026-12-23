@@ -1,10 +1,10 @@
 ---
 title: "Research Producer release and rollback"
-version: "0.2.2"
+version: "0.2.3"
 type: "operation/runbook"
 status: "draft"
 owner: "Ops Manager"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "operations"
 artifact_id: "RUN-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -12,21 +12,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Research Producer release and rollback
 
-## 문서 개요
-
-### 목적과 독자
-
-Research Producer release and rollback 문서입니다. 유지관리자와 검토자가 로컬 후보의 사실과 운영 승인 조건을 구분할 수 있도록 합니다.
-
-### 책임과 적용 범위
-
-검토 소유 역할: Ops Manager. 범위: hermes-producer-plugin 로컬 이관 후보. 운영 상태나 권한을 부여하지 않습니다.
-
 ## 내용 계약
-
-### 입력과 전제
-
-고정 Rev 16과 기존 증거를 사용합니다. 하단의 관련 문서와 실제 작업 기록을 함께 확인합니다.
 
 ### 본문과 규칙
 
@@ -49,9 +35,11 @@ A의 `SPEC-0276-TSK-0053` C가 전환 계약입니다. A `RUN-0053`은 n8n 참�
 TSK-0053의 plugin과 publisher import 관계 설명은 현재 소스와 다릅니다.
 실제 관계와 Docker 측 정정 의뢰 범위는 [공유 입력 결정](../../02.architecture/02.decisions/0030-pinned-shared-inputs.md)을 따릅니다.
 
+이 초안은 내부 검토용입니다. 실제 파일 반입, 게시, 정본 변경 또는 운영 실행 전에는 독립 확인과 각 소유자의 승인이 필요합니다. 정확한 대상과 권리, 가용한 현재 증거를 대조합니다. 미실행 및 부분시험은 전체 통과가 아닙니다.
+
 ##### Environment
 
-실행 전 Windows Native 계정·유휴 상태, 읽을 수 있는 이전 릴리스 및 D: 외 검증 백업을 확인합니다. 시스템의 현재 실측값을 이 문서에서 가정하지 않습니다.
+고정 Rev 16과 기존 증거를 사용합니다. 실행 전 Windows Native 계정·유휴 상태, 읽을 수 있는 이전 릴리스 및 D: 외 검증 백업을 확인합니다. 시스템의 현재 실측값을 이 문서에서 가정하지 않습니다.
 
 실제 Hermes 프로세스의 `HERMES_HOME`을 확인하고 플러그인 위치를 그
 설치판의 설정과 대조합니다. `research-host`를 임의로 덧붙이지 않습니다.
@@ -143,7 +131,7 @@ Windows 계정으로 제품을 실행할 수 있는지, 유지보수 프로세�
 
 ##### Next Owner
 
-실행 책임은 지정 운영 소유자에게 있습니다. 취약점은 GitHub Security Advisories의 비공개 신고 양식으로 접수하며 이메일·공개 Issue를 쓰지 않습니다.
+실행 책임은 지정 운영 소유자에게 있습니다. 취약점은 [GitHub Security Advisories](https://github.com/buenhyden/hermes-producer-plugin/security/advisories)의 비공개 신고 양식으로 접수하며 이메일·공개 Issue를 쓰지 않습니다.
 
 ##### Recovery or Forward Repair
 
@@ -153,16 +141,6 @@ Windows 계정으로 제품을 실행할 수 있는지, 유지보수 프로세�
 | --- | --- | --- |
 | requires | [Research Producer local adoption contract](../../03.specs/0043-producer-local-adoption/spec.md) | 복귀·검증 범위를 정의한 변경 계약 |
 
-## 적용과 확인
-
-### 적용 방법
-
-이 초안은 내부 검토용입니다. 실제 파일 반입, 게시, 정본 변경 또는 운영 실행 전에는 독립 확인과 각 소유자의 승인이 필요합니다.
-
-### 확인 기준
-
-정확한 대상과 권리, 가용한 현재 증거를 대조합니다. 미실행 및 부분시험은 전체 통과가 아닙니다.
-
 ## 관계와 출처
 
 ### 관련 문서
@@ -170,8 +148,3 @@ Windows 계정으로 제품을 실행할 수 있는지, 유지보수 프로세�
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Producer 로컬 반입 검증 Task](../../03.specs/0043-producer-local-adoption/01.tasks/tsk-0001-qualify-local-import.md) | 제품 경계와 근거를 함께 검토 |
-
-### 외부 근거
-
-- [GitHub Security Advisories](https://github.com/buenhyden/hermes-producer-plugin/security/advisories)
-- [GitHub 비공개 신고 안내](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)

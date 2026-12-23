@@ -1,10 +1,10 @@
 ---
 title: "Execute A13-ACCEPT consolidated verification and readiness verdict"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0059-TSK-0001"
 parent_ids: ["SPEC-0059-PLAN-0001"]
@@ -14,21 +14,7 @@ lifecycle: "active"
 
 # Execute A13-ACCEPT consolidated verification and readiness verdict
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records the A13-ACCEPT (18/19) consolidated regression evidence, unobserved (`NOT_RUN`) boundaries, and derived `P17` readiness determination for [SPEC-0059](../spec.md).
-
-### 책임과 적용 범위
-
-Platform Engineer owns this consolidated acceptance record and handoff to derived `P17-FINAL-CUTOVER` (19/19).
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/a13-accept` on branch `feat/a13-accept` from `main` (`4f0a28e`).
 
 ### 본문과 규칙
 
@@ -39,6 +25,8 @@ Work runs in `.worktrees/a13-accept` on branch `feat/a13-accept` from `main` (`4
 Deliver WU1 of [SPEC-0059-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs in `.worktrees/a13-accept` on branch `feat/a13-accept` from `main` (`4f0a28e`).
 
 ###### Ownership
 
@@ -108,16 +96,6 @@ Hosted CI on PR #22 must pass before squash-merge and derived non-destructive `P
 ##### Next Owner
 
 Platform Engineer merges A13-ACCEPT after hosted CI passes and executes derived non-destructive `P17-FINAL-CUTOVER` (19/19) verification and worktree cleanup.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all A13-ACCEPT consolidated verification evidence and derived `P17` readiness conditions in this Task.
-
-### 확인 기준
-
-Every required local check and hosted PR check must exit 0 before merge.
 
 ## 관계와 출처
 

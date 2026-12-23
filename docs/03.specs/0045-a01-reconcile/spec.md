@@ -1,10 +1,10 @@
 ---
 title: "A01 derived workspace governance reconciliation"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0045"
 initial_authorization: "SPEC-0045-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A01 derived workspace governance reconciliation
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec establishes the A01-RECONCILE (1/19) baseline for applying the common governance items from reference package `workspace-governance-precutover-6.1.0-20261211` to the derived repository `hermes-producer-plugin` (`main`).
-
-### 책임과 적용 범위
-
-The Governance Architect owns the reconciliation ledger, preserved-completion exclusions, derived-only scope boundaries, `_workspace/**` consumer handoff inventory for `A04A`, and `P17_READY` gating recorded in this package.
-
 ## 내용 계약
-
-### 입력과 전제
-
-This reconciliation uses `hermes-producer-plugin` (`workspace_mode: "derived"`, default branch `main`, base commit `886fef8`) together with the user's 2026-12-13 decisions: apply only common governance stages to `hermes-producer-plugin` (`main`), exclude Template-only stages (`T01-MAIN-CONTRACT`, `T03-PROJECT-INTAKE`, `A11-PRODUCT`) and `P17-FINAL-CUTOVER` Git commit/tag history reset (`Q01`), preserve already completed and merged work (`SPEC-0043`, `SPEC-0044`), and keep `P17_READY = false`.
 
 ### 본문과 규칙
 
@@ -58,6 +44,8 @@ Excludes re-executing completed `SPEC-0043` or `SPEC-0044`, Template-only `T01-M
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+This reconciliation uses `hermes-producer-plugin` (`workspace_mode: "derived"`, default branch `main`, base commit `886fef8`) together with the user's 2026-12-13 decisions: apply only common governance stages to `hermes-producer-plugin` (`main`), exclude Template-only stages (`T01-MAIN-CONTRACT`, `T03-PROJECT-INTAKE`, `A11-PRODUCT`) and `P17-FINAL-CUTOVER` Git commit/tag history reset (`Q01`), preserve already completed and merged work (`SPEC-0043`, `SPEC-0044`), and keep `P17_READY = false`.
 
 Reconciliation produces: (1) an explicit preserved-completion exclusion list (`SPEC-0043` local import evidence and owner review, `SPEC-0044` A02B architecture-archive contract merged at `886fef8`), (2) a derived-applicable stage sequence of 15 stages (`A01`, `A02`, `A02A`, `T02`, `A03`, `A04`, `A04A`, `A05`, `A06`, `A07`, `A08`, `A09`, `A10`, `A12`, `A13`, and derived `P17` state cleanup excluding Git history reset), (3) an observed `_workspace/**` consumer inventory of 121 tracked files handed off to `A04A`, (4) `/.workspace/**` registered in `.gitignore`, and (5) `P17_READY = false`.
 
@@ -102,16 +90,6 @@ Reject any attempt to re-execute preserved completions, apply Template-only stag
 ###### Historical and Navigation
 
 This package records the A01-RECONCILE (1/19) derived-workspace reconciliation baseline for `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A01 derived workspace governance reconciliation plan](plan.md) inside `.worktrees/a01-reconcile` and record observed evidence in [SPEC-0045-TSK-0001](01.tasks/tsk-0001-reconcile-governance-baseline.md).
-
-### 확인 기준
-
-All selective contract, readiness, path, Prettier, and lifecycle-transition checks must pass and be recorded in the owning Task; `P17_READY` must remain `false`.
 
 ## 관계와 출처
 

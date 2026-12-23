@@ -1,10 +1,10 @@
 ---
 title: "A02 document boundaries and Antigravity native separation"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0046"
 initial_authorization: "SPEC-0046-TSK-0001"
@@ -13,27 +13,15 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A02 document boundaries and Antigravity native separation
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec records the A02-DOCUMENTS (2/19) delta applied to `hermes-producer-plugin` (`main`): separating Antigravity provider-native files under `.agents/` from common `.agents/` governance assets and documenting the `/.workspace/**` transient root alongside `_workspace/**`, while preserving existing A02B/core-1.1.0 contracts and handing off `core 1.1.1` + `governance-ownership.json` `1.0.1` to `A02A-SSOT-CONTRACT`.
-
-### 책임과 적용 범위
-
-The Governance Architect owns the Stage 00 `documentation-protocol.md` amendment (`R82`, `20.2.0`) and this Spec Package.
-
 ## 내용 계약
-
-### 입력과 전제
-
-This package follows `SPEC-0044` (A02B architecture-archive contract, `886fef8`) and `SPEC-0045` (`A01-RECONCILE`, `9ac8967`) under the user's 2026-12-13 derived-workspace sequence. No renumbering or P17 execution occurs in A02.
 
 ### 본문과 규칙
 
 #### Overview
 
 ##### Goal
+
+This Spec records the A02-DOCUMENTS (2/19) delta applied to `hermes-producer-plugin` (`main`): separating Antigravity provider-native files under `.agents/` from common `.agents/` governance assets and documenting the `/.workspace/**` transient root alongside `_workspace/**`, while preserving existing A02B/core-1.1.0 contracts and handing off `core 1.1.1` + `governance-ownership.json` `1.0.1` to `A02A-SSOT-CONTRACT`.
 
 Record the file-level boundary between Antigravity native files (native `hooks.json`, `.agents/rules/*.md`, and `.agents/agents/*.md` under `.agents/`) and common `.agents/` governance assets in Stage 00 `documentation-protocol.md`, preserve existing A02B link-direction enforcement and `version` `X.X.X` / glossary boundaries, and hand off `common-document-contract.json` `1.1.1` and `governance-ownership.json` `1.0.1` to `A02A-SSOT-CONTRACT`.
 
@@ -58,6 +46,8 @@ Excludes rewriting already-adopted A02B templates or `architecture_archive.py`, 
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+This package follows `SPEC-0044` (A02B architecture-archive contract, `886fef8`) and `SPEC-0045` (`A01-RECONCILE`, `9ac8967`) under the user's 2026-12-13 derived-workspace sequence. No renumbering or P17 execution occurs in A02.
 
 `documentation-protocol.md` `20.2.0` defines `R82` distinguishing Antigravity native surfaces under `.agents/` from common `.agents/` governance assets, explicitly preserves native-asset syntax without forcing the shared Markdown envelope, states that file presence does not prove live loading or hook enforcement, defers root vs nested `AGENTS.md` loading differences to Provider Support (`D03`), and recognizes `/.workspace/**` alongside `_workspace/**` as transient and non-authoritative.
 
@@ -102,16 +92,6 @@ Reject any regression in document contracts, cross-links, architecture-archive e
 ###### Historical and Navigation
 
 This package records the A02-DOCUMENTS (2/19) derived-workspace delta for `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A02 document boundaries plan](plan.md) inside `.worktrees/a02-documents` and record observed evidence in [SPEC-0046-TSK-0001](01.tasks/tsk-0001-a02-documents-boundaries.md).
-
-### 확인 기준
-
-All selective contract, link, readiness, path, Prettier, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

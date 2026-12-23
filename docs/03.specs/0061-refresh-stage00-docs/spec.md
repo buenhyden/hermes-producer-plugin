@@ -1,10 +1,10 @@
 ---
 title: "Refresh Stage 00 docs/00.workspace policies, architecture, and maintenance"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0061"
 initial_authorization: "SPEC-0061-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Refresh Stage 00 docs/00.workspace policies, architecture, and maintenance
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the Stage 00 (`docs/00.workspace/`) review, alignment, and cleanup in `hermes-producer-plugin` (`main`): reconciling stale template references, updating provider and 3-DB memory bindings, removing the time-bound API snapshot from `github-repository-governance.md`, binding `.github/dependency-policy.json`, and completing the 4 required SRE/A02B sections in `workspace-maintenance.md` so `missing_sections` is retired.
-
-### 책임과 적용 범위
-
-Governance Architect owns the Stage 00 policy updates; System Architect and Ops Manager own the workspace architecture and maintenance updates.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0060` (`.workspace/**` migration, `c6551ec`). Preserves each folder's single responsibility under `docs/00.workspace/` without duplicating `.agents/**` execution rules or Stage 99 forms.
 
 ### 본문과 규칙
 
@@ -35,7 +21,11 @@ Follows `SPEC-0060` (`.workspace/**` migration, `c6551ec`). Preserves each folde
 
 ##### Goal
 
+This Spec defines the Stage 00 (`docs/00.workspace/`) review, alignment, and cleanup in `hermes-producer-plugin` (`main`): reconciling stale template references, updating provider and 3-DB memory bindings, removing the time-bound API snapshot from `github-repository-governance.md`, binding `.github/dependency-policy.json`, and completing the 4 required SRE/A02B sections in `workspace-maintenance.md` so `missing_sections` is retired.
+
 Bring all Stage 00 (`docs/00.workspace/`) documents into alignment with the adopted v6.1.0 contracts (`A02B`–`A13` and `SPEC-0060`), eliminate stale or conflicting statements, and retire the last `missing_sections` migration exception in `architecture-archive-contract.json`.
+
+Governance Architect owns the Stage 00 policy updates; System Architect and Ops Manager own the workspace architecture and maintenance updates.
 
 ###### Owning Requirements
 
@@ -58,6 +48,8 @@ Excludes fabricating live Antigravity host observations (`observed_live: false`)
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0060` (`.workspace/**` migration, `c6551ec`). Preserves each folder's single responsibility under `docs/00.workspace/` without duplicating `.agents/**` execution rules or Stage 99 forms.
 
 All updated Stage 00 documents conform to their Stage 99 Registry profiles and `architecture-archive-contract.json` with `migration_exceptions.missing_sections == []`.
 
@@ -102,16 +94,6 @@ Any broken cross-link, missing template section, digest mismatch, or unbumped do
 ###### Historical and Navigation
 
 This package refreshes and reconciles Stage 00 (`docs/00.workspace/`) documentation in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [Refresh Stage 00 docs plan](plan.md) inside `.worktrees/refresh-stage00-docs` and record evidence in [SPEC-0061-TSK-0001](01.tasks/tsk-0001-refresh-stage00-docs.md).
-
-### 확인 기준
-
-All contract, link, readiness, formatting, and lifecycle checks must exit 0.
 
 ## 관계와 출처
 

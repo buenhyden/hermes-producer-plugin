@@ -1,10 +1,10 @@
 ---
 title: "Align QA, CI/CD, and governance documentation to main-only GitHub Flow"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0064"
 initial_authorization: "SPEC-0064-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Align QA, CI/CD, and governance documentation to main-only GitHub Flow
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the end-to-end QA, CI/CD, Git hook, security, and governance-documentation optimization for `hermes-producer-plugin`: aligning workflows, Dependabot, security policy, hooks, and Stage 00/README documentation to `main`-only GitHub Flow, removing the obsolete template-only `release-template-pr.yml` workflow, eliminating duplicate jobs across pre-commit and CI stages, activating `ruff check`, single-pass Producer code coverage (`>= 75%`), `test_reuse_licensing`, Python CodeQL, and `producer/` Bandit/secret scanning.
-
-### 책임과 적용 범위
-
-Infra DevOps owns workflow, metadata, hook, and delivery-contract alignment; Governance Architect owns the synchronized Stage 00 policy updates under user approval (`2026-12-19`).
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0063` (`c657b2f`) and `main` (`3a92fd4`). Preserves all `source-lock.json` pinned Producer source hashes without modifying locked files under `producer/`, keeps read-only validation boundaries intact, and keeps GitHub Actions pinned to immutable 40-character SHAs.
 
 ### 본문과 규칙
 
@@ -36,6 +22,8 @@ Follows `SPEC-0063` (`c657b2f`) and `main` (`3a92fd4`). Preserves all `source-lo
 ##### Goal
 
 Deliver a fast, zero-duplication, stage-separated QA and CI/CD pipeline tailored to `hermes-producer-plugin`'s `main`-only GitHub Flow, with all Stage 00 governance policies, repository guides, validators, and contract tests synchronized to the actual implementation.
+
+Infra DevOps owns workflow, metadata, hook, and delivery-contract alignment; Governance Architect owns the synchronized Stage 00 policy updates under user approval (`2026-12-19`).
 
 ###### Owning Requirements
 
@@ -58,6 +46,8 @@ Excludes modifying locked files under `producer/` or `source-lock.json`, modifyi
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0063` (`c657b2f`) and `main` (`3a92fd4`). Preserves all `source-lock.json` pinned Producer source hashes without modifying locked files under `producer/`, keeps read-only validation boundaries intact, and keeps GitHub Actions pinned to immutable 40-character SHAs.
 
 - Every PR workflow targets `branches: [main]` only; `.github/dependabot.yml` targets `main`; `.github/workflows/release-template-pr.yml` is deleted.
 - `ci-global.yml` runs `pr-scope` first, then `pre-commit` (`timeout-minutes: 25`, pip cache, narrowed Producer-only leaves, `ruff check` + format) and conditional `windows-validation` (skipped as `N/A` on ordinary docs-only PRs; single-pass Producer unit/SACL/`test_reuse_licensing` tests with Cobertura XML coverage `>= 75%` + native Producer regression) in parallel, aggregated fail-closed by `ci-result`.
@@ -105,16 +95,6 @@ Any missing `pr-scope` output, failed or unexpectedly skipped `windows-validatio
 ###### Historical and Navigation
 
 This package replaces inherited template `dev`/skeleton workflows with `main`-only GitHub Flow and unified QA/CI/CD stage ownership.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1–WU3 in [QA and CI/CD optimization plan](plan.md) on branch `ci/qa-cicd-github-flow-optimization` from `main` and record verification evidence in [SPEC-0064-TSK-0001](01.tasks/tsk-0001-qa-cicd-github-flow-optimization.md).
-
-### 확인 기준
-
-All delivery, metadata, lint, format, security, coverage, hook, and document-readiness checks must exit 0 locally and on hosted PR CI before merge.
 
 ## 관계와 출처
 

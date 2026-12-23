@@ -1,10 +1,10 @@
 ---
 title: "Resolve policy conflicts and derived-workspace contract tests"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0068"
 initial_authorization: "SPEC-0068-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Resolve policy conflicts and derived-workspace contract tests
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec settles four policy conflicts that the prompt audit found and repairs the contract tests that already failed on `main` in this derived repository.
-
-### 책임과 적용 범위
-
-Governance Architect owns the policy text, Platform Engineer the scripts, and QA Inspector the contract tests, under the user's decisions of 2026-12-22.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows PR #37 (`051baf4`). Locked `producer/` files, `source-lock.json` and Stage 99 forms stay unchanged.
 
 ### 본문과 규칙
 
@@ -36,6 +22,8 @@ Follows PR #37 (`051baf4`). Locked `producer/` files, `source-lock.json` and Sta
 ##### Goal
 
 Give each of the four rules one meaning, and make a contract-test failure in this repository mean a real defect again.
+
+Governance Architect owns the policy text, Platform Engineer the scripts, and QA Inspector the contract tests, under the user's decisions of 2026-12-22.
 
 ###### Owning Requirements
 
@@ -61,6 +49,8 @@ Project Maintainers, AI agents, and users of the session capture, analysis and m
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows PR #37 (`051baf4`). Locked `producer/` files, `source-lock.json` and Stage 99 forms stay unchanged.
 
 - A superseded, retired or deprecated body moves to Stage 98 only when it is needed as audit or security evidence; otherwise Git history keeps it.
 - Capture, analysis and memory stores share `.workspace-memory/`. Capture `status` reports `legacy_archive` when `.workspace-capture/` still exists.
@@ -115,16 +105,6 @@ The memory quota ignores only the known sibling store files and still refuses an
 ###### Historical and Navigation
 
 Continues the documentation cleanup merged in PR #37.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 to WU4 of the [plan](plan.md) and record evidence in [SPEC-0068-TSK-0001](01.tasks/tsk-0001-policy-conflicts-and-derived-tests.md).
-
-### 확인 기준
-
-CHK-001 to CHK-004 pass.
 
 ## 관계와 출처
 

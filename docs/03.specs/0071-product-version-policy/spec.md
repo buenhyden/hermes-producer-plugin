@@ -1,10 +1,10 @@
 ---
 title: "Define the product version policy and settle open governance records"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0071"
 initial_authorization: "SPEC-0071-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Define the product version policy and settle open governance records
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec gives the Producer product version one owner and one rule, and settles two open governance records: a citation of a policy that does not exist, and the acceptance of three packages.
-
-### 책임과 적용 범위
-
-Governance Architect owns the policy and the records, and SRE Ops the incident index, under the user's instruction of 2026-12-22.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows PR #40 (`5646994`). Locked `producer/` files, `source-lock.json` and existing tags stay unchanged.
 
 ### 본문과 규칙
 
@@ -36,6 +22,8 @@ Follows PR #40 (`5646994`). Locked `producer/` files, `source-lock.json` and exi
 ##### Goal
 
 State where the product version comes from, what a release tag means, and which acceptance decisions the user made.
+
+Governance Architect owns the policy and the records, and SRE Ops the incident index, under the user's instruction of 2026-12-22.
 
 ###### Owning Requirements
 
@@ -63,6 +51,8 @@ Project Maintainers, AI agents, and the release producer.
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows PR #40 (`5646994`). Locked `producer/` files, `source-lock.json` and existing tags stay unchanged.
 
 - A reader finds one source for the product version, `producer/hermes-plugin/plugin.yaml`, and one meaning for a release tag.
 - The incident index cites only a rule that exists.
@@ -109,16 +99,6 @@ A criterion with an open required failure stays pending.
 ###### Historical and Navigation
 
 Settles items that the audit of SPEC-0070, merged in PR #40, left for the user.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 to WU3 of the [plan](plan.md) and record evidence in [SPEC-0071-TSK-0001](01.tasks/tsk-0001-product-version-policy.md).
-
-### 확인 기준
-
-CHK-001 to CHK-003 pass.
 
 ## 관계와 출처
 

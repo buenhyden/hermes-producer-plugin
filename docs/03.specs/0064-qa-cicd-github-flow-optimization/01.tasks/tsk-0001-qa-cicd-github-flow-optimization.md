@@ -1,10 +1,10 @@
 ---
 title: "Execute QA, CI/CD, and governance documentation alignment to main-only GitHub Flow"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Infra DevOps"
-updated: "2026-12-19"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0064-TSK-0001"
 parent_ids: ["SPEC-0064-PLAN-0001"]
@@ -15,21 +15,7 @@ lifecycle: "active"
 
 # Execute QA, CI/CD, and governance documentation alignment to main-only GitHub Flow
 
-## 문서 개요
-
-### 목적과 독자
-
-This Task records execution, verification evidence, review disposition, and handoff for WU1–WU3 of [SPEC-0064](../spec.md): aligning QA, CI/CD, Git hooks, security scanners, static lint, Producer code coverage, validators, and governance documentation to `main`-only GitHub Flow.
-
-### 책임과 적용 범위
-
-Infra DevOps owns execution and verification of this Task record under the user's explicit 2026-12-19 approval.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs on branch `ci/qa-cicd-github-flow-optimization` created from `main` (`3a92fd4`). Local Git hooks are installed via `bash scripts/harness/install-push-guard.sh`.
 
 ### 본문과 규칙
 
@@ -40,6 +26,8 @@ Work runs on branch `ci/qa-cicd-github-flow-optimization` created from `main` (`
 Deliver WU1, WU2, and WU3 of [SPEC-0064-PLAN-0001](../plan.md) covering AC-0001, AC-0002, and AC-0003.
 
 ##### Inputs and Authority
+
+Work runs on branch `ci/qa-cicd-github-flow-optimization` created from `main` (`3a92fd4`). Local Git hooks are installed via `bash scripts/harness/install-push-guard.sh`.
 
 ###### Ownership
 
@@ -115,16 +103,6 @@ Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secr
 ##### Next Owner
 
 Infra DevOps pushes `ci/qa-cicd-github-flow-optimization`, verifies hosted PR CI on `main`, squash-merges the PR under the standing user delegation, syncs `main`/`origin/main`, and deletes the merged topic branch.
-
-## 적용과 확인
-
-### 적용 방법
-
-Track all verification evidence, review disposition, and PR integration facts for SPEC-0064 in this Task.
-
-### 확인 기준
-
-Every local validation check and hosted PR CI check must pass before merging into `main`.
 
 ## 관계와 출처
 

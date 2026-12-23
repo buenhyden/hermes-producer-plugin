@@ -1,10 +1,10 @@
 ---
 title: "Refresh READMEs plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0062-PLAN-0001"
 parent_ids: ["SPEC-0062"]
@@ -14,27 +14,15 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Refresh READMEs plan
 
-## 문서 개요
-
-### 목적과 독자
-
-This Plan sequences updating root `README.md`, normalizing `scope.subject` across 18 folder `README.md` files, and verifying all 41 READMEs for [SPEC-0062](spec.md).
-
-### 책임과 적용 범위
-
-Governance Architect owns the README refresh under this plan.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Work runs in `.worktrees/refresh-readmes` on branch `docs/refresh-readmes` from `main` (`97e5197`).
 
 ### 본문과 규칙
 
 #### Overview
 
 ##### Outcome
+
+This Plan sequences updating root `README.md`, normalizing `scope.subject` across 18 folder `README.md` files, and verifying all 41 READMEs for [SPEC-0062](spec.md).
 
 Align all 41 tracked `README.md` files with `hermes-producer-plugin` derived identity and the 3-provider governance model with zero contract or link errors.
 
@@ -53,6 +41,8 @@ Escalate any unexpected check failure to the user.
 #### Dependencies
 
 ##### Prerequisites
+
+Work runs in `.worktrees/refresh-readmes` on branch `docs/refresh-readmes` from `main` (`97e5197`).
 
 PR #24 (`SPEC-0061`, `97e5197`) merged into `main`.
 
@@ -113,16 +103,6 @@ All 41 tracked `README.md` files reflect `hermes-producer-plugin` derived identi
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Refresh root README.md and all folder README.md indexes](spec.md) | Bind the plan to its approved Spec. |
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [SPEC-0062-TSK-0001](01.tasks/tsk-0001-refresh-readmes.md) and verify with the selected checks above.
-
-### 확인 기준
-
-Every check in Verification Plan must exit 0 and be recorded in the owning Task.
 
 ## 관계와 출처
 

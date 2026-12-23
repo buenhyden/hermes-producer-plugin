@@ -1,10 +1,10 @@
 ---
 title: "Research Producer local adoption contract"
-version: "0.2.0"
+version: "0.2.1"
 type: "sdlc/spec"
 status: "draft"
 owner: "Delivery Lead"
-updated: "2026-12-10"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0043"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -12,21 +12,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # Research Producer local adoption contract
 
-## 문서 개요
-
-### 목적과 독자
-
-This document helps maintainers and reviewers distinguish evidence about the local Producer candidate from the approvals required for production.
-
-### 책임과 적용 범위
-
-The Delivery Lead owns the listed review scope for the local hermes-producer-plugin candidate. This document does not grant operational authority.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Use the pinned Rev 16 inputs and existing evidence. Read the linked records alongside the execution evidence.
 
 ### 본문과 규칙
 
@@ -60,6 +46,8 @@ does not itself establish release-specific operational acceptance.
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Use the pinned Rev 16 inputs and existing evidence. Read the linked records alongside the execution evidence.
 
 Bind offline inputs to the source lock. Retain the existing submission `schema_version` and byte hashes. Produce a reproducible 19-member ZIP and evidence, with the prompt kept outside the ZIP.
 
@@ -113,16 +101,6 @@ Stop on tampering, conflicts, ambiguous rollback criteria, failed required check
 ###### Historical and Navigation
 
 REQ-0001 is the initialization intake record. This Spec is a separate adoption candidate and does not confer lifecycle status or operational authority.
-
-## 적용과 확인
-
-### 적용 방법
-
-This is an internal review draft. The pinned local intake does not authorize publication, cutover or production execution.
-
-### 확인 기준
-
-Verify the exact target, rights and available evidence. Partial and unexecuted checks do not establish a full pass.
 
 ## 관계와 출처
 

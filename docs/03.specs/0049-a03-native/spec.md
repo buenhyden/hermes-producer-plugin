@@ -1,10 +1,10 @@
 ---
 title: "A03 Antigravity provider matrix and task question budget"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-13"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0049"
 initial_authorization: "SPEC-0049-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A03 Antigravity provider matrix and task question budget
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the A03-NATIVE (6/19) implementation in `hermes-producer-plugin` (`main`): adopting `.agents/governance/interaction-policy.json` (`schema_version: "2.0.0"`), implementing the task-scoped clarification question budget ledger (`scripts/lib/question_budget.py`), updating `.agents/governance/provider-support.md` (`8.3.0`) with Antigravity (`provider_id: antigravity`) boundaries, and registering `INTERACTION-POLICY` in `governance-ownership.json`.
-
-### 책임과 적용 범위
-
-Governance Architect owns `.agents/governance/provider-support.md` and `.agents/governance/interaction-policy.json`; Platform Engineer owns `scripts/lib/question_budget.py` and `tests/template_contract/runtime/test_question_budget.py`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0048` (`T02-PORTABLE-RUNTIME`, `50c825d`). Preserves existing Claude/Codex provider projections and separates documented Antigravity capabilities from unobserved live runtime (`NOT_RUN`).
 
 ### 본문과 규칙
 
@@ -36,6 +22,8 @@ Follows `SPEC-0048` (`T02-PORTABLE-RUNTIME`, `50c825d`). Preserves existing Clau
 ##### Goal
 
 Enforce the task-scoped `max_questions_per_task = 5` clarification budget (`schema_version: "2.0.0"`) across parent/child/resume/provider/worktree handoffs and register Antigravity (`provider_id: antigravity`, distinct from legacy `gemini-cli`) in Provider Support Matrix and Governance Ownership.
+
+Governance Architect owns `.agents/governance/provider-support.md` and `.agents/governance/interaction-policy.json`; Platform Engineer owns `scripts/lib/question_budget.py` and `tests/template_contract/runtime/test_question_budget.py`.
 
 ###### Owning Requirements
 
@@ -58,6 +46,8 @@ Excludes live Antigravity hook/sandbox runtime execution (marked `NOT_RUN` until
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0048` (`T02-PORTABLE-RUNTIME`, `50c825d`). Preserves existing Claude/Codex provider projections and separates documented Antigravity capabilities from unobserved live runtime (`NOT_RUN`).
 
 `.agents/governance/interaction-policy.json` (`2.0.0`) is the sole `value_owner` for `max_questions_per_task = 5`, `budget_scope = "task"`, `count_question_items_not_calls = true`, `on_exhausted = "block_affected_mutations"`, and `plain_text_bypass = false`. `question_budget.py` enforces item-level atomic reservation, semantic deduplication of answered items, idempotent retry, conservative `unknown` conservation, explicit `confirmed_not_emitted` release, and locked persistence.
 
@@ -102,16 +92,6 @@ Reject legacy `1.0.0` or invalid negative policy configs with `PolicyConfigError
 ###### Historical and Navigation
 
 This package records the A03-NATIVE (6/19) implementation in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A03 native provider plan](plan.md) inside `.worktrees/a03-native` and record observed evidence in [SPEC-0049-TSK-0001](01.tasks/tsk-0001-a03-native.md).
-
-### 확인 기준
-
-All selective unit, ownership, contract, formatting, readiness, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

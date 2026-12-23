@@ -1,10 +1,10 @@
 ---
 title: "A08 selective quality gate, initial-root range, and aggregate verdict"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-14"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0055"
 initial_authorization: "SPEC-0055-TSK-0001"
@@ -13,21 +13,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 # A08 selective quality gate, initial-root range, and aggregate verdict
 
-## 문서 개요
-
-### 목적과 독자
-
-This Spec defines the A08-QUALITY-GIT (12/19) implementation in `hermes-producer-plugin` (`main`): implementing `scripts/lib/selective_quality_gate.py` and unit tests to encode initial-root/missing-base classification, always-concluding CI aggregate semantics, content-bound evidence reuse, and risk-tiered review classification while preserving existing selective CI and Git hooks.
-
-### 책임과 적용 범위
-
-Platform Engineer owns `scripts/lib/selective_quality_gate.py` and its unit tests under `tests/template_contract/runtime/`.
-
 ## 내용 계약
-
-### 입력과 전제
-
-Follows `SPEC-0054` (`A07-SKILLS`, `eec4cf2`). Preserves existing `.github/workflows/ci-global.yml`, `scripts/validation/validation_impact.py`, `scripts/validation/index_snapshot.py`, and `scripts/harness/git-hooks/pre-push`.
 
 ### 본문과 규칙
 
@@ -58,6 +44,8 @@ Excludes rewriting Git history (`Q01` excluded for derived workspace), replacing
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows `SPEC-0054` (`A07-SKILLS`, `eec4cf2`). Preserves existing `.github/workflows/ci-global.yml`, `scripts/validation/validation_impact.py`, `scripts/validation/index_snapshot.py`, and `scripts/harness/git-hooks/pre-push`.
 
 `selective_quality_gate.py` provides `classify_git_range`, `aggregate_ci_verdict`, `compute_reuse_key`, `can_reuse_evidence`, and `classify_change_risk`.
 
@@ -102,16 +90,6 @@ Fails closed on truncated diffs or unresolved base SHAs (`ERROR_TRUNCATED_OR_UNR
 ###### Historical and Navigation
 
 This package records the A08-QUALITY-GIT (12/19) implementation in `hermes-producer-plugin`.
-
-## 적용과 확인
-
-### 적용 방법
-
-Execute WU1 in [A08 quality git plan](plan.md) inside `.worktrees/a08-quality-git` and record observed evidence in [SPEC-0055-TSK-0001](01.tasks/tsk-0001-a08-quality-git.md).
-
-### 확인 기준
-
-All selective unit, inventory, contract, formatting, readiness, and lifecycle-transition checks must exit 0.
 
 ## 관계와 출처
 

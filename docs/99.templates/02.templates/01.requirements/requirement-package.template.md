@@ -13,17 +13,7 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "product"}
 
 <!-- 작성 규칙: `본문과 규칙` 밖의 절은 본문과 front matter에 없는 내용이 있을 때만 남깁니다. 남길 내용이 없으면 제목까지 지웁니다. -->
 
-## 문서 개요
-
-### 목적과 독자
-
-<!-- 작성 규칙: 이 문서의 목적과 실제 독자를 적습니다. State current product goals, requirements, constraints and acceptance criteria with their effect. -->
-
 ## 내용 계약
-
-### 입력과 전제
-
-<!-- 작성 규칙: 실제 입력, 의존 설계와 적용 전제를 적습니다. 확인하지 않은 값을 사실로 쓰지 않습니다. -->
 
 ### 본문과 규칙
 
@@ -100,12 +90,6 @@ scope: {"subject": "{{SCOPE_SUBJECT}}", "layer": "product"}
 ##### Verification Links
 
 <!-- 작성 규칙: One row per Architecture Description Requirement Disposition row: the derived architecture owners and the implementation evidence, such as Task receipts. Do not write live Spec consumers here; `python3 scripts/docs/derive-requirement-owners.py` derives the owners column, and `python3 scripts/validation/docs_relations.py --consumers` derives each requirement's live Spec consumers. If nothing applies, state why and what would change that; never write a bare N/A. -->
-
-## 적용과 확인
-
-### 적용 방법
-
-<!-- 작성 규칙: 이 종류의 문서를 실제로 사용하는 방법과 해당 소비자를 적습니다. -->
 
 ## 관계와 출처
 

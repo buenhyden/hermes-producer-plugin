@@ -1,10 +1,10 @@
 ---
 title: "Align agent models and remove duplicated document sections"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 layer: "specs"
 artifact_id: "SPEC-0070"
 initial_authorization: "SPEC-0070-TSK-0001"
@@ -14,10 +14,6 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 # Align agent models and remove duplicated document sections
 
 ## 내용 계약
-
-### 입력과 전제
-
-Follows PR #39 (`18c2c22`). Locked `producer/` files and `source-lock.json` stay unchanged.
 
 ### 본문과 규칙
 
@@ -51,6 +47,8 @@ Project Maintainers, AI agents, and every reader of a governed document.
 #### Behavior Contract
 
 ##### Inputs and Outputs
+
+Follows PR #39 (`18c2c22`). Locked `producer/` files and `source-lock.json` stay unchanged.
 
 - A class maps to one tier and one effort for all three providers.
 - A document needs only `본문과 규칙`; any other outer section appears only with its own content, in the registered order.
