@@ -1,6 +1,6 @@
 ---
 title: "Implement T02 portable runtime and 3-OS scheduler adapters"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
@@ -53,6 +53,7 @@ Platform Engineer executes WU1 under the user's explicit 2026-12-13 instruction 
 2. Created `scripts/lib/platform_scheduler.py` providing declarative 3-OS scheduler rendering (`systemd-user`, `launchd-agent`, `windows-task-scheduler`) with ownership marker `hermes-workspace-managed` and `auto_registered: false`.
 3. Removed bare `import fcntl` and `signal.SIGKILL` import crashes on Windows in `scripts/lib/execution_resources.py` and `scripts/lib/validation_env_support.py`, delegating locking to `workspace_platform`.
 4. Registered both new modules in `scripts/README.md` (`3.2.9`) and added `tests/template_contract/runtime/test_portable_runtime.py`.
+5. On 2026-12-23, on the instruction of the user of that day, fixed the two Windows defects that the review of EVD-0010 found. `private_dir` now refuses a folder that another user owns or can open, and every reparse point. `acquire_file_lock` uses `LockFileEx`: shared locks work, a blocking lock waits until it is free, and only contention raises `BlockingIOError`. POSIX behavior is the same.
 
 ##### Blockers and Decisions
 
@@ -61,8 +62,10 @@ Native Windows runtime is observed locally and the hosted Linux and Windows chec
 **Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
 
 - **Promotion.** The former target was `scripts/README.md`, which the promotion rule does not allow. Environment Readiness has named both helpers since PR #24. It describes them and states no prohibition, so the receipt stays pending.
-- **Open defect, security, Windows.** `private_dir` in `scripts/lib/validation_env_support.py` does not check the owner or the mode where `os.getuid` is missing, and `pool_path` then uses a fixed name in the temporary folder. The Spec says that an unsupported primitive never counts as a pass.
-- **Open defect, Windows.** `acquire_file_lock` ignores a shared lock request, and `LK_LOCK` gives up after about ten seconds by its documentation. That was read, not observed. `execution_resources.py` does not catch the `BlockingIOError` that follows.
+- **Fixed on 2026-12-23, security, Windows.** `private_dir` did not check the owner or the access list of an existing folder. It now trusts only the current user, SYSTEM and Administrators, and refuses an access list that it cannot read.
+- **Fixed on 2026-12-23, Windows.** `acquire_file_lock` ignored a shared lock request, gave up a blocking lock after about ten seconds, which EVD-0011 now shows, and reported every error as contention.
+- **Open defect, Windows.** `atomic_json` in `scripts/lib/validation_env_support.py` fails with `Bad file descriptor`, because it syncs a read-only handle. The admission pool therefore cannot store its state on Windows. This was so before the fix and is outside the instruction.
+- **Limit of the fix.** `private_dir` does not check the parent folders, on Windows or on POSIX. A process that takes an exclusive blocking lock on a handle that already holds a shared lock would wait forever on Windows; no caller does this. The hosted Windows job does not run `test_portable_runtime.py`.
 - **Open defect.** `scripts/lib/platform_scheduler.py` has no caller outside its test. Its Windows plan drops the working directory and the timeout, and it does not validate the names that it puts in file and task names.
 - **Limit of the first evidence.** EVD-0004 ran no path check and EVD-0006 ran no Prettier check, although they or the decision on AC-0003 name them. No row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
 
@@ -82,12 +85,16 @@ Native Windows runtime is observed locally and the hosted Linux and Windows chec
 | EVD-0008 | AC-0001; AC-0002 | WU1 | automated | GREEN, observed on 2026-12-23: the same tests on `50c825d5c71841441d8e79971cdc15e2a90bc793` | Windows, Python 3.12 | `python -m unittest tests/template_contract/runtime/test_portable_runtime.py` | 0 | PASS | All 5 tests passed | true | EVD-0007 |
 | EVD-0009 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-23 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | none |
 | EVD-0010 | AC-0001; AC-0002; AC-0003 | WU1 | review | The commit of PR #11 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | FAIL | Request-changes: the open defects above, first the missing owner and mode check on Windows | true | none |
+| EVD-0011 | AC-0002 | WU1 | automated | RED of the fix: `7ce36b43ceb40d831dd1977b128bf4c1641a34b1` with the new tests | Windows, Python 3.12 | `python -m unittest tests/template_contract/runtime/test_portable_runtime.py` | 1 | FAIL | 10 tests, 5 failures and 3 errors: shared lock, ten-second limit, error mapping, access list, junction and owner | true | none |
+| EVD-0012 | AC-0002 | WU1 | automated | GREEN of the fix: the same tests on the corrected tree | Windows, Python 3.12 | `python -m unittest tests/template_contract/runtime/test_portable_runtime.py` | 0 | PASS | All 10 tests passed | true | EVD-0011 |
+| EVD-0013 | AC-0002 | WU1 | automated | POSIX behavior on the corrected tree | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_portable_runtime tests.template_contract.runtime.test_execution_resources tests.template_contract.runtime.test_execution_lease_run tests.template_contract.runtime.test_question_budget tests.template_contract.setup.test_validation_env` | 0 | PASS | Run as one command for each module: 71 tests, 3 Windows tests of the first module skipped. An earlier run under load failed one timeout test, which passed three times after that | true | none |
+| EVD-0014 | AC-0002 | WU1 | review | The fix, EVD-0011 and EVD-0012, read and attacked on 2026-12-23 | Independent security reviewer, read-only | review | n/a | PASS | Approve, no blocking finding. Null, inherit-only, callback and object entries, junctions and links were refused. The author then applied three advisories: two stronger tests and closing the lock file on an error. The reviewer did not see these again | true | none |
 
 ##### Resolution Links
 
 EVD-0001 through EVD-0006 verify native Windows behavior and all governance checks locally. GitHub shows 7 successful checks on PR #11. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0008 resolves EVD-0007.
+EVD-0008 resolves EVD-0007. EVD-0012 resolves EVD-0011. The independent review in EVD-0014 covers EVD-0011 and EVD-0012. EVD-0010 stays open: its findings on the scheduler are not fixed.
 
 #### Acceptance Decision
 
@@ -96,12 +103,12 @@ EVD-0008 resolves EVD-0007.
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | undecided | pending | EVD-0001; EVD-0008 | Portable adapters and 3-OS scheduler rendering passed on native Windows. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0001; EVD-0008 | `execution_resources.py` and `validation_env_support.py` imported and locked cleanly on Windows. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0002 | undecided | pending | EVD-0001; EVD-0008; EVD-0012; EVD-0013; EVD-0014 | `execution_resources.py` and `validation_env_support.py` imported and locked cleanly on Windows. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
 | AC-0003 | undecided | pending | EVD-0002; EVD-0003; EVD-0004; EVD-0005; EVD-0006; EVD-0009 | Contracts, inventory, readiness, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. The review does not approve the implementation, so the package cannot be completed before the defects are resolved or the user decides otherwise. PR #11 merged this package.
+The final approval of the user, and a decision on each open finding in Blockers and Decisions, first the scheduler without a caller and `atomic_json` on Windows. PR #11 merged this package; the fix of 2026-12-23 follows in its own PR.
 
 #### Handoff
 
