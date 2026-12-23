@@ -1,10 +1,10 @@
 ---
 title: "Agent Bootstrap Governance"
-version: "6.0.4"
+version: "6.0.5"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-23"
 scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Agent Bootstrap Governance
@@ -41,22 +41,22 @@ applies.
 
 | Rule ID | Condition | Requirement | Enforcement | Evidence |
 | --- | --- | --- | --- | --- |
-| R1 | Session entry; before working inside a folder | Load the root router and matching provider note and, before working inside a folder, the closest folder `AGENTS.md` (Requirements, step 1). | Verification confirmation of the provider route (Mechanisms) | none |
-| R2 | Session entry | Read Approval Boundaries and classify the next state-changing action (Requirements, step 2). | Verification confirmation of the approval classification (Mechanisms) | none |
-| R3 | Session entry | Select one primary role from Roles; add a reviewer or second owner only for a disjoint responsibility (Requirements, step 3). | Verification confirmation of the primary role (Mechanisms) | none |
-| R4 | Session entry | Read the current Requirement, applicable Architecture, active Spec Package, and only the policies needed for the assigned scope (Requirements, step 4). | Verification confirmation of current authorities and Spec ownership (Mechanisms) | none |
-| R5 | The owner of a concern is not already known | Resolve it through the knowledge index rather than by searching; that index shortens the search and never substitutes for the read it points at (Requirements, step 4). | none | none |
-| R6 | Work arrives from another runtime or session, or is delegated onward | The applicable prompt contract states the fields that request or handoff must carry (Requirements, step 4). | none | none |
-| R7 | Governed documents and forms | Resolve them through the Stage 99 Registry (Requirements, step 5). | Verification confirmation of the selected Registry profile (Mechanisms) | none |
-| R8 | Before executing a procedure | Select an applicable procedure from the Skill catalog and read its linked `SKILL.md` before executing it; this mandatory policy-reading route is independent of provider-native Skill discovery and explicit invocation (Requirements, step 5). | none | none |
-| R9 | `.workspace/**` and provider context | Use them only as transient support; synchronize durable scope, blockers, approvals, and evidence to the owning Spec Task (Requirements, step 6). | none | The owning Spec Task (Requirements, step 6). |
-| R10 | While working | Follow Git Workflow for authoring regression and the smallest focused checks (Requirements, step 7). | none | none |
-| R11 | Final input and handoff | The integrator applies Postflight to final-input evidence and the review its Review risk requires; handoff alone does not require a new aggregate (Requirements, step 7). | integrator; Verification confirmation of applicable final-input evidence (Mechanisms) | Applicable final-input evidence, including retained observations and actual refreshed checks (Verification). |
-| R12 | Derived-project initialization | Complete project intake and environment classification before authoring downstream records or enabling optional tools (Requirements). | none | none |
-| R13 | Navigation READMEs and evaluations | A navigation README routes to these owners and grants no authority; evaluations are evidence owned by Agent Evaluator, never Task approval or policy (Requirements). | none | none |
-| R14 | Adding a namespace, workflow, ledger or instruction source | Do not add a parallel one without an actual consumer and scoped adoption (Requirements). | none | none |
-| R15 | Bootstrap verification | Confirm the provider route, primary role, current authorities, Spec ownership, approval classification, selected Registry profile, and applicable final-input evidence, including retained observations and actual refreshed checks (Verification). | manual review | none |
-| R16 | Missing optional tooling | It may be deferred in the owning Spec Task with a named owner, compensating check, and activation trigger; current authority, secret hygiene, role ownership, and applicable final-input verification cannot be skipped (Exceptions). | none | The deferral recorded in the owning Spec Task with its named owner (Approval and Review). |
+| R1 | Session entry; before working inside a folder | Load the routers (step 1) | Verification confirmation of the provider route (Mechanisms) | none |
+| R2 | Session entry | Read Approval Boundaries and classify the next action (step 2) | Verification confirmation of the approval classification (Mechanisms) | none |
+| R3 | Session entry | Select one primary role (step 3) | Verification confirmation of the primary role (Mechanisms) | none |
+| R4 | Session entry | Read the current authorities, and only the policies that the scope needs (step 4) | Verification confirmation of current authorities and Spec ownership (Mechanisms) | none |
+| R5 | The owner of a concern is unknown | Use the knowledge index, then read the owner (step 4) | none | none |
+| R6 | Work is handed over or delegated | Carry the fields of the prompt contract (step 4) | none | none |
+| R7 | Governed documents and forms | Resolve them through the Registry (step 5) | Verification confirmation of the selected Registry profile (Mechanisms) | none |
+| R8 | Before a procedure | Read its `SKILL.md` first (step 5) | none | none |
+| R9 | Transient context | Synchronize durable facts to the owning Task (step 6) | none | The owning Spec Task (Requirements, step 6). |
+| R10 | While working | Follow Git Workflow and run the smallest focused checks (step 7) | none | none |
+| R11 | Final input and handoff | The integrator applies Postflight; handoff alone needs no new aggregate (step 7) | integrator; Verification confirmation of applicable final-input evidence (Mechanisms) | Applicable final-input evidence, including retained observations and actual refreshed checks (Verification). |
+| R12 | Derived-project initialization | Complete intake and environment classification first | none | none |
+| R13 | Navigation READMEs and evaluations | They grant no authority | none | none |
+| R14 | A parallel namespace, workflow, ledger or instruction source | Forbidden without a consumer and scoped adoption | none | none |
+| R15 | Bootstrap verification | Confirm the facts listed under Verification | manual review | none |
+| R16 | Optional tooling is missing | Deferral allowed in the owning Task with an owner, a compensating check and a trigger; the four listed duties cannot be skipped | none | The deferral recorded in the owning Spec Task with its named owner (Approval and Review). |
 
 The rule text below is canonical; this table is its index.
 
