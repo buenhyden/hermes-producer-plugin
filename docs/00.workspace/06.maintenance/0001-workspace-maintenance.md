@@ -1,10 +1,10 @@
 ---
 title: "Workspace Maintenance"
-version: "2.4.2"
+version: "2.4.3"
 type: "governance/workspace-maintenance"
 status: "active"
 owner: "Ops Manager"
-updated: "2026-12-22"
+updated: "2026-12-23"
 artifact_id: "WS-MNT-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -57,7 +57,7 @@ main-worktree `.workspace-memory/` (`identity.json`, `memory.sqlite3`,
 (selected event text <= 16 KiB, content <= 30 days, metadata <= 90 days,
 body store <= 256 MiB, redacted summary <= 4 KiB, candidates <= 90 days after
 creation or <= 30 days after decision). Never delete `.workspace-memory/` or
-`.worktrees/` via wildcard cleanup (`scripts/lib/cutover_readiness.py`).
+`.worktrees/` via wildcard cleanup.
 
 ##### Inspection and Analysis Procedure
 
@@ -250,10 +250,8 @@ changes implemented behavior.
 - [Script inventory](../../../scripts/README.md): current command owners.
 - [Validation environment](../../../scripts/setup/validation-env.py),
   [capture](../../../scripts/harness/session-capture.py),
-  [analysis](../../../scripts/harness/session-analysis.py),
-  [analysis support](../../../scripts/lib/session_analysis_support.py),
-  [provider observability](../../../scripts/lib/provider_observability.py) and
-  [cutover readiness](../../../scripts/lib/cutover_readiness.py): actual
+  [analysis](../../../scripts/harness/session-analysis.py) and
+  [analysis support](../../../scripts/lib/session_analysis_support.py): actual
   operational consumers.
 - [Product Architecture hub](../../02.architecture/README.md): available
   architecture and ownership decisions.

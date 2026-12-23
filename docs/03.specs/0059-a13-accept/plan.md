@@ -1,6 +1,6 @@
 ---
 title: "A13 accept plan"
-version: "1.0.1"
+version: "1.1.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
@@ -22,7 +22,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Outcome
 
-Produce a single consolidated acceptance record proving zero regressions across all 13 governance test suites and explicitly enumerating unobserved (`NOT_RUN`) boundaries.
+Produce a single consolidated acceptance record proving zero regressions across the nine governance test suites that remain after SPEC-0078 and explicitly enumerating unobserved (`NOT_RUN`) boundaries.
 
 ##### Constraints
 
@@ -72,13 +72,13 @@ Revert the single PR commit cleanly.
 
 | Check ID | Guarantee | Input | Trust Boundary | Required When | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| CHK-001 | All 13 governance test modules pass | `SPEC-0044`–`SPEC-0058` tests | Local Python | Before commit | V-001 |
+| CHK-001 | The nine governance test modules that remain pass | `SPEC-0044`–`SPEC-0058` tests | Local Python | Before commit | V-001 |
 | CHK-002 | All governance CLIs, inventory, and contracts pass | Repository governance surfaces | Local repository | Before commit | V-002 |
 | CHK-003 | Paths, Prettier, doc-readiness, and lifecycle transitions pass | Changed files | Local repository | Before push/PR | V-003 |
 
 ##### Selected Checks
 
-Run consolidated `unittest` across all 13 governance test modules, `docs_ownership.py`, `skill_discovery_guard.py`, `dependency_cooldown.py`, `cutover_readiness.py`, `contracts`, `workspace.py paths`, `script-inventory`, `prettier`, `doc-readiness`, and `lifecycle_events.range_findings`.
+Run consolidated `unittest` across the nine governance test modules that remain, `docs_ownership.py`, `skill_discovery_guard.py`, `dependency_cooldown.py`, `contracts`, `workspace.py paths`, `script-inventory`, `prettier`, `doc-readiness`, and `lifecycle_events.range_findings`.
 
 ##### Evidence Plan
 
