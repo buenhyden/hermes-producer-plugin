@@ -1097,6 +1097,17 @@ class CiBoundaryTests(unittest.TestCase):
         ]
         self.assertEqual(1, len(calls))
         self.assertNotIn("--skip-js-lint", calls[0]["run"])
+        audits = [
+            step
+            for step in deep["steps"]
+            if "pip-audit --strict --require-hashes --disable-pip "
+            "-r producer/attester/requirements.lock" in step.get("run", "")
+        ]
+        self.assertEqual(1, len(audits))
+        # A failed earlier check must not hide an advisory, nor this step pass one.
+        self.assertEqual("${{ !cancelled() }}", audits[0]["if"])
+        self.assertNotIn("continue-on-error", audits[0])
+        self.assertNotIn("||", audits[0]["run"])
 
 
 class DeliveryEvidenceWorkflowTests(unittest.TestCase):
