@@ -1,8 +1,8 @@
 ---
 title: "Execute DevOps, QA deduplication, derived release repair, and PR triage alignment"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Infra DevOps"
 updated: "2026-12-23"
 layer: "specs"
@@ -84,12 +84,13 @@ Infra DevOps executes WU1–WU3 under the user's explicit 2026-12-19 approval of
 | EVD-0007 | AC-0001; AC-0002 | WU1 | review | The commit of PR #35 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve. The fallback name of the archive stays open | true | none |
 | EVD-0008 | AC-0001; AC-0002 | WU2 | review | The commit of PR #35 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve. The high-risk list stays open | true | none |
 | EVD-0009 | AC-0001; AC-0003 | WU3 | review | The commit of PR #35 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve | true | none |
+| EVD-0010 | AC-0002 | WU2 | review | EVD-0004 and EVD-0005, reproduced on 2026-12-23 in clones | Independent code reviewer | review | n/a | PASS | Before the commit 1 failure and 4 errors in 30 tests; at the commit no failure and the same 1 skip. The pair covers only a part of AC-0002 | true | none |
 
 ##### Resolution Links
 
 EVD-0001 and EVD-0002 establish local verification for WU1–WU3. GitHub shows 9 successful checks on PR #35. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0005 resolves EVD-0004. The independent review in EVD-0008 covers EVD-0004 and EVD-0005.
+EVD-0005 resolves EVD-0004. The independent review in EVD-0010 covers EVD-0004 and EVD-0005.
 
 #### Acceptance Decision
 
@@ -97,13 +98,13 @@ EVD-0005 resolves EVD-0004. The independent review in EVD-0008 covers EVD-0004 a
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0007; EVD-0008; EVD-0009 | Workflows, strict derived metadata, and document governance checks passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
-| AC-0002 | undecided | pending | EVD-0002; EVD-0005; EVD-0007; EVD-0008 | Ruff, yamllint, pure Producer tests, and delivery contract tests passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0006; EVD-0009 | Local branch committed, pushed, and PR opened targeting `main`; PR #35 merged. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0007; EVD-0008; EVD-0009 | Workflows, strict derived metadata, and document governance checks passed. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Infra DevOps | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0005; EVD-0007; EVD-0008 | Ruff, yamllint, pure Producer tests, and delivery contract tests passed. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Infra DevOps | none |
+| AC-0003 | accept | accepted | EVD-0003; EVD-0006; EVD-0009 | Local branch committed, pushed, and PR opened targeting `main`; PR #35 merged. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Infra DevOps | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. PR #35 merged this package.
+None. On 2026-12-23 the user gave the final approval of SPEC-0067 and accepted the open findings in Blockers and Decisions as they are.
 
 #### Handoff
 
@@ -111,13 +112,13 @@ The final approval of the user, and a decision on each open finding in Blockers 
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | `main`-only §4/§6, Bandit `-ll -ii`, split Windows jobs | `docs/00.workspace/03.process/0003-git-workflow.md` | R16, §4, §6 | 5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe | yes | PASS | none | Final approval of the user |
-| PROM-0002 | Derived `versioned-release.py` archive naming & distribution check | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | §2, §4 | 5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe | yes | PASS | none | Final approval of the user |
-| PROM-0003 | `pr-scope` triage of a pull request | `docs/00.workspace/03.process/0003-git-workflow.md` | §6 stage table | 5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe | yes | PASS | none | Final approval of the user |
+| PROM-0001 | `main`-only §4/§6, Bandit `-ll -ii`, split Windows jobs | `docs/00.workspace/03.process/0003-git-workflow.md` | R16, §4, §6 | 5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe | yes | PASS | Repository owner | none |
+| PROM-0002 | Derived `versioned-release.py` archive naming & distribution check | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | §2, §4 | 5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe | yes | PASS | Repository owner | none |
+| PROM-0003 | `pr-scope` triage of a pull request | `docs/00.workspace/03.process/0003-git-workflow.md` | §6 stage table | 5b033c1ea84879b1a91a0f1f50dfdcfb5978fbfe | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Infra DevOps completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

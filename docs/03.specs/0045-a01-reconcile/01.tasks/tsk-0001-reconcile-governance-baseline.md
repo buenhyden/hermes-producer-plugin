@@ -1,8 +1,8 @@
 ---
 title: "Reconcile derived governance baseline (A01-RECONCILE)"
-version: "1.0.5"
+version: "1.0.6"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Governance Architect"
 updated: "2026-12-23"
 layer: "specs"
@@ -117,13 +117,13 @@ EVD-0001 through EVD-0007 verify all changed files in `.worktrees/a01-reconcile`
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0003; EVD-0004; EVD-0009 | Reconciliation baseline, preserved exclusions, 121-file `_workspace/**` inventory, next order, and `P17_READY = false` recorded. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
-| AC-0002 | undecided | pending | EVD-0005; EVD-0007; EVD-0009 | `/.workspace/**` added to `.gitignore` without disturbing `_workspace/**`; path and Prettier checks passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
-| AC-0003 | undecided | pending | EVD-0006; EVD-0008 | Selective readiness checks passed; PR #8 merged later. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0002; EVD-0003; EVD-0004; EVD-0009 | Reconciliation baseline, preserved exclusions, 121-file `_workspace/**` inventory, next order, and `P17_READY = false` recorded. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Governance Architect | none |
+| AC-0002 | accept | accepted | EVD-0005; EVD-0007; EVD-0009 | `/.workspace/**` added to `.gitignore` without disturbing `_workspace/**`; path and Prettier checks passed. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0006; EVD-0008 | Selective readiness checks passed; PR #8 merged later. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. PR #8 merged this package.
+None. On 2026-12-23 the user gave the final approval of SPEC-0045 and accepted the open findings in Blockers and Decisions as they are.
 
 #### Handoff
 
@@ -137,7 +137,7 @@ This package is a ledger and promotes nothing. The `.workspace/**` rule belongs 
 
 ##### Next Owner
 
-Governance Architect completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

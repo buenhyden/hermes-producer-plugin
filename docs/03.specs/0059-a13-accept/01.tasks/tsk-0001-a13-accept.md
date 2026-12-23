@@ -1,8 +1,8 @@
 ---
 title: "Execute A13-ACCEPT consolidated verification and readiness verdict"
-version: "1.1.1"
+version: "1.1.2"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Platform Engineer"
 updated: "2026-12-23"
 layer: "specs"
@@ -62,7 +62,7 @@ Platform Engineer executes WU1 under the user's explicit sequential derived gove
 **Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
 
 - **Promotion.** The former target was the Stage 03 index, which the promotion rule does not allow.
-- **Readiness verdict.** `P17_DERIVED_NON_DESTRUCTIVE_FINALIZATION_READY = true` is the verdict of the performing role at PR #22. It is not an acceptance, and all criteria wait for the user.
+- **Readiness verdict.** `P17_DERIVED_NON_DESTRUCTIVE_FINALIZATION_READY = true` is the verdict of the performing role at PR #22. It is not an acceptance. The user accepted the criteria on 2026-12-23.
 - **Limit of EVD-0003.** It ran document readiness on the tree before PR #54. It shows neither the path check nor Prettier.
 - **Limit of the first evidence.** Some decisions name more checks than their rows ran, and no row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
 
@@ -95,13 +95,13 @@ EVD-0001 through EVD-0003 record the run at PR #22. GitHub shows 7 successful ch
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0004; EVD-0012 | The scope change of 2026-12-23 needs a new acceptance | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0005; EVD-0006; EVD-0007; EVD-0008; EVD-0009; EVD-0010; EVD-0012 | The scope change of 2026-12-23 needs a new acceptance | none | Platform Engineer | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0011; EVD-0012 | Paths, Prettier, and doc-readiness passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0001 | accept | accepted | EVD-0004; EVD-0012 | The narrowed criterion is met. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0002 | accept | accepted | EVD-0005; EVD-0006; EVD-0007; EVD-0008; EVD-0009; EVD-0010; EVD-0012 | The narrowed criterion is met. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
+| AC-0003 | accept | accepted | EVD-0003; EVD-0011; EVD-0012 | Paths, Prettier, and doc-readiness passed. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. PR #22 merged this package.
+None. On 2026-12-23 the user gave the final approval of SPEC-0059 and accepted the open findings in Blockers and Decisions as they are.
 
 #### Handoff
 
@@ -115,7 +115,7 @@ This package is an acceptance ledger and promotes nothing.
 
 ##### Next Owner
 
-Platform Engineer completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

@@ -1,8 +1,8 @@
 ---
 title: "Apply A02-DOCUMENTS boundaries and Antigravity separation"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Governance Architect"
 updated: "2026-12-23"
 layer: "specs"
@@ -92,13 +92,13 @@ EVD-0001 through EVD-0007 verify all changed files locally. GitHub shows 7 succe
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0009 | `documentation-protocol.md` `20.2.0` (`R82`) and `SPEC-0046` validated cleanly. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
-| AC-0002 | undecided | pending | EVD-0003; EVD-0004; EVD-0009 | A02B link-direction, versioning, and glossary boundaries preserved. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
-| AC-0003 | undecided | pending | EVD-0005; EVD-0006; EVD-0007; EVD-0008 | Workspace paths, Prettier, and doc-readiness passed locally. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0002; EVD-0009 | `documentation-protocol.md` `20.2.0` (`R82`) and `SPEC-0046` validated cleanly. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Governance Architect | none |
+| AC-0002 | accept | accepted | EVD-0003; EVD-0004; EVD-0009 | A02B link-direction, versioning, and glossary boundaries preserved. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0005; EVD-0006; EVD-0007; EVD-0008 | Workspace paths, Prettier, and doc-readiness passed locally. The performing role recorded this. The user accepted it on 2026-12-23 | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. PR #9 merged this package.
+None. On 2026-12-23 the user gave the final approval of SPEC-0046 and accepted the open findings in Blockers and Decisions as they are.
 
 #### Handoff
 
@@ -106,11 +106,11 @@ The final approval of the user, and a decision on each open finding in Blockers 
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Antigravity `.agents/` file-level separation (`R82`) and `/.workspace/**` transient note | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Rules table (`R82`), section 4, and section 7 | ae505b260adf39dd62b31143768056791f1d7bda | yes | PASS | none | Final approval of the user |
+| PROM-0001 | Antigravity `.agents/` file-level separation (`R82`) and `/.workspace/**` transient note | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Rules table (`R82`), section 4, and section 7 | ae505b260adf39dd62b31143768056791f1d7bda | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Governance Architect completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 
