@@ -111,7 +111,6 @@ def _child(root: Path) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--shared-dir", type=Path)
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--git-usr-bin", type=Path)
     parser.add_argument("--child", action="store_true")
@@ -119,10 +118,8 @@ def main() -> int:
     if args.child:
         return _child(args.scratch)
     _check_native_stack()
-    if not args.shared_dir or not args.git_usr_bin:
-        parser.error(
-            "requires Native Windows, verified shared directory and Git usr/bin"
-        )
+    if not args.git_usr_bin:
+        parser.error("requires Native Windows and Git usr/bin")
     # Caller names an existing disposable root. Never use the actual profile.
     outer = args.scratch.resolve(strict=True)
     if (
@@ -162,7 +159,6 @@ def main() -> int:
         child_dir = run / name.lower()
         child_dir.mkdir()
         env[name] = str(child_dir)
-    env["RR_TEST_SHARED_DIR"] = str(args.shared_dir.resolve(strict=True))
     return subprocess.run(
         [
             sys.executable,

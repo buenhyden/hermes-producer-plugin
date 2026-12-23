@@ -15,9 +15,6 @@ indent-style = "space"
 select = ["E4", "E7", "E9", "F"]
 
 [lint.per-file-ignores]
-# Appended onto shared publisher/winfs.py during bundle assembly; symbols come
-# from the host module rather than local imports.
-"producer/patches/winfs_local_admin.py" = ["F821"]
 # Inherited template automation, skills, and contract tests rely on dynamic
 # sys.path imports and wildcard support helpers.
 ".agents/skills/**/*.py" = ["E402"]

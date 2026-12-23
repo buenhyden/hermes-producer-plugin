@@ -405,7 +405,7 @@ class SpecTraceabilityCoherenceTests(unittest.TestCase):
         declared = spec_evidence.stage12_declared_identifiers()
 
         self.assertIn("REQ-0001-FR-0001", declared)
-        self.assertIn("ADR-0030", declared)
+        self.assertIn("ADR-0031", declared)
         self.assertNotIn("ADR-9999", declared)
         self.assertNotIn("REQ-0001-FR-0404", declared)
 

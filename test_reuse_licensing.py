@@ -17,7 +17,6 @@ EXCLUDED_PREFIXES = (
     ".claude/",
     ".codex/",
     "docs/",
-    "prompt/",
 )
 
 
@@ -61,6 +60,13 @@ class ReuseLicensingTests(unittest.TestCase):
         self.assertEqual(leaks, [], f"Excluded files matched by REUSE.toml: {leaks}")
         self.assertIn("producer/hermes-plugin/tools.py", matched)
         self.assertIn("source-lock.json", matched)
+        for path in (
+            "producer/publisher/attester.py",
+            "producer/attester/install.py",
+            "prompt/research-submission-prompt.txt",
+            "tests/application/attester/check-hermes-candidate.py",
+        ):
+            self.assertIn(path, matched)
         self.assertIn("install_producer_windows.py", matched)
         self.assertIn("test_reuse_licensing.py", matched)
 

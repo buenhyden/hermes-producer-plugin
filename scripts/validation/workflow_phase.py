@@ -15,6 +15,59 @@ import workflow_shape  # noqa: E402
 from project_template_identity import load_identity  # noqa: E402
 
 
+# The whole job, so an added step, shell, container or secret is a difference.
+# Only the pinned revision of an action may change.
+LINUX_ATTESTER_JOB = {
+    "name": "Linux Attester tests",
+    "runs-on": "ubuntu-24.04",
+    "timeout-minutes": 15,
+    "needs": "pr-scope",
+    "if": "${{ needs.pr-scope.result == 'success' && "
+    "needs.pr-scope.outputs.producer_required == 'true' }}",
+    "permissions": {"contents": "read"},
+    "steps": [
+        {
+            "name": "Checkout Repository",
+            "uses": "actions/checkout",
+            "with": {"ref": "${{ github.sha }}", "persist-credentials": False},
+        },
+        {
+            "name": "Set up Python",
+            "uses": "actions/setup-python",
+            "with": {"python-version": "3.12"},
+        },
+        {
+            "name": "Install the locked Attester dependencies",
+            "run": "python -m pip install --require-hashes --no-deps "
+            "--only-binary :all: -r producer/attester/requirements.lock",
+        },
+        {
+            "name": "Install the pinned schema checker",
+            "run": "python -m pip install jsonschema==4.10.3",
+        },
+        {
+            "name": "Run the Attester and Linux plugin tests",
+            "run": "python scripts/qa/run-producer-tests.py --tier attester",
+        },
+    ],
+}
+
+
+def _without_action_revisions(job: Any) -> Any:
+    """The job with each full-length action revision removed from `uses`."""
+    if not isinstance(job, dict) or not isinstance(job.get("steps"), list):
+        return job
+    return {
+        **job,
+        "steps": [
+            {**step, "uses": re.sub(r"@[0-9a-f]{40}\Z", "", step["uses"])}
+            if isinstance(step, dict) and isinstance(step.get("uses"), str)
+            else step
+            for step in job["steps"]
+        ],
+    }
+
+
 def workflow_on(data: dict[str, Any]) -> Any:
     return data.get("on", data.get(True, {}))
 
@@ -304,6 +357,9 @@ def validate_ci_skip_substitutes(
         windows_portability = (
             ci_jobs.get("windows-portability") if isinstance(ci_jobs, dict) else None
         )
+        linux_attester = (
+            ci_jobs.get("linux-attester") if isinstance(ci_jobs, dict) else None
+        )
         steps = aggregate.get("steps", []) if isinstance(aggregate, dict) else []
         summaries = (
             [
@@ -327,15 +383,10 @@ def validate_ci_skip_substitutes(
         )
         native_runner = (
             "python -I -B -X utf8 tests/application/producer/run_windows_bundle_tests.py "
-            '--shared-dir "$env:RUNNER_TEMP/producer-ci/shared" '
             '--scratch "$env:RUNNER_TEMP" '
             '--git-usr-bin "$env:ProgramFiles/Git/usr/bin"'
         )
         expected_producer_runs = {
-            "Verify pinned shared inputs": (
-                "python tests/application/producer/prepare_ci_shared.py "
-                '"$env:RUNNER_TEMP/producer-ci"'
-            ),
             "Run native Producer regression on Python 3.12": native_runner,
         }
         producer_run_steps = (
@@ -390,6 +441,9 @@ def validate_ci_skip_substitutes(
             or windows_producer.get("needs") != "pr-scope"
             or windows_producer.get("if") != expected_producer_if
             or windows_producer.get("continue-on-error") not in (None, False, "false")
+            or _without_action_revisions(linux_attester) != LINUX_ATTESTER_JOB
+            or ci.get("env") is not None
+            or ci.get("defaults") is not None
             or not isinstance(windows_portability, dict)
             or windows_portability.get("runs-on") != "windows-2022"
             or windows_portability.get("needs") != "pr-scope"
@@ -431,6 +485,8 @@ def validate_ci_skip_substitutes(
             or not isinstance(summaries[0].get("env"), dict)
             or summaries[0].get("env", {}).get("WINDOWS_PRODUCER_RESULT")
             != "${{ needs.windows-producer.result }}"
+            or summaries[0].get("env", {}).get("LINUX_ATTESTER_RESULT")
+            != "${{ needs.linux-attester.result }}"
             or summaries[0].get("env", {}).get("PRODUCER_REQUIRED")
             != "${{ needs.pr-scope.outputs.producer_required }}"
             or summaries[0].get("env", {}).get("WINDOWS_PORTABILITY_RESULT")
@@ -439,16 +495,23 @@ def validate_ci_skip_substitutes(
             != "${{ needs.pr-scope.outputs.portability_required }}"
             or 'true) [[ "$WINDOWS_PRODUCER_RESULT" == success ]] || exit 1 ;;'
             not in shell_commands(summaries[0].get("run"))
+            or 'true) [[ "$LINUX_ATTESTER_RESULT" == success ]] || exit 1 ;;'
+            not in shell_commands(summaries[0].get("run"))
             or 'true) [[ "$WINDOWS_PORTABILITY_RESULT" == success ]] || exit 1 ;;'
             not in shell_commands(summaries[0].get("run"))
         ):
-            fail(ci_path, "Windows producer job must run and block failed results")
+            fail(
+                ci_path,
+                "Windows producer and Linux Attester jobs must run and block failed results",
+            )
     expected_jobs = {"pre-commit", "test-coverage"}
     if windows_required or (
         isinstance(ci_jobs, dict)
         and ("windows-producer" in ci_jobs or "windows-portability" in ci_jobs)
     ):
-        expected_jobs.update({"pr-scope", "windows-producer", "windows-portability"})
+        expected_jobs.update(
+            {"pr-scope", "windows-producer", "linux-attester", "windows-portability"}
+        )
     needs = aggregate.get("needs") if isinstance(aggregate, dict) else None
     if (
         not isinstance(aggregate, dict)

@@ -18,44 +18,163 @@ DETECT_SECRETS_VERSION = "1.5.0"
 _REVIEWED_SOURCE_LOCK = "source-lock.json"
 _REVIEWED_JOB_MAP = "producer/hermes-plugin/tools.py"
 _REVIEWED_PRODUCER_FILES = {
-    _REVIEWED_SOURCE_LOCK: "sha256:91e65fcbe6fed3691dc6f414262ec6e9d01725466be8cec3021fbabf2ee1425b",
+    _REVIEWED_SOURCE_LOCK: "sha256:d70d1506fc4d3a5f5e4bda48ae4899d81aece0ad5a263a5cd59deb5b2c594473",
     _REVIEWED_JOB_MAP: "sha256:1ec94a4f76fa7bcb6d87d5481a719b511137fc61bb2e11b336a490fee428b298",
+    "producer/publisher/candidates.py": "sha256:bafa5826fdfb9b739df4dff5d71f296698504ac17d1fb9964d1897a10617f995",
+    "tests/application/attester/check-hermes-candidate.py": "sha256:957d047c77a3448d2ae6ed4cc61d88efc2705599d6f95f20d9d7e99510695714",
+    "tests/application/attester/fixtures/attestation-v2.vectors.json": "sha256:aa17b3ba221a1df002a5ba4a851837accf0af6fca8c664ddccfb0d405ebe564a",
+    "tests/application/attester/fixtures/companion-evidence-v1.json": "sha256:192760ee1e301bcc31a616260e6b18df6b2d15dd674d3aed97fe41478424e20d",
+    "tests/application/attester/fixtures/synthetic-report.json": "sha256:2971ac9ae77612ca16334fe7b22de07ebfb7d367df21fa947b09d08305d50fbc",
 }
-_REVIEWED_LOCK_LINES = (
-    6,
-    14,
-    20,
-    26,
-    32,
-    38,
-    44,
-    50,
-    52,
-    58,
-    64,
-    70,
-    76,
-    82,
-    88,
-    94,
-    100,
-    106,
-    112,
-    118,
-    124,
-    130,
-    132,
-    134,
-    140,
-)
+_REVIEWED_LOCK_LINES = tuple(range(9, 105, 5))
 _REVIEWED_JOB_LINES = (65, 66, 67)
 FindingKey = tuple[int, str, str]
+# Job identifiers, digests and the published synthetic vectors of attestation/2.
+# Rows bind the hash, line and value. The validator and the fixtures keep the
+# bytes they had in hy-home.docker, so they carry no marker.
+_REVIEWED_FIXED_ROWS: dict[str, tuple[FindingKey, ...]] = {
+    "producer/publisher/candidates.py": (
+        (
+            12,
+            "Hex High Entropy String",
+            "sha1:224e5a33fae0e14d89c9c8a85ed1b45896e5555c",
+        ),
+        (
+            12,
+            "Hex High Entropy String",
+            "sha1:3709dd97131742ae13e3a07c53be0d57611162cf",
+        ),
+        (
+            12,
+            "Hex High Entropy String",
+            "sha1:7215eb1b2b67de19110652038e7315198fcc8453",
+        ),
+        (
+            16,
+            "Hex High Entropy String",
+            "sha1:441c0b1fb844d9618f4c8e2d965cceb3b857ac46",
+        ),
+    ),
+    "tests/application/attester/check-hermes-candidate.py": (
+        (
+            23,
+            "Hex High Entropy String",
+            "sha1:3709dd97131742ae13e3a07c53be0d57611162cf",
+        ),
+        (
+            24,
+            "Hex High Entropy String",
+            "sha1:224e5a33fae0e14d89c9c8a85ed1b45896e5555c",
+        ),
+        (
+            25,
+            "Hex High Entropy String",
+            "sha1:7215eb1b2b67de19110652038e7315198fcc8453",
+        ),
+        (
+            26,
+            "Hex High Entropy String",
+            "sha1:547881cfb86b3b963bd01638c25c18cf6c96e9c9",
+        ),
+    ),
+    "tests/application/attester/fixtures/attestation-v2.vectors.json": (
+        (5, "Hex High Entropy String", "sha1:71e6a7c0e9460040734aa347e7fc6fb63f334989"),
+        (
+            31,
+            "Hex High Entropy String",
+            "sha1:3e50e96cd509bc33da98849433290e1e0fe6b10c",
+        ),
+        (
+            58,
+            "Hex High Entropy String",
+            "sha1:d4219f28684e561d6cf5a26bd1e58b4cb4f3ab86",
+        ),
+        (
+            59,
+            "Hex High Entropy String",
+            "sha1:b8db7be4177c950b366ca5363c618e8bc34943d9",
+        ),
+        (
+            65,
+            "Hex High Entropy String",
+            "sha1:7bd53bd1034b376b8cf9c97966eb289e99ab0934",
+        ),
+        (
+            66,
+            "Base64 High Entropy String",
+            "sha1:26e1025f43c0abb2c8998bf791fc4555d6b47dee",
+        ),
+        (
+            99,
+            "Hex High Entropy String",
+            "sha1:120d32d78278df535b6fb2f5618f49190b325a2b",
+        ),
+        (
+            100,
+            "Base64 High Entropy String",
+            "sha1:e2f2330b5d5f89efb54516222bb912360c5035a4",
+        ),
+        (
+            128,
+            "Hex High Entropy String",
+            "sha1:214765ad49c57331a7532873471b03f6aa5b7071",
+        ),
+        (
+            129,
+            "Base64 High Entropy String",
+            "sha1:1676f2ea17bb6b7a5192e0a2dc4d0f0fe532a785",
+        ),
+        (
+            151,
+            "Hex High Entropy String",
+            "sha1:0137b2a4d9cd2b56877df987d125c955ffbac9d0",
+        ),
+        (
+            152,
+            "Base64 High Entropy String",
+            "sha1:71ecd294613e3ff431416731e18d08a7ad5b62a2",
+        ),
+        (
+            176,
+            "Hex High Entropy String",
+            "sha1:8ae7d816449a8cf387b32e0133a05274e3a513d3",
+        ),
+        (
+            177,
+            "Base64 High Entropy String",
+            "sha1:b83befb8a07825fbaaefa959b12b7c07ab113d3e",
+        ),
+        (
+            204,
+            "Base64 High Entropy String",
+            "sha1:0fc33176af5cac75889c619a8685d3e130e111b7",
+        ),
+    ),
+    "tests/application/attester/fixtures/companion-evidence-v1.json": (
+        (9, "Hex High Entropy String", "sha1:c95761a2ff5d17c632696f7ee495776335ab29d2"),
+        (
+            18,
+            "Hex High Entropy String",
+            "sha1:97590af28a3682faabb0f9215263bb44c6133451",
+        ),
+        (
+            32,
+            "Hex High Entropy String",
+            "sha1:9fd0011a1e448b7ff8aa4be7b78bc4c6de8fecec",
+        ),
+    ),
+    "tests/application/attester/fixtures/synthetic-report.json": (
+        (
+            13,
+            "Hex High Entropy String",
+            "sha1:2080ecd85376ff22e014affda1c91a0e3980f0f1",
+        ),
+    ),
+}
 
 
 def _reviewed_lock_values(raw: bytes) -> dict[int, str]:
-    pattern = re.compile(
-        r'\s*"(?:source_commit|sha256|local_sha256|patch_sha256|assembled_sha256)": "([a-f0-9]{40}|[a-f0-9]{64})",?'
-    )
+    pattern = re.compile(r'\s*"(?:sha256)": "([a-f0-9]{64})",?')
     return {
         line: match[1]
         for line, text in enumerate(raw.decode("utf-8").splitlines(), 1)
@@ -109,6 +228,17 @@ def reviewed_producer_findings(
             )
             for line, value in values.items()
         )
+    for path, rows in _REVIEWED_FIXED_ROWS.items():
+        raw = snapshots.get(path)
+        if (
+            raw is not None
+            and f"sha256:{hashlib.sha256(raw).hexdigest()}"
+            == _REVIEWED_PRODUCER_FILES[path]
+        ):
+            result[path] = frozenset(
+                (line, detector, digest.removeprefix("sha1:"))
+                for line, detector, digest in rows
+            )
     return result
 
 

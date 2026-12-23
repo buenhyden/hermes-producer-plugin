@@ -1,6 +1,6 @@
 {
   "contract_id": "ARCHITECTURE-ARCHIVE-CONTRACT",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "authority": "A02B instruction of 2026-12-13 under SPEC-0044-TSK-0001; Stage 00 policy meaning stays with Template Document Lifecycle and Documentation Protocol.",
   "standards": [
     "ISO/IEC/IEEE 42010 and arc42 for architecture descriptions",
@@ -345,11 +345,6 @@
     "retire": "P17",
     "unprefixed_documents": [],
     "missing_sections": [],
-    "references": [
-      {
-        "source": "docs/05.operations/03.runbooks/0001-producer-release-and-rollback.md",
-        "target": "docs/02.architecture/02.decisions/0030-pinned-shared-inputs.md"
-      }
-    ]
+    "references": []
   }
 }

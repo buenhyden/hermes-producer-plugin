@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import json
 import subprocess
@@ -21,8 +22,8 @@ SOURCE_TREES = ()
 
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = "docs/99.templates/registry.json"
-GUIDE = "docs/02.architecture/02.decisions/0030-pinned-shared-inputs.md"
-RENAMED = "docs/02.architecture/02.decisions/0030-pinned-inputs.md"
+GUIDE = "docs/02.architecture/02.decisions/0031-canonical-hermes-source.md"
+RENAMED = "docs/02.architecture/02.decisions/0031-canonical-source.md"
 
 
 def git(root: Path, *args: str) -> str:
@@ -53,6 +54,19 @@ class RenameEventTests(unittest.TestCase):
         shutil.copytree(self.source, self.root, symlinks=True)
         git(self.root, "config", "user.email", "test@example.invalid")
         git(self.root, "config", "user.name", "Test")
+        # The moves below start from a proposal, whatever the real record says now.
+        guide = self.root / GUIDE
+        guide.write_text(
+            re.sub(
+                r'^status: "[a-z]+"',
+                'status: "proposed"',
+                guide.read_text(encoding="utf-8"),
+                count=1,
+                flags=re.M,
+            ),
+            encoding="utf-8",
+        )
+        git(self.root, "commit", "-q", "--allow-empty", "-am", "start from a proposal")
         self.base = git(self.root, "rev-parse", "HEAD")
         self.registry, diagnostics = load_registry(
             self.root / REGISTRY, repo_root=self.root

@@ -171,6 +171,7 @@ SHELL_LINT_ROOTS: tuple[str, ...] = (
     ".claude/hooks/",
     ".codex/",
     ".github/checks/",
+    "tests/application/attester/",
 )
 
 LEAVES: dict[str, ValidationLeaf] = {

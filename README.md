@@ -1,6 +1,6 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.3.4"
+version: "3.4.0"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
@@ -26,13 +26,16 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Outcome
 
-이 저장소는 Hermes의 연구 원천 수집과 로컬 보고서 저장, digest, 기존 v3 Gateway
-ingest 및 내구적 영수증 확인을 담당하는 Windows Native Producer 후보와 검증 도구를 보유합니다.
-`producer/`의 제품 파일 12개(`hermes-plugin/` 9개, `publisher/` 3개)와 공유 패치 1개(`producer/patches/winfs_local_admin.py`)를
-`buenhyden/hy-home.docker`의 고정 커밋(`source-lock.json`의 `source_commit`)에서 해시 고정한 공유 입력 8개와 합쳐
-`source-lock.json` 기준 **20개 멤버**의 검토용 패키지를 오프라인으로 조립합니다.
-레거시 연구 프롬프트(`prompt/research-submission-prompt.txt`)는 번들 외부의 별도 입력 1건으로
-SHA-256이 고정되어 있습니다.
+이 저장소는 Hermes 수집 코드의 유일한 정본입니다. 제품은 두 가지이며 버전과 tag를 함께 씁니다.
+
+- **Producer 플러그인**: Windows의 Hermes에서 연구 원천 수집, 로컬 보고서 저장, digest, 기존 v3 Gateway
+  ingest와 내구적 영수증 확인을 담당합니다. `producer/hermes-plugin/` 9개와 `producer/publisher/`의 11개를 합친
+  **20개 멤버**의 검토용 패키지를 오프라인으로 조립합니다.
+- **Attester**: Linux에서 보고서의 출처를 다시 확인하고 서명합니다. `producer/attester/install.py`가
+  `producer/publisher/`의 모듈과 해시로 고정한 외부 패키지로 릴리스를 만듭니다. 쓰지 않는 Publisher는 Attester가 그
+  실행 파일로 시작하기 때문에 함께 있습니다.
+
+연구 프롬프트(`prompt/research-submission-prompt.txt`)는 번들에 들어가지 않으며, 플러그인이 받는 필드와 맞는지 시험으로 확인합니다.
 
 기존 반입과 CI 통과는 제품 릴리스, 실제 Hermes 설치·로드 또는 운영 전환의 증거가
 아닙니다. 현재 승인과 미완료 조건은 도입 작업 기록에서 확인합니다.
@@ -41,16 +44,18 @@ SHA-256이 고정되어 있습니다.
 
 제품과 작업 환경의 경계는 다음과 같습니다.
 
-- Producer는 연구 수집·보고서·ingest를 담당합니다. Attester 서명, Receiver·Vault,
-  Email·Telegram 실제 발송과 승인·배달 ACK는 각 기존 소유자의 범위입니다.
+- 플러그인은 연구 수집·보고서·ingest만 담당합니다. 이 저장소는 Attester의 소스와 릴리스를 소유하지만,
+  설치·운영과 서명 키는 `buenhyden/hy-home.docker`의 범위입니다. 실제 키·토큰·보고서는 저장소에 넣지 않습니다.
+- Receiver·Vault, Email·Telegram 실제 발송과 승인·배달 ACK는 각 기존 소유자의 범위입니다.
 - `report.md`, `email.html`, `telegram.txt`는 기존 로컬 저장·읽기 계약의 일부입니다.
   발송 소유권과 로컬 산출물의 존재를 혼동하지 않습니다.
-- `source-lock.json`은 원본, 로컬 수정과 공유 패치·조립 해시를 각각 고정합니다.
-  공유 입력 8개는 제품 원본 트리에 별도 정본으로 복사하지 않으며 빌드·네이티브 회귀 시 고정된 입력이 필요합니다.
+- `source-lock.json`은 번들 20개 파일의 크기와 SHA-256을 고정합니다. 멤버 이름은 `build_review_bundle.py`의 고정
+  목록이 정하므로 lock을 바꿔도 Attester 전용 모듈이 번들에 들어갈 수 없습니다. 제품 파일을 고치면
+  `python build_review_bundle.py --refresh-lock`으로 갱신합니다.
 - `build_review_bundle.py`는 검토용 ZIP만 오프라인으로 조립합니다. 설치·실제 로드·자연 실행을
   수행하지 않습니다. 대상 경로, 실행 중인 버전과 Hermes 호환성은 인수 때 별도로 확인합니다.
-- `python verify_review_bundle.py <검토-ZIP>`은 같은 lock에 고정된 **20개 멤버**와
-  로컬 수정·조립 해시를 추출 없이 확인합니다. 성공은 설치·운영 승인이 아닙니다.
+- `python verify_review_bundle.py <검토-ZIP>`은 같은 lock에 고정된 **20개 멤버**를
+  추출 없이 확인합니다. 성공은 설치·운영 승인이 아닙니다.
 - Windows에서 `python verify_installed_producer.py --home <HERMES_HOME>`은
   고정된 **20개 설치 파일**을 읽기 전용으로 확인합니다. 추가 파일이나 실행 중인
   프로세스의 로드 버전은 판정하지 않습니다.
@@ -58,8 +63,8 @@ SHA-256이 고정되어 있습니다.
   `producer_transaction_recovery.py`)는 Windows 스테이징·검증·트랜잭션 전환 후보입니다.
   협력적 quiescence가 필요하며 특권 SACL 복원 및 전체 릴리스 경로는 비관리자 환경 기준 미검증 상태입니다.
 - `REUSE.toml`과 `LICENSES/MIT.txt`는 라이선스 경계를 분리합니다. `producer/`, `source-lock.json`,
-  루트 Producer CLI·모듈 7개, 루트·`tests/application/producer/` 테스트는 MIT 범위로 관리(`test_reuse_licensing.py` 검증)되며,
-  템플릿 파생 파일과 레거시 `prompt/research-submission-prompt.txt`는 MIT 적용 대상에서 제외됩니다.
+  루트 Producer CLI·모듈 7개, `prompt/`, 루트·`tests/application/` 테스트는 MIT 범위로 관리(`test_reuse_licensing.py` 검증)되며,
+  템플릿 파생 파일은 MIT 적용 대상에서 제외됩니다.
 
 아래 도구는 제품 실행기가 아닌 개발·검증용 workspace 자산입니다.
 
@@ -79,7 +84,7 @@ repo-support 임시 산출물을 격리하며 log, token, auth file, shell histo
 ##### Prerequisites
 
 이 저장소는 이미 초기화된 파생 프로젝트(`workspace_mode: "derived"`)이므로 bootstrap을 반복하지 않습니다.
-제품 번들 조립·설치 검증·네이티브 회귀에는 Native Windows와 고정된 공유 입력이 필요합니다.
+번들 조립은 어느 운영체제에서나 되지만, 설치 검증과 네이티브 회귀에는 Native Windows가 필요합니다.
 관리형 검증 도구셋(Ruff, yamllint, pre-commit, PyYAML 등) 상태는 `bash scripts/ws.sh setup` 또는
 `bash scripts/ws.sh env doctor`로 확인합니다. 현재 호스티드 CI는 Python 3.12를 검증 기준으로
 사용하며, CI 통과만으로 설치된 Hermes 버전이나 다른 Python 버전의 운영 지원을 주장하지 않습니다.
@@ -122,14 +127,14 @@ worktree와 staged 입력을 혼동하지 않습니다. 포맷 수정은 `bash s
 명시적으로 실행하고 diff를 검토합니다. 실제 검사 구성과 사용법은
 [Workspace commands](./scripts/README.md)가 안내합니다.
 
-고정된 공유 입력을 준비한 Native Windows 환경에서는
-`python scripts/qa/run-producer-tests.py --tier bundle --shared-dir <SHARED> --scratch <SCRATCH>`
+Native Windows 환경에서는
+`python scripts/qa/run-producer-tests.py --tier bundle --scratch <SCRATCH>`
 (또는 `tests/application/producer/run_windows_bundle_tests.py`)로 번들 회귀(123건)를 실행하고,
 `--tier all --coverage --threshold 75`로 단일 패스 Cobertura 커버리지(`>= 75%`)를 검증합니다.
-`pre-push` 훅은 `main` 직접 푸시 차단, Medium+ Bandit(`-ll -ii`), Producer 경로 변경 시 `--tier unit`(70건, ~1.2초; 순수 로직만 필요하면 `--tier pure` 29건, ~0.3초)을 실행합니다.
+`pre-push` 훅은 `main` 직접 푸시 차단, Medium+ Bandit(`-ll -ii`), Producer 경로 변경 시 `--tier unit`(72건, ~1.2초; 순수 로직만 필요하면 `--tier pure` 31건, ~0.3초)을 실행합니다.
 단계별 중복 방지 및 소유자는
 [Git Workflow](docs/00.workspace/03.process/0003-git-workflow.md)를,
-호스티드 PR 파이프라인(`pr-scope` 3단계 분류, `pre-commit`·조건부 `windows-producer`·조건부 `windows-portability` 병렬 실행,
+호스티드 PR 파이프라인(`pr-scope` 3단계 분류, `pre-commit`·조건부 `windows-producer`·`linux-attester`·조건부 `windows-portability` 병렬 실행,
 단일 패스 커버리지 `>= 75%`, Gitleaks 시크릿 스캔)과
 예약·수동 실행 보안 검사(`producer/`·루트 모듈 보안 스캔, Python·Actions CodeQL)는
 [CI/CD Workflow](docs/00.workspace/03.process/0001-ci-cd-workflow.md)를 따릅니다.
@@ -151,9 +156,9 @@ worktree와 staged 입력을 혼동하지 않습니다. 포맷 수정은 `bash s
 
 | Path | Purpose |
 | --- | --- |
-| `producer/` | Windows Native Producer 제품 소스(`hermes-plugin/` 9개, `publisher/` 3개)와 공유 패치(`patches/winfs_local_admin.py`) |
-| `prompt/` | `source-lock.json`에 SHA-256으로 고정된 레거시 검토 프롬프트(`research-submission-prompt.txt`, MIT 제외) |
-| `source-lock.json` | 12개 Producer + 8개 공유 입력(20개 번들 멤버), 1개 레거시 프롬프트 및 패치·조립 해시 매니페스트 |
+| `producer/` | 제품 소스. `hermes-plugin/`은 플러그인, `publisher/`는 공유 모듈·Attester·Publisher, `attester/`는 Attester 설치 도구와 외부 패키지 lock |
+| `prompt/` | Hermes 작업에 넣는 연구 제출 프롬프트(`research-submission-prompt.txt`) |
+| `source-lock.json` | 번들 멤버 20개의 크기와 SHA-256 목록 |
 | `build_review_bundle.py`, `verify_review_bundle.py`, `verify_installed_producer.py` | 오프라인 검토 ZIP 조립, 비추출 번들 검증, 설치 파일 20개 읽기 전용 검증 CLI |
 | `install_producer_windows.py`, `windows_producer_filesystem.py`, `producer_transaction_journal.py`, `producer_transaction_recovery.py` | Windows 스테이징·검증·트랜잭션 전환 후보 및 저널·복구·파일시스템 모듈 |
 | `test_*.py` | 루트 Producer 단위 테스트 8개 모듈(번들·설치·파일시스템·저널·복구·REUSE 라이선스) |
@@ -173,7 +178,7 @@ worktree와 staged 입력을 혼동하지 않습니다. 포맷 수정은 `bash s
 | `docs/98.archive/` | disposition catalog; 현재 보관된 본문은 없으며 이전 본문은 Git 이력으로 복구 |
 | `docs/99.templates/` | 문서 registry, contracts, template forms |
 | `scripts/` | validation, security, harness, maintenance automation |
-| `tests/` | `tests/application/producer/` 네이티브 회귀 테스트와 `tests/template_contract/` 거버넌스 계약 테스트 |
+| `tests/` | `tests/application/producer/` 네이티브 회귀 테스트, `tests/application/attester/` Linux 테스트와 `tests/template_contract/` 거버넌스 계약 테스트 |
 | `.agents/evaluations/` | 템플릿과 파생 프로젝트의 평가 자료; 정책 권한 없음 |
 | `.workspace/README.md` | 분석과 dry-run 같은 repo-support 임시 산출물을 위한 격리된 작업 공간 |
 

@@ -4,6 +4,7 @@ import unittest
 import warnings
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
+from build_review_bundle import MEMBERS
 from verify_review_bundle import verify_bundle
 
 
@@ -11,29 +12,19 @@ class ReviewBundleVerification(unittest.TestCase):
     def setUp(self):
         self.members = {}
         self.rows = []
-        for kind, count in (("producer", 12), ("shared", 8)):
-            for index in range(count):
-                name = f"{kind}_{index}.py"
-                raw = name.encode()
-                self.members[f"research-report/{name}"] = raw
-                self.rows.append(
-                    {
-                        "kind": kind,
-                        "canonical_path": f"{'publisher' if kind == 'shared' else 'hermes-plugin'}/{name}",
-                        "bytes": len(raw),
-                        "sha256": hashlib.sha256(raw).hexdigest(),
-                    }
-                )
-        self.rows.append(
-            {
-                "kind": "review_prompt",
-                "canonical_path": "deploy/research-submission-prompt.txt",
-            }
-        )
+        for leaf, area in MEMBERS.items():
+            raw = leaf.encode()
+            self.members[f"research-report/{leaf}"] = raw
+            self.rows.append(
+                {
+                    "path": f"producer/{area}/{leaf}",
+                    "bytes": len(raw),
+                    "sha256": hashlib.sha256(raw).hexdigest(),
+                }
+            )
         self.lock = {
-            "schema": 1,
+            "schema": 2,
             "status": "local_review_only",
-            "source_commit": "a" * 40,
             "bundle_members": 20,
             "files": self.rows,
         }
@@ -66,15 +57,14 @@ class ReviewBundleVerification(unittest.TestCase):
                     blob = self.archive(case)
                 verify_bundle(blob, self.lock)
 
-    def test_local_and_assembled_pins_are_used(self):
-        for index, prefix in ((0, "local"), (12, "assembled")):
-            row = self.rows[index]
-            name = row["canonical_path"].split("/")[-1]
-            raw = b"different bytes"
-            self.members[f"research-report/{name}"] = raw
-            row[f"{prefix}_bytes"] = len(raw)
-            row[f"{prefix}_sha256"] = hashlib.sha256(raw).hexdigest()
-        verify_bundle(self.archive(self.members.items()), self.lock)
+    def test_an_attester_module_in_place_of_a_member_fails(self):
+        entries = list(self.members.items())
+        entries[-1] = ("research-report/attester.py", entries[-1][1])
+        with self.assertRaises(ValueError):
+            verify_bundle(self.archive(entries), self.lock)
+        self.rows[-1]["path"] = "producer/publisher/attester.py"
+        with self.assertRaises(ValueError):
+            verify_bundle(self.archive(entries), self.lock)
 
     def test_unexpected_review_status_is_rejected(self):
         self.lock["status"] = "released"
@@ -82,7 +72,7 @@ class ReviewBundleVerification(unittest.TestCase):
             verify_bundle(self.archive(self.members.items()), self.lock)
 
     def test_incomplete_pin_is_rejected(self):
-        self.rows[0]["local_bytes"] = 1
+        del self.rows[0]["bytes"]
         with self.assertRaises(ValueError):
             verify_bundle(self.archive(self.members.items()), self.lock)
 

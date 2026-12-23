@@ -43,13 +43,13 @@ producer:
       - any-glob-to-any-file: '*_producer*.py'
       - any-glob-to-any-file: '*review_bundle*.py'
       - any-glob-to-any-file: 'test_reuse_licensing.py'
-      - any-glob-to-any-file: 'tests/application/producer/**'
+      - any-glob-to-any-file: 'tests/application/**'
 
 # Test suites & runners
 tests:
   - changed-files:
       - any-glob-to-any-file: 'test_*.py'
-      - any-glob-to-any-file: 'tests/application/producer/**'
+      - any-glob-to-any-file: 'tests/application/**'
       - any-glob-to-any-file: 'tests/template_contract/**'
       - any-glob-to-any-file: 'scripts/qa/run-producer-tests.py'
 

@@ -25,7 +25,7 @@ class InstalledProducerVerification(unittest.TestCase):
         verify_installed(self.home, self.fixture.lock)
 
     def test_modified_or_missing_file_fails(self):
-        target = self.plugin / "producer_0.py"
+        target = self.plugin / "tools.py"
         target.write_bytes(b"altered")
         with self.assertRaises(ValueError):
             verify_installed(self.home, self.fixture.lock)
@@ -34,7 +34,7 @@ class InstalledProducerVerification(unittest.TestCase):
             verify_installed(self.home, self.fixture.lock)
 
     def test_hard_link_is_refused(self):
-        os.link(self.plugin / "producer_0.py", self.home / "other-link")
+        os.link(self.plugin / "tools.py", self.home / "other-link")
         with self.assertRaises(OSError):
             verify_installed(self.home, self.fixture.lock)
 

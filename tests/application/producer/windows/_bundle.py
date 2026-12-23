@@ -25,15 +25,12 @@ def _load_builder():
 
 
 def _build() -> Path:
-    shared = Path(os.environ["RR_TEST_SHARED_DIR"])
-    if not shared.is_absolute():
-        raise ValueError("RR_TEST_SHARED_DIR must name an absolute pinned input root")
     builder = _load_builder()
     lock = json.loads(
         builder.read_regular(SOURCE / "source-lock.json", 256_000),
         object_pairs_hook=builder.strict_object,
     )
-    members = builder.assemble(SOURCE, shared, lock)
+    members = builder.assemble(SOURCE, lock)
     if len(members) != 20:
         raise ValueError("expected the full 20-member plugin package")
     staging = tempfile.TemporaryDirectory(prefix="rr locked bundle ")

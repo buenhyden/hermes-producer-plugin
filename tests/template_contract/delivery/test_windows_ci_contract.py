@@ -59,7 +59,7 @@ class WindowsCiContractTests(unittest.TestCase):
                 "COVERAGE_THRESHOLD": "${{ vars.COVERAGE_THRESHOLD || '75' }}",
             },
         )
-        self.assertIn("prepare_ci_shared.py", producer_cmd)
+        self.assertNotIn("hy-home.docker", producer_cmd)
         self.assertIn("run_windows_bundle_tests.py", producer_cmd)
         setup = [
             step for step in producer["steps"] if step.get("name") == "Set up Python"
@@ -72,6 +72,15 @@ class WindowsCiContractTests(unittest.TestCase):
             if "run_windows_bundle_tests.py" in step.get("run", "")
         ]
         self.assertEqual(len(runners), 1)
+
+        attester = workflow["jobs"]["linux-attester"]
+        self.assertEqual(attester["runs-on"], "ubuntu-24.04")
+        self.assertEqual(attester["permissions"], {"contents": "read"})
+        self.assertEqual(attester["if"], producer["if"])
+        self.assertNotIn("secrets.", str(attester))
+        attester_cmd = "\n".join(step.get("run", "") for step in attester["steps"])
+        self.assertIn("--require-hashes", attester_cmd)
+        self.assertIn("--tier attester", attester_cmd)
 
         portability = workflow["jobs"]["windows-portability"]
         self.assertEqual(portability["runs-on"], "windows-2022")
@@ -96,7 +105,6 @@ class WindowsCiContractTests(unittest.TestCase):
             "test_protected_branch_push",
             "test_native_push_guard.StdinTests",
             "test_ci_quality_declarations",
-            "test_prepare_ci_shared",
             "test_run_producer_tests",
         ):
             self.assertIn(mod, port_cmd)
@@ -104,6 +112,8 @@ class WindowsCiContractTests(unittest.TestCase):
         result = workflow["jobs"]["ci-result"]
         self.assertIn("pr-scope", result["needs"])
         self.assertIn("windows-producer", result["needs"])
+        self.assertIn("linux-attester", result["needs"])
+        self.assertIn("needs.linux-attester.result", str(result["steps"]))
         self.assertIn("windows-portability", result["needs"])
         self.assertIn("needs.windows-producer.result", str(result["steps"]))
         self.assertIn("needs.windows-portability.result", str(result["steps"]))

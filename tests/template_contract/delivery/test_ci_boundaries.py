@@ -340,6 +340,7 @@ class CiBoundaryTests(unittest.TestCase):
                 "pre-commit",
                 "test-coverage",
                 "windows-producer",
+                "linux-attester",
                 "windows-portability",
             },
             set(job["needs"]),
@@ -364,6 +365,7 @@ class CiBoundaryTests(unittest.TestCase):
                                 "APPLICATION_REQUIRED": required,
                                 "COVERAGE_RESULT": coverage,
                                 "WINDOWS_PRODUCER_RESULT": "success",
+                                "LINUX_ATTESTER_RESULT": "success",
                                 "WINDOWS_PORTABILITY_RESULT": "success",
                                 "GITHUB_STEP_SUMMARY": "/dev/null",
                             },
@@ -375,7 +377,11 @@ class CiBoundaryTests(unittest.TestCase):
                         self.assertEqual(
                             expected, result.returncode == 0, result.stderr
                         )
-        for windows in ("failure", "cancelled", "skipped", ""):
+        failed = ("failure", "cancelled", "skipped", "")
+        for windows, linux in (
+            *((result, "success") for result in failed),
+            *(("success", result) for result in failed),
+        ):
             result = subprocess.run(
                 [BASH, "-c", step["run"]],
                 capture_output=True,
@@ -389,6 +395,7 @@ class CiBoundaryTests(unittest.TestCase):
                     "APPLICATION_REQUIRED": "false",
                     "COVERAGE_RESULT": "skipped",
                     "WINDOWS_PRODUCER_RESULT": windows,
+                    "LINUX_ATTESTER_RESULT": linux,
                     "WINDOWS_PORTABILITY_RESULT": "skipped",
                     "GITHUB_STEP_SUMMARY": "/dev/null",
                 },
@@ -483,6 +490,88 @@ class CiBoundaryTests(unittest.TestCase):
             with self.subTest(corruption=corruption):
                 errors = workflow_roles.validate_ci_skip_substitutes(changed, root=ROOT)
                 self.assertTrue(any("Windows" in error for error in errors), errors)
+
+    def test_linux_attester_check_cannot_be_removed_or_weakened(self) -> None:
+        path = Path(".github/workflows/ci-global.yml")
+        workflows = {
+            path: workflow("ci-global.yml"),
+            path.with_name("ci-security.yml"): workflow("ci-security.yml"),
+        }
+        self.assertEqual(
+            [],
+            [
+                error
+                for error in workflow_roles.validate_ci_skip_substitutes(
+                    workflows, root=ROOT
+                )
+                if "Attester" in error
+            ],
+        )
+
+        def drop(jobs):
+            del jobs["linux-attester"]
+            jobs["ci-result"]["needs"].remove("linux-attester")
+
+        def step(jobs, text):
+            return next(
+                item
+                for item in jobs["linux-attester"]["steps"]
+                if text in item.get("run", "")
+            )
+
+        def ignore(jobs):
+            summary = jobs["ci-result"]["steps"][0]
+            summary["run"] = summary["run"].replace(
+                'true) [[ "$LINUX_ATTESTER_RESULT" == success ]] || exit 1 ;;',
+                "true) : ;;",
+            )
+
+        for name, corrupt in {
+            "removed": drop,
+            "ignored": ignore,
+            "write_token": lambda jobs: jobs["linux-attester"].update(
+                permissions={"contents": "write"}
+            ),
+            "secret": lambda jobs: jobs["linux-attester"].update(
+                env={"KEY": "${{ secrets.KEY }}"}
+            ),
+            "unlocked_packages": lambda jobs: step(jobs, "--require-hashes").update(
+                run="python -m pip install cryptography"
+            ),
+            "suite_skipped": lambda jobs: step(jobs, "--tier attester").update(
+                {"if": "${{ false }}"}
+            ),
+            "no_op_shell": lambda jobs: step(jobs, "--tier attester").update(
+                shell="true {0}"
+            ),
+            "step_token": lambda jobs: step(jobs, "--tier attester").update(
+                env={"KEY": "${{ github.token }}"}
+            ),
+            "extra_step": lambda jobs: jobs["linux-attester"]["steps"].append(
+                {"if": "${{ always() }}", "run": "true"}
+            ),
+            "defaults": lambda jobs: jobs["linux-attester"].update(
+                defaults={"run": {"shell": "true {0}"}}
+            ),
+            "container": lambda jobs: jobs["linux-attester"].update(container="x"),
+            "unpinned_action": lambda jobs: jobs["linux-attester"]["steps"][0].update(
+                uses="actions/checkout@main"
+            ),
+        }.items():
+            with self.subTest(corruption=name):
+                changed = copy.deepcopy(workflows)
+                corrupt(changed[path]["jobs"])
+                errors = workflow_roles.validate_ci_skip_substitutes(changed, root=ROOT)
+                self.assertTrue(any("Attester" in error for error in errors), errors)
+        for key, value in {
+            "env": {"PIP_INDEX_URL": "https://example.invalid"},
+            "defaults": {"run": {"shell": "true {0}"}},
+        }.items():
+            with self.subTest(workflow_level=key):
+                changed = copy.deepcopy(workflows)
+                changed[path][key] = value
+                errors = workflow_roles.validate_ci_skip_substitutes(changed, root=ROOT)
+                self.assertTrue(any("Attester" in error for error in errors), errors)
 
     def test_coverage_worker_starts_only_after_a_valid_applicable_plan(self) -> None:
         expression = workflow("ci-global.yml")["jobs"]["test-coverage"]["if"]

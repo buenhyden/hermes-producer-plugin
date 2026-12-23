@@ -1,5 +1,6 @@
-import hashlib
+import copy
 from io import BytesIO
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -7,7 +8,9 @@ import unittest
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_review_bundle import archive_bytes, assemble
+from build_review_bundle import MEMBERS, archive_bytes, assemble, make_lock
+
+ROOT = Path(__file__).resolve().parent
 
 
 class ReviewAssembly(unittest.TestCase):
@@ -15,126 +18,81 @@ class ReviewAssembly(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.shared = self.root / "shared"
-        self.shared.mkdir()
-        self.rows: list[dict[str, str | int]] = []
-        self.lock = dict(
-            schema=1,
-            status="local_review_only",
-            source_commit="a" * 40,
-            bundle_members=2,
-            files=self.rows,
-        )
-        for name, kind, target in [
-            (
-                "hermes-plugin/tools.py",
-                "producer",
-                self.root / "producer/hermes-plugin/tools.py",
-            ),
-            ("publisher/source_fetch.py", "shared", self.shared / "source_fetch.py"),
-            (
-                "deploy/research-submission-prompt.txt",
-                "review_prompt",
-                self.root / "prompt/research-submission-prompt.txt",
-            ),
-        ]:
+        for leaf, area in MEMBERS.items():
+            target = self.root / "producer" / area / leaf
             target.parent.mkdir(parents=True, exist_ok=True)
-            raw = name.encode()
-            target.write_bytes(raw)
-            self.rows.append(
-                dict(
-                    canonical_path=name,
-                    kind=kind,
-                    sha256=hashlib.sha256(raw).hexdigest(),
-                    bytes=len(raw),
-                )
-            )
+            target.write_bytes(leaf.encode())
+        # An Attester module lives beside the shared modules.
+        (self.root / "producer/publisher/attester.py").write_bytes(b"attester")
+        self.lock = make_lock(self.root)
 
-    def test_deterministic_flat_zip_excludes_prompt(self):
-        m = assemble(self.root, self.shared, self.lock)
+    def row(self, leaf):
+        path = f"producer/{MEMBERS[leaf]}/{leaf}"
+        return next(row for row in self.lock["files"] if row["path"] == path)
+
+    def test_deterministic_flat_zip_holds_exactly_the_members(self):
+        m = assemble(self.root, self.lock)
         self.assertEqual(
             archive_bytes(m), archive_bytes(dict(reversed(tuple(m.items()))))
         )
         with ZipFile(BytesIO(archive_bytes(m))) as z:
             self.assertEqual(
-                z.namelist(),
-                ["research-report/source_fetch.py", "research-report/tools.py"],
+                z.namelist(), sorted("research-report/" + leaf for leaf in MEMBERS)
             )
             self.assertIsNone(z.testzip())
 
-    def test_modified_shared_input_is_rejected(self):
-        (self.shared / "source_fetch.py").write_bytes(b"modified")
+    def test_the_committed_lock_matches_the_source_tree(self):
+        lock = json.loads((ROOT / "source-lock.json").read_text(encoding="utf-8"))
+        self.assertEqual(lock, make_lock(ROOT))
+        self.assertEqual(20, len(assemble(ROOT, lock)))
+
+    def test_modified_input_is_rejected(self):
+        (self.root / "producer/publisher/source_fetch.py").write_bytes(b"modified")
         with self.assertRaisesRegex(ValueError, "source_digest_mismatch"):
-            assemble(self.root, self.shared, self.lock)
+            assemble(self.root, self.lock)
 
-    def test_shared_windows_patch_requires_both_verified_inputs_and_output(self):
-        original = b"original shared bytes\n"
-        patch = b"reviewed local patch\n"
-        (self.shared / "winfs.py").write_bytes(original)
-        local_patch = self.root / "producer/patches/winfs_local_admin.py"
-        local_patch.parent.mkdir(parents=True)
-        local_patch.write_bytes(patch)
-        row = {
-            "kind": "shared",
-            "canonical_path": "publisher/winfs.py",
-            "bytes": len(original),
-            "sha256": hashlib.sha256(original).hexdigest(),
-            "patch_bytes": len(patch),
-            "patch_sha256": hashlib.sha256(patch).hexdigest(),
-            "assembled_bytes": len(original + patch),
-            "assembled_sha256": hashlib.sha256(original + patch).hexdigest(),
-        }
-        self.rows.append(row)
-        self.lock["bundle_members"] = 3
-        self.assertEqual(
-            assemble(self.root, self.shared, self.lock)["research-report/winfs.py"],
-            original + patch,
-        )
-        local_patch.write_bytes(patch + b"tampered")
-        with self.assertRaisesRegex(ValueError, "shared_patch_digest_mismatch"):
-            assemble(self.root, self.shared, self.lock)
-        local_patch.write_bytes(patch)
-        row["assembled_sha256"] = "0" * 64
-        with self.assertRaisesRegex(ValueError, "assembled_digest_mismatch"):
-            assemble(self.root, self.shared, self.lock)
-        row["patch_bytes"] = True
-        with self.assertRaisesRegex(ValueError, "invalid_shared_patch"):
-            assemble(self.root, self.shared, self.lock)
-        del row["patch_bytes"]
-        with self.assertRaisesRegex(ValueError, "invalid_shared_patch"):
-            assemble(self.root, self.shared, self.lock)
+    def test_an_attester_module_cannot_join_or_replace_a_member(self):
+        extra = {"path": "producer/publisher/attester.py", "bytes": 8}
+        extra["sha256"] = "0" * 64
+        joined = copy.deepcopy(self.lock)
+        joined["files"].append(extra)
+        replaced = copy.deepcopy(self.lock)
+        replaced["files"][-1] = extra
+        for lock in (joined, replaced):
+            with self.subTest(rows=len(lock["files"])):
+                with self.assertRaisesRegex(ValueError, "unsupported_input_path"):
+                    assemble(self.root, lock)
 
-    def test_reviewed_local_producer_change_uses_explicit_local_pin(self):
+    def test_missing_repeated_and_malformed_rows_are_rejected(self):
+        for change, reason in (
+            (lambda files: files.pop(), "unexpected_member_count"),
+            (lambda files: files.append(dict(files[0])), "duplicate_lock_member"),
+            (lambda files: files[0].update(path="producer/../x"), "unsupported_input"),
+            (lambda files: files[0].update(bytes=True), "invalid_member_pin"),
+            (lambda files: files[0].update(sha256="A" * 64), "invalid_member_pin"),
+            (lambda files: files[0].update(kind="shared"), "invalid_lock_row"),
+        ):
+            with self.subTest(reason=reason):
+                lock = copy.deepcopy(self.lock)
+                change(lock["files"])
+                with self.assertRaisesRegex(ValueError, reason):
+                    assemble(self.root, lock)
+
+    def test_a_lock_of_the_former_pin_is_rejected(self):
+        for change in ({"schema": 1}, {"source_commit": "a" * 40}):
+            with self.subTest(change=change):
+                with self.assertRaisesRegex(ValueError, "invalid_review_lock"):
+                    assemble(self.root, self.lock | change)
+
+    def test_a_link_is_not_a_source(self):
         target = self.root / "producer/hermes-plugin/tools.py"
-        local = b"reviewed local compatibility fix"
-        target.write_bytes(local)
-        self.rows[0]["local_bytes"] = len(local)
-        self.rows[0]["local_sha256"] = hashlib.sha256(local).hexdigest()
-        self.assertEqual(
-            assemble(self.root, self.shared, self.lock)["research-report/tools.py"],
-            local,
-        )
-        self.assertNotEqual(self.rows[0]["local_sha256"], self.rows[0]["sha256"])
-        target.write_bytes(local + b" tampered")
-        with self.assertRaisesRegex(ValueError, "source_digest_mismatch"):
-            assemble(self.root, self.shared, self.lock)
-        del self.rows[0]["local_bytes"]
-        with self.assertRaisesRegex(ValueError, "invalid_local_producer_pin"):
-            assemble(self.root, self.shared, self.lock)
-        self.rows[0].pop("local_sha256")
-        target.write_bytes(b"hermes-plugin/tools.py")
-        self.rows[1]["local_bytes"] = 1
-        self.rows[1]["local_sha256"] = "a" * 64
-        with self.assertRaisesRegex(ValueError, "invalid_local_producer_pin"):
-            assemble(self.root, self.shared, self.lock)
-
-    def test_unsafe_pins_and_name_collision_rejected(self):
-        self.rows.append(dict(self.rows[1], canonical_path="publisher/Tools.py"))
-        with self.assertRaisesRegex(ValueError, "member_collision"):
-            assemble(self.root, self.shared, self.lock)
-        self.rows[-1]["canonical_path"] = "publisher/../tools.py"
-        with self.assertRaisesRegex(ValueError, "unsupported_input"):
-            assemble(self.root, self.shared, self.lock)
+        target.unlink()
+        try:
+            target.symlink_to(self.root / "producer/publisher/attester.py")
+        except OSError:
+            self.skipTest("symbolic links are not permitted here")
+        with self.assertRaisesRegex(ValueError, "not_regular_or_oversize"):
+            assemble(self.root, self.lock)
 
 
 if __name__ == "__main__":

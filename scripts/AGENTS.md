@@ -51,8 +51,8 @@ Work outside this folder routes to its own folder router or the root router.
 - Do not export `MSYS_NO_PATHCONV=1` in a shell that runs Windows Python tests;
   set it only on a `wsl.exe` call.
 - Scripts that need `fcntl`, such as session capture, run on Linux or WSL only.
-- When `source-lock.json` or `producer/hermes-plugin/tools.py` changes, refresh
-  its pins in `scripts/lib/detect_secrets_policy.py`.
+- When a bundle member changes, run `python build_review_bundle.py --refresh-lock`,
+  then refresh the changed pins in `scripts/lib/detect_secrets_policy.py`.
 
 ## Boundaries
 
