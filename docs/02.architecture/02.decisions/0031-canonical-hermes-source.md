@@ -1,6 +1,6 @@
 ---
 title: "Keep the canonical Hermes source here"
-version: "0.1.0"
+version: "0.1.1"
 type: "sdlc/architecture-decision"
 status: "proposed"
 owner: "System Architect"
@@ -61,7 +61,7 @@ This repository becomes the canonical source of the plugin, the shared modules, 
 
 The user decided this on 2026-12-23 as the owner of both repositories. The matching decision in A is [PROD-ADR-0026](https://github.com/buenhyden/hy-home.docker/blob/a25cc96/docs/02.architecture/02.decisions/0026-hermes-source-home.md). This record stays `proposed` until the user approves the requirement or the architecture description that adopts it, because an accepted decision needs a current adopter. No file moves before that.
 
-The handover is one moment for all files: the merge of the change that brings them, WU3 of [SPEC-0078](../../03.specs/0078-hermes-source-move/spec.md). Until then `source-lock.json` and [ADR-0030](0030-pinned-shared-inputs.md) state who owns each file. After it this repository is canonical, and the files that remain in A are a frozen copy for rollback: a fix is applied in both places and recorded, until A removes them. This record approves no tag, release, installation or removal in A.
+The handover is one moment for all files: the merge of the change that brings them, WU3 of [SPEC-0079](../../03.specs/0079-hermes-source-move/spec.md). Until then `source-lock.json` and [ADR-0030](0030-pinned-shared-inputs.md) state who owns each file. After it this repository is canonical, and the files that remain in A are a frozen copy for rollback: a fix is applied in both places and recorded, until A removes them. This record approves no tag, release, installation or removal in A.
 
 #### Consequences
 

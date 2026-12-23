@@ -1,13 +1,13 @@
 ---
 title: "Move the Hermes source here"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/spec"
 status: "approved"
 owner: "System Architect"
 updated: "2026-12-23"
 layer: "specs"
-artifact_id: "SPEC-0078"
-initial_authorization: "SPEC-0078-TSK-0001"
+artifact_id: "SPEC-0079"
+initial_authorization: "SPEC-0079-TSK-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 
@@ -107,7 +107,7 @@ A moved test that fails, or a difference that nobody can explain, stops the move
 
 ###### Historical and Navigation
 
-Follows SPEC-0043, which imported the plugin files under a pin from A.
+Follows the cancelled SPEC-0043, which imported the plugin files under a pin from A. Git history keeps it at `7b86687`.
 
 ## 관계와 출처
 

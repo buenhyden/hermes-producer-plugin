@@ -1,14 +1,14 @@
 ---
 title: "Hermes source move plan"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/plan"
 status: "approved"
 owner: "System Architect"
 updated: "2026-12-23"
 layer: "specs"
-artifact_id: "SPEC-0078-PLAN-0001"
-parent_ids: ["SPEC-0078"]
-initial_authorization: "SPEC-0078-TSK-0001"
+artifact_id: "SPEC-0079-PLAN-0001"
+parent_ids: ["SPEC-0079"]
+initial_authorization: "SPEC-0079-TSK-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 
@@ -71,10 +71,10 @@ The user approved the matching package in A, SPEC-0005, on the same day. Its Tas
 
 | Work Unit | Task |
 | --- | --- |
-| WU1 | [SPEC-0078-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
-| WU2 | [SPEC-0078-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
-| WU3 | [SPEC-0078-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
-| WU4 | [SPEC-0078-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
+| WU1 | [SPEC-0079-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
+| WU2 | [SPEC-0079-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
+| WU3 | [SPEC-0079-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
+| WU4 | [SPEC-0079-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
 
 ###### Move scope
 
@@ -89,7 +89,7 @@ Target layout: the shared, Attester and Publisher modules join `producer/publish
 | `REUSE.toml`, `test_reuse_licensing.py` | MIT marks for what moves, and the end of the statement that the prompt is not MIT-licensed |
 | `.github/CODEOWNERS`, `.github/labeler.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/dependabot.yml`, `.github/dependency-policy.json` | The new paths and the three dependencies of the Attester |
 | `docs/00.workspace/03.process/0009-versioning.md`, `docs/99.templates/01.contracts/architecture-archive-contract.json` | The version rule for two components in R15 to R17, the object table and section 6; the end of the exception that names ADR-0030 |
-| `README.md`, `CONTRIBUTING.md`, `.github/repository-surface.md`, `docs/02.architecture/**`, `docs/01.requirements/0002-producer-local-adoption.md`, `docs/05.operations/03.runbooks/0001-producer-release-and-rollback.md`, SPEC-0043, `tests/template_contract/**` | Text and tests that name the pin, ADR-0030 or A as the source |
+| `README.md`, `CONTRIBUTING.md`, `.github/repository-surface.md`, `docs/02.architecture/**`, `docs/01.requirements/0002-producer-local-adoption.md`, `docs/05.operations/03.runbooks/0001-producer-release-and-rollback.md`, `tests/template_contract/**` | Text and tests that name the pin, ADR-0030 or A as the source |
 
 Changing the two files under `docs/00.workspace/` and `docs/99.templates/` and adding the dependencies need approval under [Approval Boundaries](../../00.workspace/04.quality/0001-approval-boundaries.md) R1 and R4. This plan does not give it.
 
@@ -123,7 +123,7 @@ Every member of `bash scripts/ws.sh validate --profile changed --base HEAD`. For
 
 ##### Evidence Plan
 
-Record commands and results in [SPEC-0078-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md). WU1 and WU2 get an independent review. WU3 and WU4 also get a security review, because they bring and release a signing program.
+Record commands and results in [SPEC-0079-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md). WU1 and WU2 get an independent review. WU3 and WU4 also get a security review, because they bring and release a signing program.
 
 #### Promotion Map
 
@@ -131,8 +131,8 @@ Record commands and results in [SPEC-0078-TSK-0001](01.tasks/tsk-0001-hermes-sou
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0001 | System Architect | [Keep the canonical Hermes source here](../../02.architecture/02.decisions/0031-canonical-hermes-source.md) | none | V-001 | [SPEC-0078-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
-| PROM-0002 | AC-0002 | Governance Architect | [Versioning](../../00.workspace/03.process/0009-versioning.md) | yes | V-002 | [SPEC-0078-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
+| PROM-0001 | AC-0001 | System Architect | [Keep the canonical Hermes source here](../../02.architecture/02.decisions/0031-canonical-hermes-source.md) | none | V-001 | [SPEC-0079-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
+| PROM-0002 | AC-0002 | Governance Architect | [Versioning](../../00.workspace/03.process/0009-versioning.md) | yes | V-002 | [SPEC-0079-TSK-0001](01.tasks/tsk-0001-hermes-source-move.md) |
 
 ###### Durable Meaning
 

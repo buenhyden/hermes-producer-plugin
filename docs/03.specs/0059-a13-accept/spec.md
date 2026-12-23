@@ -1,6 +1,6 @@
 ---
 title: "A13 consolidated derived-workspace governance acceptance"
-version: "1.0.1"
+version: "1.1.0"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
@@ -21,7 +21,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Goal
 
-Verify zero regressions across all governance contract tests (`SPEC-0044` through `SPEC-0058`), confirm governance ownership, skill discovery, dependency cooldown, cutover readiness, script inventory, workspace paths, and document readiness, and issue an honest `P17_READY` verdict distinguishing non-destructive derived finalization from excluded Git history reset.
+Verify zero regressions across all governance contract tests (`SPEC-0044` through `SPEC-0058`), confirm governance ownership, skill discovery, dependency cooldown, script inventory, workspace paths, and document readiness, and issue an honest `P17_READY` verdict distinguishing non-destructive derived finalization from excluded Git history reset.
 
 This Spec consolidates the A13-ACCEPT (18/19) acceptance evidence across all derived-applicable governance stages (`SPEC-0044` through `SPEC-0058`, PR #7 through PR #21) in `hermes-producer-plugin` (`main`), explicitly separating locally verified tests, hosted CI results, Template-only exclusions, and unobserved (`NOT_RUN`) boundaries.
 
@@ -37,7 +37,9 @@ Platform Engineer, repository owner, and `P17-FINAL-CUTOVER` (19/19, derived non
 
 ##### In Scope
 
-Scope: consolidated regression run over `tests/template_contract/` modules introduced in `SPEC-0044` through `SPEC-0058`, `docs_ownership.py`, `skill_discovery_guard.py`, `dependency_cooldown.py`, `cutover_readiness.py`, `contracts`, `workspace.py paths`, `script-inventory`, `doc-readiness`, `SPEC-0059`, `docs/03.specs/README.md` (`8.0.24`), and `docs/99.templates/registry.json` (`SPEC = 59`).
+Scope: consolidated regression run over `tests/template_contract/` modules introduced in `SPEC-0044` through `SPEC-0058`, `docs_ownership.py`, `skill_discovery_guard.py`, `dependency_cooldown.py`, `contracts`, `workspace.py paths`, `script-inventory`, `doc-readiness`, `SPEC-0059`, `docs/03.specs/README.md` (`8.0.24`), and `docs/99.templates/registry.json` (`SPEC = 59`).
+
+Scope change on 2026-12-23, approved by the user: the four modules that SPEC-0078 deletes and their four test modules leave AC-0001 and AC-0002. Nine of the 13 test modules remain.
 
 ##### Out of Scope
 
@@ -49,7 +51,7 @@ Excludes claiming live Antigravity host hook/skill execution (`observed_live: fa
 
 Follows `SPEC-0058` (`A12-PREPARE-CUTOVER`, `4f0a28e`). Preserves the user's explicit scope decision excluding Template-only `T01`, `T03`, `A11`, and `P17` Git commit/tag history reset (`Q01`).
 
-Consolidated test suite and governance validators exit 0 on the current `main` tree (`4f0a28e` + `SPEC-0059`). Unobserved runtime environments remain explicitly marked `NOT_RUN` / `observed_live: false`.
+Consolidated test suite and governance validators exit 0 on the `main` tree (`4f0a28e` + `SPEC-0059`), and the narrower criteria on the tree of SPEC-0078. Unobserved runtime environments remain explicitly marked `NOT_RUN` / `observed_live: false`.
 
 ##### Failure Behavior
 
@@ -59,23 +61,23 @@ Any test failure, ownership diagnostic, path violation, or readiness failure blo
 
 | Check ID | Guarantee | Input | Trust Boundary | Required When | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| CHK-001 | Consolidated governance unit and contract tests (SPEC-0044 through SPEC-0058) pass | 13 governance test modules | Local Python | Before P17 | V-001 |
-| CHK-002 | Governance ownership, skill discovery, dependency cooldown, cutover readiness, inventory, and contracts pass | Repository governance surfaces | Local repository | Before push/PR | V-002 |
+| CHK-001 | Consolidated governance unit and contract tests (SPEC-0044 through SPEC-0058) pass | Nine governance test modules | Local Python | Before P17 | V-001 |
+| CHK-002 | Governance ownership, skill discovery, dependency cooldown, inventory, and contracts pass | Repository governance surfaces | Local repository | Before push/PR | V-002 |
 | CHK-003 | Workspace paths, Prettier, doc-readiness, and lifecycle transitions pass | Changed files and repo corpus | Local repository | Before push/PR | V-003 |
 
 ##### Criteria
 
 | ID | Observable result | Requirement ID |
 | --- | --- | --- |
-| AC-0001 | All 13 governance test modules from `SPEC-0044`–`SPEC-0058` pass with 0 failures and 0 errors | REQ-0001-FR-0003 |
-| AC-0002 | `docs_ownership.py`, `skill_discovery_guard.py`, `dependency_cooldown.py`, `cutover_readiness.py`, `script-inventory`, and `contracts` exit 0 | REQ-0001-FR-0003 |
+| AC-0001 | The nine governance test modules that remain from `SPEC-0044`–`SPEC-0058` pass with 0 failures and 0 errors | REQ-0001-FR-0003 |
+| AC-0002 | `docs_ownership.py`, `skill_discovery_guard.py`, `dependency_cooldown.py`, `script-inventory`, and `contracts` exit 0 | REQ-0001-FR-0003 |
 | AC-0003 | `workspace.py paths`, `prettier`, `doc-readiness`, and `lifecycle_events.range_findings` exit 0 | REQ-0001-FR-0003 |
 
 ##### Verification Strategy
 
 | Verification ID | Acceptance ID | Observable evidence | Method | Test or evidence location |
 | --- | --- | --- | --- | --- |
-| V-001 | AC-0001 | Consolidated `unittest` run across all 13 governance test modules passes | Consolidated unit tests | [Owning Task](01.tasks/tsk-0001-a13-accept.md) |
+| V-001 | AC-0001 | Consolidated `unittest` run across the nine governance test modules passes | Consolidated unit tests | [Owning Task](01.tasks/tsk-0001-a13-accept.md) |
 | V-002 | AC-0002 | All governance guard CLIs, `script-inventory`, and `contracts` exit 0 | Selective CLI checks | [Owning Task](01.tasks/tsk-0001-a13-accept.md) |
 | V-003 | AC-0003 | `workspace.py paths`, `prettier`, `doc-readiness`, and `lifecycle_events.range_findings` exit 0 | Selective CLI checks | [Owning Task](01.tasks/tsk-0001-a13-accept.md) |
 
@@ -100,7 +102,6 @@ This package records the A13-ACCEPT (18/19) consolidated acceptance in `hermes-p
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Project Initialization Intake](../../01.requirements/0001-project-intake.md) | Owning requirement for consolidated governance acceptance. |
-| implements | [A12 derived-workspace cutover readiness and rehearsal guard](../0058-a12-prepare-cutover/spec.md) | Consumes A12 readiness baseline. |
 
 ### 외부 근거
 

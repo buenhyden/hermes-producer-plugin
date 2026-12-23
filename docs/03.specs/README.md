@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.44"
+version: "8.0.45"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -43,7 +43,6 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 
 | Path | Purpose |
 | --- | --- |
-| [0043-producer-local-adoption](./0043-producer-local-adoption/) | Producer 반입 Spec 패키지 초안 |
 | [0044-architecture-archive-contract](./0044-architecture-archive-contract/) | A02B 아키텍처·템플릿·아카이브 계약 구현 패키지 |
 | [0045-a01-reconcile](./0045-a01-reconcile/) | A01 파생 워크스페이스 거버넌스 정합화 기준선 Spec 패키지 |
 | [0046-a02-documents](./0046-a02-documents/) | A02 문서 책임·Antigravity native 경계 정합화 Spec 패키지 |
@@ -52,13 +51,9 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0049-a03-native](./0049-a03-native/) | A03 Antigravity 공급자 매트릭스 및 Task 질문 예산(2.0.0) Spec 패키지 |
 | [0050-a04-memory-sessions](./0050-a04-memory-sessions/) | A04 공유 메모리 상태 펜싱·목적 검사·TTL·Antigravity 이벤트 Spec 패키지 |
 | [0051-a04a-memory-layout](./0051-a04a-memory-layout/) | A04A 공유 메모리 3DB 배치 계약(2.0.0) 및 충돌 방지 Spec 패키지 |
-| [0052-a05-parallel-roles](./0052-a05-parallel-roles/) | A05 네이티브 병렬 WBS·쓰기 lease·세대 경계 Spec 패키지 |
 | [0053-a06-hooks](./0053-a06-hooks/) | A06 Antigravity hook 어댑터 및 3개 공급자 후크 역량 등록부 Spec 패키지 |
 | [0054-a07-skills](./0054-a07-skills/) | A07 3개 공급자 스킬 발견 계약·외부 키 차단·트리거 경계 Spec 패키지 |
-| [0055-a08-quality-git](./0055-a08-quality-git/) | A08 선택 품질 게이트·초기 루트·항상 종료 집계 Spec 패키지 |
 | [0056-a09-runners-bots](./0056-a09-runners-bots/) | A09 실행기 격리·의존성 대기 기간·봇 신뢰 경계 Spec 패키지 |
-| [0057-a10-forecast-observability](./0057-a10-forecast-observability/) | A10 3개 공급자 분위수 예측·안전 운영 로그 Spec 패키지 |
-| [0058-a12-prepare-cutover](./0058-a12-prepare-cutover/) | A12 파생 워크스페이스 전환 준비·리허설 경계 Spec 패키지 |
 | [0059-a13-accept](./0059-a13-accept/) | A13 파생 워크스페이스 거버넌스 통합 인수 및 P17 준비 판정 Spec 패키지 |
 | [0060-migrate-dot-workspace](./0060-migrate-dot-workspace/) | Q12 `_workspace`→`.workspace/**` 전면 전환 Spec 패키지 |
 | [0061-refresh-stage00-docs](./0061-refresh-stage00-docs/) | Stage 00(`docs/00.workspace`) 문서 최신화·충돌 해소·유지보수 템플릿 완결 Spec 패키지 |
@@ -78,7 +73,8 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0075-policy-rule-index](./0075-policy-rule-index/) | 승인 정책과 bootstrap의 규칙 표를 색인으로 축약 |
 | [0076-promotion-check-form](./0076-promotion-check-form/) | 완료 검사가 현재 Plan의 반영 기록 형식을 읽도록 수정 |
 | [0077-antigravity-push-guard](./0077-antigravity-push-guard/) | Antigravity에 Git 보호 훅 등록 |
-| [0078-hermes-source-move](./0078-hermes-source-move/) | Hermes 플러그인·공유 모듈·Attester의 정본을 이 저장소로 이전 |
+| [0078-cancel-unused-helpers](./0078-cancel-unused-helpers/) | 사용하지 않는 도우미 모듈 4개와 취소한 Spec 패키지 5개 제거 |
+| [0079-hermes-source-move](./0079-hermes-source-move/) | Hermes 플러그인·공유 모듈·Attester의 정본을 이 저장소로 이전 |
 | [AGENTS.md](./AGENTS.md) | AI 에이전트용 폴더 라우트 |
 | [CLAUDE.md](./CLAUDE.md) | Claude가 같은 폴더의 `AGENTS.md`를 읽게 하는 import |
 

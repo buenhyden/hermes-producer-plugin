@@ -1,14 +1,14 @@
 ---
 title: "Execute the Hermes source move"
-version: "1.0.0"
+version: "1.0.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "System Architect"
 updated: "2026-12-23"
 layer: "specs"
-artifact_id: "SPEC-0078-TSK-0001"
-parent_ids: ["SPEC-0078-PLAN-0001"]
-initial_authorization: "SPEC-0078-TSK-0001"
+artifact_id: "SPEC-0079-TSK-0001"
+parent_ids: ["SPEC-0079-PLAN-0001"]
+initial_authorization: "SPEC-0079-TSK-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 lifecycle: "active"
 ---
@@ -23,7 +23,7 @@ lifecycle: "active"
 
 ##### Objective and Parent
 
-Deliver WU1 to WU4 of [SPEC-0078-PLAN-0001](../plan.md).
+Deliver WU1 to WU4 of [SPEC-0079-PLAN-0001](../plan.md).
 
 ##### Inputs and Authority
 
@@ -41,15 +41,15 @@ The approval of the Spec and Plan rests on two instructions of that day. The use
 | --- | --- | --- |
 | Change kind | behavior | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
 | Review risk | high | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
-| Plan authority and execution scope | The write scope of each work unit | [SPEC-0078-PLAN-0001](../plan.md) |
+| Plan authority and execution scope | The write scope of each work unit | [SPEC-0079-PLAN-0001](../plan.md) |
 
 ###### Lifecycle Authorizations
 
 | Artifact | Path | Approving instruction | Authority | Evidence |
 | --- | --- | --- | --- | --- |
-| SPEC-0078 | draft -> approved | User instruction received on 2026-12-23: proceed with the first pull request, which holds the decision change and the Spec | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0078-hermes-source-move/01.tasks/tsk-0001-hermes-source-move.md |
-| SPEC-0078-PLAN-0001 | draft -> approved | User instruction received on 2026-12-23: proceed with the first pull request, which holds the decision change and the Spec | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0078-hermes-source-move/01.tasks/tsk-0001-hermes-source-move.md |
-| SPEC-0078-TSK-0001 | draft -> ready -> in-progress | User instruction received on 2026-12-23: proceed with the first pull request, which holds the decision change and the Spec | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0078-hermes-source-move/01.tasks/tsk-0001-hermes-source-move.md |
+| SPEC-0079 | draft -> approved | User instruction received on 2026-12-23: proceed with the first pull request, which holds the decision change and the Spec | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0079-hermes-source-move/01.tasks/tsk-0001-hermes-source-move.md |
+| SPEC-0079-PLAN-0001 | draft -> approved | User instruction received on 2026-12-23: proceed with the first pull request, which holds the decision change and the Spec | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0079-hermes-source-move/01.tasks/tsk-0001-hermes-source-move.md |
+| SPEC-0079-TSK-0001 | draft -> ready -> in-progress | User instruction received on 2026-12-23: proceed with the first pull request, which holds the decision change and the Spec | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0079-hermes-source-move/01.tasks/tsk-0001-hermes-source-move.md |
 
 #### Execution Log
 
@@ -64,6 +64,7 @@ The approval of the Spec and Plan rests on two instructions of that day. The use
 - ADR-0030 was a proposal and was never accepted, so ADR-0031 does not supersede it. It stays until WU3, because the build still uses the pin it describes.
 - REQ-0001 keeps its intake statement that the Attester is outside the project. REQ-0002 states the narrower current boundary: its source is inside, its operation is not.
 - The license decision names the Attester, the Publisher and the prompt. ADR-0031 extends it to the candidate validator and the contract fixtures, and WU2 names that extension to the user.
+- The first commit used SPEC-0078. `main` (`99130de`) had issued that number to another package and removed SPEC-0043, so this package became SPEC-0079 and dropped SPEC-0043 from the move scope.
 - WU2, WU3 and WU4 have not started.
 
 #### Verification Evidence
@@ -76,10 +77,13 @@ The approval of the Spec and Plan rests on two instructions of that day. The use
 | EVD-0002 | AC-0001 | WU1 | automated | The 128 contract modules that read a changed kind of document | Linux, Python 3.12 | `xargs -a modules.txt -P 4 -I{} python3 -m unittest {}` | 0 | PASS | 127 modules passed in one run. `test_docs_build` failed first and passed after the correction | true | EVD-0003 |
 | EVD-0003 | AC-0001 | WU1 | automated | `test_docs_build`, first run | Linux, Python 3.12 | `python3 -m unittest tests.template_contract.workspace.test_docs_build` | 1 | FAIL | A subsection of this Task held no content | true | none |
 | EVD-0004 | AC-0001 | WU1 | automated | The staged WU1 change before this row was written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base HEAD --stage author` | 0 | PASS | All 26 members passed | true | EVD-0003 |
+| EVD-0005 | AC-0001 | WU1 | automated | WU1 merged with `main` (`99130de`), first run | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base origin/main --stage author` | 1 | FAIL | `lifecycle-transitions` refused five documents whose version was not raised | true | none |
+| EVD-0006 | AC-0001 | WU1 | automated | The same merged state with the five versions raised, before these two rows were written | Linux, Python 3.12 | `bash scripts/ws.sh validate --profile changed --base origin/main --stage author` | 0 | PASS | All 26 members passed | true | EVD-0005 |
+| EVD-0007 | AC-0001 | WU1 | automated | Six contract modules that read the merged documents, before the versions were raised | Linux, Python 3.12 | `python3 -m unittest <module>` | 0 | PASS | Architecture, Spec package, negative fixture, rename event, topology and docs build modules | true | none |
 
 ##### Resolution Links
 
-EVD-0002 and EVD-0004 resolve EVD-0003. The other rows record no earlier failure.
+EVD-0002 and EVD-0004 resolve EVD-0003, and EVD-0006 resolves EVD-0005. The other rows record no earlier failure.
 
 #### Acceptance Decision
 
@@ -87,7 +91,7 @@ EVD-0002 and EVD-0004 resolve EVD-0003. The other rows record no earlier failure
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0004 | Waits for WU2 | none | System Architect | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0004; EVD-0006; EVD-0007 | Waits for WU2 | none | System Architect | none |
 | AC-0002 | undecided | pending | none | Waits for WU3 | none | Developer | none |
 | AC-0003 | undecided | pending | none | Waits for WU3 and WU4 | none | Developer | none |
 | AC-0004 | undecided | pending | none | Waits for WU4 | none | Platform Engineer | none |

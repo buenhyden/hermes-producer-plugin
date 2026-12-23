@@ -1,6 +1,6 @@
 ---
 title: "Research Producer local adoption requirements"
-version: "0.2.0"
+version: "0.2.1"
 type: "sdlc/requirement"
 status: "draft"
 owner: "Product Manager"
@@ -91,4 +91,4 @@ Inputs: REQ-0001 initialization, Rev 16, t_424c5727 attachments 614 and 615, and
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [Research Producer local adoption contract](../03.specs/0043-producer-local-adoption/spec.md) | Review the product boundary and supporting evidence together. |
+| requires | [Research Producer ingest boundary](../02.architecture/01.descriptions/0001-producer-ingest-boundary.md) | Review the product boundary with these requirements. |
