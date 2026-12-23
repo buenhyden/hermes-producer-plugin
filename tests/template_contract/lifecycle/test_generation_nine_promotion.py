@@ -47,6 +47,17 @@ None.
 """
 
 
+def common_receipt(rows: str) -> str:
+    """The same receipt in the common outer form of a current Task."""
+
+    front, body = receipt(rows).split("---\n## Handoff", 1)
+    return (
+        front
+        + "---\n## 내용 계약\n\n### 본문과 규칙\n\n#### Handoff"
+        + body.replace("\n### ", "\n##### ")
+    )
+
+
 PLAN_ROW = (
     f"| PRM-0097-01 | AC-0097-01 | Governance Architect | {TARGET} | none "
     "| contracts pass | SPEC-0097-TSK-0001 |\n"
@@ -58,6 +69,15 @@ def receipt_row(commit: str, *, target=TARGET, ident="PRM-0097-01") -> str:
         f"| {ident} | The rule | {target} | SDLC Stages | {commit} | yes "
         "| PASS | Docs Governance | none |\n"
     )
+
+
+PLAN_PATH = "docs/03.specs/0097-synthetic/plan.md"
+LINK = "[SDLC](../../00.workspace/03.process/0006-sdlc.md)"
+TASK_LINK = "[SPEC-0097-TSK-0001](01.tasks/tsk-0001-synthetic.md)"
+CURRENT_ROW = (
+    f"| PRM-0097-01 | AC-0001 | Governance Architect | {LINK} | none "
+    f"| V-001 | {TASK_LINK} |\n"
+)
 
 
 class GenerationNinePromotionTests(unittest.TestCase):
@@ -193,13 +213,13 @@ class GenerationNinePromotionTests(unittest.TestCase):
             [], plan_promotion.receipt_findings(eight, "", completed=True, root=None)
         )
 
-    def test_task_promotion_runs_the_generation9_cross_check(self) -> None:
+    def package_findings(self, plan_row: str, receipt_rows: str) -> list[str]:
         import task_promotion
 
         package = self.root / "docs/03.specs/0097-synthetic"
         (package / "01.tasks").mkdir(parents=True, exist_ok=True)
         (package / "plan.md").write_text(
-            plan(PLAN_ROW).replace(
+            plan(plan_row).replace(
                 'type: "sdlc/plan"',
                 'type: "sdlc/plan"\nartifact_id: "SPEC-0097-PLAN-0001"',
             ),
@@ -211,15 +231,100 @@ class GenerationNinePromotionTests(unittest.TestCase):
             "This Task promotes nothing.",
             "| Promotion ID | Durable contract | Promoted to | Where | Target Commit "
             "| Consumer Updated | Verification Result | Accepted By | Residual |\n"
-            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
-            + receipt_row(
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n" + receipt_rows,
+        )
+        (package / "01.tasks/tsk-0001-synthetic.md").write_text(task, encoding="utf-8")
+        return task_promotion.promotion_findings(self.root, package)
+
+    def test_task_promotion_runs_the_generation9_cross_check(self) -> None:
+        findings = self.package_findings(
+            PLAN_ROW,
+            receipt_row(
                 self.final, target="`docs/00.workspace/03.process/0007-sdlc-gates.md`"
             ),
         )
-        (package / "01.tasks/tsk-0001-synthetic.md").write_text(task, encoding="utf-8")
-        findings = task_promotion.promotion_findings(self.root, package)
         self.assertTrue(
             any("target differs from the Plan row" in i for i in findings), findings
+        )
+
+    # A common Plan links its target and Task and uses a Spec-local AC ID.
+    def current(self, row: str) -> list[str]:
+        return plan_promotion.receipt_findings(
+            plan(row),
+            receipt(receipt_row(self.final)),
+            completed=True,
+            root=self.root,
+            task_id="SPEC-0097-TSK-0001",
+            final=self.final,
+            plan_path=PLAN_PATH,
+        )
+
+    def test_current_form_passes(self) -> None:
+        self.assertEqual([], self.current(CURRENT_ROW))
+
+    def test_a_link_needs_the_path_of_its_plan(self) -> None:
+        findings = self.findings(CURRENT_ROW, receipt_row(self.final))
+        self.assertIn("Plan promotion PRM-0097-01 names no target document", findings)
+
+    def test_bad_links_are_rejected(self) -> None:
+        for link, expected in (
+            ("[SDLC](../../00.workspace/03.process/none.md)", "does not exist"),
+            ("[SDLC](../../../../outside.md)", "names no target document"),
+            ("[SDLC](https://example.com/0006-sdlc.md)", "names no target document"),
+            ("[SDLC](/docs/00.workspace/x.md)", "names no target document"),
+            (LINK + " and more", "names no target document"),
+        ):
+            with self.subTest(link=link):
+                findings = self.current(CURRENT_ROW.replace(LINK, link))
+                self.assertTrue(any(expected in i for i in findings), findings)
+
+    def test_a_receipt_task_link_must_name_its_own_file(self) -> None:
+        for link in (
+            "[SPEC-0097-TSK-0001](01.tasks/tsk-0002-synthetic.md)",
+            "[SPEC-0097-TSK-0002](01.tasks/tsk-0002-synthetic.md)",
+            "[SPEC-0097-TSK-0001](../0098-other/01.tasks/tsk-0001-synthetic.md)",
+        ):
+            with self.subTest(link=link):
+                findings = self.current(CURRENT_ROW.replace(TASK_LINK, link))
+                self.assertTrue(
+                    any("as its receipt Task" in i for i in findings), findings
+                )
+
+    def test_a_common_task_tests_its_commit_against_head(self) -> None:
+        for commit, reachable in ((self.final, True), (self.unrelated, False)):
+            with self.subTest(reachable=reachable):
+                findings = plan_promotion.receipt_findings(
+                    plan(CURRENT_ROW),
+                    common_receipt(receipt_row(commit)),
+                    completed=True,
+                    root=self.root,
+                    task_id="SPEC-0097-TSK-0001",
+                    plan_path=PLAN_PATH,
+                )
+                self.assertEqual(
+                    []
+                    if reachable
+                    else [
+                        f"receipt PRM-0097-01 target commit {commit} is not "
+                        "reachable from the Final candidate"
+                    ],
+                    findings,
+                )
+
+    def test_only_a_common_task_may_omit_its_final_candidate(self) -> None:
+        findings = plan_promotion.receipt_findings(
+            plan(PLAN_ROW),
+            receipt(receipt_row(self.final)),
+            completed=True,
+            root=self.root,
+            task_id="SPEC-0097-TSK-0001",
+        )
+        self.assertTrue(any("not reachable" in i for i in findings), findings)
+
+    def test_task_promotion_reads_the_current_plan_form(self) -> None:
+        findings = self.package_findings(CURRENT_ROW, receipt_row(self.final))
+        self.assertEqual(
+            [], [i for i in findings if "Plan promotion" in i or "receipt PRM" in i]
         )
 
 

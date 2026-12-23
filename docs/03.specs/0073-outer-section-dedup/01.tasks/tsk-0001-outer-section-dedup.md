@@ -1,8 +1,8 @@
 ---
 title: "Execute outer section deduplication"
-version: "1.0.1"
+version: "1.0.4"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Docs Governance"
 updated: "2026-12-23"
 layer: "specs"
@@ -37,7 +37,7 @@ User instruction received on 2026-12-23: clean up duplicated sections, titles an
 | --- | --- | --- |
 | Change kind | behavior | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
 | Review risk | medium | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
-| Plan authority and execution scope | Forms, current documents, four GitHub files and one test | [SPEC-0073-PLAN-0001](../plan.md) |
+| Plan authority and execution scope | Forms, current documents, the Documentation Protocol rule R83, four GitHub files and one test | [SPEC-0073-PLAN-0001](../plan.md) |
 
 ###### Lifecycle Authorizations
 
@@ -56,6 +56,7 @@ User instruction received on 2026-12-23: clean up duplicated sections, titles an
 3. **WU1, product documents:** The requirement, the architecture description, the decision and the runbook keep their limits on authority in the body. Two links to vulnerability reporting are gone from them, because they are not a source for these documents; the runbook keeps the link where it tells the reader to report.
 4. **WU1, headings:** The PR template, the security policy and the two issue forms use the English title alone. Guidance in both languages stays in the text.
 5. **WU2:** A test compares each outer section with the body titles that hold the same content. It reads no Spec Package. The same function was called by hand on the 93 documents of the Spec Packages, and it found no repeat.
+6. **WU1, lasting rule:** On the user instruction of 2026-12-23, Documentation Protocol states the rule in one sentence (section 4, R83), and the promotion of this package now names that policy.
 
 ##### Blockers and Decisions
 
@@ -78,10 +79,13 @@ User instruction received on 2026-12-23: clean up duplicated sections, titles an
 | EVD-0005 | AC-0002 | WU2 | automated | The Codex stand-in module on this change and on `main` (`3cc92c5`) | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.runtime.test_parallel_codex_standin` | 1 | FAIL | Both failed with `aggregate execution capacity is reserved`, while the shared pool held two reservations | false | none |
 | EVD-0006 | AC-0001 | WU1 | review | The change after two corrections | Independent code reviewer, read-only | review | n/a | PASS | No semantic finding is open. The reviewer asked for the evidence rows of this table | true | none |
 | EVD-0007 | AC-0001 | WU1 | automated | The staged change of commit `d882855`, run by the pre-commit hook | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every member of the changed profile passed | true | none |
+| EVD-0008 | AC-0002 | WU2 | review | The test, EVD-0001, EVD-0002 and the new promotion target | Independent code reviewer, read-only | review | n/a | PASS | Approve. The test supports the criterion for its fixed title map, both rows observe the same guarantee, and Documentation Protocol is the right target | true | none |
+| EVD-0009 | AC-0002 | WU2 | automated | The 46 document contract modules that read the policy, the Registry or the Spec Packages, with rule R83 in place | WSL Ubuntu, Python 3.12 | `python3 -m unittest <module>` | 0 | PASS | All 46 modules exited 0 | true | none |
+| EVD-0010 | AC-0001 | WU1 | automated | The staged change of commit `69518f7`, which adds R83, run by the pre-commit hook | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every selected member passed | true | none |
 
 ##### Resolution Links
 
-EVD-0002 resolves EVD-0001.
+EVD-0002 resolves EVD-0001. The independent review in EVD-0008 covers both.
 
 #### Acceptance Decision
 
@@ -89,12 +93,12 @@ EVD-0002 resolves EVD-0001.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | Await the repository owner | none | Docs Governance | none |
-| AC-0002 | undecided | pending | none | Await the repository owner | none | Docs Governance | none |
+| AC-0001 | accept | accepted | EVD-0006; EVD-0007; EVD-0010 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Docs Governance | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0003; EVD-0004; EVD-0008; EVD-0009 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Docs Governance | none |
 
 ##### Remaining Conditions
 
-The hosted PR checks, the merge, and the decision of the repository owner on the two criteria.
+None. The PR checks passed, and PR #44 merged as `b4895ec5f63941ccbb55341f57b4f04702657759`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. On the user instruction of 2026-12-23, PR #50 added R83 and merged as `858e267801eb7c09a57cc206dc98d53d4e7fface`.
 
 #### Handoff
 
@@ -102,11 +106,11 @@ The hosted PR checks, the merge, and the decision of the repository owner on the
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | An outer section never repeats a body section | `docs/99.templates/README.md` | Common outer | pending PR merge | not-needed | Pending | none | Review |
+| PROM-0001 | An outer section never repeats a body section | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Section 4, R83 | `858e267801eb7c09a57cc206dc98d53d4e7fface` | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-The repository owner decides acceptance.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

@@ -1,8 +1,8 @@
 ---
 title: "Execute prompt contract economy"
-version: "1.0.1"
+version: "1.0.3"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Governance Architect"
 updated: "2026-12-23"
 layer: "specs"
@@ -75,10 +75,11 @@ User instruction received on 2026-12-23: analyze the prompts under .agents/promp
 | EVD-0003 | AC-0002 | WU2 | automated | 141 runtime, workspace, document and prompt consumer modules; the three that timed out on the busy host run again alone | WSL Ubuntu, Python 3.12 | `python3 -m unittest <module>` | 0 | PASS | 138 modules passed at once and three passed alone | true | none |
 | EVD-0004 | AC-0001 | WU1 | review | The prompt contracts, the dispatch draft, the test and this package | Independent code reviewer, read-only | review | n/a | PASS | Approve. Its one finding on the promotion target and its wording advice are applied | true | none |
 | EVD-0005 | AC-0001 | WU1 | automated | The staged change of commit `6d25217`, run by the pre-commit hook | Windows, Python 3.12 | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every member of the changed profile passed | true | none |
+| EVD-0006 | AC-0002 | WU2 | review | The dispatch draft and its test before the commit of PR #45 | Independent code reviewer, read-only | review | n/a | PASS | The review in EVD-0004 also covered this Work Unit; its result is recorded here on 2026-12-23 for the criterion | true | none |
 
 ##### Resolution Links
 
-EVD-0002 resolves EVD-0001.
+EVD-0002 resolves EVD-0001. The independent review in EVD-0006 covers EVD-0001 and EVD-0002.
 
 #### Acceptance Decision
 
@@ -86,12 +87,12 @@ EVD-0002 resolves EVD-0001.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | none | Await the repository owner | none | Governance Architect | none |
-| AC-0002 | undecided | pending | none | Await the repository owner | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0004; EVD-0005 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0003; EVD-0006 | Every required check passed, and the user accepted this package on 2026-12-23 | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The hosted PR checks, the merge, and the decision of the repository owner on the two criteria.
+None. The PR checks passed, and PR #45 merged as `fc05c15234bfcab21f7bb75abcdcc8a7b560a919`. On 2026-12-23 the user approved SPEC-0071 to SPEC-0074. The Task is completed after SPEC-0076 made the completion check read the Plan form that this package uses.
 
 #### Handoff
 
@@ -99,11 +100,11 @@ The hosted PR checks, the merge, and the decision of the repository owner on the
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | The dispatch draft lists every field of the scoped task contract | `.agents/prompts/scoped-task.md` | Related Documents | pending PR merge | `scripts/harness/dispatch-subagent.sh` | Pending | none | Review |
+| PROM-0001 | The dispatch draft lists every field of the scoped task contract | `.agents/prompts/scoped-task.md` | Related Documents | `fc05c15234bfcab21f7bb75abcdcc8a7b560a919` | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-The repository owner decides acceptance.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

@@ -1,6 +1,6 @@
 ---
 title: "Derived contract suite and agent template plan"
-version: "1.0.1"
+version: "1.1.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
@@ -42,11 +42,11 @@ Stop and report a failing check or a change that needs a new policy decision.
 
 Work runs on branch `fix/derived-contract-tests-and-agent-template` from `main` (`0c0ed11`).
 
-The user's instructions of 2026-12-22 to add the four `scripts/AGENTS.md` notes and to handle the Linux tests and the Claude agent template.
+The user's instructions of 2026-12-22 to add the four `scripts/AGENTS.md` notes and to handle the Linux tests and the Claude agent template, and the instruction of 2026-12-23 to state the rule in Provider Support.
 
 ##### Shared Resources
 
-`docs/99.templates/**`, `docs/01.requirements/README.md`, `docs/03.specs/**`, `.claude/agents/**`, `scripts/**` and `tests/template_contract/**`.
+`docs/99.templates/**`, `.agents/governance/provider-support.md`, `docs/01.requirements/README.md`, `docs/03.specs/**`, `.claude/agents/**`, `scripts/**` and `tests/template_contract/**`.
 
 #### Work Breakdown
 
@@ -54,7 +54,7 @@ The user's instructions of 2026-12-22 to add the four `scripts/AGENTS.md` notes 
 | --- | --- | --- | --- | --- | --- | --- |
 | WU1 | Add the environment notes and correct the Stage 01 index | none | Governance Architect | `scripts/AGENTS.md`, `docs/**` | AC-0001 | V-001 |
 | WU2 | Repair the failing contract modules and the defects behind them | none | QA Inspector | `scripts/lib/**`, `tests/template_contract/**` | AC-0002 | V-002 |
-| WU3 | Add the role instruction to the Claude agent template and regenerate | none | Governance Architect | `docs/99.templates/**`, `.claude/agents/**` | AC-0003 | V-003 |
+| WU3 | Add the role instruction to the Claude agent template and its policy, and regenerate | none | Governance Architect | `docs/99.templates/**`, `.claude/agents/**`, `.agents/governance/provider-support.md` | AC-0003 | V-003 |
 
 ##### Work Units
 
@@ -94,11 +94,11 @@ Record commands and results in [SPEC-0069-TSK-0001](01.tasks/tsk-0001-derived-co
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0003 | Governance Architect | [Claude agent template](../../99.templates/02.templates/92.runtime/claude-agent.template.md) | The 18 generated Claude agents | V-003 | [SPEC-0069-TSK-0001](01.tasks/tsk-0001-derived-contract-suite-and-agent-template.md) |
+| PROM-0001 | AC-0003 | Governance Architect | [Provider Support Matrix](../../../.agents/governance/provider-support.md) | The 18 generated Claude agents | V-003 | [SPEC-0069-TSK-0001](01.tasks/tsk-0001-derived-contract-suite-and-agent-template.md) |
 
 ###### Durable Meaning
 
-The template and `scripts/AGENTS.md` hold the lasting text; this package holds only the change record.
+Provider Support holds the lasting rule (Provider Mapping), and the template and the 18 generated agents carry the instruction. `scripts/AGENTS.md` holds the environment notes of WU1. The first target was the template. It changed on 2026-12-23, because a package does not promote into Stage 99.
 
 ##### Consumer Updates
 
