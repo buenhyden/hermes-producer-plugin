@@ -339,6 +339,7 @@ jobs:
           tests.template_contract.delivery.test_native_push_guard.StdinValidationTests
           tests.template_contract.delivery.test_ci_quality_declarations
           tests.template_contract.delivery.test_run_producer_tests
+          tests.template_contract.runtime.test_portable_runtime
 
   pre-commit:
     name: Pre-commit Checks / 정적 분석 및 포맷팅
