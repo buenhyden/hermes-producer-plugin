@@ -1,8 +1,8 @@
 ---
 title: "Execute policy conflict resolution and derived test repair"
-version: "1.0.4"
+version: "1.0.5"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Governance Architect"
 updated: "2026-12-23"
 layer: "specs"
@@ -53,15 +53,16 @@ The user chose, on 2026-12-22: archive only bodies needed as evidence; move the 
 
 1. **WU1:** Aligned the archive rule in the Documentation Protocol, Template Document Lifecycle, Stage 02 and Stage 98; removed R34, `release_projection.py`, its caller and its test; excluded direct tag creation and release publication from the standing delegation.
 2. **WU2:** Capture now writes to `.workspace-memory/` and reports a leftover `.workspace-capture/`; the analysis and memory scripts use the same directory; the memory quota skips the sibling store files by name.
-3. **WU3:** `task_resolution.py` compared a Windows path with the forward-slash path that Git prints, so Task history always read as unavailable on Windows; it now compares POSIX forms. Tests no longer reopen an open temporary file, delete a read-only object or remove a directory that a cached Git process still uses. Tests with old file names or keys follow the current ones, and tests bound to template-only documents are skipped by `derived_workspace.py`.
+3. **WU3:** `task_resolution.py` compared a Windows path with the forward-slash path that Git prints, so Task history always read as unavailable on Windows; it now compares POSIX forms. Tests no longer reopen an open temporary file, delete a read-only object or remove a directory that a cached Git process still uses. Tests with old file names or keys follow the current ones, and tests bound to template-only documents are skipped by `derived_workspace.py`. A run of 2026-12-23 still printed one Windows cleanup error of a cached Git process at exit; it does not change a result.
 4. **WU4:** Configured the Claude and Codex role models and regenerated the agents; mapped Antigravity classes to concrete models. The Git delivery guard crashed on Windows because it used `SIGALRM`, so it blocked nothing there; a bounded thread now carries the deadline. The SessionStart report compared two spellings of one Windows path and always failed; it now resolves both. Direct tag and release commands moved from `allow` to `ask`. Corrected the Skill discovery and hook registries, the repository name in 33 agent documents, and outdated README statements.
 
 ##### Blockers and Decisions
 
 - The remote branch `docs/router-folder-names` was already gone when the approved deletion ran. Its local copy, at `654968d`, was deleted after its content was found equal to `main`. PR #37 still serves that commit.
 - Generation-9 package fixtures copy template package SPEC-0097, which this repository does not hold, so those tests are skipped rather than rebuilt.
-- About 28 contract modules outside this scope also fail on unmodified `main` on Linux. They are reported to the user; WU4 repairs only those that check the agent surface.
+- When this change was made, about 28 contract modules outside this scope also failed on unmodified `main` on Linux; SPEC-0069 repaired them. They are reported to the user; WU4 repairs only those that check the agent surface.
 - Model sources read on 2026-12-22: [Codex models](https://learn.chatgpt.com/docs/models), [Claude Code model configuration](https://code.claude.com/docs/en/model-config) and [Antigravity models](https://antigravity.google/docs/models/). `agy models` listed the Antigravity identifiers for this account on the same day. Account access for Claude and Codex, and a live invocation of any configured model, are unobserved. The user rejected tier words such as `pro` as model names, so Provider Support maps each class to a concrete Antigravity model; the personal Antigravity settings are unchanged. The user confirmed a Claude plan of Max or above and chose the top tier of each provider for the reasoning class: Claude Fable and Gemini Carbon, beside GPT-6.3 Astra. After the user reported a wrong Codex mapping, the bounded class moved from GPT-6 Luna to GPT-6.1 Terra, which OpenAI recommends for writing, and superseded and retired models joined the excluded list. On this machine the Codex CLI 0.179.0 offered only the Luna models, so the other Codex agents may not start on this account.
+- **RED exemption, approved by the user on 2026-12-23.** Reason: the failures before the change were seen but not recorded as evidence rows. Owner: Governance Architect. Alternate evidence: EVD-0014 shows the failure on the commit before the change, EVD-0015 shows the pass on `main`, and EVD-0016 reviews both. The runs were made on 2026-12-23, after the change, in one clone and with the same command. The compared revisions also contain the later pull requests up to #49. The rows cover WU3; for WU2 and WU4 the exemption has no alternate failure run, only the passing rows and the reviews.
 
 #### Verification Evidence
 
@@ -82,10 +83,13 @@ The user chose, on 2026-12-22: archive only bodies needed as evidence; move the 
 | EVD-0011 | AC-0003 | WU3 | automated | The two modules whose skips the review narrowed | Windows, Python 3.12 | `python -m unittest tests.template_contract.documents.test_decision_reachability tests.template_contract.documents.test_requirement_downstream` | 0 | PASS | 26 tests ran. A skip now covers only the part that needs the absent document | true | none |
 | EVD-0012 | AC-0003 | WU3 | automated | The two modules whose skips the review narrowed | WSL Ubuntu, Python 3.12 | `python3 -m unittest tests.template_contract.documents.test_decision_reachability tests.template_contract.documents.test_requirement_downstream` | 0 | PASS | 26 tests ran. A skip now covers only the part that needs the absent document | true | none |
 | EVD-0013 | AC-0003 | WU3 | review | The test changes of PR #38 and the current 30 modules | Independent code reviewer, read-only | review | n/a | PASS | Approve. No assertion was removed. The reviewer found two skips that were too wide and one without a name, and all three are corrected | true | none |
+| EVD-0014 | AC-0003 | WU3 | automated | RED, observed after the change: the 30 modules on `051baf4`, the commit before PR #38 | Windows, Python 3.12 | `xargs -a modules.txt -P 8 -I{} python -m unittest {}` | 123 | FAIL | All 30 modules failed | true | none |
+| EVD-0015 | AC-0003 | WU3 | automated | The 30 modules in the same clone on `main` `1deb6f3` | Windows, Python 3.12 | `xargs -a modules.txt -P 8 -I{} python -m unittest {}` | 0 | PASS | All 30 modules exited 0. 66 of 378 tests were skipped for absent template documents or history, and two modules ran only skips | true | EVD-0014 |
+| EVD-0016 | AC-0003 | WU3 | review | The exemption, EVD-0014, EVD-0015 and their raw output | Independent code reviewer, read-only | review | n/a | PASS | Approve. The output supports both rows. The reviewer asked for the skip counts and the limits that the exemption now states | true | none |
 
 ##### Resolution Links
 
-No recorded failure is resolved by a later row. The review found the former store path in `scripts/README.md`, and the unconditional archive move in the index row R55 of the Documentation Protocol and in the incident index. It also found that no row shows the contract modules on Linux at this revision; EVD-0009 adds that run.
+EVD-0015 resolves EVD-0014. The independent review in EVD-0016 covers both. No other failure is recorded. The earlier review found the former store path in `scripts/README.md`, and the unconditional archive move in the index row R55 of the Documentation Protocol and in the incident index. It also found that no row shows the contract modules on Linux at this revision; EVD-0009 adds that run.
 
 #### Acceptance Decision
 
@@ -95,12 +99,12 @@ No recorded failure is resolved by a later row. The review found the former stor
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | accept | accepted | EVD-0005; EVD-0008 | SPEC-0071 corrected the texts that kept the former rules, and the review confirmed them | Repository owner | Governance Architect | none |
 | AC-0002 | accept | accepted | EVD-0001; EVD-0006 | The ten capture, analysis and memory modules passed on Linux | Repository owner | Governance Architect | none |
-| AC-0003 | accept | accepted | EVD-0002; EVD-0009; EVD-0010; EVD-0011; EVD-0012; EVD-0013 | The 30 modules pass on both systems, and the review confirmed the skips | Repository owner | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0002; EVD-0009; EVD-0010; EVD-0011; EVD-0012; EVD-0013; EVD-0015; EVD-0016 | The 30 modules pass on both systems, and the review confirmed the skips | Repository owner | Governance Architect | none |
 | AC-0004 | accept | accepted | EVD-0003; EVD-0004; EVD-0007 | The agent-surface modules passed, and the generated agents matched their sources. SPEC-0070 later changed the model mapping | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The PR checks passed, and PR #38 merged as `0c0ed11fb73e75e02e068d36acb16eed2f1d160b`. On 2026-12-22 the user instructed the review and approval of this package. AC-0003 is accepted under that instruction after the review of 2026-12-23. The Task stays `in-progress`: it is a behavior Task, and its evidence has no recorded RED row, which completion requires. The failures seen before the change are described only in prose, and no row is added afterwards to replace them.
+None. The PR checks passed, and PR #38 merged as `0c0ed11fb73e75e02e068d36acb16eed2f1d160b`. On 2026-12-22 the user instructed the review and approval of this package. AC-0003 is accepted under that instruction after the review of 2026-12-23. On 2026-12-23 the user approved the RED exemption that Blockers and Decisions records.
 
 #### Handoff
 
@@ -115,7 +119,7 @@ The PR checks passed, and PR #38 merged as `0c0ed11fb73e75e02e068d36acb16eed2f1d
 
 ##### Next Owner
 
-Governance Architect keeps the Task until a RED disposition is approved.
+None. New work gets a new Task.
 
 ## 관계와 출처
 
