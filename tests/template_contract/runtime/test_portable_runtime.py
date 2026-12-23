@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import os
+import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
@@ -72,6 +76,83 @@ class PortableRuntimeTests(unittest.TestCase):
                 workspace_platform.release_file_lock(fd)
                 os.close(fd)
             self.assertTrue(validation_env_support.lock_free(lock_dir))
+
+    def test_shared_locks_coexist_and_exclude_a_writer(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            hold = validation_env_support.hold_lock
+            readers = [hold(Path(td), exclusive=False) for _ in range(2)]
+            try:
+                self.assertNotIn(None, readers)
+                self.assertIsNone(hold(Path(td)))
+            finally:
+                for fd in filter(None, readers):
+                    os.close(fd)
+            writer = hold(Path(td))
+            self.assertIsNotNone(writer)
+            try:
+                self.assertIsNone(hold(Path(td), exclusive=False))
+            finally:
+                os.close(writer)
+
+    def test_blocking_lock_outlasts_ten_seconds(self) -> None:
+        # msvcrt.LK_LOCK gives up after ten attempts, one second apart.
+        with tempfile.TemporaryDirectory() as td:
+            held = validation_env_support.hold_lock(Path(td))
+            threading.Timer(12, os.close, (held,)).start()
+            started = time.monotonic()
+            lock = Path(td) / validation_env_support.LOCK_FILE
+            with workspace_platform.advisory_file_lock(lock, blocking=True):
+                self.assertGreater(time.monotonic() - started, 11)
+
+    @unittest.skipUnless(os.name == "nt", "Windows error codes")
+    def test_only_contention_counts_as_a_held_lock(self) -> None:
+        with (
+            tempfile.TemporaryDirectory() as td,
+            mock.patch.object(workspace_platform, "_kernel") as kernel,
+            mock.patch.object(workspace_platform.ct, "get_last_error", return_value=5),
+        ):
+            kernel.LockFileEx.return_value = 0
+            with self.assertRaises(PermissionError):
+                validation_env_support.hold_lock(Path(td))
+
+    @unittest.skipUnless(os.name == "nt", "Windows access control lists")
+    def test_private_dir_refuses_a_folder_others_can_open(self) -> None:
+        def icacls(path: Path, *args: str) -> None:
+            subprocess.run(
+                ["icacls", str(path), *args], check=True, capture_output=True
+            )
+
+        with tempfile.TemporaryDirectory() as td:
+            made = validation_env_support.private_dir(Path(td) / "made")
+            self.assertEqual(made, validation_env_support.private_dir(made))
+            for sid in ("S-1-1-0", "S-1-5-11", "S-1-5-32-545"):
+                with self.subTest(sid=sid):
+                    icacls(made, "/grant", f"*{sid}:(RX)")
+                    with self.assertRaises(validation_env_support.EnvError) as caught:
+                        validation_env_support.private_dir(made)
+                    self.assertEqual("ENV_UNSAFE", caught.exception.code)
+                    icacls(made, "/remove", f"*{sid}")
+                    validation_env_support.private_dir(made)
+            link = Path(td) / "junction"
+            subprocess.run(
+                ["cmd", "/c", "mklink", "/J", str(link), str(made)],
+                check=True,
+                capture_output=True,
+            )
+            with self.assertRaises(validation_env_support.EnvError):
+                validation_env_support.private_dir(link)
+
+    @unittest.skipUnless(os.name == "nt", "Windows access control lists")
+    def test_private_dir_refuses_a_foreign_owner(self) -> None:
+        # The access list of a new folder names no user, so only its owner can fail.
+        with tempfile.TemporaryDirectory() as td:
+            made = validation_env_support.private_dir(Path(td) / "made")
+            if workspace_platform.ct.windll.shell32.IsUserAnAdmin():
+                self.skipTest("an elevated user creates folders for Administrators")
+            with mock.patch.object(
+                workspace_platform, "_current_user_sid", return_value="S-1-5-21-1-1-1-1"
+            ):
+                self.assertFalse(workspace_platform.windows_path_is_private(made))
 
     def test_three_os_scheduler_renders_declarative_plans_without_auto_register(
         self,
