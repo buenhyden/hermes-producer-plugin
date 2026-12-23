@@ -132,14 +132,16 @@ def atomic_json(path: Path, data: dict) -> None:
     temporary = Path(name)
     try:
         temporary.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-        with temporary.open("rb") as handle:
+        # Windows syncs only a writable handle, and it cannot open a directory to sync.
+        with temporary.open("r+b") as handle:
             os.fsync(handle.fileno())
         os.replace(temporary, path)
-        directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
-        try:
-            os.fsync(directory)
-        finally:
-            os.close(directory)
+        if os.name != "nt":
+            directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
     finally:
         temporary.unlink(missing_ok=True)
 
