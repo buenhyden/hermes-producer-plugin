@@ -2,8 +2,8 @@
 """Antigravity native hook JSON adapter (A06-HOOKS / D03 §3 / D06).
 
 Emits strictly valid native JSON on stdout (no stray prose), never uses
-`auto_approve` or `permissionOverrides`, denies the two delivery limits and
-stale-generation or malformed PreToolUse inputs, returns `{}` on PostToolUse,
+`auto_approve` or `permissionOverrides`, denies the two delivery limits,
+malformed PreToolUse inputs and a command it cannot read, returns `{}` on PostToolUse,
 and returns `{"decision": "stop"}` on Stop.
 """
 
@@ -18,8 +18,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 from memory_state_guard import (  # noqa: E402
     StoreGuardError,
-    StoreIdentity,
-    admit_write,
     normalize_antigravity_event,
 )
 
@@ -72,12 +70,14 @@ def _delivery_decision(command: str, cwd: str) -> tuple[str, str] | None:
 def _check_command_guard(
     tool_call: dict[str, object], cwd: str
 ) -> tuple[str, str] | None:
+    # .agents/hooks.json sends terminal commands only, so each call must hold one.
     args = tool_call.get("args")
     if not isinstance(args, dict):
-        return None
-    command = args.get("CommandLine") or args.get("command") or ""
-    if not isinstance(command, str):
-        return None
+        args = {}
+    found = [args[key] for key in ("CommandLine", "command") if key in args]
+    command = found[0] if len(found) == 1 else None
+    if not isinstance(command, str) or not command.strip():
+        return "deny", "the terminal command cannot be read"
     where = args.get("Cwd", args.get("cwd", ""))
     # An unreadable directory becomes one that does not exist, which asks.
     where = str(Path(cwd, where)) if isinstance(where, str) else "\0"
@@ -85,11 +85,7 @@ def _check_command_guard(
 
 
 def handle_hook_bytes(
-    raw: bytes,
-    *,
-    canonical_workspace_root: Path,
-    store_identity: StoreIdentity | None = None,
-    writer_generation: int | None = None,
+    raw: bytes, *, canonical_workspace_root: Path
 ) -> dict[str, object]:
     """Evaluate a raw Antigravity hook stdin payload and return native JSON output."""
     try:
@@ -108,21 +104,6 @@ def handle_hook_bytes(
         if event_name == "Stop":
             return {"decision": "stop"}
         return {"decision": "deny", "reason": f"{exc.code}: {exc}"}
-
-    if store_identity is not None and writer_generation is not None:
-        try:
-            admit_write(
-                store_identity,
-                writer_workspace_id=store_identity.workspace_id,
-                writer_generation=writer_generation,
-                operation=str(event_name),
-            )
-        except StoreGuardError as exc:
-            if event_name == "PostToolUse":
-                return {}
-            if event_name == "Stop":
-                return {"decision": "stop"}
-            return {"decision": "deny", "reason": f"{exc.code}: {exc}"}
 
     if event_name == "PreToolUse":
         tool_call = payload.get("toolCall")

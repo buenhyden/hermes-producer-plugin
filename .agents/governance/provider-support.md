@@ -1,10 +1,10 @@
 ---
 title: "Provider Support Matrix"
-version: "8.6.0"
+version: "8.6.1"
 type: "governance/provider"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 scope: {"subject": "hermes-producer-plugin provider support", "layer": "provider"}
 ---
 # Provider Support Matrix
@@ -80,7 +80,7 @@ evidence named in Gaps and Fallbacks.
 | Codex | `.agents/skills/*/SKILL.md` | Skills read from `.agents/skills` up to the repository root | adopted as the common Skill source |
 | Codex | `agents/openai.yaml` in a Skill | display and `allow_implicit_invocation` metadata | generated; implicit invocation off |
 | Antigravity | `AGENTS.md` (workspace root) | workspace root instructions loaded up to repository root; nested `docs/**/AGENTS.md` are not auto-rediscovered on file access | adopted as the common entrypoint; nested folder routing requires explicit root routing |
-| Antigravity | native `hooks.json` under `.agents/` | official events `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` | adapter implemented (`scripts/harness/antigravity-hook-adapter.py`, `A06-HOOKS`); it takes the two delivery limits from the Claude guard, in the stricter of the POSIX and PowerShell readings and in the directory that the command names; `.agents/hooks.json` registers it for `PreToolUse` on `run_command` only. By the [hook documentation](https://antigravity.google/docs/hooks), Antigravity ignores a hook that fails, times out or is not trusted, so the guard fails open there, and the native pre-push guard stays the backstop. The documentation does not name the directory in which a hook runs; the relative command needs the workspace root, so open the repository root, not a subfolder, as the workspace. Live runtime `NOT_RUN` |
+| Antigravity | native `hooks.json` under `.agents/` | official events `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` | adapter implemented (`scripts/harness/antigravity-hook-adapter.py`, `A06-HOOKS`); it takes the two delivery limits from the Claude guard, in the stricter of the POSIX and PowerShell readings and in the directory that the command names, and it denies a terminal call whose command it cannot read; `.agents/hooks.json` registers it for `PreToolUse` on `run_command` only. By the [hook documentation](https://antigravity.google/docs/hooks), Antigravity ignores a hook that fails, times out or is not trusted, so the guard fails open there, and the native pre-push guard stays the backstop. The documentation does not name the directory in which a hook runs; the relative command needs the workspace root, so open the repository root, not a subfolder, as the workspace. Live runtime `NOT_RUN` |
 | Antigravity | `.agents/rules/*.md` and `.agents/agents/*.md` | provider-native rules (explicit `trigger`) and subagent definitions | planned (`A06-HOOKS`); native-asset syntax preserved without common Markdown envelope |
 | Antigravity | `.agents/skills/*/SKILL.md` | Skills discovered under `.agents/skills/` | shared common Skill source; live Antigravity loading requires separate observation |
 

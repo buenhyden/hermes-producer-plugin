@@ -1,10 +1,10 @@
 ---
 title: "Implement A06-HOOKS Antigravity adapter and capability registry"
-version: "1.0.2"
+version: "1.1.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0053-TSK-0001"
 parent_ids: ["SPEC-0053-PLAN-0001"]
@@ -51,6 +51,7 @@ Platform Engineer executes WU1 under the user's explicit 2026-12-13 instruction 
 
 1. Implemented `scripts/harness/antigravity-hook-adapter.py` enforcing strict JSON parsing (`<= 1 MiB`, no duplicate keys), generation/state fencing, `PreToolUse` allow/deny on forbidden delivery commands (`git push --force`, `-f`, `gh pr merge --admin`) without permission escalation keys, `{}` on `PostToolUse`, and `{"decision": "stop"}` on `Stop`.
 2. Created `.agents/governance/hook-capability-registry.json` (`1.0.0`, `observed_live: false`), activated `PROVIDER-ANTIGRAVITY` in `docs/99.templates/01.contracts/governance-ownership.json`, updated `.agents/governance/README.md` (`4.0.3`) and `scripts/README.md` (`3.2.14`), and added `tests/template_contract/runtime/test_antigravity_hook_adapter.py`.
+3. On 2026-12-24, changed the adapter to deny a terminal call whose command it cannot read, removed the generation fencing from it, and corrected the tests, the Spec, the Plan, Provider Support and `scripts/README.md`.
 
 ##### Blockers and Decisions
 
@@ -61,8 +62,8 @@ Live host Antigravity hook invocation remains explicitly `observed_live: false` 
 - **Promotion.** The former target is an index and states no rule. Provider Support states the adapter, its registration and its limits.
 - **Later change.** SPEC-0077 (PR #53) registered the adapter and moved the delivery decision to the Claude guard. A force push to a work branch is no longer denied, so that part of the Behavior Contract in the Spec describes PR #16 only.
 - **Contract of the receipt.** The row now names the adapter, because Provider Support does not state the capability registry.
-- **Open finding.** `main()` of the adapter passes no store identity or writer generation, so only the unit test uses the generation fencing.
-- **Open finding.** The adapter allows a call when the command is under a key that it does not know. The payload of a live host has not been observed.
+- **Scope change, on the decision of the user of 2026-12-24.** The generation fencing leaves the adapter, because `main()` never passed a store identity. A call whose command is missing, empty, not a string, under an unknown key or given under two keys is denied.
+- **Known risk.** The payload of a live host has not been observed. The [hook documentation](https://antigravity.google/docs/hooks) shows the command under `CommandLine`, which the adapter reads. If a host sends another form, every terminal command is denied; remove the entry in `.agents/hooks.json` to recover.
 - **Limit of the first evidence.** Some decisions name more checks than their rows ran, and no row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
 
 #### Verification Evidence
@@ -78,12 +79,17 @@ Live host Antigravity hook invocation remains explicitly `observed_live: false` 
 | EVD-0005 | AC-0001 | WU1 | automated | GREEN, observed on 2026-12-23: the same tests on `59371dffe5ab0daa2fe475ab433dd6437a1beb47` | Windows, Python 3.12 | `python -m unittest tests/template_contract/runtime/test_antigravity_hook_adapter.py` | 0 | PASS | All 4 tests passed | true | EVD-0004 |
 | EVD-0006 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-23 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | none |
 | EVD-0007 | AC-0001; AC-0002; AC-0003 | WU1 | review | The commit of PR #16 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | FAIL | Request-changes: `main()` cannot reach the generation fencing, and an unknown command key is allowed | true | none |
+| EVD-0008 | AC-0001 | WU1 | automated | RED: the adapter of `cdedbfb05ef9e690c16e50c9bd89a41585b28b8d` with the new test | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_antigravity_hook_adapter` | 1 | FAIL | Nine forms of an unreadable command were allowed | true | none |
+| EVD-0009 | AC-0001 | WU1 | automated | GREEN: the same tests on the changed adapter | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_antigravity_hook_adapter` | 0 | PASS | All 11 tests passed | true | EVD-0008 |
+| EVD-0010 | AC-0001; AC-0002; AC-0003 | WU1 | automated | The documents, runtime, workspace and profiles test modules on `cdedbfb05ef9e690c16e50c9bd89a41585b28b8d` with the change, before the edits of this Task, without the two modules that need the shared pool | WSL Linux, Python 3 | `python3 -m unittest <module>` | 0 | PASS | 156 modules passed; 1919 tests, 86 skipped. On Windows, `docs_ownership.py`, `script-inventory`, `paths`, `contracts --mode registry`, `cross-links`, `runtime.py contracts`, Ruff and Prettier passed | true | EVD-0007 |
+| EVD-0011 | AC-0001 | WU1 | review | EVD-0004, EVD-0005, EVD-0008 and EVD-0009, repeated in a clone on 2026-12-24 | Independent security reviewer, read-only | review | n/a | PASS | All four results were reproduced: nine failures and 11 passes for the new tests, a missing adapter and 4 passes for the first ones | true | none |
+| EVD-0012 | AC-0001; AC-0002; AC-0003 | WU1 | review | The findings of EVD-0007 against the change of EVD-0010, read on 2026-12-24 | Independent security reviewer, read-only | review | n/a | PASS | Approve; both defects are resolved, and so is the advice on a call with two command keys | true | none |
 
 ##### Resolution Links
 
 EVD-0001 through EVD-0003 verify all changed files locally. GitHub shows 7 successful checks on PR #16. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0005 resolves EVD-0004.
+EVD-0005 resolves EVD-0004. EVD-0009 resolves EVD-0008. The independent review in EVD-0011 covers EVD-0004 and EVD-0005. The independent review in EVD-0011 covers EVD-0008 and EVD-0009. EVD-0010 resolves EVD-0007. The independent review in EVD-0012 covers EVD-0007 and EVD-0010.
 
 #### Acceptance Decision
 
@@ -91,13 +97,13 @@ EVD-0005 resolves EVD-0004.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0005 | Hook adapter unit and CLI tests passed (4/4). The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0002 | Ownership (`PROVIDER-ANTIGRAVITY` active) and script inventory passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0006 | Readiness, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0001 | undecided | pending | EVD-0009; EVD-0012 | The adapter tests passed (11/11). The user changed this criterion on 2026-12-24; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0002 | undecided | pending | EVD-0002; EVD-0010; EVD-0012 | Ownership (`PROVIDER-ANTIGRAVITY` active) and script inventory passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0003 | undecided | pending | EVD-0003; EVD-0006; EVD-0010; EVD-0012 | Readiness, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. The review does not approve the implementation, so the package cannot be completed before the defects are resolved or the user decides otherwise. PR #16 merged this package.
+The final approval of the user. PR #16 merged this package.
 
 #### Handoff
 

@@ -1,10 +1,10 @@
 ---
 title: "A06 hooks plan"
-version: "1.0.2"
+version: "1.1.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0053-PLAN-0001"
 parent_ids: ["SPEC-0053"]
@@ -30,7 +30,7 @@ Keep `observed_live: false` until observed in an installed Antigravity host, nev
 
 ###### Risks and Mitigations
 
-None; adapter composes cleanly over `memory_state_guard.py`.
+A live Antigravity host could send the command in a form other than the documented `CommandLine`. The adapter then denies every terminal command. Remove the entry in `.agents/hooks.json` to recover, and correct the key.
 
 ###### Escalation
 
@@ -52,7 +52,7 @@ PR #15 (`SPEC-0052`, `1f18778`) merged into `main`.
 
 | Work Unit | Outcome | Depends On | Owner | Write Scope | Acceptance | Checks |
 | --- | --- | --- | --- | --- | --- | --- |
-| WU1 | Add `antigravity-hook-adapter.py`, `hook-capability-registry.json`, activate `PROVIDER-ANTIGRAVITY`, add `test_antigravity_hook_adapter.py`, update READMEs, and author `SPEC-0053` | none | Platform Engineer | `scripts/harness/antigravity-hook-adapter.py`, `.agents/governance/hook-capability-registry.json`, `.agents/governance/README.md`, `docs/99.templates/01.contracts/governance-ownership.json`, `scripts/README.md`, `tests/template_contract/runtime/test_antigravity_hook_adapter.py`, `docs/03.specs/0053-a06-hooks/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
+| WU1 | Add `antigravity-hook-adapter.py`, `hook-capability-registry.json`, activate `PROVIDER-ANTIGRAVITY`, add `test_antigravity_hook_adapter.py`, update READMEs, author `SPEC-0053`, and after the scope change of 2026-12-24 deny an unreadable command and remove the generation fencing | none | Platform Engineer | `scripts/harness/antigravity-hook-adapter.py`, `.agents/governance/hook-capability-registry.json`, `.agents/governance/README.md`, `docs/99.templates/01.contracts/governance-ownership.json`, `.agents/governance/provider-support.md`, `scripts/README.md`, `tests/template_contract/runtime/test_antigravity_hook_adapter.py`, `docs/03.specs/0053-a06-hooks/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
 
 ##### Work Units
 
@@ -62,11 +62,11 @@ PR #15 (`SPEC-0052`, `1f18778`) merged into `main`.
 
 ##### Dependency Edges
 
-Adapter, capability registry, ownership activation, tests, and `SPEC-0053` land in one clean commit.
+Adapter, capability registry, ownership activation, tests, and `SPEC-0053` land in one clean commit. The scope change of 2026-12-24 is a second, separate PR.
 
 ###### Change and Rollback
 
-Revert the single PR commit cleanly.
+Revert the commit of the PR concerned.
 
 #### Verification Plan
 
