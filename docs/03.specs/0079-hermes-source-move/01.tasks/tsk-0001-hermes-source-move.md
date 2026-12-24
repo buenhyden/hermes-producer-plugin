@@ -1,10 +1,10 @@
 ---
 title: "Execute the Hermes source move"
-version: "1.2.3"
+version: "1.2.4"
 type: "sdlc/task"
 status: "in-progress"
 owner: "System Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0079-TSK-0001"
 parent_ids: ["SPEC-0079-PLAN-0001"]
@@ -117,6 +117,7 @@ At the merge of WU3 the bundle differed from tag `v0.4.11` in `winfs.py` only. T
 
 ##### Blockers and Decisions
 
+- **End of use, 2026-12-24.** GitHub shows the release `v0.5.0`, published on 2026-12-23. On 2026-12-24 the user reported that the Attester was stopped and that A removed its collection code and install scripts. The user then ordered the record of the end in the README, ADR-0031 and REQ-0002, and a stop of the scheduled workflows and the Dependabot pull requests. The release and its tag stay. The acceptance decisions below are unchanged.
 - PROD-ADR-0026 of A kept a file canonical there until its removal. Pull request 1819 of A merged on 2026-12-23 as `8de84e1`, and both records state the same handover now.
 - ADR-0030 was a proposal and was never accepted, so ADR-0031 does not supersede it. WU3 rejects it, because the pin it proposed produced the drift, and removes it with the pin.
 - REQ-0001 keeps its intake statement that the Attester is outside the project. REQ-0002 states the narrower current boundary: its source is inside, its operation is not.

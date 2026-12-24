@@ -23,6 +23,8 @@ updates:
     target-branch: 'main'
     schedule:
       interval: 'weekly'
+    # 0 stops version update pull requests: the repository is out of use since 2026-12-24.
+    open-pull-requests-limit: 0
     cooldown:
       default-days: 7
     labels:

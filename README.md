@@ -1,10 +1,10 @@
 ---
 title: "hermes-producer-plugin"
-version: "3.4.0"
+version: "3.5.0"
 type: "common/readme"
 status: "active"
 owner: "Project Maintainers"
-updated: "2026-12-23"
+updated: "2026-12-24"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 # hermes-producer-plugin
@@ -12,6 +12,11 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ## 내용 계약
 
 ### 본문과 규칙
+
+**이 저장소는 2026-12-24에 사용을 종료했습니다.** 마지막 릴리스는
+[`v0.5.0`](https://github.com/buenhyden/hermes-producer-plugin/releases/tag/v0.5.0)입니다. 연구 수집과 서버의
+Attester를 모두 멈췄고, 새 기능이나 릴리스를 낼 계획이 없습니다. 코드, 이력, 릴리스와 tag는 그대로 남깁니다. 아래
+설명은 종료 당시의 상태입니다. 다시 쓰게 되면 `v0.5.0` tag에서 이어서 작업합니다.
 
 > Windows Native Hermes 연구 보고서 Producer의 소스, 재현 가능한 검토 번들 조립·검증 도구, 트랜잭션 설치 후보와 회귀 검증 저장소.
 
