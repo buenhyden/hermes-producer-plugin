@@ -1,8 +1,8 @@
 ---
 title: "Adopt core 1.1.1 and governance ownership 1.0.1 (A02A)"
-version: "1.0.3"
+version: "1.0.4"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Docs Governance"
 updated: "2026-12-24"
 layer: "specs"
@@ -54,6 +54,7 @@ Docs Governance executes WU1 under the user's explicit 2026-12-13 instruction to
 3. Registered `WORKSPACE-DOCUMENT-CORE` `1.1.1` and `WORKSPACE-GOVERNANCE-OWNERSHIP` `1.0.1` in `scripts/lib/registry_role_graphs.py` and `docs/99.templates/registry.json`, and regenerated `docs/99.templates/README.md` via `scripts/docs/derive-adoption-view.py --write`.
 4. Implemented `scripts/validation/docs_ownership.py` (`1.0.0`/`1.0.1` reader compatibility, strict `1.0.1` `workspaceRelativePath` syntax, canonical root containment, active file & JSON Pointer resolution), wired `docs_ownership.findings()` into `scripts/validation/readiness.py`, registered it in `scripts/README.md` (`3.2.8`), and added `tests/template_contract/documents/test_governance_ownership.py`.
 5. **Correction of 2026-12-24:** The Registry record and `registry_role_graphs.py` have the digest of the current schema file. `docs_ownership.py` compares the schema file with it. A test covers both the comparison and its use by the command.
+6. **Second correction of 2026-12-24:** `docs_ownership.py` follows RFC 6901 for array indexes and escapes, resolves a Markdown anchor, refuses a reference that its target format cannot resolve, and refuses a duplicate JSON key. The adoption record no longer calls `PROVIDER-ANTIGRAVITY` planned.
 
 ##### Blockers and Decisions
 
@@ -63,9 +64,9 @@ No blocking conflicts. `T01-MAIN-CONTRACT` (4/19) is excluded per user decision 
 
 - **Promotion.** The former target, the template catalog, is not an allowed target.
 - **Resolved on 2026-12-24.** The registered digest of the ownership contract, `b8249a49…`, matched neither the schema nor the instance. SPEC-0063 had changed the entry, and the registry check compared two constants.
-- **Open finding.** The adoption record still calls `PROVIDER-ANTIGRAVITY` planned. It has been active since SPEC-0053.
-- **Open finding.** `docs_ownership.py` accepts the JSON Pointers `/l/-1`, `/l/01` and `/l/+1`, duplicate JSON keys, and anchors and pointers that it does not resolve.
-- **Later change.** The core contract is `1.2.0` now, and all ten entries are active.
+- **Resolved on 2026-12-24.** The adoption record called `PROVIDER-ANTIGRAVITY` planned. It has been active since SPEC-0053.
+- **Resolved on 2026-12-24.** `docs_ownership.py` accepted the JSON Pointers `/l/-1`, `/l/01` and `/l/+1`, duplicate JSON keys, and anchors and pointers that it did not resolve.
+- **Later change.** The core contract is `1.2.0` now, and all ten entries are active. The criteria name the editions and the entry count at the merge of PR #10.
 - **Limit of the first evidence.** No row shows the lifecycle check of the commit range, and some decisions name more checks than their rows ran.
 
 #### Verification Evidence
@@ -88,12 +89,18 @@ No blocking conflicts. `T01-MAIN-CONTRACT` (4/19) is excluded per user decision 
 | EVD-0012 | AC-0002 | WU1 | automated | GREEN: the same tests with the corrected digest | Windows, Python 3.12 | `python -m unittest tests.template_contract.documents.test_governance_ownership` | 0 | PASS | All 7 tests passed, and `docs_ownership.py` gave no diagnostics | true | EVD-0011 |
 | EVD-0013 | AC-0001; AC-0002 | WU1 | automated | Each test module that reads the Registry, its adoption records, the ownership contract or the readiness check, on `902402c03fce36ad84ce0d4d2679a9534e3abe5a` with the change, before the edits of this Task | WSL Linux, Python 3 | `python3 -m unittest <module>` | 0 | PASS | 86 modules passed; 1171 tests, 146 skipped. The ownership module passed again after the advice of EVD-0014 | true | none |
 | EVD-0014 | AC-0002 | WU1 | review | The change of EVD-0013, with EVD-0011 and EVD-0012 repeated in a clone on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | Approve: the digest is that of the schema file, and a changed, missing or malformed schema, a changed constant and a changed record each fail a command. The advice to test the use of the check by the command was applied after the review and not reviewed again. Not checked by the reviewer: `readiness.py doc-readiness` to its end, Linux and the full suite | true | none |
+| EVD-0015 | AC-0002 | WU1 | automated | RED: `e385d9fc85bb20a462b88b68ddef79daf0220f9f` with the new tests | Windows, Python 3.12 | `python -m unittest tests.template_contract.documents.test_governance_ownership` | 1 | FAIL | 11 failures in 3 of 10 tests: five array indexes, five references and a duplicate key | true | none |
+| EVD-0016 | AC-0002 | WU1 | automated | GREEN: the same tests on the corrected validator | Windows, Python 3.12 | `python -m unittest tests.template_contract.documents.test_governance_ownership` | 0 | PASS | All 10 tests passed, and `docs_ownership.py` gave no diagnostics | true | EVD-0015 |
+| EVD-0017 | AC-0001; AC-0002 | WU1 | automated | The modules of EVD-0013 on `3c650875181f8b5e8f25f3b129e9d1babfa7fe2d` with the change, before the edits of this Task | WSL Linux, Python 3 | `python3 -m unittest <module>` | 0 | PASS | 86 modules passed; 1174 tests, 146 skipped. The ownership module passed again after the advice of EVD-0019 | true | none |
+| EVD-0018 | AC-0003 | WU1 | automated | The final change on `e385d9fc85bb20a462b88b68ddef79daf0220f9f`, staged for its commit | Windows pre-commit hook | `python scripts/validation/cli.py --profile changed --base HEAD --stage commit` | 0 | PASS | Every selected check passed, with doc-readiness, paths, inventory, transitions, Ruff and Prettier among them | true | none |
+| EVD-0019 | AC-0002 | WU1 | review | The change of EVD-0017, with EVD-0007, EVD-0008, EVD-0015 and EVD-0016 repeated in a clone on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | Approve AC-0001 and AC-0002: both open findings are resolved, and about 40 counterexamples each end the command with an error. The first evidence and the present tests failed and passed as recorded. The reviewer then confirmed the two pieces of advice that were applied: a diagnostic for an unreadable Markdown target, and an assertion on each message. Not checked by the reviewer: Linux and the full suite | true | none |
+| EVD-0020 | AC-0003 | WU1 | review | The change of EVD-0017 on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | Approve AC-0003: Ruff, paths, script inventory, transitions, Registry contracts and Prettier on the Registry passed, and the lifecycle range of the first merge has no finding. The reviewer did not run `readiness.py doc-readiness`, which EVD-0018 shows | true | none |
 
 ##### Resolution Links
 
 EVD-0001 through EVD-0006 verify the changed files locally. GitHub shows 7 successful checks on PR #10. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0008 resolves EVD-0007. EVD-0012 resolves EVD-0011. The independent review in EVD-0014 covers EVD-0011 and EVD-0012.
+EVD-0008 resolves EVD-0007. EVD-0012 resolves EVD-0011. The independent review in EVD-0014 covers EVD-0011 and EVD-0012. EVD-0016 resolves EVD-0015. The independent review in EVD-0019 covers EVD-0007 and EVD-0008. The independent review in EVD-0019 covers EVD-0015 and EVD-0016.
 
 #### Acceptance Decision
 
@@ -101,13 +108,13 @@ EVD-0008 resolves EVD-0007. EVD-0012 resolves EVD-0011. The independent review i
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0010; EVD-0013 | Core `1.1.1` and ownership `1.0.1` adopted and projected into `docs/99.templates/README.md`. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
-| AC-0002 | undecided | pending | EVD-0003; EVD-0004; EVD-0008; EVD-0010; EVD-0012; EVD-0013; EVD-0014 | `docs_ownership.py` passed live check and unit counterexamples. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
-| AC-0003 | undecided | pending | EVD-0005; EVD-0006; EVD-0009 | Readiness, inventory, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0002; EVD-0010; EVD-0013; EVD-0017 | Core `1.1.1` and ownership `1.0.1` adopted and projected into `docs/99.templates/README.md`. The user accepted it on 2026-12-24 | Repository owner | Docs Governance | none |
+| AC-0002 | accept | accepted | EVD-0003; EVD-0004; EVD-0008; EVD-0010; EVD-0012; EVD-0013; EVD-0014; EVD-0016; EVD-0017; EVD-0019 | `docs_ownership.py` passed live check and unit counterexamples. The user accepted it on 2026-12-24 | Repository owner | Docs Governance | none |
+| AC-0003 | accept | accepted | EVD-0005; EVD-0006; EVD-0009; EVD-0018; EVD-0020 | Readiness, inventory, ruff, and Prettier passed. The user accepted it on 2026-12-24 | Repository owner | Docs Governance | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. PR #10 merged this package.
+None. On 2026-12-24 the user gave the final approval of SPEC-0047 for the state after the corrections.
 
 #### Handoff
 
@@ -121,7 +128,7 @@ This package promotes nothing. The ownership contract is itself the lasting sour
 
 ##### Next Owner
 
-Docs Governance completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

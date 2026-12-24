@@ -157,6 +157,65 @@ class GovernanceOwnershipTests(unittest.TestCase):
             errors = docs_ownership.validate_ownership_document(doc, tmp)
             self.assertTrue(any("JSON pointer" in e for e in errors))
 
+    def test_a_json_pointer_follows_rfc_6901(self) -> None:
+        document = {"l": ["a", "b"], "a/b": {"~": 1}, "": 2}
+        for pointer in ("", "/l/0", "/l/1", "/a~1b/~0", "/"):
+            with self.subTest(pointer=pointer):
+                self.assertTrue(docs_ownership._resolve_json_pointer(document, pointer))
+        for pointer in ("/l/-1", "/l/01", "/l/+1", "/l/1_0", "/l/ 1", "/l/٠", "/l/2"):
+            with self.subTest(pointer=pointer):
+                self.assertFalse(
+                    docs_ownership._resolve_json_pointer(document, pointer)
+                )
+
+    def test_rejects_references_that_do_not_resolve(self) -> None:
+        policy = {"path": "docs/policy.md", "format": "markdown"}
+        contract = {"path": "docs/contract.json", "format": "json"}
+        broken = {"path": "docs/broken.md", "format": "markdown"}
+        cases = (
+            ({**policy, "anchor": "policy"}, None),
+            ({**policy, "anchor": "absent"}, "not found"),
+            ({**broken, "anchor": "policy"}, "unreadable target"),
+            ({**policy, "pointer": "/a"}, "needs a json target"),
+            ({**contract, "anchor": "a"}, "needs a markdown target"),
+            ({**contract, "pointer": "/~2"}, "invalid JSON pointer"),
+        )
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            self._populate_fixture(tmp)
+            (tmp / "docs/broken.md").write_bytes(b"# Policy\n\xff")
+            for source, message in cases:
+                with self.subTest(source=source):
+                    doc = self._base_doc()
+                    doc["entries"][0]["value_owner"] = source
+                    errors = docs_ownership.validate_ownership_document(doc, tmp)
+                    self.assertEqual(0 if message is None else 1, len(errors), errors)
+                    self.assertIn(message or "", "".join(errors))
+
+    def test_rejects_a_duplicate_json_key(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            self._populate_fixture(tmp)
+            target = tmp / docs_ownership.OWNERSHIP_PATH
+            target.parent.mkdir(parents=True)
+            schema = tmp / docs_ownership.SCHEMA_PATH
+            shutil.copy(ROOT / docs_ownership.SCHEMA_PATH, schema)
+            text = json.dumps(self._base_doc())
+            target.write_text(text, encoding="utf-8")
+            self.assertEqual([], docs_ownership.findings(tmp))
+            target.write_text(
+                text.replace("{", '{"version": "1.0.0", ', 1), encoding="utf-8"
+            )
+            self.assertTrue(docs_ownership.findings(tmp))
+            target.write_text(text, encoding="utf-8")
+            contract = tmp / "docs/contract.json"
+            contract.write_text('{"version": 1, "version": 2}', encoding="utf-8")
+            self.assertTrue(docs_ownership.findings(tmp))
+            contract.write_text('{"version": 1}', encoding="utf-8")
+            text = schema.read_text(encoding="utf-8")
+            schema.write_text(text.replace("{", '{"title": "x", ', 1), encoding="utf-8")
+            self.assertTrue(docs_ownership.findings(tmp))
+
 
 if __name__ == "__main__":
     unittest.main()
