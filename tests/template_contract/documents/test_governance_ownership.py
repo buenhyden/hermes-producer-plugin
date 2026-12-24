@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -66,6 +67,24 @@ class GovernanceOwnershipTests(unittest.TestCase):
 
     def test_live_repository_passes_governance_ownership(self) -> None:
         self.assertEqual([], docs_ownership.findings(ROOT))
+
+    def test_the_adopted_digest_is_that_of_the_schema_file(self) -> None:
+        schema = ROOT / docs_ownership.SCHEMA_PATH
+        value = json.loads(schema.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / docs_ownership.SCHEMA_PATH
+            self.assertTrue(docs_ownership.schema_findings(Path(directory)))
+            target.parent.mkdir(parents=True)
+            target.write_text(json.dumps(value, indent=4), encoding="utf-8")
+            self.assertEqual([], docs_ownership.schema_findings(Path(directory)))
+            value["title"] = "changed"
+            target.write_text(json.dumps(value), encoding="utf-8")
+            self.assertIn(
+                "digest differs", docs_ownership.schema_findings(Path(directory))[0]
+            )
+            # The command reports it, not only the helper.
+            shutil.copy(ROOT / docs_ownership.OWNERSHIP_PATH, target.parent)
+            self.assertIn("digest differs", docs_ownership.findings(Path(directory))[0])
 
     def test_reader_accepts_1_0_0_and_1_0_1_instances(self) -> None:
         with tempfile.TemporaryDirectory() as td:
