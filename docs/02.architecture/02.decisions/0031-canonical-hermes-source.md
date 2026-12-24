@@ -1,10 +1,10 @@
 ---
 title: "Keep the canonical Hermes source here"
-version: "1.0.1"
+version: "1.1.0"
 type: "sdlc/architecture-decision"
 status: "accepted"
 owner: "System Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "architecture"
 artifact_id: "ADR-0031"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -74,6 +74,8 @@ The handover is one moment for all files: the merge of the change that brings th
 - A release of this repository becomes code that A installs as root. A must pin the commit and the archive hash, and must not follow a tag name alone.
 
 ##### Follow-up
+
+**End of use, 2026-12-24.** The research collection ended and the Attester was stopped, so no scheduled job or service uses this repository any more. The last release is `v0.5.0`. This decision still states where the source is: this repository keeps the code, the history, the releases and the tags. No new release is planned. If signed collection is needed again, work continues from the `v0.5.0` tag.
 
 ADR-0030, "Pin shared inputs instead of forking", was never accepted. It was rejected on 2026-12-23, because the pin it proposed produced the drift, and it left this folder with the handover. Git history keeps it. Reconsider this decision when the two components no longer share a module, when another person needs access to only one of them, or when the hosted checks can no longer cover both systems.
 

@@ -1,10 +1,10 @@
 ---
 title: "Research Producer local adoption requirements"
-version: "1.0.1"
+version: "1.1.0"
 type: "sdlc/requirement"
 status: "approved"
 owner: "Product Manager"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "requirements"
 artifact_id: "REQ-0002"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
@@ -33,6 +33,8 @@ Maintainers own file and hash review. A owns the operation of the Attester, and 
 The scope includes the 9 own files of the plugin, the 11 shared modules, the separate v3 prompt, the source lock, the builder and offline tests. It covers local intake and validation on native Windows. The source and the release of the Attester and the unused Publisher are also in scope, validated on Linux.
 
 ##### Constraints and Exclusions
+
+**End of use, 2026-12-24.** The research collection ended and the Attester was stopped. The last release is `v0.5.0`. These requirements stay as the record of that release, and no new work is planned under them.
 
 Keep the `REQ-0001` initialization record as a draft. Do not use real reports, recipients, credentials, accounts or scheduled jobs in tests. Publication requires a separate decision. The user put the Attester, the Publisher, the research prompt, the candidate validator and the contract fixtures under MIT on 2026-12-23. [ADR-0031](../02.architecture/02.decisions/0031-canonical-hermes-source.md) defines the handover.
 
