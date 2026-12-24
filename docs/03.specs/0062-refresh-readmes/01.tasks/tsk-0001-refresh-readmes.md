@@ -1,8 +1,8 @@
 ---
 title: "Execute root and folder README.md refresh"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Governance Architect"
 updated: "2026-12-24"
 layer: "specs"
@@ -85,13 +85,13 @@ EVD-0001 through EVD-0003 verify the changed files locally. GitHub shows 7 succe
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0005 | All document contracts and cross-links passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
-| AC-0002 | undecided | pending | EVD-0002; EVD-0005 | Paths, inventory, ownership, and doc-governance passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0004 | Prettier, doc-readiness, and lifecycle checks passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0005 | All document contracts and cross-links passed. The user accepted it on 2026-12-24 | Repository owner | Governance Architect | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0005 | Paths, inventory, ownership, and doc-governance passed. The user accepted it on 2026-12-24 | Repository owner | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0003; EVD-0004 | Prettier, doc-readiness, and lifecycle checks passed. The user accepted it on 2026-12-24 | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The final approval of the user. PR #25 merged this package.
+None. On 2026-12-24 the user gave the final approval of SPEC-0062.
 
 #### Handoff
 
@@ -105,7 +105,7 @@ This package promotes nothing. It corrected existing index documents and states 
 
 ##### Next Owner
 
-Governance Architect completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 
