@@ -1,10 +1,10 @@
 ---
 title: "CI/CD Workflow Governance"
-version: "5.4.0"
+version: "5.5.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 artifact_id: "WS-PRC-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -90,6 +90,7 @@ applies.
 | R45 | Non-workflow docs publishing (such as retired `.readthedocs.yaml`) | When present, publishes documentation only: it cuts no release, approves nothing, and is neither an integration nor a deployment path; `.readthedocs.yaml` is retired in this derived repository (section 6). | none | Settings or run capture (section 6) |
 | R46 | Workflow and metadata changes | Run `python3 scripts/validation/delivery.py workflows` and `metadata`; use `bash scripts/ws.sh validate` when the complete applicable scope is needed; for security-sensitive workflow changes also run `bash scripts/qa/validate-security.sh`; for hosted claims capture the actual run or settings evidence (Verification). | `delivery.py`; `ws.sh validate`; `validate-security.sh` | Actual run or settings capture (Verification) |
 | R47 | A conditionally absent check | Only when its owning policy declares the condition; workflow security, human approval, and protected-environment boundaries cannot be bypassed by a local tool limitation (Exceptions). | none | Owning policy's declared condition (Approval and Review) |
+| R48 | The security jobs of `ci-security.yml` | A pull request runs the secret scan only; the weekly and manual runs on `main` also run `validate-security.sh`, which covers `producer/` and the root Producer modules, and CodeQL for the `actions` and `python` languages (section 3). | `ci-security.yml` | The hosted run (section 5) |
 
 The rule text below is canonical; this table is its index.
 
@@ -172,6 +173,10 @@ rewrite or extra commit-range grammar producer is introduced.
 
 ###### 3. Workflow security
 
+- In `ci-security.yml`, a pull request runs the secret scan only. The weekly
+  and manual runs on `main` also run `validate-security.sh`, which covers
+  `producer/` and the root Producer modules, and CodeQL for the `actions` and
+  `python` languages.
 - Each job declares least-privilege job-level `permissions` and a reviewed
   platform/process upper bound through `timeout-minutes`. That cancellation
   boundary is not a work deadline, reserve or execution reapproval gate.

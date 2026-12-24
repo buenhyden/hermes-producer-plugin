@@ -1,10 +1,10 @@
 ---
 title: "Execute QA, CI/CD, and governance documentation alignment to main-only GitHub Flow"
-version: "1.1.1"
+version: "1.1.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Infra DevOps"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0064-TSK-0001"
 parent_ids: ["SPEC-0064-PLAN-0001"]
@@ -61,6 +61,16 @@ Infra DevOps executes WU1–WU3 under the user's explicit 2026-12-19 approval of
 - `producer/patches/winfs_local_admin.py` is a locked text patch fragment appended onto `publisher/winfs.py` during assembly, so it carries a targeted `F821` per-file ignore in `.ruff.toml` to keep `source-lock.json` hashes intact.
 - Coverage in `windows-validation` installs `coverage==7.13.4` into `$env:RUNNER_TEMP\cov-lib` (`PYTHONPATH`) so the hash-locked `.workspace-env/windows-managed/venv` remains unmodified.
 
+**Record repair of 2026-12-24**, on the instruction of the user of that day. The review came after the merge.
+
+- **Promotion.** CI/CD Workflow section 3 and R48 now state CodeQL and the security scan of `producer/`. Quality Standards section 2 and R50 now state `ruff check`.
+- **Limit of the first evidence.** EVD-0002 covers nine delivery tests. `test_ci_boundaries` was not among them, and it failed on the merge commit, mostly because of the deleted `release-template-pr.yml`. It passes on the current `main`.
+- **Review of EVD-0004.** The performing role recorded it, and PR #30 shows no review.
+- **Open finding.** Advisory. A change of `producer/` or its tests only selects path, code style, Python, YAML and Prettier checks, so no Shell, Markdown lint or link check runs on that PR (`scripts/validation/validation_impact.py`).
+- **Open finding.** Advisory. `scripts/harness/git-hooks/pre-push` takes any `python3` on the path. Without the managed environment, the Windows Store stub stops every push. No push passes unchecked, but item 2 of Work Performed claims more.
+- **Receipt.** The performing role recorded the acceptance of PROM-0001 at the merge. The final approval of the user covers it at completion.
+- **Later change.** SPEC-0065 split `windows-validation` into two jobs.
+
 #### Verification Evidence
 
 ##### Results
@@ -71,10 +81,18 @@ Infra DevOps executes WU1–WU3 under the user's explicit 2026-12-19 approval of
 | EVD-0002 | AC-0002 | WU2 | automated | Full Python/YAML corpus, security scanner, commit deduplication, and delivery unit tests | Managed Ruff 0.16.6, yamllint 1.38.0, Git Bash, Python 3.12 | `ruff check .` | 0 | PASS | 0 ruff errors, 768 formatted, 0 yamllint issues, security OK, 9/9 delivery tests OK, commit deduplication verified | true | none |
 | EVD-0003 | AC-0003 | WU3 | automated | 8 root Producer test modules (85 tests), Cobertura XML coverage, local Git hooks, and `doc-readiness` | Local Windows Python 3.13 + coverage 7.13.4 + Git Bash + managed venv | `bash .github/checks/check-coverage.sh coverage/producer-coverage.xml` | 0 | PASS | 85 tests OK (1 non-elevated SACL skip); coverage 78.96% >= 75%; 4 local hooks [OK]; doc-readiness passed | true | none |
 | EVD-0004 | AC-0001; AC-0002; AC-0003 | WU3 | review | Full diff across workflows, hooks, validators, and Stage 00 docs | solo_owner_review=performed | review | 0 | PASS | Solo owner approved scope, `main`-only GitHub Flow, ruff lint, coverage, and Stage 00 policy updates | true | none |
+| EVD-0005 | AC-0002 | WU2 | automated | RED, observed on 2026-12-24 after the change: the parent of `704257f0945acbf078a71bd73b50a5ba75f7b6f8` with the tests of that commit | Windows, Python 3.12 | `python -m unittest tests.template_contract.delivery.test_protected_branch_push tests.template_contract.delivery.test_windows_ci_contract` | 1 | FAIL | 2 of 6 tests failed: no pre-push hook entry and no Windows job in the result check | true | none |
+| EVD-0006 | AC-0002 | WU2 | automated | GREEN, observed on 2026-12-24: the same tests on `704257f0945acbf078a71bd73b50a5ba75f7b6f8` | Windows, Python 3.12 | `python -m unittest tests.template_contract.delivery.test_protected_branch_push tests.template_contract.delivery.test_windows_ci_contract` | 0 | PASS | All 6 tests passed | true | EVD-0005 |
+| EVD-0007 | AC-0002 | WU2 | review | EVD-0005 and EVD-0006, repeated in a clone on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | Both results were reproduced | true | none |
+| EVD-0008 | AC-0001; AC-0002; AC-0003 | WU3 | review | The commit of PR #30 and `main` at `e385d9fc85bb20a462b88b68ddef79daf0220f9f`, read on 2026-12-24 after the merge | Independent code reviewer, read-only | review | n/a | FAIL | Request-changes: CodeQL and the `producer/` security scan are not in CI/CD Workflow, and `ruff check` is not in Quality Standards | true | none |
+| EVD-0009 | AC-0001; AC-0002; AC-0003 | WU3 | automated | The repaired records and policies on the tree of 2026-12-24 | Windows, Python 3.12 | `python scripts/validation/documents.py contracts --mode all` | 0 | PASS | No diagnostics. `transitions.py`, `cross-links`, `workspace.py paths`, `docs_ownership.py` and Prettier passed too | true | EVD-0008 |
+| EVD-0010 | AC-0001; AC-0002; AC-0003 | WU3 | review | The findings of EVD-0008 against the tree of EVD-0009, read on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | Approve: R48 and R50 match the workflows and the Ruff configuration, and the earlier findings are resolved or recorded | true | none |
 
 ##### Resolution Links
 
-EVD-0001 through EVD-0004 establish local verification and solo-owner review for WU1–WU3; hosted GitHub Actions runs on the PR provide the separate hosted evidence prior to merge.
+EVD-0001 through EVD-0004 verify the changed files locally. GitHub shows 8 successful checks on PR #30, and the other checks were skipped.
+
+EVD-0006 resolves EVD-0005. The independent review in EVD-0007 covers EVD-0005 and EVD-0006. EVD-0009 resolves EVD-0008: this change adds what the review missed. The independent review in EVD-0010 covers EVD-0008 and EVD-0009.
 
 #### Acceptance Decision
 
@@ -82,13 +100,13 @@ EVD-0001 through EVD-0004 establish local verification and solo-owner review for
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | accept | accepted | EVD-0001; EVD-0004 | Delivery, metadata, inventory, runtime, router, relations, and links passed | Infra DevOps | Infra DevOps | none |
-| AC-0002 | accept | accepted | EVD-0002; EVD-0004 | Ruff lint/format, yamllint, security scan, deduplication, and delivery contract tests passed | Infra DevOps | Infra DevOps | none |
-| AC-0003 | accept | accepted | EVD-0003; EVD-0004 | Single-pass Producer tests + 78.96% coverage (>= 75%), local Git hooks, and doc-readiness passed | Infra DevOps | Infra DevOps | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0004; EVD-0009; EVD-0010 | Delivery, metadata, inventory, runtime, router, relations, and links passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
+| AC-0002 | undecided | pending | EVD-0002; EVD-0004; EVD-0006; EVD-0007; EVD-0009; EVD-0010 | Ruff lint/format, yamllint, security scan, deduplication, and delivery contract tests passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
+| AC-0003 | undecided | pending | EVD-0003; EVD-0004; EVD-0009; EVD-0010 | Single-pass Producer tests + 78.96% coverage (>= 75%), local Git hooks, and doc-readiness passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
 
 ##### Remaining Conditions
 
-Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secret checks`) must pass on the pushed PR head before squash-merge into `main` and branch cleanup.
+The final approval of the user. The open findings in Blockers and Decisions are advisory. PR #30 merged this package.
 
 #### Handoff
 
@@ -97,12 +115,12 @@ Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secr
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | PROM-0001 | `main`-only GitHub Flow and deduplicated stage checks | `docs/00.workspace/03.process/0003-git-workflow.md` | Sections 1, 3, 4, 6 & `.pre-commit-config.yaml` | `704257f` | yes | PASS | Infra DevOps | Server branch-protection tracked in SPEC-0065 |
-| PROM-0002 | Parallel `pr-scope`/`pre-commit`/conditional `windows-validation`, Python CodeQL, and `producer/` security scan | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | Sections 2, 4 & `.github/workflows/**` | `704257f` | yes | PASS | Infra DevOps | Split into `windows-producer`/`windows-portability` in SPEC-0065 |
-| PROM-0003 | Single-pass Producer coverage (`>= 75%`) and `ruff check` | `docs/00.workspace/04.quality/0005-quality-standards.md` | Section 2, `.ruff.toml`, `profiles.py` | `704257f` | yes | PASS | Infra DevOps | Unified runner added in SPEC-0065 |
+| PROM-0002 | The PR scope and conditional Windows jobs, CodeQL for Python, and the security scan of `producer/` | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | Sections 2 and 3, R8 and R48 | pending PR merge | yes | Pending | none | Merge commit |
+| PROM-0003 | Single-pass Producer coverage (`>= 75%`) and `ruff check` | `docs/00.workspace/04.quality/0005-quality-standards.md` | Section 2 and R50 | pending PR merge | yes | Pending | none | Merge commit |
 
 ##### Next Owner
 
-Infra DevOps pushes `ci/qa-cicd-github-flow-optimization`, verifies hosted PR CI on `main`, squash-merges the PR under the standing user delegation, syncs `main`/`origin/main`, and deletes the merged topic branch.
+Infra DevOps completes this Task after the final approval, with the merge commit of the promoted rules.
 
 ## 관계와 출처
 

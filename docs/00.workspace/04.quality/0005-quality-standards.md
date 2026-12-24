@@ -1,10 +1,10 @@
 ---
 title: "Agent Quality and Safety Standards"
-version: "8.3.1"
+version: "8.4.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-24"
 artifact_id: "WS-QUA-0005"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -96,6 +96,7 @@ role-document evidence rule record these boundaries.
 | R47 | Running checks for a change | Run the narrowest affected tests first, then the profile the Git Workflow phase table names; for security-sensitive work also run `bash scripts/qa/validate-security.sh`; inspect the final diff and record actual pass, fail, skipped, and unavailable outcomes in the owning Spec Task (Verification). | Git Workflow phase profiles; `validate-security.sh` | Recorded outcomes in the owning Spec Task (Verification) |
 | R48 | A tool-specific substitute check | Allowed when it checks the same changed behavior and failure class and the owning Spec records why the normal check is unavailable; a substitute cannot erase a failure, silently lower coverage, waive human authorization, or claim evidence it did not produce (Exceptions). | manual review | Owning Spec record (Exceptions) |
 | R49 | One run serving verification and validation | Allowed when the run observes both guarantees on the same input; the Task cites the one Evidence row for each purpose and states once why it covers each; the same check is not rerun only to give the second purpose its own row (section 5). | manual review | The criterion decision in the owning Task (section 5) |
+| R50 | Python in this repository, including the Producer modules | Must pass `ruff check` with the rules of `.ruff.toml`; Git Workflow states the stages that run it (section 2). | `ruff check` at commit and in the `pre-commit` job | none |
 
 The rule text below is canonical; this table is its index.
 
@@ -184,6 +185,10 @@ line coverage threshold in its current policy or Task. No universal percentage
 or stricter-only exception applies. The delivery adapter consumes the explicit
 `COVERAGE_THRESHOLD` percentage; missing applicable configuration is incomplete
 evidence. A passing percentage does not replace behavior-boundary proof.
+
+Python in this repository, including the Producer modules, must pass
+`ruff check` with the rules of `.ruff.toml`.
+[Git Workflow](../03.process/0003-git-workflow.md) states the stages that run it.
 
 Coverage evidence must contain nonempty measured line counts in XML or LCOV.
 XML uses `lines-valid` and `lines-covered`; LCOV uses complete `LF` and `LH`
