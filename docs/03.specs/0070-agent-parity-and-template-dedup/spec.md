@@ -1,10 +1,10 @@
 ---
 title: "Align agent models and remove duplicated document sections"
-version: "1.0.1"
+version: "1.1.0"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0070"
 initial_authorization: "SPEC-0070-TSK-0001"
@@ -38,6 +38,12 @@ Project Maintainers, AI agents, and every reader of a governed document.
 - The class tables of the three providers, the rule that keeps them equal, and the generated agents.
 - WORKSPACE-DOCUMENT-CORE 1.2.0, its validators, the Markdown forms and the documents that carry the outer.
 - Stale or conflicting statements in policies, roles, Skills, knowledge, prompts, hooks metadata and READMEs.
+
+The user closed the open work of this repository. Pull request 40 delivered the changes of this package. The remaining run of `test_parallel_dispatch` is no longer planned.
+
+- Scope change on 2026-12-24: the user withdrew AC-0002. It was never accepted.
+- Scope change on 2026-12-24: AC-0001 ends with this package. The user had accepted it.
+- Scope change on 2026-12-24: AC-0003 ends with this package. The user had accepted it.
 
 ##### Out of Scope
 

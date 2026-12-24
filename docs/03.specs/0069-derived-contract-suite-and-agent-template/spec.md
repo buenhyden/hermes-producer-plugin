@@ -1,10 +1,10 @@
 ---
 title: "Repair the derived contract suite and the Claude agent template"
-version: "1.0.1"
+version: "1.1.0"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0069"
 initial_authorization: "SPEC-0069-TSK-0001"
@@ -40,6 +40,12 @@ Project Maintainers, AI agents, and users of the documentation build.
 - The contract modules that still failed on Linux at `0c0ed11`, and the defects they expose.
 - The Claude agent adapter template and the 18 agents generated from it.
 - Four environment notes in `scripts/AGENTS.md`.
+
+The user closed the open work of this repository. Pull requests 39, 41 and 52 delivered the changes of this package. The remaining run of two contract modules is no longer planned.
+
+- Scope change on 2026-12-24: the user withdrew AC-0002. It was never accepted.
+- Scope change on 2026-12-24: AC-0001 ends with this package. The user had accepted it.
+- Scope change on 2026-12-24: AC-0003 ends with this package. The user had accepted it.
 
 ##### Out of Scope
 

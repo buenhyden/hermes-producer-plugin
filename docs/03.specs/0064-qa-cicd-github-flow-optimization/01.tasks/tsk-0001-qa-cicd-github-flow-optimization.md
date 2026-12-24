@@ -1,8 +1,8 @@
 ---
 title: "Execute QA, CI/CD, and governance documentation alignment to main-only GitHub Flow"
-version: "1.1.2"
+version: "1.1.3"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Infra DevOps"
 updated: "2026-12-24"
 layer: "specs"
@@ -100,13 +100,13 @@ EVD-0006 resolves EVD-0005. The independent review in EVD-0007 covers EVD-0005 a
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0004; EVD-0009; EVD-0010 | Delivery, metadata, inventory, runtime, router, relations, and links passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
-| AC-0002 | undecided | pending | EVD-0002; EVD-0004; EVD-0006; EVD-0007; EVD-0009; EVD-0010 | Ruff lint/format, yamllint, security scan, deduplication, and delivery contract tests passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0004; EVD-0009; EVD-0010 | Single-pass Producer tests + 78.96% coverage (>= 75%), local Git hooks, and doc-readiness passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0004; EVD-0009; EVD-0010 | Delivery, metadata, inventory, runtime, router, relations, and links passed. The user accepted it on 2026-12-24 | Repository owner | Infra DevOps | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0004; EVD-0006; EVD-0007; EVD-0009; EVD-0010 | Ruff lint/format, yamllint, security scan, deduplication, and delivery contract tests passed. The user accepted it on 2026-12-24 | Repository owner | Infra DevOps | none |
+| AC-0003 | accept | accepted | EVD-0003; EVD-0004; EVD-0009; EVD-0010 | Single-pass Producer tests + 78.96% coverage (>= 75%), local Git hooks, and doc-readiness passed. The user accepted it on 2026-12-24 | Repository owner | Infra DevOps | none |
 
 ##### Remaining Conditions
 
-The final approval of the user. The open findings in Blockers and Decisions are advisory. PR #30 merged this package.
+None. On 2026-12-24 the user gave the final approval of SPEC-0064. The open findings in Blockers and Decisions stay as they are.
 
 #### Handoff
 
@@ -114,13 +114,13 @@ The final approval of the user. The open findings in Blockers and Decisions are 
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | `main`-only GitHub Flow and deduplicated stage checks | `docs/00.workspace/03.process/0003-git-workflow.md` | Sections 1, 3, 4, 6 & `.pre-commit-config.yaml` | `704257f` | yes | PASS | Infra DevOps | Server branch-protection tracked in SPEC-0065 |
-| PROM-0002 | The PR scope and conditional Windows jobs, CodeQL for Python, and the security scan of `producer/` | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | Sections 2 and 3, R8 and R48 | pending PR merge | yes | Pending | none | Merge commit |
-| PROM-0003 | Single-pass Producer coverage (`>= 75%`) and `ruff check` | `docs/00.workspace/04.quality/0005-quality-standards.md` | Section 2 and R50 | pending PR merge | yes | Pending | none | Merge commit |
+| PROM-0001 | `main`-only GitHub Flow and deduplicated stage checks | `docs/00.workspace/03.process/0003-git-workflow.md` | Sections 1, 3, 4, 6 & `.pre-commit-config.yaml` | `704257f0945acbf078a71bd73b50a5ba75f7b6f8` | yes | PASS | Repository owner | Server branch-protection tracked in SPEC-0065 |
+| PROM-0002 | The PR scope and conditional Windows jobs, CodeQL for Python, and the security scan of `producer/` | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | Sections 2 and 3, R8 and R48 | `f655ab167fb9f9395f547cf6d2b68f36f8b58447` | yes | PASS | Repository owner | none |
+| PROM-0003 | Single-pass Producer coverage (`>= 75%`) and `ruff check` | `docs/00.workspace/04.quality/0005-quality-standards.md` | Section 2 and R50 | `f655ab167fb9f9395f547cf6d2b68f36f8b58447` | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Infra DevOps completes this Task after the final approval, with the merge commit of the promoted rules.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

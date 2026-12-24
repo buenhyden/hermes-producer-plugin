@@ -1,8 +1,8 @@
 ---
 title: "Execute test placement, Windows CI split, DX, legacy cleanup, and GitHub protection alignment"
-version: "1.1.2"
+version: "1.1.3"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Infra DevOps"
 updated: "2026-12-24"
 layer: "specs"
@@ -62,7 +62,8 @@ Infra DevOps executes WU1–WU3 under the user's explicit 2026-12-19 approval of
 
 **Record repair of 2026-12-24**, on the instruction of the user of that day. The review came after the merge.
 
-- **Promotion.** The three targets state the promoted rules. The performing role recorded the acceptance in the receipt at the merge. The final approval of the user covers it at completion.
+- **Promotion.** Both targets state the promoted rules. The performing role recorded the acceptance in the receipt at the merge. The final approval of the user covers it at completion.
+- **Removed promotion.** PROM-0003 named the release runbook. That runbook is a draft, so it cannot hold a promoted rule. Its member count of 20 is still correct.
 - **Deletion receipt.** The GitHub activity log shows that two stale branches were deleted on 2026-12-19 at 03:55 UTC, after the merge of PR #33. The comparison with `main` shows that both tips are contained in it. `sync/live-0.4.8-843` was at `84e687df0cab57b1c0bd0254611177a5d53207b1`, and `release/0.4.9-w1` was at `9e32feeb27f20c49836df641bd242dc56f489539`. Restore either with `gh api -X POST repos/<owner>/<repo>/git/refs -f ref=refs/heads/<branch> -f sha=<tip>`. The receipt was written on 2026-12-24, not at the deletion.
 - **Limit of the first evidence.** `test_ci_boundaries`, which this package edited, had two failures and one error on the merge commit in the environment of the review. It passes on the current `main`.
 - **Review of EVD-0003.** The performing role recorded it, and PR #33 shows no review.
@@ -99,13 +100,13 @@ EVD-0005 resolves EVD-0004. The independent review in EVD-0006 covers EVD-0004 a
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0003; EVD-0005; EVD-0006 | Tiered runner, DX caching/PATH, and delivery/profile contract tests passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
-| AC-0002 | undecided | pending | EVD-0002; EVD-0003; EVD-0011 | Split Windows CI, retired legacy configs, validators, and synced docs/runbook passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0008; EVD-0009; EVD-0010 | GitHub settings read back, PR #33 merged with passing checks, and the deletion receipt is in Blockers and Decisions. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0005; EVD-0006 | Tiered runner, DX caching/PATH, and delivery/profile contract tests passed. The user accepted it on 2026-12-24 | Repository owner | Infra DevOps | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0011 | Split Windows CI, retired legacy configs, validators, and synced docs/runbook passed. The user accepted it on 2026-12-24 | Repository owner | Infra DevOps | none |
+| AC-0003 | accept | accepted | EVD-0003; EVD-0008; EVD-0009; EVD-0010 | GitHub settings read back, PR #33 merged with passing checks, and the deletion receipt is in Blockers and Decisions. The user accepted it on 2026-12-24 | Repository owner | Infra DevOps | none |
 
 ##### Remaining Conditions
 
-The final approval of the user. The open findings in Blockers and Decisions are advisory. PR #33 merged this package.
+None. On 2026-12-24 the user gave the final approval of SPEC-0065. The open findings in Blockers and Decisions stay as they are.
 
 #### Handoff
 
@@ -113,13 +114,12 @@ The final approval of the user. The open findings in Blockers and Decisions are 
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Unified tiered Producer runner and `windows-producer` coverage | `docs/00.workspace/04.quality/0005-quality-standards.md` | Section 2 & `scripts/qa/run-producer-tests.py` | `f01cb79` | yes | PASS | Infra DevOps | Hosted PR #33 `windows-producer` 51s PASS |
-| PROM-0002 | 3-tier `pr-scope`, parallel `windows-producer`/`windows-portability`, retired `.readthedocs.yaml` | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | R8, R45, Sections 2 & 6 | `f01cb79` | yes | PASS | Infra DevOps | GitHub server `main` protection & Squash-only applied |
-| PROM-0003 | 20-member lock alignment in Producer release runbook | `docs/05.operations/03.runbooks/0001-producer-release-and-rollback.md` | Procedure & Verification | `f01cb79` | yes | PASS | Ops Manager | Verified in PR #33 |
+| PROM-0001 | Unified tiered Producer runner and `windows-producer` coverage | `docs/00.workspace/04.quality/0005-quality-standards.md` | Section 2 & `scripts/qa/run-producer-tests.py` | `f01cb79c65b3ad47b791c84ff8e10ac733033baa` | yes | PASS | Repository owner | Hosted PR #33 `windows-producer` 51s PASS |
+| PROM-0002 | 3-tier `pr-scope`, parallel `windows-producer`/`windows-portability`, retired `.readthedocs.yaml` | `docs/00.workspace/03.process/0001-ci-cd-workflow.md` | R8, R45, Sections 2 & 6 | `f01cb79c65b3ad47b791c84ff8e10ac733033baa` | yes | PASS | Repository owner | GitHub server `main` protection & Squash-only applied |
 
 ##### Next Owner
 
-Infra DevOps completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 
