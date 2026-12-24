@@ -1,6 +1,6 @@
 ---
 title: "GitHub Repository Governance"
-version: "5.1.3"
+version: "5.1.4"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
@@ -171,9 +171,8 @@ A successful local or hosted check does not prove that GitHub requires it.
 Conversely, a settings capture does not prove the check passed for a change.
 
 Dependency updates follow `.github/dependency-policy.json` (`1.0.0`). A reviewer
-confirms the cooldown and the trust rules by hand before the merge. The helper
-`scripts/lib/dependency_cooldown.py` holds the same rules, but no hook or workflow
-calls it. The rules: general patch/minor updates wait 7 days,
+confirms the cooldown and the trust rules by hand before the merge. No script
+checks them. The rules: general patch/minor updates wait 7 days,
 major updates wait at least 14 days, verified security advisories qualify for
 0-day immediate review (never auto-merge), and explicit unexpired trusted entries
 wait 1–3 days (default 2 days). Untrusted release timestamps (such as OCI

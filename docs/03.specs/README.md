@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.49"
+version: "8.0.50"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -53,7 +53,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0051-a04a-memory-layout](./0051-a04a-memory-layout/) | A04A 공유 메모리 3DB 배치 계약(2.0.0) Spec 패키지 |
 | [0053-a06-hooks](./0053-a06-hooks/) | A06 Antigravity hook 어댑터 및 3개 공급자 후크 역량 등록부 Spec 패키지 |
 | [0054-a07-skills](./0054-a07-skills/) | A07 3개 공급자 스킬 발견 계약·외부 키 차단 Spec 패키지 |
-| [0056-a09-runners-bots](./0056-a09-runners-bots/) | A09 실행기 격리·의존성 대기 기간·봇 신뢰 경계 Spec 패키지 |
+| [0056-a09-runners-bots](./0056-a09-runners-bots/) | A09 실행기 경계·의존성 대기 기간 정책 Spec 패키지 |
 | [0059-a13-accept](./0059-a13-accept/) | A13 파생 워크스페이스 거버넌스 통합 인수 및 P17 준비 판정 Spec 패키지 |
 | [0060-migrate-dot-workspace](./0060-migrate-dot-workspace/) | Q12 `_workspace`→`.workspace/**` 전면 전환 Spec 패키지 |
 | [0061-refresh-stage00-docs](./0061-refresh-stage00-docs/) | Stage 00(`docs/00.workspace`) 문서 최신화·충돌 해소·유지보수 템플릿 완결 Spec 패키지 |
