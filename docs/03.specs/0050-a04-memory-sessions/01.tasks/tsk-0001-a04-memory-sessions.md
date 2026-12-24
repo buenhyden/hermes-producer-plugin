@@ -1,8 +1,8 @@
 ---
 title: "Implement A04-MEMORY-SESSIONS state guard, TTL, and Antigravity envelope"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Platform Engineer"
 updated: "2026-12-24"
 layer: "specs"
@@ -95,13 +95,13 @@ EVD-0005 resolves EVD-0004. EVD-0008 resolves EVD-0007: the defective part is de
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0008; EVD-0011 | The review found that the read-only guarantee failed for a WAL database; that part is deleted. The event test passes. The user narrowed this criterion on 2026-12-24; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0002; EVD-0009 | Script inventory and Registry contracts passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0006; EVD-0009; EVD-0010 | Readiness, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0001 | accept | accepted | EVD-0008; EVD-0011 | The review found that the read-only guarantee failed for a WAL database; that part is deleted. The event test passes. The user narrowed this criterion on 2026-12-24. The user accepted it on 2026-12-24 | Repository owner | Platform Engineer | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0009 | Script inventory and Registry contracts passed. The user accepted it on 2026-12-24 | Repository owner | Platform Engineer | none |
+| AC-0003 | accept | accepted | EVD-0003; EVD-0006; EVD-0009; EVD-0010 | Readiness, ruff, and Prettier passed. The user accepted it on 2026-12-24 | Repository owner | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-The final approval of the user. PR #13 merged this package, and a second PR deletes the parts.
+None. On 2026-12-24 the user gave the final approval of SPEC-0050.
 
 #### Handoff
 
@@ -115,7 +115,7 @@ This package promotes nothing. The former target is an index of scripts, which t
 
 ##### Next Owner
 
-Platform Engineer completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 
