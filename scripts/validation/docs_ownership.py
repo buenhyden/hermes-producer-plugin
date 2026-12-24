@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from architecture_archive import contract_digest  # noqa: E402
 from docs_scan import ROOT  # noqa: E402
+from markdown_links import anchor_present  # noqa: E402
+from registry_parsing import _unique_object  # noqa: E402
 from registry_role_graphs import CONTRACT_SOURCES  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
@@ -28,7 +30,8 @@ ALLOWED_FORMATS = {"markdown", "json", "yaml", "toml", "native"}
 WORKSPACE_RELATIVE_RE = re.compile(
     r"^(?!/)(?![\s\S]*(?:^|/)\.\.(?:/|(?![\s\S])))[^\\:\x00-\x1f\x7f]+(?![\s\S])"
 )
-JSON_POINTER_RE = re.compile(r"^(?:|/.*)$")
+JSON_POINTER_RE = re.compile(r"(?:/(?:[^~/]|~[01])*)*")
+ARRAY_INDEX_RE = re.compile(r"0|[1-9][0-9]*")
 ENTRY_REQUIRED = {
     "rule_id",
     "owner_role",
@@ -50,6 +53,13 @@ def is_valid_workspace_relative_path(value: object) -> bool:
     return isinstance(value, str) and bool(WORKSPACE_RELATIVE_RE.match(value))
 
 
+def _read_json(path: Path) -> object:
+    """Parse a JSON file and refuse a duplicate key."""
+    return json.loads(
+        path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object
+    )
+
+
 def _resolve_json_pointer(document: object, pointer: str) -> bool:
     if pointer == "":
         return True
@@ -58,12 +68,12 @@ def _resolve_json_pointer(document: object, pointer: str) -> bool:
         token = raw_token.replace("~1", "/").replace("~0", "~")
         if isinstance(current, dict) and token in current:
             current = current[token]
-        elif isinstance(current, list):
-            try:
-                index = int(token)
-                current = current[index]
-            except (ValueError, IndexError):
-                return False
+        elif (
+            isinstance(current, list)
+            and ARRAY_INDEX_RE.fullmatch(token)
+            and int(token) < len(current)
+        ):
+            current = current[int(token)]
         else:
             return False
     return True
@@ -140,15 +150,29 @@ def _validate_source(
         not isinstance(source["anchor"], str) or not source["anchor"]
     ):
         errors.append(f"{label}: anchor must be a non-empty string")
+    elif "anchor" in source and fmt != "markdown":
+        errors.append(f"{label}: an anchor needs a markdown target")
+    elif "anchor" in source and not errors and must_exist:
+        try:
+            text = root.joinpath(*rel_path.split("/")).read_text(encoding="utf-8")
+        except (OSError, ValueError) as exc:
+            errors.append(f"{label}: unreadable target {rel_path}: {exc}")
+        else:
+            if not anchor_present(text, source["anchor"]):
+                errors.append(
+                    f"{label}: anchor {source['anchor']!r} not found in {rel_path}"
+                )
     if "pointer" in source:
         pointer = source["pointer"]
-        if not isinstance(pointer, str) or not JSON_POINTER_RE.match(pointer):
+        if not isinstance(pointer, str) or not JSON_POINTER_RE.fullmatch(pointer):
             errors.append(f"{label}: invalid JSON pointer {pointer!r}")
-        elif not errors and must_exist and fmt == "json":
+        elif fmt != "json":
+            errors.append(f"{label}: a JSON pointer needs a json target")
+        elif not errors and must_exist:
             target = root.joinpath(*rel_path.split("/"))
             try:
-                parsed = json.loads(target.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError) as exc:
+                parsed = _read_json(target)
+            except (OSError, ValueError) as exc:
                 errors.append(f"{label}: unreadable JSON target {rel_path}: {exc}")
             else:
                 if not _resolve_json_pointer(parsed, pointer):
@@ -291,7 +315,7 @@ def validate_ownership_document(data: object, root: Path = ROOT) -> list[str]:
 def schema_findings(root: Path = ROOT) -> list[str]:
     """Compare the schema file with the digest of its adopted edition."""
     try:
-        value = json.loads((root / SCHEMA_PATH).read_text(encoding="utf-8"))
+        value = _read_json(root / SCHEMA_PATH)
     except (OSError, ValueError) as exc:
         return [f"{SCHEMA_PATH}: unreadable schema: {exc}"]
     if contract_digest(value) != CONTRACT_SOURCES[(CONTRACT_ID, SCHEMA_VERSION)]:
@@ -305,8 +329,8 @@ def findings(root: Path = ROOT) -> list[str]:
     if not target.is_file():
         return [f"{OWNERSHIP_PATH}: missing governance ownership contract"]
     try:
-        data = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        data = _read_json(target)
+    except (OSError, ValueError) as exc:
         return [f"{OWNERSHIP_PATH}: invalid JSON: {exc}"]
     return schema_findings(root) + validate_ownership_document(data, root=root)
 

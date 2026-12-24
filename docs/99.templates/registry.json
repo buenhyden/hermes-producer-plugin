@@ -25456,7 +25456,7 @@
         "scripts/validation/readiness.py"
       ],
       "exceptions": [
-        "Planned entries (such as PROVIDER-ANTIGRAVITY) remain status=planned until their owning stages implement and verify their concrete consumers and projections."
+        "A planned entry remains status=planned until its owning stage implements and verifies its concrete consumers and projections."
       ],
       "effective_from": "2026-12-13",
       "migration": "Reader accepts 1.0.0 and 1.0.1 instances; repository instance and writer emit 1.0.1 with strict workspaceRelativePath and canonical root containment.",
