@@ -1,8 +1,8 @@
 ---
 title: "Implement A06-HOOKS Antigravity adapter and capability registry"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Platform Engineer"
 updated: "2026-12-24"
 layer: "specs"
@@ -97,13 +97,13 @@ EVD-0005 resolves EVD-0004. EVD-0009 resolves EVD-0008. The independent review i
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0009; EVD-0012 | The adapter tests passed (11/11). The user changed this criterion on 2026-12-24; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0002; EVD-0010; EVD-0012 | Ownership (`PROVIDER-ANTIGRAVITY` active) and script inventory passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0006; EVD-0010; EVD-0012 | Readiness, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0001 | accept | accepted | EVD-0009; EVD-0012 | The adapter tests passed (11/11). The user changed this criterion on 2026-12-24. The user accepted it on 2026-12-24 | Repository owner | Platform Engineer | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0010; EVD-0012 | Ownership (`PROVIDER-ANTIGRAVITY` active) and script inventory passed. The user accepted it on 2026-12-24 | Repository owner | Platform Engineer | none |
+| AC-0003 | accept | accepted | EVD-0003; EVD-0006; EVD-0010; EVD-0012 | Readiness, ruff, and Prettier passed. The user accepted it on 2026-12-24 | Repository owner | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-The final approval of the user. PR #16 merged this package.
+None. On 2026-12-24 the user gave the final approval of SPEC-0053. No live Antigravity host has been observed, as Known risk says.
 
 #### Handoff
 
@@ -111,11 +111,11 @@ The final approval of the user. PR #16 merged this package.
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Antigravity hook adapter, its registration and its limits | `.agents/governance/provider-support.md` | Hook table | 7b86687ed736d2b8acd9d94c806feea9e1229b78 | yes | PASS | none | Final approval of the user |
+| PROM-0001 | Antigravity hook adapter, its registration and its limits | `.agents/governance/provider-support.md` | Hook table | 7b86687ed736d2b8acd9d94c806feea9e1229b78 | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Platform Engineer completes this Task after the final approval.
+None. New work gets a new Task.
 
 ## 관계와 출처
 
