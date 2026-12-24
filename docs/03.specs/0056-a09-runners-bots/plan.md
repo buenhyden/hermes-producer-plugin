@@ -1,6 +1,6 @@
 ---
 title: "A09 runners bots plan"
-version: "1.0.2"
+version: "1.1.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
@@ -22,15 +22,15 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Outcome
 
-Deliver `.github/dependency-policy.json`, `scripts/lib/dependency_cooldown.py`, and 5 passing unit/CLI tests enforcing D08 cooldown tiers and bot trust boundaries.
+Deliver `.github/dependency-policy.json` with the D08 cooldown tiers and the runner boundary.
 
 ##### Constraints
 
-Keep `self_hosted_registered: false`, never allow security 0-day to imply auto-merge, and fail closed on untrusted release timestamps.
+Keep `self_hosted_registered: false` and never allow security 0-day to imply auto-merge.
 
 ###### Risks and Mitigations
 
-None; declarative policy and pure evaluator helper.
+No script checks the policy, so a reviewer can miss a cooldown. GitHub Repository Governance requires the manual check.
 
 ###### Escalation
 
@@ -52,7 +52,7 @@ PR #18 (`SPEC-0055`, `5afca02`) merged into `main`.
 
 | Work Unit | Outcome | Depends On | Owner | Write Scope | Acceptance | Checks |
 | --- | --- | --- | --- | --- | --- | --- |
-| WU1 | Add `.github/dependency-policy.json`, `dependency_cooldown.py`, `test_dependency_cooldown.py`, update READMEs/registry, and author `SPEC-0056` | none | Platform Engineer | `.github/dependency-policy.json`, `scripts/lib/dependency_cooldown.py`, `scripts/README.md`, `tests/template_contract/runtime/test_dependency_cooldown.py`, `docs/03.specs/0056-a09-runners-bots/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
+| WU1 | Add `.github/dependency-policy.json`, update READMEs/registry, author `SPEC-0056`, and delete `dependency_cooldown.py` and its test after the scope change of 2026-12-24 | none | Platform Engineer | `.github/dependency-policy.json`, `scripts/lib/dependency_cooldown.py`, `scripts/README.md`, `tests/template_contract/runtime/test_dependency_cooldown.py`, `docs/03.specs/0056-a09-runners-bots/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json`, `docs/00.workspace/03.process/0004-github-repository-governance.md` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
 
 ##### Work Units
 
@@ -62,23 +62,23 @@ PR #18 (`SPEC-0055`, `5afca02`) merged into `main`.
 
 ##### Dependency Edges
 
-Policy, evaluator, tests, README updates, and `SPEC-0056` land in one clean commit.
+Policy, README updates, and `SPEC-0056` land in one clean commit. The deletion of 2026-12-24 is a second, separate PR.
 
 ###### Change and Rollback
 
-Revert the single PR commit cleanly.
+Revert the commit of the PR concerned.
 
 #### Verification Plan
 
 | Check ID | Guarantee | Input | Trust Boundary | Required When | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| CHK-001 | Unit and CLI tests pass | `test_dependency_cooldown.py` | Local Python | After edits | V-001 |
+| CHK-001 | The policy file declares the values of AC-0001 | `.github/dependency-policy.json` | Local repository | After edits | V-001 |
 | CHK-002 | Inventory and contracts pass | Changed files | Local repository | After edits | V-002 |
 | CHK-003 | Paths, ruff, Prettier, doc-readiness, and lifecycle transitions pass | Changed files | Local repository | After commit | V-003 |
 
 ##### Selected Checks
 
-Run `unittest` on `test_dependency_cooldown.py`, `contracts --mode registry`, `contracts --mode paths`, `workspace.py paths`, `script-inventory`, `ruff`, `prettier`, `readiness.py doc-readiness`, and `lifecycle_events.range_findings`.
+Read the policy file, and run `contracts --mode registry`, `contracts --mode paths`, `workspace.py paths`, `script-inventory`, `ruff`, `prettier`, `readiness.py doc-readiness`, and `lifecycle_events.range_findings`.
 
 ##### Evidence Plan
 
@@ -94,13 +94,13 @@ Record every executed command, exit code, and result in [SPEC-0056-TSK-0001](01.
 
 ###### Durable Meaning
 
-`.github/dependency-policy.json` owns the repository dependency cooldown and runner boundary parameters; `scripts/lib/dependency_cooldown.py` evaluates them deterministically.
+`.github/dependency-policy.json` owns the repository dependency cooldown and runner boundary parameters. GitHub Repository Governance states how a reviewer applies them.
 
 ##### Consumer Updates
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [A09 runner boundary, dependency cooldown policy, and bot trust guard](spec.md) | Bind the plan to its approved Spec. |
+| requires | [A09 runner boundary and dependency cooldown policy](spec.md) | Bind the plan to its approved Spec. |
 
 ## 관계와 출처
 
@@ -108,7 +108,7 @@ Record every executed command, exit code, and result in [SPEC-0056-TSK-0001](01.
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [A09 runner boundary, dependency cooldown policy, and bot trust guard](spec.md) | Direct parent Spec. |
+| requires | [A09 runner boundary and dependency cooldown policy](spec.md) | Direct parent Spec. |
 
 ### 외부 근거
 
