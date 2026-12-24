@@ -1,10 +1,10 @@
 ---
 title: "Governance Policies Index"
-version: "4.0.7"
+version: "4.0.8"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-22"
+updated: "2026-12-24"
 scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 ---
 # Governance Policies Index
@@ -53,7 +53,6 @@ scope: {"subject": "hermes-producer-plugin agent execution", "layer": "agent"}
 | [formatting-and-linting.md](./formatting-and-linting.md) | Formatting and Linting Ownership |
 | [harness-library.md](./harness-library.md) | Harness Governance |
 | [hook-capability-registry.json](./hook-capability-registry.json) | 3개 공급자 및 Git 후크 역량 등록부 |
-| [interaction-policy.json](./interaction-policy.json) | Task 단위 질문 예산 정책(schema 2.0.0) |
 | [memory-and-context.md](./memory-and-context.md) | Memory and Context |
 | [model-policy.md](./model-policy.md) | Model Policy & Reasoning Effort |
 | [preflight.md](./preflight.md) | Preflight |

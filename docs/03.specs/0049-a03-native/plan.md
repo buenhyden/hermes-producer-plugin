@@ -1,6 +1,6 @@
 ---
 title: "A03 native provider plan"
-version: "1.1.0"
+version: "1.2.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
@@ -22,7 +22,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Outcome
 
-Adopt `.agents/governance/interaction-policy.json` (`2.0.0`), update `.agents/governance/provider-support.md` (`8.3.0`) and `governance-ownership.json`, and verify with the ownership check.
+Update `.agents/governance/provider-support.md` (`8.3.0`), withdraw the task question budget, and verify with the ownership check.
 
 ##### Constraints
 
@@ -52,7 +52,7 @@ PR #11 (`SPEC-0048`, `50c825d`) merged into `main`.
 
 | Work Unit | Outcome | Depends On | Owner | Write Scope | Acceptance | Checks |
 | --- | --- | --- | --- | --- | --- | --- |
-| WU1 | Add `.agents/governance/interaction-policy.json` (`2.0.0`), delete `scripts/lib/question_budget.py` and its test again after the scope change of 2026-12-24, update `provider-support.md` (`8.3.0`) & `governance-ownership.json`, keep `scripts/README.md` current, and author `SPEC-0049` | none | Governance Architect | `.agents/governance/interaction-policy.json`, `.agents/governance/provider-support.md`, `docs/99.templates/01.contracts/governance-ownership.json`, `scripts/lib/question_budget.py`, `scripts/README.md`, `tests/template_contract/runtime/test_question_budget.py`, `docs/03.specs/0049-a03-native/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
+| WU1 | Update `provider-support.md` (`8.3.0`), withdraw the question budget after the scope changes of 2026-12-24 (delete `.agents/governance/interaction-policy.json`, `scripts/lib/question_budget.py`, its test and the ownership entry), keep `.agents/governance/README.md` and `scripts/README.md` current, and author `SPEC-0049` | none | Governance Architect | `.agents/governance/interaction-policy.json`, `.agents/governance/README.md`, `.agents/governance/provider-support.md`, `docs/99.templates/01.contracts/governance-ownership.json`, `scripts/lib/question_budget.py`, `scripts/README.md`, `tests/template_contract/runtime/test_question_budget.py`, `docs/03.specs/0049-a03-native/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
 
 ##### Work Units
 
@@ -62,7 +62,7 @@ PR #11 (`SPEC-0048`, `50c825d`) merged into `main`.
 
 ##### Dependency Edges
 
-Policy config, provider matrix, ownership binding, and `SPEC-0049` land in one clean commit. The deletion of 2026-12-24 is a second, separate PR.
+The provider matrix and `SPEC-0049` landed in PR #12. The two deletions of 2026-12-24 are separate PRs.
 
 ###### Change and Rollback
 
@@ -72,7 +72,7 @@ Revert the commit of the PR concerned.
 
 | Check ID | Guarantee | Input | Trust Boundary | Required When | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| CHK-001 | The policy file holds the five budget values and its ownership entry resolves | `.agents/governance/interaction-policy.json` | Local repository | After edits | V-001 |
+| CHK-001 | The question budget is absent | Current policy, contract, script and test folders | Local repository | After edits | V-001 |
 | CHK-002 | Ownership, contracts, inventory, ruff, Prettier, and doc-readiness pass | Changed files | Local repository | After edits | V-002 |
 | CHK-003 | Lifecycle transitions pass with zero diagnostics | `50c825d..HEAD` | Local Git | After commit | V-003 |
 
@@ -94,13 +94,13 @@ Record every executed command, exit code, and result in [SPEC-0049-TSK-0001](01.
 
 ###### Durable Meaning
 
-`.agents/governance/interaction-policy.json` (`2.0.0`) owns the task clarification budget values, which no script enforces; `.agents/governance/provider-support.md` (`8.3.0`) owns the 3-provider support matrix.
+`.agents/governance/provider-support.md` (`8.3.0`) owns the 3-provider support matrix.
 
 ##### Consumer Updates
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [A03 Antigravity provider matrix and task question budget](spec.md) | Bind the plan to its approved Spec. |
+| requires | [A03 Antigravity provider matrix](spec.md) | Bind the plan to its approved Spec. |
 
 ## 관계와 출처
 
@@ -108,7 +108,7 @@ Record every executed command, exit code, and result in [SPEC-0049-TSK-0001](01.
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [A03 Antigravity provider matrix and task question budget](spec.md) | Direct parent Spec. |
+| requires | [A03 Antigravity provider matrix](spec.md) | Direct parent Spec. |
 
 ### 외부 근거
 
