@@ -1,10 +1,10 @@
 ---
 title: "Implement A03-NATIVE provider matrix and question budget"
-version: "1.0.2"
+version: "1.1.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0049-TSK-0001"
 parent_ids: ["SPEC-0049-PLAN-0001"]
@@ -53,6 +53,7 @@ Governance Architect executes WU1 under the user's explicit 2026-12-13 instructi
 2. Implemented `scripts/lib/question_budget.py` enforcing atomic item reservation, semantic deduplication of answered items, idempotent retry, conservative `unknown` state conservation, explicit `confirmed_not_emitted` release, and locked persistence via `workspace_platform`.
 3. Updated `.agents/governance/provider-support.md` (`8.2.2 -> 8.3.0`) adding Antigravity (`provider_id: antigravity`) separately from legacy `gemini-cli`, preserving Claude/Codex surfaces, and marking live Antigravity hook/sandbox runtime as `NOT_RUN`.
 4. Added `INTERACTION-POLICY` (`active`) to `docs/99.templates/01.contracts/governance-ownership.json`, registered `lib/question_budget.py` in `scripts/README.md` (`3.2.10`), and added `tests/template_contract/runtime/test_question_budget.py`.
+5. On 2026-12-24, deleted `scripts/lib/question_budget.py` and `tests/template_contract/runtime/test_question_budget.py`, and took the module out of the Spec, the Plan, `governance-ownership.json` and `scripts/README.md`.
 
 ##### Blockers and Decisions
 
@@ -61,11 +62,12 @@ Live Antigravity hook loading, PreToolUse deny behavior, and OS terminal sandbox
 **Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
 
 - **Limit of the promotion.** Provider Support states the Antigravity matrix. No policy text states the question budget; only `.agents/governance/interaction-policy.json` holds its values.
-- **Open defect.** `transition` in `scripts/lib/question_budget.py` lets a record go from `answered`, or from `unknown` through `reserved`, to `confirmed_not_emitted`, which returns used budget.
-- **Open defect.** `load` and `save` lock each call and not the whole cycle, so two agents can lose an update.
-- **Open defect.** `from_dict` trusts the limit and the states in the file, so nothing binds the ledger to the policy.
+- **Defects removed with the module.** The review found three: `transition` could return used budget, `load` and `save` locked each call and not the whole cycle, and `from_dict` trusted the limit in the file.
 - **Open finding.** `governance-ownership.json` names Provider Support as the owner of the budget rule, which that document does not state.
-- **No caller.** The coordinator of SPEC-0052 was the only caller. PR #54 deleted it, so only the test calls the module, and nothing enforces the budget at run time. The user decides whether to keep it.
+- **Module deleted, on the decision of the user of 2026-12-24.** The coordinator of SPEC-0052 was its only caller, and PR #54 deleted it. AC-0001 now covers the declared values only. No script enforces the budget. The user did not decide on `interaction-policy.json`, so it stays. Restore the module with a revert of this change.
+- **Limit of EVD-0010.** Its result covers the 156 modules that passed. The other two failed on `main` before this change too, as SPEC-0070-TSK-0001 and SPEC-0073-TSK-0001 record. Provider Support is at a later version than the 8.3.0 that AC-0002 names; the Antigravity rows are still there.
+- **Effect on SPEC-0059.** Its accepted run covers nine test modules, one of them the deleted test. That package is completed, so its criteria stay as accepted; eight of the nine modules remain.
+- **RED.** The deletion adds no behavior, so it has no failing test of its own. EVD-0005 and EVD-0006 describe the deleted test.
 - **Limit of the first evidence.** EVD-0004 ran only document readiness, although the decision on AC-0003 also names inventory, ruff and Prettier. No row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
 
 #### Verification Evidence
@@ -82,12 +84,16 @@ Live Antigravity hook loading, PreToolUse deny behavior, and OS terminal sandbox
 | EVD-0006 | AC-0001 | WU1 | automated | GREEN, observed on 2026-12-23: the same tests on `9085a912161874b7248d16fcbb29cb9effeaa846` | Windows, Python 3.12 | `python -m unittest tests/template_contract/runtime/test_question_budget.py` | 0 | PASS | All 6 tests passed | true | EVD-0005 |
 | EVD-0007 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-23 | Windows, Python 3.12 | `python scripts/validation/cli.py --profile full` | 0 | PASS | Every member that applies passed. `template-distribution` does not apply to a derived workspace | true | none |
 | EVD-0008 | AC-0001; AC-0002; AC-0003 | WU1 | review | The commit of PR #12 and `main` at `99130de`, read on 2026-12-23 after the merge | Independent code reviewer, read-only | review | n/a | FAIL | Request-changes: the refund path, the lost update, the unbound ledger and the missing caller | true | none |
+| EVD-0009 | AC-0001; AC-0002; AC-0003 | WU1 | automated | `8e64d971223177113a1a6101f41618596a1ba334` with the module deleted and the criteria narrowed, before the edits of this Task | Windows, Python 3.12 | `python scripts/validation/docs_ownership.py` | 0 | PASS | `diagnostics=0`. `script-inventory`, `contracts --mode registry`, `cross-links` and Prettier also passed | true | EVD-0008 |
+| EVD-0010 | AC-0003 | WU1 | automated | The documents, runtime, workspace and profiles test modules on the tree of EVD-0009 | WSL Linux, Python 3 | `python3 -m unittest <module>` | 0 | PASS | 156 of 158 modules passed; 1918 tests, 94 skipped. `test_parallel_dispatch` and `test_parallel_codex_standin` failed, because two reservations of other work occupy the shared pool | true | none |
+| EVD-0011 | AC-0001 | WU1 | review | EVD-0005 and EVD-0006, repeated in a clone on 2026-12-24 | Independent reviewer, read-only | review | n/a | PASS | Both results were reproduced: an import error on the parent, and 6 passing tests on the commit | true | none |
+| EVD-0012 | AC-0001; AC-0002; AC-0003 | WU1 | review | The findings of EVD-0008 against the tree of EVD-0009, read on 2026-12-24 | Independent reviewer, read-only | review | n/a | PASS | Approve; the four defects are gone with the module. The open finding on the ownership entry stays | true | none |
 
 ##### Resolution Links
 
 EVD-0001 through EVD-0004 verify all changed policy, code, ownership, inventory, formatting, and readiness checks locally. GitHub shows 7 successful checks on PR #12. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0006 resolves EVD-0005.
+EVD-0006 resolves EVD-0005. The independent review in EVD-0011 covers EVD-0005 and EVD-0006. EVD-0009 resolves EVD-0008: the deletion removes the defects. The independent review in EVD-0012 covers EVD-0008 and EVD-0009.
 
 #### Acceptance Decision
 
@@ -95,13 +101,13 @@ EVD-0006 resolves EVD-0005.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0006 | Task question budget (`2.0.0`, max 5) passed all 6 unit tests. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
-| AC-0002 | undecided | pending | EVD-0002; EVD-0003 | Provider Support Matrix `8.3.0` and `INTERACTION-POLICY` ownership validated. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
-| AC-0003 | undecided | pending | EVD-0004; EVD-0007 | Readiness, inventory, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
+| AC-0001 | undecided | pending | EVD-0009; EVD-0012 | The policy file declares the five values, and its ownership entry resolves. The user narrowed this criterion on 2026-12-24; the final approval of the user is open | none | Governance Architect | none |
+| AC-0002 | undecided | pending | EVD-0002; EVD-0003; EVD-0009; EVD-0012 | Provider Support Matrix `8.3.0` and `INTERACTION-POLICY` ownership validated. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
+| AC-0003 | undecided | pending | EVD-0004; EVD-0007; EVD-0009; EVD-0010; EVD-0012 | Readiness, inventory, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. The review does not approve the implementation, so the package cannot be completed before the defects are resolved or the user decides otherwise. PR #12 merged this package.
+The final approval of the user, and a decision on the open finding in Blockers and Decisions. PR #12 merged this package.
 
 #### Handoff
 

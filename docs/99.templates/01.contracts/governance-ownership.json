@@ -190,12 +190,7 @@
         "format": "json",
         "pointer": "/clarification"
       },
-      "consumers": [
-        {
-          "path": "scripts/lib/question_budget.py",
-          "format": "native"
-        }
-      ],
+      "consumers": [],
       "projections": []
     },
     {

@@ -1,10 +1,10 @@
 ---
 title: "A03 native provider plan"
-version: "1.0.1"
+version: "1.1.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0049-PLAN-0001"
 parent_ids: ["SPEC-0049"]
@@ -22,7 +22,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Outcome
 
-Adopt `.agents/governance/interaction-policy.json` (`2.0.0`), implement `scripts/lib/question_budget.py`, update `.agents/governance/provider-support.md` (`8.3.0`) and `governance-ownership.json`, and verify with unit tests.
+Adopt `.agents/governance/interaction-policy.json` (`2.0.0`), update `.agents/governance/provider-support.md` (`8.3.0`) and `governance-ownership.json`, and verify with the ownership check.
 
 ##### Constraints
 
@@ -52,7 +52,7 @@ PR #11 (`SPEC-0048`, `50c825d`) merged into `main`.
 
 | Work Unit | Outcome | Depends On | Owner | Write Scope | Acceptance | Checks |
 | --- | --- | --- | --- | --- | --- | --- |
-| WU1 | Add `.agents/governance/interaction-policy.json` (`2.0.0`), implement `scripts/lib/question_budget.py`, update `provider-support.md` (`8.3.0`) & `governance-ownership.json`, register in `scripts/README.md`, add `test_question_budget.py`, and author `SPEC-0049` | none | Governance Architect | `.agents/governance/interaction-policy.json`, `.agents/governance/provider-support.md`, `docs/99.templates/01.contracts/governance-ownership.json`, `scripts/lib/question_budget.py`, `scripts/README.md`, `tests/template_contract/runtime/test_question_budget.py`, `docs/03.specs/0049-a03-native/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
+| WU1 | Add `.agents/governance/interaction-policy.json` (`2.0.0`), delete `scripts/lib/question_budget.py` and its test again after the scope change of 2026-12-24, update `provider-support.md` (`8.3.0`) & `governance-ownership.json`, keep `scripts/README.md` current, and author `SPEC-0049` | none | Governance Architect | `.agents/governance/interaction-policy.json`, `.agents/governance/provider-support.md`, `docs/99.templates/01.contracts/governance-ownership.json`, `scripts/lib/question_budget.py`, `scripts/README.md`, `tests/template_contract/runtime/test_question_budget.py`, `docs/03.specs/0049-a03-native/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
 
 ##### Work Units
 
@@ -62,23 +62,23 @@ PR #11 (`SPEC-0048`, `50c825d`) merged into `main`.
 
 ##### Dependency Edges
 
-Policy config, ledger code, provider matrix, ownership binding, tests, and `SPEC-0049` land in one clean commit.
+Policy config, provider matrix, ownership binding, and `SPEC-0049` land in one clean commit. The deletion of 2026-12-24 is a second, separate PR.
 
 ###### Change and Rollback
 
-Revert the single PR commit cleanly.
+Revert the commit of the PR concerned.
 
 #### Verification Plan
 
 | Check ID | Guarantee | Input | Trust Boundary | Required When | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| CHK-001 | Question budget unit tests pass | `test_question_budget.py` | Local Python | After edits | V-001 |
+| CHK-001 | The policy file holds the five budget values and its ownership entry resolves | `.agents/governance/interaction-policy.json` | Local repository | After edits | V-001 |
 | CHK-002 | Ownership, contracts, inventory, ruff, Prettier, and doc-readiness pass | Changed files | Local repository | After edits | V-002 |
 | CHK-003 | Lifecycle transitions pass with zero diagnostics | `50c825d..HEAD` | Local Git | After commit | V-003 |
 
 ##### Selected Checks
 
-Run `unittest` on `test_question_budget.py`, `docs_ownership.py`, `documents.py contracts --mode registry`, `contracts --mode paths`, `workspace.py paths`, `script-inventory`, `ruff format --check`, `prettier --check`, `readiness.py doc-readiness`, and `lifecycle_events.range_findings`.
+Run `docs_ownership.py`, `documents.py contracts --mode registry`, `contracts --mode paths`, `workspace.py paths`, `script-inventory`, `ruff format --check`, `prettier --check`, `readiness.py doc-readiness`, and `lifecycle_events.range_findings`.
 
 ##### Evidence Plan
 
@@ -94,7 +94,7 @@ Record every executed command, exit code, and result in [SPEC-0049-TSK-0001](01.
 
 ###### Durable Meaning
 
-`.agents/governance/interaction-policy.json` (`2.0.0`) owns the task clarification budget values; `scripts/lib/question_budget.py` enforces them; `.agents/governance/provider-support.md` (`8.3.0`) owns the 3-provider support matrix.
+`.agents/governance/interaction-policy.json` (`2.0.0`) owns the task clarification budget values, which no script enforces; `.agents/governance/provider-support.md` (`8.3.0`) owns the 3-provider support matrix.
 
 ##### Consumer Updates
 
