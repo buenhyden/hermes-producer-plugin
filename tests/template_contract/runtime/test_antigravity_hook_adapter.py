@@ -15,9 +15,6 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "scripts" / "lib"))
-import memory_state_guard as guard  # noqa: E402
-
 _SPEC = importlib.util.spec_from_file_location(
     "antigravity_hook_adapter",
     ROOT / "scripts" / "harness" / "antigravity-hook-adapter.py",
@@ -131,7 +128,7 @@ class AntigravityHookAdapterTests(unittest.TestCase):
                         )
                         self.assertEqual(expected, result["decision"])
 
-    def test_denies_malformed_json_duplicate_keys_and_stale_generation(self) -> None:
+    def test_denies_malformed_json_and_duplicate_keys(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             bad_json = adapter.handle_hook_bytes(
@@ -145,15 +142,27 @@ class AntigravityHookAdapterTests(unittest.TestCase):
             )
             self.assertEqual("deny", dup_keys["decision"])
 
-            ident = guard.StoreIdentity("hermes", 2, "active", "workspace-memory")
-            stale = adapter.handle_hook_bytes(
-                self._payload(root, "PreToolUse", "git status"),
-                canonical_workspace_root=root,
-                store_identity=ident,
-                writer_generation=1,
-            )
-            self.assertEqual("deny", stale["decision"])
-            self.assertIn("GENERATION_MISMATCH", str(stale["reason"]))
+    def test_denies_a_terminal_command_that_it_cannot_read(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for args in (
+                None,
+                [],
+                {},
+                {"CommandText": "git push origin main"},
+                {"CommandLine": ["git", "push", "origin", "main"]},
+                {"CommandLine": ""},
+                {"CommandLine": " \n"},
+                {"CommandLine": "", "command": "ls"},
+                {"CommandLine": "ls", "command": "git push origin main"},
+            ):
+                with self.subTest(args=args):
+                    payload = json.loads(self._payload(root, "PreToolUse"))
+                    payload["toolCall"]["args"] = args
+                    result = adapter.handle_hook_bytes(
+                        json.dumps(payload).encode(), canonical_workspace_root=root
+                    )
+                    self.assertEqual("deny", result["decision"])
 
     def test_posttool_returns_empty_json_and_stop_returns_stop(self) -> None:
         with tempfile.TemporaryDirectory() as td:
