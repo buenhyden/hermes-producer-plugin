@@ -213,11 +213,14 @@ def validate_codeowners() -> list[str]:
     text = path.read_text(encoding="utf-8")
     errors: list[str] = []
     entry_positions: dict[str, int] = {}
+    catch_alls: dict[str, int] = {}
     for line_number, line in enumerate(text.splitlines(), start=1):
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
             continue
         parts = stripped.split()
+        if set(parts[0]) <= {"*", "/"}:
+            catch_alls[parts[0]] = line_number
         if len(parts) >= 2:
             entry_positions[parts[0]] = line_number
     required_paths = dict(REQUIRED_CODEOWNERS_PATHS)
@@ -228,8 +231,11 @@ def validate_codeowners() -> list[str]:
             and identity.project_name == "hermes-producer-plugin"
         ):
             required_paths.update(DERIVED_PRODUCER_CODEOWNERS_PATHS)
-    except (OSError, ValueError):
-        pass
+    except (OSError, ValueError) as exc:
+        errors.append(
+            f"{path.relative_to(ROOT)}: cannot select the owner list, "
+            f"workspace identity is unreadable ({exc})"
+        )
     for required_path, reason in required_paths.items():
         pattern = re.compile(
             rf"^{re.escape(required_path)}\s+{CODEOWNER_OWNER_RE}\s*$",
@@ -238,6 +244,16 @@ def validate_codeowners() -> list[str]:
         if not pattern.search(text):
             errors.append(
                 f"{path.relative_to(ROOT)}: missing owner line for `{required_path}` ({reason})"
+            )
+    first_required = min(
+        (entry_positions[item] for item in required_paths if item in entry_positions),
+        default=0,
+    )
+    for catch_all, position in catch_alls.items():
+        if position > first_required > 0:
+            errors.append(
+                f"{path.relative_to(ROOT)}: CODEOWNERS last-match order requires "
+                f"the catch-all `{catch_all}` before every specific path"
             )
     for broad_path, specific_paths in {
         ".github/**": (

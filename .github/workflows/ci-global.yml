@@ -141,11 +141,18 @@ jobs:
               "producer/",
               ".github/workflows/",
               ".github/checks/",
+              ".claude/hooks/",
               "scripts/harness/",
               "docs/00.workspace/",
               "docs/99.templates/",
           )
           high_risk_exact = {
+              ".agents/hooks.json",
+              ".claude/settings.json",
+              ".codex/config.toml",
+              ".codex/hooks.json",
+              ".github/CODEOWNERS",
+              "scripts/setup/versioned-release.py",
               "source-lock.json",
               "REUSE.toml",
               "install_producer_windows.py",
@@ -161,6 +168,11 @@ jobs:
           locked_touched = [
               p for p in changed if p.startswith("producer/") or p == "source-lock.json"
           ]
+
+          def shown(path: str) -> str:
+              """Keep a file name inside its code span."""
+              return "".join(c if c.isprintable() and c != "`" else "?" for c in path)
+
           if any(p.startswith(high_risk_prefixes) or p in high_risk_exact for p in changed):
               review_risk = "high"
           elif all(is_docs_only_path(p) for p in changed) and changed:
@@ -177,8 +189,8 @@ jobs:
           code_loc = non_code_loc = None
           try:
               numstat = subprocess.check_output(
-                  ["git", "diff", "--numstat", base_sha, head_sha, "--"],
-                  text=True,
+                  ["git", "-c", "core.quotePath=false", "diff", "--numstat", base_sha, head_sha, "--"],
+                  encoding="utf-8",
               )
               code_loc = non_code_loc = 0
               for line in numstat.splitlines():
@@ -217,7 +229,7 @@ jobs:
               if locked_touched:
                   lines.append(
                       "- **Locked-File Alert:** touched `"
-                      + "`, `".join(locked_touched[:10])
+                      + "`, `".join(map(shown, locked_touched[:10]))
                       + "` — verify explicit authorization and SHA-256 lock integrity."
                   )
               else:

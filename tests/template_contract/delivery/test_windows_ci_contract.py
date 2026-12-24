@@ -131,7 +131,8 @@ class WindowsCiContractTests(unittest.TestCase):
             "needs.pr-scope.outputs.portability_required", str(result["steps"])
         )
 
-    def test_scope_reports_a_locked_file_that_is_moved_away(self):
+    def run_scope(self, before: dict[str, str], after: dict[str, str]) -> str:
+        """Run the workflow's own triage script on one change of a new repository."""
         workflow = yaml.safe_load(
             (ROOT / ".github/workflows/ci-global.yml").read_text(encoding="utf-8")
         )
@@ -143,58 +144,80 @@ class WindowsCiContractTests(unittest.TestCase):
         script = step["run"].split("<<'PY'\n", 1)[1].rsplit("\nPY", 1)[0]
         # An inherited GIT_DIR would send these commits to another repository.
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-        for locked in ("source-lock.json", "producer/publisher/trust.py"):
-            with self.subTest(locked=locked), tempfile.TemporaryDirectory() as tmp:
-                root = Path(tmp, "repo")
-                root.mkdir()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp, "repo")
+            root.mkdir()
 
-                def git(*args: str) -> str:
-                    return subprocess.run(
-                        ["git", "-c", "user.name=t", "-c", "user.email=t@t.invalid"]
-                        + [
-                            "-c",
-                            "core.hooksPath=",
-                            "-c",
-                            "commit.gpgsign=false",
-                            *args,
-                        ],
-                        cwd=root,
-                        env=env,
-                        check=True,
-                        capture_output=True,
-                        text=True,
-                    ).stdout.strip()
-
-                git("init", "-q")
-                old = root / locked
-                old.parent.mkdir(parents=True, exist_ok=True)
-                old.write_text("locked content\n" * 20, encoding="utf-8")
-                git("add", "-A")
-                git("commit", "-qm", "base")
-                base = git("rev-parse", "HEAD")
-                (root / "docs").mkdir()
-                old.rename(root / "docs/moved.md")
-                git("add", "-A")
-                git("commit", "-qm", "move")
-                output, summary = Path(tmp, "output"), Path(tmp, "summary")
-                subprocess.run(
-                    [sys.executable, "-", base, git("rev-parse", "HEAD"), str(output)],
-                    input=script,
+            def git(*args: str) -> str:
+                return subprocess.run(
+                    ["git", "-c", "user.name=t", "-c", "user.email=t@t.invalid"]
+                    + ["-c", "core.hooksPath=", "-c", "commit.gpgsign=false", *args],
                     cwd=root,
-                    env={
-                        **env,
-                        "GITHUB_STEP_SUMMARY": str(summary),
-                        "PYTHONUTF8": "1",
-                    },
+                    env=env,
                     check=True,
                     capture_output=True,
                     text=True,
-                    encoding="utf-8",
-                )
-                text = summary.read_text(encoding="utf-8")
+                ).stdout.strip()
+
+            def commit(files: dict[str, str]) -> str:
+                for name, content in files.items():
+                    (root / name).parent.mkdir(parents=True, exist_ok=True)
+                    (root / name).write_text(content, encoding="utf-8")
+                git("add", "-A")
+                git("commit", "-qm", "change")
+                return git("rev-parse", "HEAD")
+
+            git("init", "-q")
+            base = commit(before)
+            for name in before.keys() - after.keys():
+                (root / name).unlink()
+            head = commit(after)
+            output, summary = Path(tmp, "output"), Path(tmp, "summary")
+            subprocess.run(
+                [sys.executable, "-", base, head, str(output)],
+                input=script,
+                cwd=root,
+                env={**env, "GITHUB_STEP_SUMMARY": str(summary), "PYTHONUTF8": "1"},
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            return output.read_text("utf-8") + summary.read_text("utf-8")
+
+    def test_scope_reports_a_locked_file_that_is_moved_away(self):
+        for locked in ("source-lock.json", "producer/publisher/trust.py"):
+            with self.subTest(locked=locked):
+                content = "locked content\n" * 20
+                text = self.run_scope({locked: content}, {"docs/moved.md": content})
                 self.assertIn(f"touched `{locked}`", text)
                 self.assertIn("§4):** `high`", text)
-                self.assertIn("producer_required=true", output.read_text("utf-8"))
+                self.assertIn("producer_required=true", text)
+
+    def test_scope_rates_permission_and_release_files_high(self):
+        for path in (
+            ".agents/hooks.json",
+            ".claude/hooks/git-delivery-guard.py",
+            ".claude/settings.json",
+            ".codex/config.toml",
+            ".codex/hooks.json",
+            ".github/CODEOWNERS",
+            "scripts/setup/versioned-release.py",
+        ):
+            with self.subTest(path=path):
+                self.assertTrue((ROOT / path).is_file())
+                text = self.run_scope({path: "a\n"}, {path: "b\n"})
+                self.assertIn("§4):** `high`", text)
+
+    def test_scope_keeps_a_file_name_inside_its_code_span(self):
+        text = self.run_scope(
+            {"a": "a\n"}, {"a": "a\n", "producer/x`\u202e[y](z).md": "b\n"}
+        )
+        self.assertIn("touched `producer/x??[y](z).md` —", text)
+
+    def test_scope_counts_a_non_ascii_document_as_a_document(self):
+        text = self.run_scope({"a": "a\n"}, {"a": "a\n", "docs/한글.md": "b\n" * 9})
+        self.assertIn("0 code LOC, +9 docs/lock LOC", text)
 
     def test_each_product_and_lock_path_needs_an_owner_line(self):
         section = (ROOT / ".github/CODEOWNERS").read_text(encoding="utf-8")
@@ -215,3 +238,25 @@ class WindowsCiContractTests(unittest.TestCase):
             with self.subTest(path=path), patch.object(Path, "read_text", without):
                 errors = repo_metadata.validate_codeowners()
                 self.assertTrue(any(f"`{path}`" in error for error in errors), errors)
+
+    def test_owner_check_fails_without_a_readable_identity(self):
+        with patch.object(repo_metadata, "load_identity", side_effect=ValueError("x")):
+            errors = repo_metadata.validate_codeowners()
+        self.assertTrue(any("identity" in error for error in errors), errors)
+
+    def test_a_later_catch_all_owner_line_is_rejected(self):
+        original = Path.read_text
+        for rule in ("* @other", "*", "**", "/** @other", "/**/* @other", "*/**"):
+
+            def with_line(self: Path, *args: object, **kwargs: object) -> str:
+                text = original(self, *args, **kwargs)
+                if self.name != "CODEOWNERS":
+                    return text
+                return f"{text}\n{rule}\n"
+
+            with (
+                self.subTest(rule=rule),
+                patch.object(Path, "read_text", with_line),
+            ):
+                errors = repo_metadata.validate_codeowners()
+                self.assertTrue(any("catch-all" in error for error in errors), errors)
