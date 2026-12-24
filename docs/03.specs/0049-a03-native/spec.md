@@ -1,6 +1,6 @@
 ---
-title: "A03 Antigravity provider matrix and task question budget"
-version: "1.1.0"
+title: "A03 Antigravity provider matrix"
+version: "1.2.0"
 type: "sdlc/spec"
 status: "approved"
 owner: "Governance Architect"
@@ -11,7 +11,7 @@ initial_authorization: "SPEC-0049-TSK-0001"
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 ---
 
-# A03 Antigravity provider matrix and task question budget
+# A03 Antigravity provider matrix
 
 ## 내용 계약
 
@@ -21,9 +21,9 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Goal
 
-Declare the task-scoped `max_questions_per_task = 5` clarification budget (`schema_version: "2.0.0"`) and register Antigravity (`provider_id: antigravity`, distinct from legacy `gemini-cli`) in Provider Support Matrix and Governance Ownership.
+Register Antigravity (`provider_id: antigravity`, distinct from legacy `gemini-cli`) in the Provider Support Matrix.
 
-Governance Architect owns `.agents/governance/provider-support.md` and `.agents/governance/interaction-policy.json`.
+Governance Architect owns `.agents/governance/provider-support.md`.
 
 ###### Owning Requirements
 
@@ -37,9 +37,11 @@ Governance Architect, Platform Engineer, `scripts/validation/docs_ownership.py`,
 
 ##### In Scope
 
-Scope: `.agents/governance/interaction-policy.json`, `.agents/governance/provider-support.md` (`8.2.2 -> 8.3.0`), `docs/99.templates/01.contracts/governance-ownership.json`, `scripts/README.md` (`3.2.10`), `SPEC-0049`, `docs/03.specs/README.md` (`8.0.14`), and `docs/99.templates/registry.json` (`SPEC = 49`).
+Scope: `.agents/governance/provider-support.md` (`8.2.2 -> 8.3.0`), `docs/99.templates/01.contracts/governance-ownership.json`, `scripts/README.md` (`3.2.10`), `SPEC-0049`, `docs/03.specs/README.md` (`8.0.14`), and `docs/99.templates/registry.json` (`SPEC = 49`).
 
-Scope change on 2026-12-24, approved by the user: `scripts/lib/question_budget.py` had three known defects and no caller outside its test. The module and its test are deleted and leave AC-0001. The values stay in `interaction-policy.json`, and no script enforces them.
+Scope change on 2026-12-24, approved by the user: `scripts/lib/question_budget.py` had three known defects and no caller outside its test. The module and its test are deleted.
+
+Second scope change on 2026-12-24, approved by the user: the task question budget is withdrawn. `.agents/governance/interaction-policy.json` declared it, but no policy text stated the rule and no script enforced it. The file and the `INTERACTION-POLICY` ownership entry are deleted, and AC-0001 now records the withdrawal.
 
 ##### Out of Scope
 
@@ -51,17 +53,15 @@ Excludes live Antigravity hook/sandbox runtime execution (marked `NOT_RUN` until
 
 Follows `SPEC-0048` (`T02-PORTABLE-RUNTIME`, `50c825d`). Preserves existing Claude/Codex provider projections and separates documented Antigravity capabilities from unobserved live runtime (`NOT_RUN`).
 
-`.agents/governance/interaction-policy.json` (`2.0.0`) is the sole `value_owner` for `max_questions_per_task = 5`, `budget_scope = "task"`, `count_question_items_not_calls = true`, `on_exhausted = "block_affected_mutations"`, and `plain_text_bypass = false`. `docs_ownership.py` checks only that the section exists. No script enforces the values.
-
 ##### Failure Behavior
 
-`docs_ownership.py` fails when `interaction-policy.json` or its `clarification` section is missing. Nothing stops a sixth question.
+`docs_ownership.py` fails when an active ownership entry names a file that does not exist.
 
 #### Acceptance Criteria
 
 | Check ID | Guarantee | Input | Trust Boundary | Required When | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| CHK-001 | `interaction-policy.json` (`2.0.0`) holds the five budget values and its ownership entry resolves | `.agents/governance/interaction-policy.json` | Local repository | After policy edits | V-001 |
+| CHK-001 | The question budget is absent | `.agents/`, `docs/00.workspace/`, `docs/99.templates/`, `scripts/`, `tests/` | Local repository | After policy edits | V-001 |
 | CHK-002 | `docs_ownership.py`, `contracts`, `script-inventory`, `ruff`, `prettier`, and `doc-readiness` pass | Changed files | Local repository | Before push/PR | V-002 |
 | CHK-003 | Single-commit lifecycle transitions pass with zero diagnostics | `50c825d..HEAD` | Local Git | Before push/PR | V-003 |
 
@@ -69,16 +69,16 @@ Follows `SPEC-0048` (`T02-PORTABLE-RUNTIME`, `50c825d`). Preserves existing Clau
 
 | ID | Observable result | Requirement ID |
 | --- | --- | --- |
-| AC-0001 | `.agents/governance/interaction-policy.json` (`2.0.0`) declares `max_questions_per_task = 5`, `budget_scope = "task"`, `count_question_items_not_calls = true`, `on_exhausted = "block_affected_mutations"`, and `plain_text_bypass = false` | REQ-0001-FR-0003 |
-| AC-0002 | `.agents/governance/provider-support.md` (`8.3.0`) documents Antigravity (`provider_id: antigravity`) separately from legacy `gemini-cli` and `governance-ownership.json` binds `INTERACTION-POLICY` (`active`) | REQ-0001-FR-0003 |
+| AC-0001 | No task question budget is in force: no current policy, contract, script or test declares or names one | REQ-0001-FR-0003 |
+| AC-0002 | `.agents/governance/provider-support.md` documents Antigravity (`provider_id: antigravity`) separately from legacy `gemini-cli` | REQ-0001-FR-0003 |
 | AC-0003 | Selective contract, ownership, inventory, formatting, readiness, and lifecycle-transition checks exit 0 | REQ-0001-FR-0003 |
 
 ##### Verification Strategy
 
 | Verification ID | Acceptance ID | Observable evidence | Method | Test or evidence location |
 | --- | --- | --- | --- | --- |
-| V-001 | AC-0001 | `docs_ownership.py` resolves the `INTERACTION-POLICY` entry, and a review reads the five values | Selective CLI check and review | [Owning Task](01.tasks/tsk-0001-a03-native.md) |
-| V-002 | AC-0002 | `docs_ownership.py` and `contracts --mode paths` pass on updated provider matrix and ownership contract | Selective CLI checks | [Owning Task](01.tasks/tsk-0001-a03-native.md) |
+| V-001 | AC-0001 | `git grep` finds no `interaction-policy`, `INTERACTION-POLICY` or `question_budget` in those folders, and `docs_ownership.py` passes | Selective CLI checks | [Owning Task](01.tasks/tsk-0001-a03-native.md) |
+| V-002 | AC-0002 | `docs_ownership.py` and `contracts --mode paths` pass, and a review reads the provider matrix | Selective CLI checks | [Owning Task](01.tasks/tsk-0001-a03-native.md) |
 | V-003 | AC-0003 | `workspace.py paths`, `script-inventory`, `ruff`, `prettier`, `doc-readiness`, and `lifecycle_events.range_findings` exit 0 | Selective CLI checks | [Owning Task](01.tasks/tsk-0001-a03-native.md) |
 
 ###### Normative and Evidence

@@ -1,6 +1,6 @@
 ---
 title: "Implement A03-NATIVE provider matrix and question budget"
-version: "1.1.0"
+version: "1.1.1"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
@@ -54,6 +54,7 @@ Governance Architect executes WU1 under the user's explicit 2026-12-13 instructi
 3. Updated `.agents/governance/provider-support.md` (`8.2.2 -> 8.3.0`) adding Antigravity (`provider_id: antigravity`) separately from legacy `gemini-cli`, preserving Claude/Codex surfaces, and marking live Antigravity hook/sandbox runtime as `NOT_RUN`.
 4. Added `INTERACTION-POLICY` (`active`) to `docs/99.templates/01.contracts/governance-ownership.json`, registered `lib/question_budget.py` in `scripts/README.md` (`3.2.10`), and added `tests/template_contract/runtime/test_question_budget.py`.
 5. On 2026-12-24, deleted `scripts/lib/question_budget.py` and `tests/template_contract/runtime/test_question_budget.py`, and took the module out of the Spec, the Plan, `governance-ownership.json` and `scripts/README.md`.
+6. On 2026-12-24, withdrew the question budget: deleted `.agents/governance/interaction-policy.json`, its ownership entry and its row in `.agents/governance/README.md`, and took it out of the Spec and the Plan.
 
 ##### Blockers and Decisions
 
@@ -61,11 +62,11 @@ Live Antigravity hook loading, PreToolUse deny behavior, and OS terminal sandbox
 
 **Record repair of 2026-12-23**, on the instruction of the user of that day. The review came after the merge.
 
-- **Limit of the promotion.** Provider Support states the Antigravity matrix. No policy text states the question budget; only `.agents/governance/interaction-policy.json` holds its values.
+- **Limit of the promotion.** Provider Support states the Antigravity matrix.
 - **Defects removed with the module.** The review found three: `transition` could return used budget, `load` and `save` locked each call and not the whole cycle, and `from_dict` trusted the limit in the file.
-- **Open finding.** `governance-ownership.json` names Provider Support as the owner of the budget rule, which that document does not state.
-- **Module deleted, on the decision of the user of 2026-12-24.** The coordinator of SPEC-0052 was its only caller, and PR #54 deleted it. AC-0001 now covers the declared values only. No script enforces the budget. The user did not decide on `interaction-policy.json`, so it stays. Restore the module with a revert of this change.
-- **Limit of EVD-0010.** Its result covers the 156 modules that passed. The other two failed on `main` before this change too, as SPEC-0070-TSK-0001 and SPEC-0073-TSK-0001 record. Provider Support is at a later version than the 8.3.0 that AC-0002 names; the Antigravity rows are still there.
+- **Question budget withdrawn, on the decision of the user of 2026-12-24.** The ownership entry named Provider Support as the owner of a rule that the document never stated, and no script enforced the values. The policy file and the entry are deleted, which closes that finding. AC-0001 keeps its ID and now records the withdrawal.
+- **Module deleted, on the decision of the user of 2026-12-24.** The coordinator of SPEC-0052 was its only caller, and PR #54 deleted it. Restore the module with a revert of this change.
+- **Limit of EVD-0010.** Its result covers the 156 modules that passed. The other two failed on `main` before this change too, as SPEC-0070-TSK-0001 and SPEC-0073-TSK-0001 record. EVD-0009 to EVD-0012 describe the tree before the withdrawal.
 - **Effect on SPEC-0059.** Its accepted run covers nine test modules, one of them the deleted test. That package is completed, so its criteria stay as accepted; eight of the nine modules remain.
 - **RED.** The deletion adds no behavior, so it has no failing test of its own. EVD-0005 and EVD-0006 describe the deleted test.
 - **Limit of the first evidence.** EVD-0004 ran only document readiness, although the decision on AC-0003 also names inventory, ruff and Prettier. No row shows the lifecycle check of the commit range. The row for the full profile ran on the tree of 2026-12-23, which is a later input.
@@ -101,13 +102,13 @@ EVD-0006 resolves EVD-0005. The independent review in EVD-0011 covers EVD-0005 a
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0009; EVD-0012 | The policy file declares the five values, and its ownership entry resolves. The user narrowed this criterion on 2026-12-24; the final approval of the user is open | none | Governance Architect | none |
+| AC-0001 | undecided | pending | none | The user changed this criterion to the withdrawal on 2026-12-24. Its evidence and the final acceptance follow in the next revision | none | Governance Architect | none |
 | AC-0002 | undecided | pending | EVD-0002; EVD-0003; EVD-0009; EVD-0012 | Provider Support Matrix `8.3.0` and `INTERACTION-POLICY` ownership validated. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
 | AC-0003 | undecided | pending | EVD-0004; EVD-0007; EVD-0009; EVD-0010; EVD-0012 | Readiness, inventory, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on the open finding in Blockers and Decisions. PR #12 merged this package.
+The evidence for the changed criteria and the record of the final approval. PR #12 merged this package.
 
 #### Handoff
 
