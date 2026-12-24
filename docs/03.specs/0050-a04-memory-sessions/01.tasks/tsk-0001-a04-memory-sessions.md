@@ -1,6 +1,6 @@
 ---
 title: "Implement A04-MEMORY-SESSIONS state guard, TTL, and Antigravity envelope"
-version: "1.0.2"
+version: "1.1.0"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Platform Engineer"
@@ -51,6 +51,7 @@ Platform Engineer executes WU1 under the user's explicit 2026-12-13 instruction 
 
 1. Implemented `scripts/lib/memory_state_guard.py` covering lowercase store states (`uninitialized`, `maintenance`, `fenced`, `verify_only`, `active`), generation fencing + `VerifyToken` validation, read-only foreign DB/hot-journal rejection with byte invariance, strict `min(created+90d, decided+30d, source_expires_at)` candidate TTL without pending-outbox extension, and Antigravity event normalization (rejecting legacy Gemini CLI events and refusing `workspacePaths[0]` fallback).
 2. Added `tests/template_contract/runtime/test_memory_state_guard.py` and registered `lib/memory_state_guard.py` in `scripts/README.md` (`3.2.11`).
+3. On 2026-12-24, deleted the store states, the write fencing, the database inspection and the candidate TTL from `scripts/lib/memory_state_guard.py`, `check_target_collision` from `scripts/lib/memory_layout.py`, and their tests. Took them out of the Spec, the Plan and `scripts/README.md`, and added refusal cases to the event test.
 
 ##### Blockers and Decisions
 
@@ -59,12 +60,9 @@ Platform Engineer executes WU1 under the user's explicit 2026-12-13 instruction 
 **Record repair of 2026-12-24**, on the instruction of the user of that day. The review came after the merge.
 
 - **Promotion.** The former target, the script index, is not an allowed target.
-- **Open finding.** `inspect_sqlite_purpose` opens an unregistered database in WAL mode. SQLite then creates `-wal` and `-shm` files beside it, and a second inspection stops with `FOREIGN_HOT_JOURNAL`. The bytes of the database do not change.
-- **Open finding.** The same function does not escape the path in the SQLite URI. For `q#x.db`, SQLite drops the read-only mode and creates a file `q`. For `q%41.db`, it inspects `qA.db`.
-- **Reach.** Only `check_target_collision` calls this function, and only tests call that one. No production path reaches either defect.
-- **Open finding.** The Spec says that a pending promotion never extends the TTL. The memory policy and the live `expire_candidates` keep such a candidate.
-- **Open finding.** `admit_write` and the TTL functions have no caller outside the tests. SPEC-0053 removed the fencing from the hook adapter, which still uses the event check of this module.
-- **Open finding.** The test uses an imitation journal and no WAL database, so it does not show the byte invariance that the evidence names.
+- **Parts deleted, on the decision of the user of 2026-12-24.** Only tests reached them. The defects that the review found in the database inspection, the difference from the memory policy on the candidate TTL, and the weak byte-invariance test are gone with them. The event check stays, because the Antigravity hook adapter calls it. Restore the parts with a revert of this change.
+- **Effect on completed packages.** Documentation Protocol R22 and R25 keep a completed package as the record of its time, so their text does not change. SPEC-0051 names the collision check in its title, Goal, behavior, CHK-001, AC-0001, V-001 and Plan; `check_target_collision` was the only caller of the inspection, only its test called it, and the other two tests remain and pass. In SPEC-0053, the scope change says that `memory_state_guard.py` keeps a fencing function; it no longer does.
+- **RED.** The deletion adds no behavior, so it has no failing test of its own. EVD-0004 and EVD-0005 describe the module as first merged.
 - **Limit of the first evidence.** No row shows the lifecycle check of the commit range, and some decisions name more checks than their rows ran.
 
 #### Verification Evidence
@@ -80,12 +78,16 @@ Platform Engineer executes WU1 under the user's explicit 2026-12-13 instruction 
 | EVD-0005 | AC-0001 | WU1 | automated | GREEN, observed on 2026-12-24: the same tests on `6632feaee9c484e0507e7a480cd1c98349c005f3` | Windows, Python 3.12 | `python -m unittest tests/template_contract/runtime/test_memory_state_guard.py` | 0 | PASS | All 4 tests passed | true | EVD-0004 |
 | EVD-0006 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-24 | Windows, Python 3.12 | `python scripts/validation/documents.py contracts --mode all` | 0 | PASS | No diagnostics. `transitions.py`, `documents.py cross-links`, `workspace.py paths` and Prettier passed too | true | none |
 | EVD-0007 | AC-0001 | WU1 | review | The commit of PR #13 and `main` at `1261f06`, read on 2026-12-24 after the merge | Independent code reviewer, read-only | review | n/a | FAIL | Request-changes: the read-only inspection creates files beside a foreign database and can open another one | true | none |
+| EVD-0008 | AC-0001 | WU1 | automated | `3aac4c21db6336c22bad6f61a0ba6bff11d49339` with the parts deleted and the criterion narrowed | Windows, Python 3.12 | `python -m unittest tests.template_contract.runtime.test_memory_state_guard` | 0 | PASS | The event test passed. `test_memory_layout` (2 tests) and `test_antigravity_hook_adapter` (11 tests) passed too | true | EVD-0007 |
+| EVD-0009 | AC-0002; AC-0003 | WU1 | automated | The tree of EVD-0008, before the edits of this Task | Windows, Python 3.12 | `python scripts/validation/workspace.py script-inventory` | 0 | PASS | `contracts --mode registry`, `workspace.py paths`, `cross-links`, `transitions.py`, `docs_ownership.py`, Ruff and Prettier also passed | true | none |
+| EVD-0010 | AC-0003 | WU1 | automated | The documents, runtime, workspace and profiles test modules on the tree of EVD-0008 | WSL Linux, Python 3 | `python3 -m unittest <module>` | 0 | PASS | All 156 modules passed; 1918 tests, 86 skipped. `test_parallel_dispatch` and `test_parallel_codex_standin` were not run, because two reservations of other work occupy the shared pool | true | none |
+| EVD-0011 | AC-0001 | WU1 | review | EVD-0004, EVD-0005 and the tree of EVD-0008, read on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | Approve, after two blocking findings on completed packages were answered with Documentation Protocol R22 and R25. The first evidence failed and passed as recorded, no caller outside the tests was found, and removing any of the three tested refusals makes the test fail. The review did not check AC-0003 beyond Ruff and paths | true | none |
 
 ##### Resolution Links
 
 EVD-0001 through EVD-0003 verify the changed files locally. GitHub shows 7 successful checks on PR #13. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0005 resolves EVD-0004.
+EVD-0005 resolves EVD-0004. EVD-0008 resolves EVD-0007: the defective part is deleted. The independent review in EVD-0011 covers EVD-0004, EVD-0005, EVD-0007 and EVD-0008.
 
 #### Acceptance Decision
 
@@ -93,19 +95,19 @@ EVD-0005 resolves EVD-0004.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0005; EVD-0007 | The unit tests passed; the review found that the read-only guarantee fails for a WAL database. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0002 | undecided | pending | EVD-0002 | Script inventory and Registry contracts passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0006 | Readiness, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0001 | undecided | pending | EVD-0008; EVD-0011 | The review found that the read-only guarantee failed for a WAL database; that part is deleted. The event test passes. The user narrowed this criterion on 2026-12-24; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0002 | undecided | pending | EVD-0002; EVD-0009 | Script inventory and Registry contracts passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
+| AC-0003 | undecided | pending | EVD-0003; EVD-0006; EVD-0009; EVD-0010 | Readiness, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Platform Engineer | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. The review does not approve the implementation, so the package cannot be completed before the defects are resolved or the user decides otherwise. PR #13 merged this package.
+The final approval of the user. PR #13 merged this package, and a second PR deletes the parts.
 
 #### Handoff
 
 ##### Promotion Receipt
 
-This package promotes nothing. The former target is an index of scripts, which the promotion rule does not allow. Whether a policy must state the rules of the guard is open with the findings.
+This package promotes nothing. The former target is an index of scripts, which the promotion rule does not allow. The module states the rules of the event check.
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

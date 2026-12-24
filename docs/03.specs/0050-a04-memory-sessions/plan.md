@@ -1,6 +1,6 @@
 ---
 title: "A04 memory sessions plan"
-version: "1.0.2"
+version: "1.1.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
@@ -22,7 +22,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Outcome
 
-Deliver `scripts/lib/memory_state_guard.py` and `tests/template_contract/runtime/test_memory_state_guard.py` ready for `A04A-MEMORY-LAYOUT` consumption.
+Deliver `scripts/lib/memory_state_guard.py` and `tests/template_contract/runtime/test_memory_state_guard.py` for the Antigravity hook adapter.
 
 ##### Constraints
 
@@ -30,11 +30,11 @@ Do not mutate foreign DBs or sidecars, do not perform 3-DB layout migration befo
 
 ###### Risks and Mitigations
 
-Read-only SQLite URI handling differs subtly across OS path formats. Mitigate by using `Path.resolve().as_posix()` and verifying on both local Windows and hosted Linux/Windows CI.
+Path comparison differs between operating systems. Mitigate by comparing resolved paths and by running the tests on Windows and Linux.
 
 ###### Escalation
 
-Escalate any cross-OS SQLite failure to the user.
+Escalate a failure on one operating system to the user.
 
 #### Dependencies
 
@@ -52,7 +52,7 @@ PR #12 (`SPEC-0049`, `9085a91`) merged into `main`.
 
 | Work Unit | Outcome | Depends On | Owner | Write Scope | Acceptance | Checks |
 | --- | --- | --- | --- | --- | --- | --- |
-| WU1 | Add `scripts/lib/memory_state_guard.py`, `tests/template_contract/runtime/test_memory_state_guard.py`, register in `scripts/README.md`, and author `SPEC-0050` | none | Platform Engineer | `scripts/lib/memory_state_guard.py`, `scripts/README.md`, `tests/template_contract/runtime/test_memory_state_guard.py`, `docs/03.specs/0050-a04-memory-sessions/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
+| WU1 | Add `scripts/lib/memory_state_guard.py`, `tests/template_contract/runtime/test_memory_state_guard.py`, register in `scripts/README.md`, author `SPEC-0050`, and delete the fencing, inspection and TTL parts after the scope change of 2026-12-24 | none | Platform Engineer | `scripts/lib/memory_state_guard.py`, `scripts/README.md`, `tests/template_contract/runtime/test_memory_state_guard.py`, `docs/03.specs/0050-a04-memory-sessions/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json`, `scripts/lib/memory_layout.py`, `tests/template_contract/runtime/test_memory_layout.py` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
 
 ##### Work Units
 
@@ -62,11 +62,11 @@ PR #12 (`SPEC-0049`, `9085a91`) merged into `main`.
 
 ##### Dependency Edges
 
-Guard module, tests, registration, and `SPEC-0050` land in one clean commit.
+Guard module, tests, registration, and `SPEC-0050` land in one clean commit. The deletion of 2026-12-24 is a second, separate PR.
 
 ###### Change and Rollback
 
-Revert the single PR commit cleanly.
+Revert the commit of the PR concerned.
 
 #### Verification Plan
 
@@ -94,13 +94,13 @@ Record every executed command, exit code, and result in [SPEC-0050-TSK-0001](01.
 
 ###### Durable Meaning
 
-`scripts/lib/memory_state_guard.py` owns store state fencing, foreign DB/hot-journal read-only checks, strict candidate TTL, and Antigravity event normalization.
+`scripts/lib/memory_state_guard.py` owns the check and normalization of Antigravity hook events.
 
 ##### Consumer Updates
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [A04 shared memory state fencing, purpose guard, TTL, and Antigravity capture](spec.md) | Bind the plan to its approved Spec. |
+| requires | [A04 Antigravity hook event check and normalization](spec.md) | Bind the plan to its approved Spec. |
 
 ## 관계와 출처
 
@@ -108,7 +108,7 @@ Record every executed command, exit code, and result in [SPEC-0050-TSK-0001](01.
 
 | Relation | Target | Purpose |
 | --- | --- | --- |
-| requires | [A04 shared memory state fencing, purpose guard, TTL, and Antigravity capture](spec.md) | Direct parent Spec. |
+| requires | [A04 Antigravity hook event check and normalization](spec.md) | Direct parent Spec. |
 
 ### 외부 근거
 

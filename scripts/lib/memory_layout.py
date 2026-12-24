@@ -1,8 +1,8 @@
-"""A04A-MEMORY-LAYOUT canonical 3-DB layout resolver, identity transitions, and collision guard.
+"""A04A-MEMORY-LAYOUT canonical 3-DB layout resolver and identity transitions.
 
 Consumes `.agents/governance/shared-memory-contract.json` (2.0.0) so all
 memory, capture, analysis, and cutover callers share one canonical 3-DB layout
-under `.workspace-memory/` without silent legacy fallbacks or target overwrites.
+under `.workspace-memory/` without silent legacy fallbacks.
 """
 
 from __future__ import annotations
@@ -10,11 +10,6 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-
-try:
-    from .memory_state_guard import StoreGuardError, inspect_sqlite_purpose
-except ImportError:  # pragma: no cover - direct scripts/lib import mode
-    from memory_state_guard import StoreGuardError, inspect_sqlite_purpose
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
@@ -92,29 +87,6 @@ def validate_state_transition(
             "INVALID_STATE_TRANSITION",
             f"transition {current_state!r} -> {next_state!r} is not allowed",
         )
-
-
-def check_target_collision(
-    target_db: Path,
-    *,
-    expected_purpose: str,
-    expected_workspace_id: str,
-) -> None:
-    """Refuse overwriting an existing target DB whose purpose or workspace_id disagrees."""
-    if not target_db.exists():
-        return
-    try:
-        inspect_sqlite_purpose(
-            target_db,
-            expected_purpose=expected_purpose,
-            expected_workspace_id=expected_workspace_id,
-            registered_owner=False,
-        )
-    except StoreGuardError as exc:
-        raise LayoutError(
-            "TARGET_COLLISION",
-            f"existing target {target_db.name} failed collision check ({exc.code}): {exc}",
-        ) from exc
 
 
 def plan_generation_rotation(
