@@ -1,6 +1,6 @@
 ---
 title: "Execute Code Review strategy, CODEOWNERS, PR triage, and contributor guidance alignment"
-version: "1.1.2"
+version: "1.1.3"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Infra DevOps"
@@ -53,6 +53,7 @@ Infra DevOps executes WU1–WU2 under the user's explicit 2026-12-19 approval of
 
 1. **WU1 (GitHub Labels, Review Metadata, CI Triage & Validator):** Created GitHub labels `producer`, `tests`, `runbook`, and `security-lock` via `gh label create`; added Product & Lock ownership section to `.github/CODEOWNERS` and enforced derived Producer ownership in `scripts/validation/repo_metadata.py`; upgraded `.github/PULL_REQUEST_TEMPLATE.md` with human Code Review Focus while preserving all required markers; expanded `.github/labeler.yml` without forbidden generic globs; added zero-extra-job PR Review Triage Summary (size tier, inferred Review Risk, Locked-File Alert) to `ci-global.yml` `pr-scope` and covered it in `test_windows_ci_contract.py`; added local Developer Mode skip hint to `tests/application/producer/run_windows_bundle_tests.py`.
 2. **WU2 (Contributor Guide, Docs & SPEC-0066):** Added `## Code Review Guidelines` to `CONTRIBUTING.md` and removed stale `For New Projects` boilerplate; updated `.github/repository-surface.md`, `SPEC-0065-TSK-0001` (`f01cb79`), `docs/03.specs/README.md`, `docs/99.templates/registry.json` (`SPEC=66`), and created `SPEC-0066`.
+3. **Correction of 2026-12-24 (WU1):** `pr-scope` lists the old and the new name of a renamed file. `repo_metadata.py` requires an owner line for each Product & Lock path of the Spec. Two tests cover this, and one of them runs the script of the workflow.
 
 ##### Blockers and Decisions
 
@@ -61,8 +62,8 @@ Infra DevOps executes WU1–WU2 under the user's explicit 2026-12-19 approval of
 **Record repair of 2026-12-24**, on the instruction of the user of that day. The review came after the merge.
 
 - **Promotion.** The former targets, the repository surface and the contributor guide, are not allowed targets.
-- **Open finding.** Blocking. The PR triage lists changed files without the old name of a renamed file. Moving `source-lock.json` or a file out of `producer/` raises no locked-file alert. When the new path is ordinary Markdown under `docs/`, the risk is also low and the Producer tests are skipped. The file list came from SPEC-0064; this package built the alert on it.
-- **Open finding.** Blocking. The Spec says that the validator enforces the whole Product & Lock list in `CODEOWNERS`. `repo_metadata.py` checks three paths. The first rule of the file assigns every path to the owner, so the effect is small today.
+- **Resolved on 2026-12-24.** The PR triage listed changed files without the old name of a renamed file, so moving `source-lock.json` or a file out of `producer/` raised no locked-file alert.
+- **Resolved on 2026-12-24.** `repo_metadata.py` checked three paths of the Product & Lock list. It checks the whole list now. `CODEOWNERS` has `tests/application/**`, which includes the narrower path of the Spec.
 - **Open finding.** Advisory. The triage summary shows file names without escaping them, so a name can add a heading or a link to it. No name reaches a shell command.
 - **Open finding.** Advisory. The triage gives a medium risk to `.claude/settings.json`, `.github/CODEOWNERS` and `versioned-release.py`, which Quality Standards puts in the high class. Since SPEC-0067, a non-ASCII Markdown name counts as code in the size.
 - **Open finding.** Advisory. `repo_metadata.py` skips the Producer owner check when it cannot read the workspace identity, and it accepts a later catch-all rule that overrides the owners.
@@ -84,12 +85,16 @@ Infra DevOps executes WU1–WU2 under the user's explicit 2026-12-19 approval of
 | EVD-0006 | AC-0003 | WU2 | automated | The repaired records on the tree of 2026-12-24 | Windows, Python 3.12 | `python scripts/validation/documents.py contracts --mode all` | 0 | PASS | No diagnostics. `transitions.py`, `documents.py cross-links`, `workspace.py paths` and Prettier passed too | true | none |
 | EVD-0007 | AC-0001 | WU1 | review | The commit of PR #34 and `main` at `1261f06`, read on 2026-12-24 after the merge | Independent code reviewer, read-only | review | n/a | FAIL | Request-changes: a renamed locked file raises no alert, and the validator enforces three of the listed owner paths | true | none |
 | EVD-0008 | AC-0003 | WU2 | review | The commit of PR #34 and `main` at `1261f06`, read on 2026-12-24 after the merge | Independent code reviewer, read-only | review | n/a | PASS | The labels exist, and the hosted checks of PR #34 passed. Ruff, yamllint and the delivery unit tests were not checked | true | none |
+| EVD-0009 | AC-0001 | WU1 | automated | RED: `359671c0d34b960016667439001f7cc4f285fc2f` with the new tests | Windows, Python 3.12 | `python -m unittest tests.template_contract.delivery.test_windows_ci_contract` | 1 | FAIL | Two moved locked files raised no alert, and ten missing owner lines passed | true | none |
+| EVD-0010 | AC-0001 | WU1 | automated | GREEN: the same tests on the corrected workflow and validator | Windows, Python 3.12 | `python -m unittest tests.template_contract.delivery.test_windows_ci_contract` | 0 | PASS | All 3 tests passed | true | EVD-0009 |
+| EVD-0011 | AC-0001 | WU1 | automated | The delivery test modules, and each module that reads the workflow, the validator or `CODEOWNERS`, on `359671c0d34b960016667439001f7cc4f285fc2f` with the change, before the edits of this Task | WSL Linux, Python 3 | `python3 -m unittest <module>` | 0 | PASS | 25 modules passed; 326 tests, 28 skipped. The corrected test module passed again after the advice of EVD-0012 | true | EVD-0007 |
+| EVD-0012 | AC-0001 | WU1 | review | The two blocking findings of EVD-0007 against the change of EVD-0011, with EVD-0009 and EVD-0010 repeated in a clone on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | Approve: both findings are resolved, and no simulated change lowered a risk or a flag. One advice, to isolate the new test from inherited `GIT_*` variables, was applied after the review and not reviewed again. The reviewer did not run the Linux modules or a hosted check | true | none |
 
 ##### Resolution Links
 
 EVD-0001 through EVD-0003 verify the changed files locally. GitHub shows 9 successful checks on PR #34. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0005 resolves EVD-0004.
+EVD-0005 resolves EVD-0004. EVD-0010 resolves EVD-0009. EVD-0011 resolves EVD-0007. The independent review in EVD-0012 covers EVD-0009 and EVD-0010. The independent review in EVD-0012 covers EVD-0007 and EVD-0011.
 
 #### Acceptance Decision
 
@@ -97,13 +102,13 @@ EVD-0005 resolves EVD-0004.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0003 | Workflows, strict derived metadata, and document checks passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0003; EVD-0010; EVD-0011; EVD-0012 | Workflows, strict derived metadata, and document checks passed. The correction of 2026-12-24 resolved the blocking findings. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
 | AC-0002 | undecided | pending | EVD-0002; EVD-0003; EVD-0005 | Ruff, yamllint, delivery tests, and local hooks passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
 | AC-0003 | undecided | pending | EVD-0003; EVD-0006; EVD-0008 | Labels registered; PR #34 merged later. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
 
 ##### Remaining Conditions
 
-The final approval of the user, and a decision on each open finding in Blockers and Decisions. The review does not approve the implementation, so the package cannot be completed before the defects are resolved or the user decides otherwise. PR #34 merged this package.
+The final approval of the user, and a decision on each open finding in Blockers and Decisions. The open findings are advisory. PR #34 merged this package.
 
 #### Handoff
 

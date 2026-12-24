@@ -98,6 +98,21 @@ DERIVED_PRODUCER_CODEOWNERS_PATHS = {
     "producer/**": "locked Producer product sources require product/security owner review",
     "source-lock.json": "SHA-256 lock manifest requires product/security owner review",
     "REUSE.toml": "MIT licensing scope requires maintainer review",
+    **dict.fromkeys(
+        (
+            "prompt/**",
+            "LICENSES/**",
+            "build_review_bundle.py",
+            "verify_review_bundle.py",
+            "verify_installed_producer.py",
+            "install_producer_windows.py",
+            "windows_producer_filesystem.py",
+            "producer_transaction_journal.py",
+            "producer_transaction_recovery.py",
+            "tests/application/**",
+        ),
+        "the Product & Lock layer requires product/security owner review",
+    ),
 }
 
 
