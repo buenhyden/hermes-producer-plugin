@@ -1,10 +1,10 @@
 ---
 title: "A07 3-provider skill discovery contract and boundary guard"
-version: "1.0.1"
+version: "1.1.0"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0054"
 initial_authorization: "SPEC-0054-TSK-0001"
@@ -21,7 +21,7 @@ scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 
 ##### Goal
 
-Deliver a declarative 3-provider skill discovery contract and deterministic guard verifying canonical `.agents/skills/` reuse by Antigravity, zero duplicate/shadowing skill names, rejection of foreign provider keys (`disable-model-invocation`, `explicit-only`) in canonical `SKILL.md` frontmatter, valid blueprint-to-skill owner mappings, and positive/negative/missing-tool trigger evaluation.
+Deliver a declarative 3-provider skill discovery contract and deterministic guard over the canonical `.agents/skills/` verifying zero duplicate skill names, rejection of foreign provider keys (`disable-model-invocation`, `explicit-only`) in canonical `SKILL.md` frontmatter, and valid blueprint-to-skill owner mappings.
 
 Platform Engineer owns `scripts/lib/skill_discovery_guard.py` and its unit tests; Governance Architect owns `.agents/governance/skill-discovery-contract.json`.
 
@@ -39,6 +39,8 @@ Platform Engineer, Governance Architect, and subsequent quality/cutover stages (
 
 Scope: `.agents/governance/skill-discovery-contract.json`, `.agents/governance/README.md` (`4.0.4`), `scripts/lib/skill_discovery_guard.py`, `scripts/README.md` (`3.2.15`), `tests/template_contract/runtime/test_skill_discovery_guard.py`, `SPEC-0054`, `docs/03.specs/README.md` (`8.0.19`), and `docs/99.templates/registry.json` (`SPEC = 54`).
 
+Scope change on 2026-12-24, approved by the user: the guard reads the frontmatter as YAML, so a quoted foreign key is rejected too. The trigger evaluation and the ban on Skill copies leave this Spec, because only the unit test called the first and nothing checked the second. The contract still records that Antigravity and Codex read `.agents/skills`; the guard does not check that record.
+
 ##### Out of Scope
 
 Excludes live Antigravity host skill loading (`observed_live: false`), claiming installation of `anthropic-skills:skill-creator` or `ecc:skill-create`, adding redundant skills, and P17 cutover.
@@ -49,7 +51,7 @@ Excludes live Antigravity host skill loading (`observed_live: false`), claiming 
 
 Follows `SPEC-0053` (`A06-HOOKS`, `59371df`). Preserves the 13 canonical `.agents/skills/` definitions and explicitly records that `anthropic-skills:skill-creator` and `ecc:skill-create` are not installed (`NOT_RUN`).
 
-`skill_discovery_guard.py` loads `.agents/governance/skill-discovery-contract.json`, scans `.agents/skills/*/SKILL.md`, checks frontmatter `name`/`description`, duplicate names, forbidden foreign provider keys, and blueprint owner targets, and exposes `evaluate_skill_trigger` for positive/negative/missing-tool boundary checks.
+`skill_discovery_guard.py` loads `.agents/governance/skill-discovery-contract.json`, scans `.agents/skills/*/SKILL.md`, and checks frontmatter `name`/`description`, duplicate names, forbidden foreign provider keys, and blueprint owner targets.
 
 ##### Failure Behavior
 
@@ -67,7 +69,7 @@ Returns structured `SkillFinding` diagnostics (`MISSING_CANONICAL_ROOT`, `MISSIN
 
 | ID | Observable result | Requirement ID |
 | --- | --- | --- |
-| AC-0001 | `skill_discovery_guard.py` passes all 4 unit tests covering live 13 skills, foreign provider key rejection, duplicate/missing-owner rejection, and trigger boundaries | REQ-0001-FR-0003 |
+| AC-0001 | `skill_discovery_guard.py` passes its unit tests covering live 13 skills, foreign provider key rejection in plain and quoted form, and duplicate/missing-owner rejection | REQ-0001-FR-0003 |
 | AC-0002 | `.agents/governance/skill-discovery-contract.json`, `scripts/README.md`, and `docs/03.specs/README.md` pass `script-inventory` and `contracts` | REQ-0001-FR-0003 |
 | AC-0003 | Selective path, formatting, readiness, and lifecycle-transition checks exit 0 | REQ-0001-FR-0003 |
 
@@ -75,7 +77,7 @@ Returns structured `SkillFinding` diagnostics (`MISSING_CANONICAL_ROOT`, `MISSIN
 
 | Verification ID | Acceptance ID | Observable evidence | Method | Test or evidence location |
 | --- | --- | --- | --- | --- |
-| V-001 | AC-0001 | `test_skill_discovery_guard.py` passes all 4 tests | Unit tests | `tests/template_contract/runtime/test_skill_discovery_guard.py` |
+| V-001 | AC-0001 | `test_skill_discovery_guard.py` passes | Unit tests | `tests/template_contract/runtime/test_skill_discovery_guard.py` |
 | V-002 | AC-0002 | `skill_discovery_guard.py`, `workspace.py script-inventory`, and `contracts --mode paths` exit 0 | Selective CLI checks | [Owning Task](01.tasks/tsk-0001-a07-skills.md) |
 | V-003 | AC-0003 | `workspace.py paths`, `ruff`, `prettier`, `doc-readiness`, and `lifecycle_events.range_findings` exit 0 | Selective CLI checks | [Owning Task](01.tasks/tsk-0001-a07-skills.md) |
 

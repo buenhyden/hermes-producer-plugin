@@ -1,10 +1,10 @@
 ---
 title: "A07 skills plan"
-version: "1.0.2"
+version: "1.1.0"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0054-PLAN-0001"
 parent_ids: ["SPEC-0054"]
@@ -52,7 +52,7 @@ PR #16 (`SPEC-0053`, `59371df`) merged into `main`.
 
 | Work Unit | Outcome | Depends On | Owner | Write Scope | Acceptance | Checks |
 | --- | --- | --- | --- | --- | --- | --- |
-| WU1 | Add `skill-discovery-contract.json`, `skill_discovery_guard.py`, `test_skill_discovery_guard.py`, update READMEs/registry, and author `SPEC-0054` | none | Platform Engineer | `.agents/governance/skill-discovery-contract.json`, `.agents/governance/README.md`, `scripts/lib/skill_discovery_guard.py`, `scripts/README.md`, `tests/template_contract/runtime/test_skill_discovery_guard.py`, `docs/03.specs/0054-a07-skills/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
+| WU1 | Add `skill-discovery-contract.json`, `skill_discovery_guard.py`, `test_skill_discovery_guard.py`, update READMEs/registry, author `SPEC-0054`, and after the scope change of 2026-12-24 read the frontmatter as YAML and remove the trigger evaluation and the unchecked copy ban | none | Platform Engineer | `.agents/governance/skill-discovery-contract.json`, `.agents/governance/README.md`, `scripts/lib/skill_discovery_guard.py`, `scripts/README.md`, `tests/template_contract/runtime/test_skill_discovery_guard.py`, `docs/03.specs/0054-a07-skills/**`, `docs/03.specs/README.md`, `docs/99.templates/registry.json` | AC-0001; AC-0002; AC-0003 | V-001; V-002; V-003 |
 
 ##### Work Units
 
@@ -62,11 +62,11 @@ PR #16 (`SPEC-0053`, `59371df`) merged into `main`.
 
 ##### Dependency Edges
 
-Contract, guard, tests, and `SPEC-0054` land in one clean commit.
+Contract, guard, tests, and `SPEC-0054` land in one clean commit. The scope change of 2026-12-24 is a second, separate PR.
 
 ###### Change and Rollback
 
-Revert the single PR commit cleanly.
+Revert the commit of the PR concerned.
 
 #### Verification Plan
 

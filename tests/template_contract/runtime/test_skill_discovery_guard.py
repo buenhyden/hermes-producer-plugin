@@ -52,13 +52,33 @@ class SkillDiscoveryGuardTests(unittest.TestCase):
             )
             skill_md = root / ".agents/skills/demo-skill/SKILL.md"
             skill_md.parent.mkdir(parents=True, exist_ok=True)
-            skill_md.write_text(
-                "---\nname: demo-skill\ndescription: Demo\ndisable-model-invocation: true\n---\n# Demo\n",
-                encoding="utf-8",
-            )
-            findings = sdg.validate_skill_discovery(root)
-            codes = {f.code for f in findings}
-            self.assertIn("FOREIGN_PROVIDER_KEY", codes)
+            for line in (
+                "disable-model-invocation: true",
+                '"disable-model-invocation": true',
+                "'disable-model-invocation': true",
+                '"disable\\x2dmodel-invocation": true',
+                "? disable-model-invocation\n: true",
+            ):
+                with self.subTest(line=line):
+                    skill_md.write_text(
+                        f"---\nname: demo-skill\ndescription: Demo\n{line}\n---\n# Demo\n",
+                        encoding="utf-8",
+                    )
+                    codes = [f.code for f in sdg.validate_skill_discovery(root)]
+                    self.assertEqual(["FOREIGN_PROVIDER_KEY"], codes)
+            for header in (
+                "name: [",
+                "- name",
+                "name: demo-skill",
+                "updated: 2026-13-45",
+                "size: !!bool abc",
+                "size: !!timestamp abc",
+                "[" * 3000,
+            ):
+                with self.subTest(header=header[:30]):
+                    skill_md.write_text(f"---\n{header}\n---\n", encoding="utf-8")
+                    codes = [f.code for f in sdg.validate_skill_discovery(root)]
+                    self.assertEqual(["INVALID_FRONTMATTER"], codes)
 
     def test_rejects_duplicate_skill_name_and_missing_blueprint_owner(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -87,36 +107,6 @@ class SkillDiscoveryGuardTests(unittest.TestCase):
             codes = {f.code for f in findings}
             self.assertIn("DUPLICATE_SKILL_NAME", codes)
             self.assertIn("MISSING_BLUEPRINT_OWNER", codes)
-
-    def test_trigger_boundary_positive_negative_and_missing_tool(self) -> None:
-        pos = sdg.evaluate_skill_trigger(
-            skill_name="ci-quality-check",
-            positive_keywords=("ci failure", "quality check"),
-            required_tools=("run_command", "read_file"),
-            query="Please diagnose this CI failure on main.",
-            available_tools={"run_command", "read_file"},
-        )
-        self.assertTrue(pos.matched)
-
-        neg = sdg.evaluate_skill_trigger(
-            skill_name="ci-quality-check",
-            positive_keywords=("ci failure", "quality check"),
-            required_tools=("run_command",),
-            query="Draft a new marketing blog post.",
-            available_tools={"run_command"},
-        )
-        self.assertFalse(neg.matched)
-        self.assertEqual(neg.reason, "NEGATIVE_NON_TARGET")
-
-        missing = sdg.evaluate_skill_trigger(
-            skill_name="ci-quality-check",
-            positive_keywords=("ci failure",),
-            required_tools=("run_command", "read_file"),
-            query="Diagnose CI failure.",
-            available_tools={"read_file"},
-        )
-        self.assertFalse(missing.matched)
-        self.assertTrue(missing.reason.startswith("MISSING_REQUIRED_TOOL:"))
 
 
 if __name__ == "__main__":

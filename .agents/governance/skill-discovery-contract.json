@@ -6,7 +6,6 @@
     "antigravity": {
       "discovery_root": ".agents/skills",
       "reuse_canonical": true,
-      "duplicate_copy_forbidden": true,
       "forbidden_foreign_keys": ["disable-model-invocation", "explicit-only"],
       "observed_live": false
     },
