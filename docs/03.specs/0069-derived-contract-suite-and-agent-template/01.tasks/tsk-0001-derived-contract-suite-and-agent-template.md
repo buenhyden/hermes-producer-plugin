@@ -1,14 +1,15 @@
 ---
 title: "Execute derived contract suite repair and agent template update"
-version: "1.0.5"
+version: "1.0.6"
 type: "sdlc/task"
-status: "in-progress"
+status: "cancelled"
 owner: "Governance Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0069-TSK-0001"
 parent_ids: ["SPEC-0069-PLAN-0001"]
 initial_authorization: "SPEC-0069-TSK-0001"
+cancellation: {"reason": "The user closed the open work of this repository. Pull requests 39, 41 and 52 delivered the changes of this package. The remaining run of two contract modules is no longer planned.", "authorization_ref": "docs/03.specs/0069-derived-contract-suite-and-agent-template/spec.md", "criteria_disposition": "AC-0002 withdrawn by scope change, never accepted; AC-0001 ended by scope change, accepted before; AC-0003 ended by scope change, accepted before"}
 scope: {"subject": "hermes-producer-plugin", "layer": "product"}
 lifecycle: "active"
 ---
@@ -46,6 +47,7 @@ On 2026-12-22 the user approved four notes for `scripts/AGENTS.md` with a commit
 | SPEC-0069 | draft -> approved | User instructions of 2026-12-22 to add the four router notes and to handle the Linux tests and the Claude agent template | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0069-derived-contract-suite-and-agent-template/01.tasks/tsk-0001-derived-contract-suite-and-agent-template.md |
 | SPEC-0069-PLAN-0001 | draft -> approved | User instructions of 2026-12-22 to add the four router notes and to handle the Linux tests and the Claude agent template | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0069-derived-contract-suite-and-agent-template/01.tasks/tsk-0001-derived-contract-suite-and-agent-template.md |
 | SPEC-0069-TSK-0001 | draft -> ready -> in-progress | User instructions of 2026-12-22 to add the four router notes and to handle the Linux tests and the Claude agent template | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0069-derived-contract-suite-and-agent-template/01.tasks/tsk-0001-derived-contract-suite-and-agent-template.md |
+| SPEC-0069-TSK-0001 | in-progress -> cancelled | User instruction received on 2026-12-24: withdraw the remaining criterion AC-0002 of SPEC-0069 and SPEC-0070, record both as cancelled, and merge to main with one documentation PR | docs/00.workspace/04.quality/0001-approval-boundaries.md | docs/03.specs/0069-derived-contract-suite-and-agent-template/01.tasks/tsk-0001-derived-contract-suite-and-agent-template.md |
 
 #### Execution Log
 
@@ -96,12 +98,12 @@ EVD-0008 resolves EVD-0005, and EVD-0011 resolves EVD-0010. The independent revi
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AC-0001 | accept | accepted | EVD-0004; EVD-0006 | Every member of the changed profile passed | Repository owner | Governance Architect | none |
-| AC-0002 | undecided | pending | none | The release PR body is repaired. Two modules still need a run with an empty pool | none | Governance Architect | none |
+| AC-0002 | undecided | pending | none | The user withdrew this criterion on 2026-12-24. It was not met and not accepted | none | Governance Architect | none |
 | AC-0003 | accept | accepted | EVD-0001; EVD-0007; EVD-0013; EVD-0014; EVD-0015 | The generated agents matched the template | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872799f`. On 2026-12-22 the user instructed the review and approval of this package. SPEC-0072 repaired the release PR body. AC-0002 stays pending until `test_parallel_dispatch` and `test_parallel_codex_standin` pass on the current `main` with an empty pool. On 2026-12-23 the user approved the RED exemption that Blockers and Decisions records. The Task stays `in-progress` for that run. The promotion receipt gets the merge commit of the policy change when the Task is completed.
+None. On 2026-12-24 the user cancelled this Task and withdrew AC-0002. The required failures of AC-0002 stay open in the evidence, and the leftover reservations in the shared pool were not removed. The merged changes stay.
 
 #### Handoff
 
@@ -109,11 +111,11 @@ The PR checks passed, and PR #39 merged as `18c2c224c877e66e976a6bc2b863f0403872
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Claude agents read and follow their role file | `.agents/governance/provider-support.md` | Provider Mapping | pending PR merge | yes | Pending | none | Merge commit |
+| PROM-0001 | Claude agents read and follow their role file | `.agents/governance/provider-support.md` | Provider Mapping | `4f15f9db0c65eb322a8cd3c1bc5a2017b3c73933` | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Governance Architect keeps the Task. The user decides on the pool reservations.
+None. New work gets a new Task.
 
 ## 관계와 출처
 

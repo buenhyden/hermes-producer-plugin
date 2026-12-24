@@ -1,10 +1,10 @@
 ---
 title: "Test placement, Windows CI split, and DX optimization plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Infra DevOps"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0065-PLAN-0001"
 parent_ids: ["SPEC-0065"]
@@ -96,7 +96,6 @@ Record all executed commands, observed results, and review disposition in [SPEC-
 | --- | --- | --- | --- | --- | --- | --- |
 | PROM-0001 | AC-0001 | Governance Architect | [Agent Quality and Safety Standards](../../00.workspace/04.quality/0005-quality-standards.md) | Tiered Producer runner and `windows-producer` coverage recorded | V-001 | [SPEC-0065-TSK-0001](01.tasks/tsk-0001-test-placement-ci-dx-optimization.md) |
 | PROM-0002 | AC-0002 | Governance Architect | [CI/CD Workflow Governance](../../00.workspace/03.process/0001-ci-cd-workflow.md) | 3-tier `pr-scope`, parallel `windows-producer`/`windows-portability`, and retired `.readthedocs.yaml` recorded | V-002 | [SPEC-0065-TSK-0001](01.tasks/tsk-0001-test-placement-ci-dx-optimization.md) |
-| PROM-0003 | AC-0003 | Ops Manager | [Research Producer release and rollback](../../05.operations/03.runbooks/0001-producer-release-and-rollback.md) | Runbook member counts corrected from 19 to 20 | V-003 | [SPEC-0065-TSK-0001](01.tasks/tsk-0001-test-placement-ci-dx-optimization.md) |
 
 ###### Durable Meaning
 

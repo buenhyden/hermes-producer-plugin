@@ -1,8 +1,8 @@
 ---
 title: "Execute Stage 00 A02B artifact_id and numbered filename migration"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
-status: "in-progress"
+status: "completed"
 owner: "Governance Architect"
 updated: "2026-12-24"
 layer: "specs"
@@ -91,13 +91,13 @@ EVD-0005 resolves EVD-0004. The independent review in EVD-0006 covers EVD-0004 a
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0005; EVD-0006; EVD-0008; EVD-0009 | A02B contract and policy relocation tests passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
-| AC-0002 | undecided | pending | EVD-0002; EVD-0008; EVD-0009 | Registry, cross-links, ownership, governance, harness, and path checks passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
-| AC-0003 | undecided | pending | EVD-0003; EVD-0008; EVD-0009 | Formatting, doc-readiness, and lifecycle checks passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
+| AC-0001 | accept | accepted | EVD-0001; EVD-0005; EVD-0006; EVD-0008; EVD-0009 | A02B contract and policy relocation tests passed. The user accepted it on 2026-12-24 | Repository owner | Governance Architect | none |
+| AC-0002 | accept | accepted | EVD-0002; EVD-0008; EVD-0009 | Registry, cross-links, ownership, governance, harness, and path checks passed. The user accepted it on 2026-12-24 | Repository owner | Governance Architect | none |
+| AC-0003 | accept | accepted | EVD-0003; EVD-0008; EVD-0009 | Formatting, doc-readiness, and lifecycle checks passed. The user accepted it on 2026-12-24 | Repository owner | Governance Architect | none |
 
 ##### Remaining Conditions
 
-The final approval of the user. The open findings in Blockers and Decisions are advisory. PR #26 merged this package.
+None. On 2026-12-24 the user gave the final approval of SPEC-0063. The open findings in Blockers and Decisions stay as they are.
 
 #### Handoff
 
@@ -105,11 +105,11 @@ The final approval of the user. The open findings in Blockers and Decisions are 
 
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Stage 00 numbered file names and `artifact_id` prefixes | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Section 2 and R84 | pending PR merge | yes | Pending | none | Merge commit |
+| PROM-0001 | Stage 00 numbered file names and `artifact_id` prefixes | `docs/00.workspace/03.process/0002-documentation-protocol.md` | Section 2 and R84 | `f655ab167fb9f9395f547cf6d2b68f36f8b58447` | yes | PASS | Repository owner | none |
 
 ##### Next Owner
 
-Governance Architect completes this Task after the final approval, with the merge commit of the promoted rules.
+None. New work gets a new Task.
 
 ## 관계와 출처
 
