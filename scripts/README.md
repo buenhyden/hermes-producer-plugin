@@ -1,6 +1,6 @@
 ---
 title: "Scripts & Utilities"
-version: "3.4.11"
+version: "3.4.12"
 type: "common/readme"
 status: "active"
 owner: "Docs Governance"
@@ -258,7 +258,7 @@ bash scripts/ws.sh format
 | active-direct | `lib/memory_state_guard.py` | Basis: documented direct governance use. 공유 메모리 상태 펜싱·목적 검사·TTL·Antigravity 이벤트 direct helper. 상태 펜싱과 외부 DB/hot-journal 거절 규칙을 제공합니다. |
 | active-direct | `lib/memory_layout.py` | Basis: documented direct governance use. 공유 메모리 3DB 배치·상태 전이·충돌 방지 direct helper. `.workspace-memory` 경로와 세대 회전 계획을 해석합니다. |
 | active-direct | `harness/antigravity-hook-adapter.py` | Basis: documented direct governance use. `.agents/hooks.json`이 호출하는 Antigravity native hook JSON 어댑터 direct command(직접 명령)입니다. Claude의 `git-delivery-guard.py`와 같은 판정으로 `main`·`dev` 직접 푸시와 강제 병합을 막고 읽을 수 없는 터미널 명령을 거절하는 PreToolUse 차단, PostToolUse 빈 응답, Stop 종료 계약을 처리합니다. |
-| active-direct | `lib/skill_discovery_guard.py` | Basis: documented direct governance use. 3개 공급자 스킬 발견·외부 공급자 키 차단·트리거 경계 direct helper. 정본 `.agents/skills` 재사용과 blueprint 매핑을 검증합니다. |
+| active-direct | `lib/skill_discovery_guard.py` | Basis: documented direct governance use. 3개 공급자 스킬 발견·외부 공급자 키 차단 direct helper. 정본 `.agents/skills`의 이름·설명·중복 이름과 blueprint 매핑을 검증합니다. |
 | active-direct | `lib/dependency_cooldown.py` | Basis: documented direct governance use. 의존성 대기 기간(7/7/14/0/2)·타임스탬프/다이제스트 무결성·봇 신뢰 경계 direct helper. `.github/dependency-policy.json`을 평가합니다. |
 | active-ws | `lib/workspace_platform.py` | Basis: ws consumer. OS capability 탐지, 이식 가능한 파일 잠금, 경로 경계, UTF-8/LF 원자 쓰기 어댑터입니다. |
 | active-ws | `lib/common_document.py` | Basis: ws consumer. 채택된 공통 계약과 실제 profile/target 바인딩에서 문서 외피·메타데이터·논리 payload를 읽고 검증하며, native 정의에서는 별도 출력 payload만 추출합니다. 원문 줄 위치와 기존 역할 의미를 보존하고 잘못된 변환·알 수 없는 kind/state를 거부합니다. |
@@ -432,7 +432,7 @@ release 프로파일은 준비된 스켈레톤 위에서 현행 표면 리프들
 | `python3 scripts/lib/memory_state_guard.py` | 공유 메모리 상태 펜싱·목적 검사·TTL helper의 로딩 가능성만 확인하며 저장소를 변경하지 않습니다. |
 | `python3 scripts/lib/memory_layout.py` | 공유 메모리 3DB 배치·충돌 방지 helper의 로딩 가능성만 확인하며 저장소를 변경하지 않습니다. |
 | `python3 scripts/harness/antigravity-hook-adapter.py` | 표준 입력으로 전달된 Antigravity hook JSON을 평가하고 native JSON 응답을 출력합니다. |
-| `python3 scripts/lib/skill_discovery_guard.py` | 3개 공급자 스킬 발견 계약과 `.agents/skills` 정본 경계를 읽기 전용으로 검증합니다. |
+| `python3 scripts/lib/skill_discovery_guard.py` | `.agents/skills`의 이름·설명·중복 이름, 외부 공급자 키와 blueprint 매핑을 읽기 전용으로 검증합니다. |
 | `python3 scripts/lib/dependency_cooldown.py` | `.github/dependency-policy.json` 스키마와 의존성 대기 기간 판정 helper의 로딩 가능성만 확인합니다. |
 | `python3 scripts/lib/session_analysis_promotion.py` | 기존 분석 CLI가 import하는 승격 helper의 로딩만 확인합니다. 검토 결정과 재시도는 `session-analysis.py decide`를 사용합니다. |
 | `python3 scripts/lib/session_analysis_effects.py` | 분석 CLI가 import하는 효과 보고 helper의 로딩만 확인하며 데이터는 읽거나 쓰지 않습니다. 보고는 `session-analysis.py status --effects`로 봅니다. |

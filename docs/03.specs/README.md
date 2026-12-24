@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.47"
+version: "8.0.48"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -52,7 +52,7 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0050-a04-memory-sessions](./0050-a04-memory-sessions/) | A04 공유 메모리 상태 펜싱·목적 검사·TTL·Antigravity 이벤트 Spec 패키지 |
 | [0051-a04a-memory-layout](./0051-a04a-memory-layout/) | A04A 공유 메모리 3DB 배치 계약(2.0.0) 및 충돌 방지 Spec 패키지 |
 | [0053-a06-hooks](./0053-a06-hooks/) | A06 Antigravity hook 어댑터 및 3개 공급자 후크 역량 등록부 Spec 패키지 |
-| [0054-a07-skills](./0054-a07-skills/) | A07 3개 공급자 스킬 발견 계약·외부 키 차단·트리거 경계 Spec 패키지 |
+| [0054-a07-skills](./0054-a07-skills/) | A07 3개 공급자 스킬 발견 계약·외부 키 차단 Spec 패키지 |
 | [0056-a09-runners-bots](./0056-a09-runners-bots/) | A09 실행기 격리·의존성 대기 기간·봇 신뢰 경계 Spec 패키지 |
 | [0059-a13-accept](./0059-a13-accept/) | A13 파생 워크스페이스 거버넌스 통합 인수 및 P17 준비 판정 Spec 패키지 |
 | [0060-migrate-dot-workspace](./0060-migrate-dot-workspace/) | Q12 `_workspace`→`.workspace/**` 전면 전환 Spec 패키지 |

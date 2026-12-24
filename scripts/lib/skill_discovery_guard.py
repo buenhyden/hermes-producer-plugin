@@ -1,10 +1,8 @@
 """Deterministic skill discovery and boundary guard (A07-SKILLS / SPEC-0054).
 
-Verifies that canonical `.agents/skills/*/SKILL.md` definitions remain the
-single source of truth for Antigravity reuse, reject foreign provider-specific
-switches copied into canonical frontmatter, map blueprint responsibilities to
-existing canonical skills without duplication, and evaluate trigger/tool
-boundaries cleanly.
+Checks each canonical `.agents/skills/*/SKILL.md`: a name and a description, no
+duplicate name, no foreign provider key in the frontmatter, and an existing
+Skill for each blueprint responsibility.
 """
 
 from __future__ import annotations
@@ -15,11 +13,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 SOURCE_TREES = ()
 
 CONTRACT_REL_PATH = Path(".agents/governance/skill-discovery-contract.json")
 FRONTMATTER_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
-KEY_LINE_RE = re.compile(r"^([A-Za-z0-9_-]+)\s*:\s*(.*)$")
 
 
 @dataclass(frozen=True)
@@ -29,28 +28,14 @@ class SkillFinding:
     message: str
 
 
-@dataclass(frozen=True)
-class TriggerDecision:
-    matched: bool
-    reason: str
-
-
-def parse_skill_frontmatter(text: str) -> dict[str, str]:
-    """Parse top-level YAML frontmatter keys from a SKILL.md document."""
+def parse_skill_frontmatter(text: str) -> dict[str, Any]:
+    """Read the YAML frontmatter mapping of a SKILL.md; empty when unreadable."""
     match = FRONTMATTER_RE.match(text)
-    if not match:
+    try:
+        value = yaml.safe_load(match.group(1)) if match else None
+    except Exception:  # PyYAML also raises ValueError, KeyError and others here.
         return {}
-    result: dict[str, str] = {}
-    for raw_line in match.group(1).splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#"):
-            continue
-        key_match = KEY_LINE_RE.match(raw_line)
-        if key_match:
-            key = key_match.group(1).strip()
-            value = key_match.group(2).strip().strip('"').strip("'")
-            result[key] = value
-    return result
+    return value if isinstance(value, dict) else {}
 
 
 def load_skill_discovery_contract(repo_root: Path) -> dict[str, Any]:
@@ -97,8 +82,8 @@ def validate_skill_discovery(repo_root: Path) -> list[SkillFinding]:
 
         canonical_dirs.add(skill_dir.name)
         meta = parse_skill_frontmatter(skill_md.read_text(encoding="utf-8"))
-        name = meta.get("name", "").strip()
-        description = meta.get("description", "").strip()
+        name = str(meta.get("name") or "").strip()
+        description = str(meta.get("description") or "").strip()
 
         if not name or not description:
             findings.append(
@@ -141,27 +126,6 @@ def validate_skill_discovery(repo_root: Path) -> list[SkillFinding]:
             )
 
     return findings
-
-
-def evaluate_skill_trigger(
-    *,
-    skill_name: str,
-    positive_keywords: tuple[str, ...],
-    required_tools: tuple[str, ...],
-    query: str,
-    available_tools: set[str],
-) -> TriggerDecision:
-    """Evaluate positive/negative trigger and required-tool preconditions."""
-    missing = sorted(t for t in required_tools if t not in available_tools)
-    if missing:
-        return TriggerDecision(
-            matched=False,
-            reason=f"MISSING_REQUIRED_TOOL:{','.join(missing)}",
-        )
-    normalized = query.lower()
-    if any(kw.lower() in normalized for kw in positive_keywords):
-        return TriggerDecision(matched=True, reason=f"MATCHED:{skill_name}")
-    return TriggerDecision(matched=False, reason="NEGATIVE_NON_TARGET")
 
 
 if __name__ == "__main__":
