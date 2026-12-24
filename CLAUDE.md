@@ -25,3 +25,4 @@ final-input verification and handoff evidence.
 - The pre-commit hook can take over 10 minutes on Windows: run `git commit` in the background and edit no file until it ends.
 - Do not add a `PowerShell(...)` permission rule: it turns that tool on, and the Bash deny rules do not cover it.
 - WSL sessions share one reservation pool (`/tmp/project-template-env-<uid>/admission`): never remove a reservation without the user's approval.
+- Do not cite a work-branch commit in the evidence of a PR that will be squashed: the commit is not on `main` afterwards, and the evidence of a completed Task cannot be corrected.
