@@ -25447,7 +25447,7 @@
       "approved_at": "2026-12-13",
       "state": "adopted",
       "source_revision": "docs/99.templates/01.contracts/governance-ownership.schema.json: declarative ownership 1.0.1 schema enforcing workspace-relative path boundaries across source, consumer, projection, and generator fields.",
-      "content_digest": "sha256:b8249a4930ea9a967f2f4cc1374eda663408ec75330595200820fd41f32f84d7",
+      "content_digest": "sha256:e0fe4a75ff542b52e7f97551e8bbe9755726bb179b6cf061dc00a4dbbeb3d213",
       "approval_ref": "User instruction of 2026-12-13 adopting A02A-SSOT-CONTRACT governance ownership 1.0.1 in hermes-producer-plugin (SPEC-0047-TSK-0001).",
       "scope": [
         "docs/99.templates/01.contracts/governance-ownership.schema.json",

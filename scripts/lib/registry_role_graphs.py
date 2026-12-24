@@ -224,7 +224,7 @@ CONTRACT_SOURCES = {
     (
         "WORKSPACE-GOVERNANCE-OWNERSHIP",
         "1.0.1",
-    ): "sha256:b8249a4930ea9a967f2f4cc1374eda663408ec75330595200820fd41f32f84d7",
+    ): "sha256:e0fe4a75ff542b52e7f97551e8bbe9755726bb179b6cf061dc00a4dbbeb3d213",
     (
         "TemplateDefinition",
         "18.0.0",

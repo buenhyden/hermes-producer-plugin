@@ -10,14 +10,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from architecture_archive import contract_digest  # noqa: E402
 from docs_scan import ROOT  # noqa: E402
+from registry_role_graphs import CONTRACT_SOURCES  # noqa: E402
 
 # scripts/ and tests/ trees whose contents its scans read (scripts/lib/test_impact.py).
 SOURCE_TREES = ()
 
 OWNERSHIP_PATH = "docs/99.templates/01.contracts/governance-ownership.json"
+SCHEMA_PATH = "docs/99.templates/01.contracts/governance-ownership.schema.json"
 CONTRACT_ID = "WORKSPACE-GOVERNANCE-OWNERSHIP"
 SUPPORTED_VERSIONS = {"1.0.0", "1.0.1"}
+SCHEMA_VERSION = "1.0.1"
 ALLOWED_SCOPES = {"workspace", "agent", "provider", "product", "template"}
 ALLOWED_STATUSES = {"planned", "active", "retiring"}
 ALLOWED_FORMATS = {"markdown", "json", "yaml", "toml", "native"}
@@ -284,6 +288,17 @@ def validate_ownership_document(data: object, root: Path = ROOT) -> list[str]:
     return errors
 
 
+def schema_findings(root: Path = ROOT) -> list[str]:
+    """Compare the schema file with the digest of its adopted edition."""
+    try:
+        value = json.loads((root / SCHEMA_PATH).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"{SCHEMA_PATH}: unreadable schema: {exc}"]
+    if contract_digest(value) != CONTRACT_SOURCES[(CONTRACT_ID, SCHEMA_VERSION)]:
+        return [f"{SCHEMA_PATH}: digest differs from its adopted edition"]
+    return []
+
+
 def findings(root: Path = ROOT) -> list[str]:
     """Read and validate the repository's governance-ownership.json."""
     target = root / OWNERSHIP_PATH
@@ -293,7 +308,7 @@ def findings(root: Path = ROOT) -> list[str]:
         data = json.loads(target.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         return [f"{OWNERSHIP_PATH}: invalid JSON: {exc}"]
-    return validate_ownership_document(data, root=root)
+    return schema_findings(root) + validate_ownership_document(data, root=root)
 
 
 def main() -> int:

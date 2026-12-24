@@ -1,6 +1,6 @@
 ---
 title: "Adopt core 1.1.1 and governance ownership 1.0.1 (A02A)"
-version: "1.0.2"
+version: "1.0.3"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Docs Governance"
@@ -53,6 +53,7 @@ Docs Governance executes WU1 under the user's explicit 2026-12-13 instruction to
 2. Added `docs/99.templates/01.contracts/governance-ownership.schema.json` (`1.0.1`, canonical SHA-256 `e0fe4a75ff542b52e7f97551e8bbe9755726bb179b6cf061dc00a4dbbeb3d213`) and `docs/99.templates/01.contracts/governance-ownership.json` (`1.0.1`, 8 active entries bound to existing `hermes-producer-plugin` owners/consumers/projections + 1 planned `PROVIDER-ANTIGRAVITY` entry for `A03-NATIVE`/`A06-HOOKS`).
 3. Registered `WORKSPACE-DOCUMENT-CORE` `1.1.1` and `WORKSPACE-GOVERNANCE-OWNERSHIP` `1.0.1` in `scripts/lib/registry_role_graphs.py` and `docs/99.templates/registry.json`, and regenerated `docs/99.templates/README.md` via `scripts/docs/derive-adoption-view.py --write`.
 4. Implemented `scripts/validation/docs_ownership.py` (`1.0.0`/`1.0.1` reader compatibility, strict `1.0.1` `workspaceRelativePath` syntax, canonical root containment, active file & JSON Pointer resolution), wired `docs_ownership.findings()` into `scripts/validation/readiness.py`, registered it in `scripts/README.md` (`3.2.8`), and added `tests/template_contract/documents/test_governance_ownership.py`.
+5. **Correction of 2026-12-24:** The Registry record and `registry_role_graphs.py` have the digest of the current schema file. `docs_ownership.py` compares the schema file with it. A test covers both the comparison and its use by the command.
 
 ##### Blockers and Decisions
 
@@ -61,7 +62,7 @@ No blocking conflicts. `T01-MAIN-CONTRACT` (4/19) is excluded per user decision 
 **Record repair of 2026-12-24**, on the instruction of the user of that day. The review came after the merge.
 
 - **Promotion.** The former target, the template catalog, is not an allowed target.
-- **Open finding.** The registered digest of the ownership contract, `b8249a49…`, matches neither the schema nor the instance on `main`. The schema still has the digest that this package recorded. SPEC-0063 changed the entry, and the registry check compares two constants, so it passes.
+- **Resolved on 2026-12-24.** The registered digest of the ownership contract, `b8249a49…`, matched neither the schema nor the instance. SPEC-0063 had changed the entry, and the registry check compared two constants.
 - **Open finding.** The adoption record still calls `PROVIDER-ANTIGRAVITY` planned. It has been active since SPEC-0053.
 - **Open finding.** `docs_ownership.py` accepts the JSON Pointers `/l/-1`, `/l/01` and `/l/+1`, duplicate JSON keys, and anchors and pointers that it does not resolve.
 - **Later change.** The core contract is `1.2.0` now, and all ten entries are active.
@@ -83,12 +84,16 @@ No blocking conflicts. `T01-MAIN-CONTRACT` (4/19) is excluded per user decision 
 | EVD-0008 | AC-0002 | WU1 | automated | GREEN, observed on 2026-12-24: the same tests on `dec6ecbdd22e62260f9f9bf7e026f2a9da73b761` | Windows, Python 3.12 | `python -m unittest tests/template_contract/documents/test_governance_ownership.py` | 0 | PASS | All 6 tests passed | true | EVD-0007 |
 | EVD-0009 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-24 | Windows, Python 3.12 | `python scripts/validation/documents.py contracts --mode all` | 0 | PASS | No diagnostics. `transitions.py`, `documents.py cross-links`, `workspace.py paths` and Prettier passed too | true | none |
 | EVD-0010 | AC-0001; AC-0002 | WU1 | review | The commit of PR #10 and `main` at `1261f06`, read on 2026-12-24 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve: the validator and the contracts meet the criteria at the merge; the findings are advisory. The review did not verify AC-0003 | true | none |
+| EVD-0011 | AC-0002 | WU1 | automated | RED: `902402c03fce36ad84ce0d4d2679a9534e3abe5a` with the new test and the new check, before the digest was corrected | Windows, Python 3.12 | `python -m unittest tests.template_contract.documents.test_governance_ownership` | 1 | FAIL | 2 of 7 tests failed: the schema file differs from the digest of its adopted edition | true | none |
+| EVD-0012 | AC-0002 | WU1 | automated | GREEN: the same tests with the corrected digest | Windows, Python 3.12 | `python -m unittest tests.template_contract.documents.test_governance_ownership` | 0 | PASS | All 7 tests passed, and `docs_ownership.py` gave no diagnostics | true | EVD-0011 |
+| EVD-0013 | AC-0001; AC-0002 | WU1 | automated | Each test module that reads the Registry, its adoption records, the ownership contract or the readiness check, on `902402c03fce36ad84ce0d4d2679a9534e3abe5a` with the change, before the edits of this Task | WSL Linux, Python 3 | `python3 -m unittest <module>` | 0 | PASS | 86 modules passed; 1171 tests, 146 skipped. The ownership module passed again after the advice of EVD-0014 | true | none |
+| EVD-0014 | AC-0002 | WU1 | review | The change of EVD-0013, with EVD-0011 and EVD-0012 repeated in a clone on 2026-12-24 | Independent code reviewer, read-only | review | n/a | PASS | Approve: the digest is that of the schema file, and a changed, missing or malformed schema, a changed constant and a changed record each fail a command. The advice to test the use of the check by the command was applied after the review and not reviewed again. Not checked by the reviewer: `readiness.py doc-readiness` to its end, Linux and the full suite | true | none |
 
 ##### Resolution Links
 
 EVD-0001 through EVD-0006 verify the changed files locally. GitHub shows 7 successful checks on PR #10. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
-EVD-0008 resolves EVD-0007.
+EVD-0008 resolves EVD-0007. EVD-0012 resolves EVD-0011. The independent review in EVD-0014 covers EVD-0011 and EVD-0012.
 
 #### Acceptance Decision
 
@@ -96,8 +101,8 @@ EVD-0008 resolves EVD-0007.
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0010 | Core `1.1.1` and ownership `1.0.1` adopted and projected into `docs/99.templates/README.md`. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
-| AC-0002 | undecided | pending | EVD-0003; EVD-0004; EVD-0008; EVD-0010 | `docs_ownership.py` passed live check and unit counterexamples. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0002; EVD-0010; EVD-0013 | Core `1.1.1` and ownership `1.0.1` adopted and projected into `docs/99.templates/README.md`. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
+| AC-0002 | undecided | pending | EVD-0003; EVD-0004; EVD-0008; EVD-0010; EVD-0012; EVD-0013; EVD-0014 | `docs_ownership.py` passed live check and unit counterexamples. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
 | AC-0003 | undecided | pending | EVD-0005; EVD-0006; EVD-0009 | Readiness, inventory, ruff, and Prettier passed. The performing role recorded this; the final approval of the user is open | none | Docs Governance | none |
 
 ##### Remaining Conditions
