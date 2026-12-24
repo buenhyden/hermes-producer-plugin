@@ -1,6 +1,6 @@
 ---
 title: "Spec Packages"
-version: "8.0.48"
+version: "8.0.49"
 type: "common/readme"
 status: "active"
 owner: "Governance Architect"
@@ -49,8 +49,8 @@ Stage 03은 현재 Spec Package를 담습니다. 각 package는 `spec.md`, `plan
 | [0047-a02a-ssot-contract](./0047-a02a-ssot-contract/) | A02A 공통 core 1.1.1 및 소유권 계약 1.0.1 채택 Spec 패키지 |
 | [0048-t02-portable-runtime](./0048-t02-portable-runtime/) | T02 운영체제 중립 런타임 어댑터 Spec 패키지 |
 | [0049-a03-native](./0049-a03-native/) | A03 Antigravity 공급자 매트릭스 Spec 패키지 |
-| [0050-a04-memory-sessions](./0050-a04-memory-sessions/) | A04 공유 메모리 상태 펜싱·목적 검사·TTL·Antigravity 이벤트 Spec 패키지 |
-| [0051-a04a-memory-layout](./0051-a04a-memory-layout/) | A04A 공유 메모리 3DB 배치 계약(2.0.0) 및 충돌 방지 Spec 패키지 |
+| [0050-a04-memory-sessions](./0050-a04-memory-sessions/) | A04 Antigravity hook 이벤트 확인·정규화 Spec 패키지 |
+| [0051-a04a-memory-layout](./0051-a04a-memory-layout/) | A04A 공유 메모리 3DB 배치 계약(2.0.0) Spec 패키지 |
 | [0053-a06-hooks](./0053-a06-hooks/) | A06 Antigravity hook 어댑터 및 3개 공급자 후크 역량 등록부 Spec 패키지 |
 | [0054-a07-skills](./0054-a07-skills/) | A07 3개 공급자 스킬 발견 계약·외부 키 차단 Spec 패키지 |
 | [0056-a09-runners-bots](./0056-a09-runners-bots/) | A09 실행기 격리·의존성 대기 기간·봇 신뢰 경계 Spec 패키지 |

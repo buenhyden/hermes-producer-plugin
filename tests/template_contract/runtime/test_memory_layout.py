@@ -1,10 +1,8 @@
-"""Tests for A04A-MEMORY-LAYOUT 3-DB canonical contract, resolver, and collision guard."""
+"""Tests for A04A-MEMORY-LAYOUT 3-DB canonical contract and resolver."""
 
 from __future__ import annotations
 
-import sqlite3
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -51,24 +49,6 @@ class MemoryLayoutTests(unittest.TestCase):
         )
         self.assertEqual(2, plan["new_generation"])
         self.assertFalse(plan["mutated"])
-
-    def test_target_collision_rejects_mismatched_existing_db(self) -> None:
-        with tempfile.TemporaryDirectory() as td:
-            target = Path(td) / "memory.sqlite3"
-            conn = sqlite3.connect(target)
-            conn.execute("CREATE TABLE store_meta(key TEXT PRIMARY KEY, value TEXT)")
-            conn.execute("INSERT INTO store_meta VALUES('purpose', 'session-capture')")
-            conn.execute("INSERT INTO store_meta VALUES('workspace_id', 'other')")
-            conn.commit()
-            conn.close()
-
-            with self.assertRaises(memory_layout.LayoutError) as err:
-                memory_layout.check_target_collision(
-                    target,
-                    expected_purpose="workspace-memory",
-                    expected_workspace_id="hermes-producer-plugin",
-                )
-            self.assertEqual("TARGET_COLLISION", err.exception.code)
 
 
 if __name__ == "__main__":
