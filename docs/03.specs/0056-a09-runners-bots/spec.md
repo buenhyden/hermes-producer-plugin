@@ -1,10 +1,10 @@
 ---
 title: "A09 runner boundary, dependency cooldown policy, and bot trust guard"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/spec"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0056"
 initial_authorization: "SPEC-0056-TSK-0001"
@@ -100,7 +100,7 @@ This package records the A09-RUNNERS-BOTS (13/19) implementation in `hermes-prod
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Project Initialization Intake](../../01.requirements/0001-project-intake.md) | Owning requirement for runner and dependency governance. |
-| implements | [GitHub Repository Governance](../../00.workspace/03.process/github-repository-governance.md) | Repository security and governance policy. |
+| implements | [GitHub Repository Governance](../../00.workspace/03.process/0004-github-repository-governance.md) | Repository security and governance policy. |
 
 ### 외부 근거
 

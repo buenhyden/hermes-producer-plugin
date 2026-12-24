@@ -1,10 +1,10 @@
 ---
 title: "Execute root and folder README.md refresh"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Governance Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0062-TSK-0001"
 parent_ids: ["SPEC-0062-PLAN-0001"]
@@ -34,7 +34,8 @@ Governance Architect executes WU1 under the user's explicit 2026-12-14 request t
 
 | Input | Required state | Source |
 | --- | --- | --- |
-| Change kind | documentation | [Quality Standards](../../../00.workspace/04.quality/quality-standards.md) |
+| Change kind | documentation | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
+| Review risk | medium | [Quality Standards](../../../00.workspace/04.quality/0005-quality-standards.md) |
 | Plan authority and execution scope | User requested refreshing root `README.md` and all folder `README.md` files | [SPEC-0062-PLAN-0001](../plan.md) |
 
 ###### Lifecycle Authorizations
@@ -56,6 +57,12 @@ Governance Architect executes WU1 under the user's explicit 2026-12-14 request t
 
 Preserved existing folder README responsibilities and `common/readme` structure without duplicating policy prose.
 
+**Record repair of 2026-12-24**, on the instruction of the user of that day. The review came after the merge.
+
+- **Promotion.** The former target, the root README, is not an allowed target.
+- **Later change.** Two statements were still stale at the merge: the template catalog named the registry an edition of Project-Template, and the root README named decision bodies in an archive folder that held only its README. Later commits corrected both.
+- **Limit of the first evidence.** No row shows the lifecycle check of the commit range, and some decisions name more checks than their rows ran.
+
 #### Verification Evidence
 
 ##### Results
@@ -65,10 +72,12 @@ Preserved existing folder README responsibilities and `common/readme` structure 
 | EVD-0001 | AC-0001 | WU1 | automated | All modified README and Spec contracts and cross-links | Local Windows Python 3.13 | `python -X utf8 scripts/validation/documents.py cross-links` | 0 | PASS | All internal links are valid | true | none |
 | EVD-0002 | AC-0002 | WU1 | automated | Paths, inventory, ownership, and doc-governance | Local Windows Python 3.13 | `python -X utf8 scripts/validation/runtime.py doc-governance` | 0 | PASS | Root-router contract validation passed | true | none |
 | EVD-0003 | AC-0003 | WU1 | automated | Prettier, `doc-readiness`, and `lifecycle_events.range_findings` | Local Windows Python 3.13 | `python -X utf8 scripts/validation/readiness.py doc-readiness` | 0 | PASS | Template readiness validation passed | true | none |
+| EVD-0004 | AC-0003 | WU1 | automated | The repaired records on the tree of 2026-12-24 | Windows, Python 3.12 | `python scripts/validation/documents.py contracts --mode all` | 0 | PASS | No diagnostics. `transitions.py`, `documents.py cross-links`, `workspace.py paths` and Prettier passed too | true | none |
+| EVD-0005 | AC-0001; AC-0002 | WU1 | review | The commit of PR #25 and `main` at `1261f06`, read on 2026-12-24 after the merge | Independent code reviewer, read-only | review | n/a | PASS | Approve: 41 README files and 18 corrected subjects, and the checks of AC-0001 and AC-0002 pass at the commit and at `1261f06`. Prettier, doc-readiness and lifecycle were not checked | true | none |
 
 ##### Resolution Links
 
-EVD-0001 through EVD-0003 verify all 41 READMEs locally; hosted CI will confirm Linux and Windows portability checks on the PR.
+EVD-0001 through EVD-0003 verify the changed files locally. GitHub shows 7 successful checks on PR #25. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
 
 #### Acceptance Decision
 
@@ -76,25 +85,27 @@ EVD-0001 through EVD-0003 verify all 41 READMEs locally; hosted CI will confirm 
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | accept | accepted | EVD-0001 | All document contracts and cross-links passed | Governance Architect | Governance Architect | none |
-| AC-0002 | accept | accepted | EVD-0002 | Paths, inventory, ownership, and doc-governance passed | Governance Architect | Governance Architect | none |
-| AC-0003 | accept | accepted | EVD-0003 | Prettier, doc-readiness, and lifecycle checks passed | Governance Architect | Governance Architect | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0005 | All document contracts and cross-links passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
+| AC-0002 | undecided | pending | EVD-0002; EVD-0005 | Paths, inventory, ownership, and doc-governance passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
+| AC-0003 | undecided | pending | EVD-0003; EVD-0004 | Prettier, doc-readiness, and lifecycle checks passed. The performing role recorded this; the final approval of the user is open | none | Governance Architect | none |
 
 ##### Remaining Conditions
 
-Hosted CI on the PR must pass before squash-merge and worktree cleanup.
+The final approval of the user. PR #25 merged this package.
 
 #### Handoff
 
 ##### Promotion Receipt
 
+This package promotes nothing. It corrected existing index documents and states no rule of its own.
+
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | Derived README identity and 3-provider boundaries | README.md | Purpose & Repository Map (`3.0.4`) | pending PR commit | yes | PASS | Governance Architect | Pending PR merge |
+| none | none | none | none | none | none | none | none | none |
 
 ##### Next Owner
 
-Governance Architect merges PR after hosted CI passes and cleans up `.worktrees/refresh-readmes`.
+Governance Architect completes this Task after the final approval.
 
 ## 관계와 출처
 

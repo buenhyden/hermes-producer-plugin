@@ -1,10 +1,10 @@
 ---
 title: "A04 memory sessions plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Platform Engineer"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0050-PLAN-0001"
 parent_ids: ["SPEC-0050"]
@@ -90,7 +90,7 @@ Record every executed command, exit code, and result in [SPEC-0050-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0002 | Docs Governance | [Scripts & Utilities](../../../scripts/README.md) | Register `lib/memory_state_guard.py` (`3.2.11`) | V-002 | [SPEC-0050-TSK-0001](01.tasks/tsk-0001-a04-memory-sessions.md) |
+| none | none | none | none | none | none | none |
 
 ###### Durable Meaning
 

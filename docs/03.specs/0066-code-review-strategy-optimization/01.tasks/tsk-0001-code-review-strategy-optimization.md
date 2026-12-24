@@ -1,10 +1,10 @@
 ---
 title: "Execute Code Review strategy, CODEOWNERS, PR triage, and contributor guidance alignment"
-version: "1.1.1"
+version: "1.1.2"
 type: "sdlc/task"
 status: "in-progress"
 owner: "Infra DevOps"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0066-TSK-0001"
 parent_ids: ["SPEC-0066-PLAN-0001"]
@@ -58,6 +58,18 @@ Infra DevOps executes WU1–WU2 under the user's explicit 2026-12-19 approval of
 
 - `repo_metadata.py` prohibits the generic `tests/**` glob in `.github/labeler.yml` (`FORBIDDEN_ACTIVE_GLOBS`), so the `tests` label matches explicit paths (`test_*.py`, `tests/application/producer/**`, `tests/template_contract/**`, `scripts/qa/run-producer-tests.py`).
 
+**Record repair of 2026-12-24**, on the instruction of the user of that day. The review came after the merge.
+
+- **Promotion.** The former targets, the repository surface and the contributor guide, are not allowed targets.
+- **Open finding.** Blocking. The PR triage lists changed files without the old name of a renamed file. Moving `source-lock.json` or a file out of `producer/` raises no locked-file alert. When the new path is ordinary Markdown under `docs/`, the risk is also low and the Producer tests are skipped. The file list came from SPEC-0064; this package built the alert on it.
+- **Open finding.** Blocking. The Spec says that the validator enforces the whole Product & Lock list in `CODEOWNERS`. `repo_metadata.py` checks three paths. The first rule of the file assigns every path to the owner, so the effect is small today.
+- **Open finding.** Advisory. The triage summary shows file names without escaping them, so a name can add a heading or a link to it. No name reaches a shell command.
+- **Open finding.** Advisory. The triage gives a medium risk to `.claude/settings.json`, `.github/CODEOWNERS` and `versioned-release.py`, which Quality Standards puts in the high class. Since SPEC-0067, a non-ASCII Markdown name counts as code in the size.
+- **Open finding.** Advisory. `repo_metadata.py` skips the Producer owner check when it cannot read the workspace identity, and it accepts a later catch-all rule that overrides the owners.
+- **Review of EVD-0003.** The performing role recorded it. It lists no finding, and PR #34 shows no review.
+- **Later change.** SPEC-0067 changed the size and risk rules of the triage.
+- **Limit of the first evidence.** No row shows the lifecycle check of the commit range, and some decisions name more checks than their rows ran.
+
 #### Verification Evidence
 
 ##### Results
@@ -67,10 +79,17 @@ Infra DevOps executes WU1–WU2 under the user's explicit 2026-12-19 approval of
 | EVD-0001 | AC-0001 | WU1 | automated | Workflows, strict derived metadata (`CODEOWNERS`, `labeler.yml`, PR template), doc contracts, transitions, relations, and links | Managed Python 3.12 | `python scripts/validation/delivery.py metadata --strict-derived` | 0 | PASS | Workflows (7), metadata, contracts, transitions, relations, and cross-links passed | true | none |
 | EVD-0002 | AC-0002 | WU1 | automated | Ruff lint/format, yamllint, and delivery contract unit tests (16/16) | Managed Ruff 0.16.6, yamllint 1.38.0, Python 3.12 | `python -m unittest tests.template_contract.delivery.test_windows_ci_contract` | 0 | PASS | 0 ruff/yamllint issues; delivery contract tests passed | true | none |
 | EVD-0003 | AC-0003 | WU2 | review | Full diff across CODEOWNERS, PR template, labeler, pr-scope triage, repo_metadata, bundle runner hint, and CONTRIBUTING | solo_owner_review=performed | review | 0 | PASS | Solo owner approved Code Review strategy, label setup, and documentation sync | true | none |
+| EVD-0004 | AC-0002 | WU1 | automated | RED, observed on 2026-12-24 after the change: the parent of `10f71d1a7793734e545df9ef0d12141bbd84d695` with the tests of that commit | Windows, Python 3.12 | `python -m unittest tests/template_contract/delivery/test_windows_ci_contract.py` | 1 | FAIL | The triage summary is not in the workflow | true | none |
+| EVD-0005 | AC-0002 | WU1 | automated | GREEN, observed on 2026-12-24: the same tests on `10f71d1a7793734e545df9ef0d12141bbd84d695` | Windows, Python 3.12 | `python -m unittest tests/template_contract/delivery/test_windows_ci_contract.py` | 0 | PASS | The test passed | true | EVD-0004 |
+| EVD-0006 | AC-0003 | WU2 | automated | The repaired records on the tree of 2026-12-24 | Windows, Python 3.12 | `python scripts/validation/documents.py contracts --mode all` | 0 | PASS | No diagnostics. `transitions.py`, `documents.py cross-links`, `workspace.py paths` and Prettier passed too | true | none |
+| EVD-0007 | AC-0001 | WU1 | review | The commit of PR #34 and `main` at `1261f06`, read on 2026-12-24 after the merge | Independent code reviewer, read-only | review | n/a | FAIL | Request-changes: a renamed locked file raises no alert, and the validator enforces three of the listed owner paths | true | none |
+| EVD-0008 | AC-0003 | WU2 | review | The commit of PR #34 and `main` at `1261f06`, read on 2026-12-24 after the merge | Independent code reviewer, read-only | review | n/a | PASS | The labels exist, and the hosted checks of PR #34 passed. Ruff, yamllint and the delivery unit tests were not checked | true | none |
 
 ##### Resolution Links
 
-EVD-0001 through EVD-0003 establish local verification and solo-owner review for WU1–WU2; hosted PR CI and GitHub label attachment confirm AC-0003.
+EVD-0001 through EVD-0003 verify the changed files locally. GitHub shows 9 successful checks on PR #34. The CodeQL analysis, the scheduled security review and the coverage threshold were skipped.
+
+EVD-0005 resolves EVD-0004.
 
 #### Acceptance Decision
 
@@ -78,26 +97,27 @@ EVD-0001 through EVD-0003 establish local verification and solo-owner review for
 
 | Criterion | Intent | Acceptance | Evidence | Decision | Accepted By | Current Owner | Reassigned To |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| AC-0001 | accept | accepted | EVD-0001; EVD-0003 | Workflows, strict derived metadata, and document checks passed | Infra DevOps | Infra DevOps | none |
-| AC-0002 | accept | accepted | EVD-0002; EVD-0003 | Ruff, yamllint, delivery tests, and local hooks passed | Infra DevOps | Infra DevOps | none |
-| AC-0003 | accept | accepted | EVD-0003 | Labels registered; pending hosted PR CI and squash merge | Infra DevOps | Infra DevOps | none |
+| AC-0001 | undecided | pending | EVD-0001; EVD-0003 | Workflows, strict derived metadata, and document checks passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
+| AC-0002 | undecided | pending | EVD-0002; EVD-0003; EVD-0005 | Ruff, yamllint, delivery tests, and local hooks passed. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
+| AC-0003 | undecided | pending | EVD-0003; EVD-0006; EVD-0008 | Labels registered; PR #34 merged later. The performing role recorded this; the final approval of the user is open | none | Infra DevOps | none |
 
 ##### Remaining Conditions
 
-Hosted PR CI (`CI Result / selected checks`, `lint-pr`, `Local security and secret checks`, `triage`) must pass before squash-merge into `main`.
+The final approval of the user, and a decision on each open finding in Blockers and Decisions. The review does not approve the implementation, so the package cannot be completed before the defects are resolved or the user decides otherwise. PR #34 merged this package.
 
 #### Handoff
 
 ##### Promotion Receipt
 
+This package promotes nothing. The former targets are a workflow index and the contributor guide, which the promotion rule does not allow. Quality Standards holds the rules on review risk, and the `change-review` Skill holds those on severity.
+
 | Promotion ID | Durable contract | Promoted to | Where | Target Commit | Consumer Updated | Verification Result | Accepted By | Residual |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | `pr-scope` PR Review Triage Summary and expanded labeler rules | `.github/repository-surface.md` | Workflow Inventory (`ci-global.yml`, `labeler.yml`) | `10f71d1` | yes | PASS | Infra DevOps | Verified in PR #34 |
-| PROM-0002 | Automated-vs-human Code Review Guidelines and risk/severity contract | `CONTRIBUTING.md` | `## Code Review Guidelines` | `10f71d1` | yes | PASS | Governance Architect | Verified in PR #34 |
+| none | none | none | none | none | none | none | none | none |
 
 ##### Next Owner
 
-Infra DevOps commits WU1–WU2 with local hooks, pushes, verifies hosted PR CI and live labeler attachment, squash-merges into `main`, syncs `main`, and deletes the merged branch.
+Infra DevOps completes this Task after the final approval.
 
 ## 관계와 출처
 
