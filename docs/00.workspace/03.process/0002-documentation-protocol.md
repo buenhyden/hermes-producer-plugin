@@ -1,10 +1,10 @@
 ---
 title: "Documentation Protocol"
-version: "20.5.0"
+version: "20.6.0"
 type: "governance/rule"
 status: "active"
 owner: "Governance Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 artifact_id: "WS-PRC-0002"
 scope: {"subject": "hermes-producer-plugin", "layer": "workspace"}
 ---
@@ -130,6 +130,7 @@ follow section 5.
 | R81 | A narrower profile rule or a Stage 98 Tombstone | A registered profile may define a narrower language, lifecycle, or evidence rule for its artifact family; Stage 98 Tombstones remain exceptional, are reviewed against their Registry profile, and do not create general Archive, redirect, or active-stage link behavior (Exceptions). | manual review | none |
 | R82 | Antigravity native files under `.agents/` versus common `.agents/` governance | Antigravity provider-native surfaces under `.agents/` (native `hooks.json`, `.agents/rules/*.md`, and `.agents/agents/*.md`) are governed by their native format and local native-asset binding, separate from common `.agents/governance/**`, `.agents/roles/**`, `.agents/skills/**`, `.agents/knowledge/**`, and `.agents/prompts/**`; do not force the shared Markdown envelope onto them, do not treat file presence as proof of live provider loading or hook enforcement, and defer root versus nested `AGENTS.md` loading differences to Provider Support (section 4). | manual review and native runtime checks | none |
 | R83 | An outer section of a common-envelope document or form repeats a section of its own body | Leave the outer section out; the typed relations under `관련 문서` stay (section 4). | `tests/template_contract/documents/test_outer_section_twins.py`, which reads no Spec Package | none |
+| R84 | The file name and ID of a Stage 00 document | The file is named `0001-<slug>.md`, numbered within its folder, and its `artifact_id` uses the prefix that the architecture and archive contract gives for the folder; README and router files are exempt (section 2). | `scripts/lib/architecture_archive.py` checks the prefix; the file name is a manual review | none |
 
 The rule text below is canonical; this table is its index.
 
@@ -255,6 +256,11 @@ number or `91.agent-governance`, `92.runtime`, `93.common` and
 reserves a document ID. A record written before this layout keeps the path it
 was written with, and `scripts/lib/policy_paths.py` maps each former path to
 exactly one current path for readers.
+
+A Stage 00 document, other than a README or router, is named `0001-<slug>.md`,
+numbered within its folder, and its `artifact_id` uses the prefix that
+`docs/99.templates/01.contracts/architecture-archive-contract.json` gives for
+that folder, such as `WS-PRC-0001`.
 
 The canonical Spec Package identity is `SPEC-####`: the Spec declares it in
 `artifact_id`. A Plan has exactly one `parent_ids` entry naming that Spec; a
