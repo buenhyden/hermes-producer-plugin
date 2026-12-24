@@ -1,10 +1,10 @@
 ---
 title: "A02A common core 1.1.1 and governance ownership 1.0.1"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/spec"
 status: "approved"
 owner: "Docs Governance"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0047"
 initial_authorization: "SPEC-0047-TSK-0001"
@@ -102,7 +102,7 @@ This package records the A02A-SSOT-CONTRACT (3/19) adoption in `hermes-producer-
 | Relation | Target | Purpose |
 | --- | --- | --- |
 | requires | [Project Initialization Intake](../../01.requirements/0001-project-intake.md) | Owning requirement for registered document profiles. |
-| implements | [Documentation Protocol](../../00.workspace/03.process/documentation-protocol.md) | Stage 00 documentation authority. |
+| implements | [Documentation Protocol](../../00.workspace/03.process/0002-documentation-protocol.md) | Stage 00 documentation authority. |
 
 ### 외부 근거
 

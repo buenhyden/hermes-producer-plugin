@@ -1,10 +1,10 @@
 ---
 title: "A02A SSOT contract plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Docs Governance"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0047-PLAN-0001"
 parent_ids: ["SPEC-0047"]
@@ -90,7 +90,7 @@ Record every executed command, exit code, and result in [SPEC-0047-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0001 | Docs Governance | [Template Catalog](../../99.templates/README.md) | Derive Adopted Contracts view for core `1.1.1` and ownership `1.0.1` | V-001 | [SPEC-0047-TSK-0001](01.tasks/tsk-0001-a02a-ssot-contract.md) |
+| none | none | none | none | none | none | none |
 
 ###### Durable Meaning
 

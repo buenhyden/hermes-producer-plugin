@@ -1,10 +1,10 @@
 ---
 title: "Code Review strategy optimization plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Infra DevOps"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0066-PLAN-0001"
 parent_ids: ["SPEC-0066"]
@@ -92,8 +92,7 @@ Record executed commands, observed results, and review disposition in [SPEC-0066
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0001 | Infra DevOps | [GitHub Repository Surface](../../../.github/repository-surface.md) | `pr-scope` triage summary and expanded labeler rules documented | V-001 | [SPEC-0066-TSK-0001](01.tasks/tsk-0001-code-review-strategy-optimization.md) |
-| PROM-0002 | AC-0002 | Governance Architect | [Contributing](../../../CONTRIBUTING.md) | Code Review Guidelines added and stale template footer retired | V-002 | [SPEC-0066-TSK-0001](01.tasks/tsk-0001-code-review-strategy-optimization.md) |
+| none | none | none | none | none | none | none |
 
 ###### Durable Meaning
 

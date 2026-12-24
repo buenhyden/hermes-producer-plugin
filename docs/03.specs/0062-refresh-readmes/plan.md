@@ -1,10 +1,10 @@
 ---
 title: "Refresh READMEs plan"
-version: "1.0.1"
+version: "1.0.2"
 type: "sdlc/plan"
 status: "approved"
 owner: "Governance Architect"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layer: "specs"
 artifact_id: "SPEC-0062-PLAN-0001"
 parent_ids: ["SPEC-0062"]
@@ -92,7 +92,7 @@ Record every executed command, exit code, and result in [SPEC-0062-TSK-0001](01.
 
 | Promotion ID | Origin | Target Owner | Target Document | Consumer Update | Verification | Receipt Task |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROM-0001 | AC-0001 | Project Maintainers | [hermes-producer-plugin](../../../README.md) | Add `docs/00.workspace/`, `.github/dependency-policy.json`, and Antigravity boundary (`3.0.4`) | V-001 | [SPEC-0062-TSK-0001](01.tasks/tsk-0001-refresh-readmes.md) |
+| none | none | none | none | none | none | none |
 
 ###### Durable Meaning
 
