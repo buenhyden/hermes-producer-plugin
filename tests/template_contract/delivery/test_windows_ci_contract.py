@@ -1,11 +1,19 @@
 """Windows Producer and portability checks must participate in the PR result."""
 
+import os
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts/validation"))
+
+import repo_metadata  # noqa: E402
 
 
 class WindowsCiContractTests(unittest.TestCase):
@@ -122,3 +130,88 @@ class WindowsCiContractTests(unittest.TestCase):
         self.assertIn(
             "needs.pr-scope.outputs.portability_required", str(result["steps"])
         )
+
+    def test_scope_reports_a_locked_file_that_is_moved_away(self):
+        workflow = yaml.safe_load(
+            (ROOT / ".github/workflows/ci-global.yml").read_text(encoding="utf-8")
+        )
+        step = next(
+            step
+            for step in workflow["jobs"]["pr-scope"]["steps"]
+            if step.get("id") == "scope"
+        )
+        script = step["run"].split("<<'PY'\n", 1)[1].rsplit("\nPY", 1)[0]
+        # An inherited GIT_DIR would send these commits to another repository.
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        for locked in ("source-lock.json", "producer/publisher/trust.py"):
+            with self.subTest(locked=locked), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp, "repo")
+                root.mkdir()
+
+                def git(*args: str) -> str:
+                    return subprocess.run(
+                        ["git", "-c", "user.name=t", "-c", "user.email=t@t.invalid"]
+                        + [
+                            "-c",
+                            "core.hooksPath=",
+                            "-c",
+                            "commit.gpgsign=false",
+                            *args,
+                        ],
+                        cwd=root,
+                        env=env,
+                        check=True,
+                        capture_output=True,
+                        text=True,
+                    ).stdout.strip()
+
+                git("init", "-q")
+                old = root / locked
+                old.parent.mkdir(parents=True, exist_ok=True)
+                old.write_text("locked content\n" * 20, encoding="utf-8")
+                git("add", "-A")
+                git("commit", "-qm", "base")
+                base = git("rev-parse", "HEAD")
+                (root / "docs").mkdir()
+                old.rename(root / "docs/moved.md")
+                git("add", "-A")
+                git("commit", "-qm", "move")
+                output, summary = Path(tmp, "output"), Path(tmp, "summary")
+                subprocess.run(
+                    [sys.executable, "-", base, git("rev-parse", "HEAD"), str(output)],
+                    input=script,
+                    cwd=root,
+                    env={
+                        **env,
+                        "GITHUB_STEP_SUMMARY": str(summary),
+                        "PYTHONUTF8": "1",
+                    },
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                )
+                text = summary.read_text(encoding="utf-8")
+                self.assertIn(f"touched `{locked}`", text)
+                self.assertIn("§4):** `high`", text)
+                self.assertIn("producer_required=true", output.read_text("utf-8"))
+
+    def test_each_product_and_lock_path_needs_an_owner_line(self):
+        section = (ROOT / ".github/CODEOWNERS").read_text(encoding="utf-8")
+        section = section.split("# Producer product", 1)[1].split("\n\n", 1)[0]
+        paths = [line.split()[0] for line in section.splitlines()[1:]]
+        paths.remove("test_*.py")  # SPEC-0066 does not list the root tests.
+        self.assertEqual([], repo_metadata.validate_codeowners())
+        original = Path.read_text
+        for path in paths:
+
+            def without(self: Path, *args: object, **kwargs: object) -> str:
+                text = original(self, *args, **kwargs)
+                if self.name != "CODEOWNERS":
+                    return text
+                lines = text.splitlines(keepends=True)
+                return "".join(x for x in lines if x.split()[:1] != [path])
+
+            with self.subTest(path=path), patch.object(Path, "read_text", without):
+                errors = repo_metadata.validate_codeowners()
+                self.assertTrue(any(f"`{path}`" in error for error in errors), errors)
